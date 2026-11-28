@@ -21,11 +21,14 @@ test("um build dentro do orçamento passa, com uma linha por limite", () => {
 });
 
 test("cada um dos três limites reprova sozinho", () => {
-  const base = [file("a.js", 1000, 300), file("b.js", 800, 200)];
-  assert.equal(evaluateBudget([...base, file("c.js", 800, 10)]).rows[0]!.ok, false, "total bruto");
-  assert.equal(evaluateBudget([...base, file("c.js", 10, 300)]).rows[1]!.ok, false, "total comprimido");
-  assert.equal(evaluateBudget([file("big.js", 1800, 100)]).rows[2]!.ok, false, "maior pedaço");
-  assert.equal(evaluateBudget([file("big.js", 1800, 100)]).ok, false);
+  // os tamanhos saem do próprio orçamento, para o teste não quebrar quando o limite sobe (ADR 0126)
+  const raw = (fraction: number): number => Math.round(BUDGET.totalRawKB * fraction), gzip = (fraction: number): number => Math.round(BUDGET.totalGzipKB * fraction);
+  const base = [file("a.js", raw(0.5), gzip(0.4)), file("b.js", raw(0.3), gzip(0.3))];
+  assert.equal(evaluateBudget(base).ok, true, "a base cabe");
+  assert.equal(evaluateBudget([...base, file("c.js", raw(0.3), 10)]).rows[0]!.ok, false, "total bruto");
+  assert.equal(evaluateBudget([...base, file("c.js", 10, gzip(0.4))]).rows[1]!.ok, false, "total comprimido");
+  assert.equal(evaluateBudget([file("big.js", BUDGET.largestChunkRawKB + 100, 100)]).rows[2]!.ok, false, "maior pedaço");
+  assert.equal(evaluateBudget([file("big.js", BUDGET.largestChunkRawKB + 100, 100)]).ok, false);
   const exact = evaluateBudget([file("x.js", BUDGET.largestChunkRawKB, 100)]);
   assert.equal(exact.rows[2]!.ok, true, "exatamente no limite ainda passa");
   assert.equal(evaluateBudget([file("x.js", BUDGET.largestChunkRawKB + 1, 100)]).rows[2]!.ok, false, "um KB acima reprova");
@@ -43,10 +46,11 @@ test("os limites aceitam um orçamento próprio", () => {
 test("o orçamento tem a folga combinada sobre o medido e o maior pedaço cabe no total", () => {
   assert.ok(BUDGET.totalRawKB > BUDGET.largestChunkRawKB, "o total é maior que o maior pedaço");
   assert.ok(BUDGET.totalGzipKB < BUDGET.totalRawKB / 2.5, "comprimido bem menor que o bruto");
-  // Medido em 2026-11-12: 2.079 KB brutos, 605 KB comprimidos, maior pedaço 1.383 KB.
-  assert.ok(BUDGET.totalRawKB / 2079 < 1.35 && BUDGET.totalRawKB / 2079 > 1.05, "folga de 5 % a 35 % no total bruto");
-  assert.ok(BUDGET.totalGzipKB / 605 < 1.35 && BUDGET.totalGzipKB / 605 > 1.05, "folga de 5 % a 35 % no comprimido");
-  assert.ok(BUDGET.largestChunkRawKB / 1383 < 1.35 && BUDGET.largestChunkRawKB / 1383 > 1.05, "folga de 5 % a 35 % no maior pedaço");
+  // Medido em 2026-11-28 (ADR 0126, quando o limite subiu): 2.501 KB brutos, 725 KB comprimidos, maior pedaço 1.472 KB. (Em 2026-11-12, ADR 0046: 2.079, 605 e 1.383.)
+  assert.ok(BUDGET.totalRawKB / 2501 < 1.35 && BUDGET.totalRawKB / 2501 > 1.05, "folga de 5 % a 35 % no total bruto");
+  assert.ok(BUDGET.totalGzipKB / 725 < 1.35 && BUDGET.totalGzipKB / 725 > 1.05, "folga de 5 % a 35 % no comprimido");
+  assert.ok(BUDGET.largestChunkRawKB / 1472 < 1.35 && BUDGET.largestChunkRawKB / 1472 > 1.05, "folga de 5 % a 35 % no maior pedaço");
+  assert.deepEqual(BUDGET, { totalRawKB: 2750, totalGzipKB: 800, largestChunkRawKB: 1700 }, "os limites combinados (ADR 0126)");
 });
 
 test("a medição lê só os .js da raiz da pasta e comprime de verdade", () => {

@@ -187,6 +187,7 @@
 - [`docs/adr/0123-arqueiro-a6a-roupas-couro-cru.md`](../../docs/adr/0123-arqueiro-a6a-roupas-couro-cru.md)
 - [`docs/adr/0124-druida-d1a-vocacao.md`](../../docs/adr/0124-druida-d1a-vocacao.md)
 - [`docs/adr/0125-ci-cave-mage-piloto-na-pagina.md`](../../docs/adr/0125-ci-cave-mage-piloto-na-pagina.md)
+- [`docs/adr/0126-orcamento-de-download-sobe-com-as-vocacoes.md`](../../docs/adr/0126-orcamento-de-download-sobe-com-as-vocacoes.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

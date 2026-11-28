@@ -10,8 +10,10 @@ const KB = 1024;
  * Medido em 2026-11-12: JS total 2.079 KB (602 KB comprimido) e maior pedaço 1.383 KB, dos quais ~1.168 KB são o Phaser
  * (biblioteca) e ~200 KB são o código do jogo. Cada limite tem ~20 % de folga. Estourar não é erro de código: é a hora de
  * decidir se o peso novo vale a pena (ou se precisa carregar sob demanda) e, se valer, subir o limite com o motivo no ADR.
+ * Subiu em 2026-11-28 (ADR 0126): com as três vocações e o conteúdo delas o total chegou a 2.501 KB bruto (725 KB comprimido, maior pedaço 1.472 KB);
+ * o bruto passou a 2.750 KB e o comprimido a 800 KB (cerca de 10 % de folga); o maior pedaço continua em 1.700 KB.
  */
-export const BUDGET = { totalRawKB: 2500, totalGzipKB: 740, largestChunkRawKB: 1700 };
+export const BUDGET = { totalRawKB: 2750, totalGzipKB: 800, largestChunkRawKB: 1700 };
 
 /** Avalia os arquivos medidos contra o orçamento; devolve uma linha por limite. */
 export function evaluateBudget(files, budget = BUDGET) {
