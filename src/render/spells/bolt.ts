@@ -1,4 +1,4 @@
-import { STAVES, type StaffId } from "../../engine/character/Staves.ts";
+import { CASTERS, type CasterId } from "../../engine/character/Casters.ts";
 import { ellipse, mix, rgba } from "../draw.ts";
 
 /**
@@ -6,8 +6,8 @@ import { ellipse, mix, rgba } from "../draw.ts";
  * desenha gira e posiciona). As cores vêm da gema da ficha do cajado, então cada cajado novo já ganha a cor dele.
  * `progress` (0..1) é quanto do voo já foi: a cauda se estica no começo e o brilho se firma; `time` faz o centro tremer de leve.
  */
-export function drawSpellBolt(ctx: CanvasRenderingContext2D, staff: StaffId, progress: number, time = 0): void {
-  const gem = STAVES[staff].visual.gem;
+export function drawSpellBolt(ctx: CanvasRenderingContext2D, staff: CasterId, progress: number, time = 0): void {
+  const gem = CASTERS[staff].visual.gem;
   const p = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
   const tail = 10 + 20 * Math.min(1, p * 3);
   const shimmer = 0.88 + 0.12 * Math.sin(time * 40);

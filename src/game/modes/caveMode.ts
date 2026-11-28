@@ -30,7 +30,7 @@ export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean 
       host.sim.inventory.loadout.equipped,host.sim.inventory.defense,
       // O alvo do golpe vai em TODOS os quadros, como na superfície: a magia sai depois do preparo, em outro quadro que o do pedido.
       host.travel.combat.strikeTargetId,
-      host.sim.usesMana ? { staff: host.sim.equippedStaff, spend: cost => host.sim.spendMana(cost), gain: amount => host.sim.gainMana(amount), damagePercent: host.sim.gearBonus.damage } : undefined,
+      host.sim.usesMana ? { staff: host.sim.equippedCaster, spend: cost => host.sim.spendMana(cost), gain: amount => host.sim.gainMana(amount), damagePercent: host.sim.gearBonus.damage } : undefined,
       // O Arqueiro atira o arco e gasta as flechas da aljava (ADR 0111).
       host.sim.heroClass === "archer" ? { bow: host.sim.equippedBow, arrow: host.sim.inventory.quiver.equipped, spend: arrows => host.sim.inventory.spendArrows(arrows) } : undefined);
     host.input.acknowledgeMovement();

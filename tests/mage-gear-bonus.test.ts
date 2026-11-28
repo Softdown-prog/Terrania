@@ -145,6 +145,6 @@ test("o texto dos bônus no inventário e as ligações do HUD, da simulação e
   assert.match(page, /@if \(hud\.heroClass\(\) === 'mage' && hud\.gear\(\) !== null\) \{ <span id="equipmentBonus">\{\{ hud\.gearBonusText\(\) \}\}<\/span> \}/);
   assert.match(page, /hud\.gearBonusLabel\(id\) \? " · " \+ hud\.gearBonusLabel\(id\) : ""/, "o painel da peça diz o bônus dela");
   assert.match(sim, /get maxMana\(\): number \{ return scaledMaxMana\(heroClassSheet\(this\.heroClass\)\.maxMana\(this\.level\), this\.gearBonus\); \}/);
-  assert.match(sim, /regenerateMana\(this\.manaPoints, this\.heroClass, this\.level, dt, this\.gearBonus\)/); assert.match(sim, /amount=>this\.gainMana\(amount\),this\.gearBonus\.damage\)/);
+  assert.match(sim, /regenerateMana\(this\.manaPoints, this\.heroClass, this\.level, dt, this\.gearBonus, outdoors\)/); assert.match(sim, /amount=>this\.gainMana\(amount\),this\.gearBonus\.damage\)/);
   assert.match(read("src/game/modes/caveMode.ts"), /damagePercent: host\.sim\.gearBonus\.damage \}/); assert.match(read("src/engine/rooms/CaveRoom.ts"), /caster\?\.gain,caster\?\.damagePercent\)/);
 });

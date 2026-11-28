@@ -15,6 +15,6 @@ export const DRUID: HeroClassSheet = {
   id: "druid", name: "Druida", playable: false, weapon: "crook", usesSwords: false, wearsArmor: true,
   equipmentSlots: ["head", "neck", "ring", "chest", "weapon", "shield", "legs", "feet"],
   slotLabels: { head: "Cocar", neck: "Colar", ring: "Anel", chest: "Peitoral", weapon: "Bordão", shield: "Totem de mão", legs: "Calça", feet: "Botas" },
-  hpPercent: DRUID_HP_PERCENT, speedPercent: 100, usesMana: true, maxMana,
+  hpPercent: DRUID_HP_PERCENT, speedPercent: 100, usesMana: true, outdoorRegenPercent: 25, maxMana,
   manaPerSecond: level => maxMana(level) / DRUID_FULL_RECHARGE_SECONDS,
 };

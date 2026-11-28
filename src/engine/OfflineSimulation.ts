@@ -24,7 +24,9 @@ import { foodMana, hasNutrition, type FoodId, type FoodUseResult, type Nutrition
 import { WellInvestigation, wellQuestStarted, type WellQuestState } from "./quests/south/well/index.ts";
 import { RootsQuest, rootsQuestStarted, type RootsQuestState } from "./quests/center/roots/index.ts";
 import { Bank, type BankState } from "./character/center/bank/index.ts";
-import { STAVES, type StaffId } from "./character/Staves.ts";
+import { type StaffId } from "./character/Staves.ts";
+import { CASTERS, type CasterId } from "./character/Casters.ts";
+import { DEFAULT_CROOK } from "./character/Crooks.ts";
 import { BOWS, type BowId } from "./character/Bows.ts";
 import { arrowStrikeTarget, resolveArrowStrike } from "./combat/ArrowCombat.ts";
 import { TILE_SIZE } from "../world/terrain.ts";
@@ -198,6 +200,8 @@ export class OfflineSimulation {
   }
   /** O cajado que o Mago segura; com um só cajado, o de Aprendiz (a escolha entre vários vem com o inventário, fatia F). */
   get equippedStaff(): StaffId { return this.inventory.staves.equipped; }
+  /** A arma com que o herói conjura a magia (ADR 0127): o cajado do Mago ou o bordão do Druida (por ora só o de Galho); a mesma tabela dá a mana, o alcance e a cor da magia. */
+  get equippedCaster(): CasterId { return this.heroClass === "druid" ? DEFAULT_CROOK : this.equippedStaff; }
   /** O arco que o Arqueiro segura (ADR 0120): o da bolsa, que começa no de Caça. */
   get equippedBow(): BowId { return this.inventory.bows.equipped; }
   /** Como o herói ataca agora: o Cavaleiro de perto com a espada; o Mago de longe com o cajado, se houver mana (ADR 0069). */
@@ -209,13 +213,13 @@ export class OfflineSimulation {
       return { interval: bow.interval, weapon, ranged: { reach, ready: this.inventory.quiver.counts[this.inventory.quiver.equipped] >= bow.arrowsPerShot, lacks: "ammo" }, followStop: reach - 4 };
     }
     if (!this.usesMana) return { interval: this.inventory.weapon.interval, weapon, followStop: CLASSIC_FOLLOW_STOP };
-    const staff = STAVES[this.equippedStaff], reach = spellReach(this.equippedStaff);
+    const staff = CASTERS[this.equippedCaster], reach = spellReach(this.equippedCaster);
     return { interval: staff.interval, weapon, ranged: { reach, ready: this.manaPoints >= staff.manaCost }, followStop: reach - 4 };
   }
-  private regenerateMana(dt: number): void { this.manaPoints = regenerateMana(this.manaPoints, this.heroClass, this.level, dt, this.gearBonus); }
+  private regenerateMana(dt: number, outdoors: boolean): void { this.manaPoints = regenerateMana(this.manaPoints, this.heroClass, this.level, dt, this.gearBonus, outdoors); }
   /** Faz o relógio andar fora da superfície (na caverna, por exemplo); só valores positivos e finitos. */
   advanceClock(dt: number): void {
-    if (Number.isFinite(dt) && dt > 0) { this.clock += Math.min(dt, 0.1); this.regenerateMana(Math.min(dt, 0.1)); }
+    if (Number.isFinite(dt) && dt > 0) { this.clock += Math.min(dt, 0.1); this.regenerateMana(Math.min(dt, 0.1), false); }
   }
   /** Anota quando a criatura derrotada volta (ou que nunca volta). */
   noteDefeat(id: string, kind?: CreatureKind): void {
@@ -310,7 +314,7 @@ export class OfflineSimulation {
   ): boolean {
     if (this.awaitingRespawn || !Number.isFinite(dt) || dt <= 0) return false;
     dt = Math.min(dt, 0.1);
-    this.regenerateMana(dt);
+    this.regenerateMana(dt, true);
     // Cavalaria altera somente o tempo do passo, nunca a malha de colisão.
     const beforeX=this.player.x,beforeY=this.player.y;
     const collision = {
@@ -351,7 +355,7 @@ export class OfflineSimulation {
     // O Mago lança a magia do cajado (gasta mana, só com alvo escolhido); o Cavaleiro bate com a espada.
     if (attack) {
       if (this.heroClass === "archer") this.player.startShot(this.equippedBow, arrows => typeof strikeTargetId === "string" && this.inventory.spendArrows(arrows));
-      else if (this.usesMana) this.player.startCast(this.equippedStaff, cost => typeof strikeTargetId === "string" && this.spendMana(cost));
+      else if (this.usesMana) this.player.startCast(this.equippedCaster, cost => typeof strikeTargetId === "string" && this.spendMana(cost));
       else this.player.startAttack(this.inventory.loadout.equipped);
     }
     // Keep the swing facing the creature it was started against while walking.

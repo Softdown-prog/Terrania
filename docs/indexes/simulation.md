@@ -20,7 +20,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
 
-## Todos os arquivos deste módulo (173)
+## Todos os arquivos deste módulo (176)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -28,6 +28,8 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/character/Arrows.ts`](../../src/engine/character/Arrows.ts)
 - [`src/engine/character/BowLoadout.ts`](../../src/engine/character/BowLoadout.ts)
 - [`src/engine/character/Bows.ts`](../../src/engine/character/Bows.ts)
+- [`src/engine/character/Casters.ts`](../../src/engine/character/Casters.ts)
+- [`src/engine/character/Crooks.ts`](../../src/engine/character/Crooks.ts)
 - [`src/engine/character/Equipment.ts`](../../src/engine/character/Equipment.ts)
 - [`src/engine/character/Experience.ts`](../../src/engine/character/Experience.ts)
 - [`src/engine/character/Food.ts`](../../src/engine/character/Food.ts)
@@ -127,6 +129,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/character/weapons/bows/sun.ts`](../../src/engine/character/weapons/bows/sun.ts)
 - [`src/engine/character/weapons/bows/thorn.ts`](../../src/engine/character/weapons/bows/thorn.ts)
 - [`src/engine/character/weapons/bows/yew.ts`](../../src/engine/character/weapons/bows/yew.ts)
+- [`src/engine/character/weapons/crooks/branch.ts`](../../src/engine/character/weapons/crooks/branch.ts)
 - [`src/engine/character/weapons/staves/README.md`](../../src/engine/character/weapons/staves/README.md)
 - [`src/engine/character/weapons/staves/apprentice.ts`](../../src/engine/character/weapons/staves/apprentice.ts)
 - [`src/engine/character/weapons/staves/astral.ts`](../../src/engine/character/weapons/staves/astral.ts)

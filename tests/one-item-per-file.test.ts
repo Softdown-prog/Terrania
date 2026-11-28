@@ -4,6 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { FOOD_IDS } from "../src/engine/character/Food.ts";
 import { GEAR, gearIdsFor } from "../src/engine/character/Equipment.ts";
 import { STAFF_IDS } from "../src/engine/character/Staves.ts";
+import { CROOK_IDS } from "../src/engine/character/Crooks.ts";
+import { BOW_IDS } from "../src/engine/character/Bows.ts";
+import { ARROW_IDS } from "../src/engine/character/Arrows.ts";
 import { WEAPON_IDS } from "../src/engine/character/Weapons.ts";
 import { APPRENTICE_GEAR } from "../src/engine/character/mage/gear/apprentice/index.ts";
 import { BREEZE_GEAR } from "../src/engine/character/mage/gear/breeze/index.ts";
@@ -11,7 +14,7 @@ import { KNIGHT_GEAR } from "../src/engine/character/knight/gear/index.ts";
 import { LEATHER_GEAR } from "../src/engine/character/archer/gear/leather/index.ts";
 
 /**
- * Regra do dono: **um item, um arquivo**. Cada peça de roupa, cada cajado, cada espada, cada alimento e a paleta de cada peça mora no seu arquivo (com o
+ * Regra do dono: **um item, um arquivo**. Cada peça de roupa, cada cajado, cada bordão do Druida, cada arco e cada flecha do Arqueiro, cada espada, cada alimento e a paleta de cada peça mora no seu arquivo (com o
  * nome do item), e o `index.ts` da pasta só reúne. Assim mexer numa bota é abrir um arquivo só, e o item pode crescer sem inchar os vizinhos.
  */
 const read = (path: string): string => readFileSync(path, "utf8");
@@ -35,8 +38,11 @@ test("roupas: cada peça (do Cavaleiro e de cada conjunto do Mago e do Arqueiro)
   assert.equal(exportsOf("src/engine/character/archer/gear/leather/set.ts"), 1, "o que o conjunto Couro Cru tem em comum é uma coisa só");
 });
 
-test("cajados, espadas e alimentos: um arquivo por item", () => {
+test("cajados, bordões, arcos, flechas, espadas e alimentos: um arquivo por item", () => {
   oneEach("src/engine/character/weapons/staves", STAFF_IDS);
+  oneEach("src/engine/character/weapons/crooks", CROOK_IDS);
+  oneEach("src/engine/character/weapons/bows", BOW_IDS);
+  oneEach("src/engine/character/weapons/arrows", ARROW_IDS);
   oneEach("src/engine/character/weapons/swords", WEAPON_IDS);
   oneEach("src/engine/character/foods", FOOD_IDS);
 });

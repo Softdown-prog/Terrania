@@ -26,6 +26,8 @@ export interface HeroClassSheet {
   readonly speedPercent: number;
   /** A vida máxima, em porcentagem da do Cavaleiro no mesmo nível (100 = igual). */
   readonly hpPercent: number;
+  /** Quanto a recarga de mana cresce ao ar livre (fora das cavernas), em porcentagem: o Druida ganha 25 (ADR 0127); as outras vocações, 0. */
+  readonly outdoorRegenPercent: number;
   /** Mana máxima no nível dado (inteiro, sempre 0 para quem não usa mana). */
   readonly maxMana: (level: number) => number;
   /** Quanto de mana volta por segundo de jogo no nível dado. */

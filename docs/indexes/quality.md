@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (256)
+## Todos os arquivos deste módulo (257)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -149,6 +149,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/creature-catalog.test.ts`](../../tests/creature-catalog.test.ts)
 - [`tests/creature-facing.test.ts`](../../tests/creature-facing.test.ts)
 - [`tests/druid-class.test.ts`](../../tests/druid-class.test.ts)
+- [`tests/druid-crook.test.ts`](../../tests/druid-crook.test.ts)
 - [`tests/dungeons.test.ts`](../../tests/dungeons.test.ts)
 - [`tests/engine-invariants.test.ts`](../../tests/engine-invariants.test.ts)
 - [`tests/engine-layout.test.ts`](../../tests/engine-layout.test.ts)

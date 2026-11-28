@@ -1,5 +1,5 @@
 import type { Player } from "../../actors/Player.ts";
-import { STAVES, type StaffId } from "../../engine/character/Staves.ts";
+import { CASTERS, type CasterId } from "../../engine/character/Casters.ts";
 import { spellReach } from "../../engine/combat/SpellCombat.ts";
 import { staffMount, staffTip } from "../heroPose.ts";
 import { drawSpellBolt } from "./bolt.ts";
@@ -21,9 +21,9 @@ const MAX_BOLTS = 12, MAX_BURSTS = 16, MAX_LABELS = 16;
 export type SpellCaster = Pick<Player, "x" | "y" | "faceX" | "faceY" | "attackTime" | "attackStaff" | "attackBow" | "attackWindup" | "strikeDamage">;
 export interface SpellTarget { readonly id: string; readonly x: number; readonly y: number; readonly hp: number }
 
-interface Bolt { staff: StaffId; fromX: number; fromY: number; toX: number; toY: number; age: number; flight: number; damage: number; kill: boolean }
-interface Burst { staff: StaffId; x: number; y: number; age: number; life: number; kill: boolean }
-interface Label { staff: StaffId; x: number; y: number; text: string; age: number; big: boolean }
+interface Bolt { staff: CasterId; fromX: number; fromY: number; toX: number; toY: number; age: number; flight: number; damage: number; kill: boolean }
+interface Burst { staff: CasterId; x: number; y: number; age: number; life: number; kill: boolean }
+interface Label { staff: CasterId; x: number; y: number; text: string; age: number; big: boolean }
 
 const finite = (v: number): boolean => Number.isFinite(v);
 
@@ -117,7 +117,7 @@ export class SpellBolts {
       ctx.save(); ctx.translate(label.x - left, label.y - top); ctx.scale(pop, pop);
       ctx.globalAlpha = Math.min(1, (BOLT_LABEL_LIFE - label.age) * 4);
       ctx.font = (label.big ? "800 13px" : "bold 10px") + " system-ui"; ctx.lineWidth = label.big ? 3 : 2.4;
-      ctx.strokeStyle = "#18352e"; ctx.fillStyle = STAVES[label.staff].visual.gem.light;
+      ctx.strokeStyle = "#18352e"; ctx.fillStyle = CASTERS[label.staff].visual.gem.light;
       ctx.strokeText(label.text, 0, 0); ctx.fillText(label.text, 0, 0);
       ctx.restore();
     }

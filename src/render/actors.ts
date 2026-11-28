@@ -2,7 +2,8 @@ import { drawKnightSword, drawKnightTrail } from "./swords.ts";
 import type { Player } from "../actors/Player.ts";
 import type { GearState } from "../engine/character/Equipment.ts";
 import type { WeaponId } from "../engine/character/Weapons.ts";
-import { DEFAULT_STAFF, STAVES, type StaffId } from "../engine/character/Staves.ts";
+import { DEFAULT_STAFF, type StaffId } from "../engine/character/Staves.ts";
+import { CASTERS } from "../engine/character/Casters.ts";
 import { NO_CAST, castBody, castPhase } from "./spells/castPose.ts";
 import { drawMageStaff } from "./staves.ts";
 import { attackBody, bowMount, staffMount, swordMount, swingTrail, type BowMountFrame, type StaffMountFrame, type SwordMountFrame } from "./heroPose.ts";
@@ -177,7 +178,7 @@ export function renderHero(
   // Conjurando (ADR 0070), o Mago tem o corpo e o cajado da magia, não os do golpe de espada.
   // O Arqueiro atirando (ADR 0116) usa as mesmas fases do preparo e da saída: o arco ergue, a corda puxa e solta.
   const shooting = player.heroClass === "archer" && player.attackBow ? player.attackBow : null;
-  const windup = player.attackWindup ?? (shooting ? BOWS[shooting].windup : STAVES[player.attackStaff ?? DEFAULT_STAFF].windup);
+  const windup = player.attackWindup ?? (shooting ? BOWS[shooting].windup : CASTERS[player.attackStaff ?? DEFAULT_STAFF].windup);
   const cast = player.heroClass === "mage" && player.attackStaff ? castPhase(player.attackTime, windup) : shooting ? castPhase(player.attackTime, windup) : NO_CAST;
   const afoot = cast.active ? castBody(player.attackTime, windup) : attackBody(player.attackTime, player.attackWeapon);
   // Em cima da montaria o golpe quase não avança o corpo: ele não sai da sela.

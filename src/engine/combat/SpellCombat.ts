@@ -1,4 +1,4 @@
-import { STAVES, type StaffId } from "../character/Staves.ts";
+import { CASTERS, type CasterId } from "../character/Casters.ts";
 import { TILE_SIZE } from "../../world/terrain.ts";
 import type { CollisionMap } from "../../world/collision.ts";
 import type { Player } from "../../actors/Player.ts";
@@ -10,7 +10,7 @@ import { clearPath, moveBody } from "../../world/collision.ts";
  * A magia do cajado do Mago (ADR 0069): fonte única para a superfície e para a caverna, como `SwordCombat` é para a espada. O dano usa
  * a mesma defesa do alvo que a espada; o alvo é o escolhido, a até `range` tiles e à vista (parede nenhuma no caminho).
  */
-export const spellReach = (staff: StaffId): number => STAVES[staff].range * TILE_SIZE;
+export const spellReach = (staff: CasterId): number => CASTERS[staff].range * TILE_SIZE;
 
 /**
  * A magia vai atrás do alvo que o jogador escolheu, para onde quer que o herói esteja virado: quem corre do monstro olha para longe dele e ainda assim
@@ -26,8 +26,8 @@ export const BEAM_HALF_WIDTH = 16;
  * saltos do raio (1 em diante) levam só a parte do dano do cajado (`percent`%) antes da defesa; o feixe atravessa com o dano inteiro. `bonusPercent` é o bônus
  * das roupas do Mago (ADR 0079): aumenta o dano do cajado antes de tudo (e dos saltos, que são uma parte dele).
  */
-export function spellHitDamage(staff: StaffId, target: Slime, link = 0, bonusPercent = 0): number {
-  const effect = STAVES[staff].effect, base = Math.round(STAVES[staff].damage * (1 + bonusPercent / 100));
+export function spellHitDamage(staff: CasterId, target: Slime, link = 0, bonusPercent = 0): number {
+  const effect = CASTERS[staff].effect, base = Math.round(CASTERS[staff].damage * (1 + bonusPercent / 100));
   const raw = effect?.kind === "chain" && link > 0 ? Math.round(base * effect.percent / 100) : base;
   return Math.max(1, raw - target.defense);
 }
@@ -50,8 +50,8 @@ function nearestNeighbor<T extends Slime>(from: { x: number; y: number }, pool: 
  * sempre para o mais perto do último atingido; o astral pega os `neighbors` mais perto **do alvo** (todos medidos a partir dele, não um do outro).
  * As outras magias só atingem o alvo.
  */
-function extraTargets<T extends Slime>(staff: StaffId, hero: { x: number; y: number }, primary: T, pool: readonly T[], world: CollisionMap): T[] {
-  const effect = STAVES[staff].effect;
+function extraTargets<T extends Slime>(staff: CasterId, hero: { x: number; y: number }, primary: T, pool: readonly T[], world: CollisionMap): T[] {
+  const effect = CASTERS[staff].effect;
   if (effect?.kind === "pierce") {
     const dx = primary.x - hero.x, dy = primary.y - hero.y, length = Math.hypot(dx, dy);
     if (length < 0.001) return [];
@@ -89,7 +89,7 @@ function extraTargets<T extends Slime>(staff: StaffId, hero: { x: number; y: num
  * os que o cajado atinge junto com ele (o feixe do Sol Nascente e o raio da Tempestade, ADR 0076). Sem alvo escolhido (`undefined` ou `null`)
  * a magia não fere ninguém.
  */
-export function spellStrikeTargets<T extends Slime>(staff: StaffId,
+export function spellStrikeTargets<T extends Slime>(staff: CasterId,
   hero: { x: number; y: number; faceX: number; faceY: number },
   mobs: Iterable<T>, world: CollisionMap, targetId?: string | null): T[] {
   if (typeof targetId !== "string") return [];
@@ -105,8 +105,8 @@ export function spellStrikeTargets<T extends Slime>(staff: StaffId,
  * devolve a mesma parte do dano realmente causado em **mana** (pelo `gainMana` de quem chama, que respeita o máximo); o feixe e o raio não têm
  * efeito sobre o alvo, só atingem mais gente (em `spellStrikeTargets`).
  */
-export function applySpellEffect(staff: StaffId, hero: Player, target: Slime, damage: number, world: CollisionMap, gainMana?: (amount: number) => void): void {
-  const effect = STAVES[staff].effect;
+export function applySpellEffect(staff: CasterId, hero: Player, target: Slime, damage: number, world: CollisionMap, gainMana?: (amount: number) => void): void {
+  const effect = CASTERS[staff].effect;
   if (!effect) return;
   switch (effect.kind) {
     case "push": {
@@ -135,7 +135,7 @@ export function applySpellEffect(staff: StaffId, hero: Player, target: Slime, da
 }
 
 /** Resolve uma magia já decidida: o dano, o efeito do cajado e as criaturas abatidas (quem chama cuida de XP, saque e remoção). */
-export function resolveSpellStrike<T extends Slime>(staff: StaffId, hero: Player,
+export function resolveSpellStrike<T extends Slime>(staff: CasterId, hero: Player,
   targets: readonly T[], world: CollisionMap, onDefeated: (mob: T) => void, gainMana?: (amount: number) => void, damagePercent = 0): void {
   targets.forEach((mob, link) => {
     if (mob.hp <= 0) return;

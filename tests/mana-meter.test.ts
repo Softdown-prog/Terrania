@@ -64,7 +64,7 @@ test("o HUD só se redesenha quando o que se vê muda", () => {
 
 test("a ligação: o jogo manda a barra ao HUD, o HUD guarda e a tela desenha, com aviso e texto de apoio", () => {
   const game = read("src/game/Game.ts"), service = read("src/app/hud.service.ts"), ui = read("src/ui/GameUi.ts"), page = read("src/app/game-page.html"), core = read("src/app/styles/game-core.css");
-  assert.match(game, /mana: this\.sim\.usesMana \? manaMeter\(this\.sim\.mana, this\.sim\.maxMana, STAVES\[this\.sim\.equippedStaff\]\.manaCost\) : null,/, "o jogo manda a barra só de quem usa mana, com o custo do cajado em mãos");
+  assert.match(game, /mana: this\.sim\.usesMana \? manaMeter\(this\.sim\.mana, this\.sim\.maxMana, CASTERS\[this\.sim\.equippedCaster\]\.manaCost\) : null,/, "o jogo manda a barra só de quem usa mana, com o custo do cajado em mãos");
   assert.match(ui, /readonly mana: ManaMeter \| null;/);
   assert.match(service, /readonly mana = signal<ManaMeter \| null>\(null, \{ equal: sameManaMeter \}\);/, "o HUD guarda a barra e só muda quando o que se vê muda");
   assert.match(service, /this\.hp\.set\(hero\.hp\); this\.maxHp\.set\(hero\.maxHp\);\s*\n\s*this\.mana\.set\(hero\.mana\);/);

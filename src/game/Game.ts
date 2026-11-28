@@ -35,7 +35,7 @@ import { mountQuestAction, npcOffer, questStepId } from "./interactions.ts";
 import { bankDeposit, bankOnTalk, bankWithdraw } from "./actions/center/bankActions.ts";
 import { chooseRespawnPoint } from "./actions/center/shrineActions.ts";
 import { isHeroClassPlayable, manaMeter, type HeroClassId } from "../engine/character/classes/index.ts";
-import { STAVES } from "../engine/character/Staves.ts";
+import { CASTERS } from "../engine/character/Casters.ts";
 import { BANKER_ID } from "../npcs/center/capital/index.ts";
 import { MOUNT_BLOCKED_MESSAGE, MOUNT_MESSAGES } from "./messages/mountMessages.ts";
 import { buildJournal } from "../engine/quests/journal/index.ts";
@@ -150,7 +150,7 @@ export class Game {
       heroClass: this.sim.heroClass,
       equippedStaff: this.sim.equippedStaff,
       equippedBow: this.sim.equippedBow,
-      mana: this.sim.usesMana ? manaMeter(this.sim.mana, this.sim.maxMana, STAVES[this.sim.equippedStaff].manaCost) : null,
+      mana: this.sim.usesMana ? manaMeter(this.sim.mana, this.sim.maxMana, CASTERS[this.sim.equippedCaster].manaCost) : null,
     });
     const mounts = this.sim.mounts.view(kills), starter = caveEntranceInCell(0, 0, this.sim.seed);
     // A entrada da Masmorra das Raízes mais perto só importa enquanto a Raiz Velha está em andamento (a procura é cara para fazer a cada quadro).

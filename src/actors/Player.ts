@@ -5,7 +5,7 @@ import {
 } from "../engine/combat/combat.ts";
 import { BASE_MAX_HP } from "../engine/character/Experience.ts";
 import { WEAPONS, type WeaponId } from "../engine/character/Weapons.ts";
-import { STAVES, type StaffId } from "../engine/character/Staves.ts";
+import { CASTERS, type CasterId } from "../engine/character/Casters.ts";
 import { BOWS, type BowId } from "../engine/character/Bows.ts";
 import { FOODS, FOOD_EAT_COOLDOWN, FOOD_HEAL_INTERVAL, MAX_NUTRITION,
   normalizeNutrition, type FoodId, type FoodUseResult, type NutritionState } from "../engine/character/Food.ts";
@@ -24,7 +24,7 @@ export class Player {
   attackTime = 0;
   attackWeapon: WeaponId = "starter";
   /** O cajado da magia em andamento (ADR 0069); `null` é um golpe de espada. */
-  attackStaff: StaffId | null = null;
+  attackStaff: CasterId | null = null;
   /** O arco do tiro em andamento (ADR 0111); `null` quando o golpe é de espada ou magia. */
   attackBow: BowId | null = null;
   /** Segundos de preparo do golpe ou da magia em andamento, guardados ao começar. */
@@ -217,7 +217,7 @@ export class Player {
     this.advanceDebuffs(dt);
   }
   get attackSequence(): number { return this.swingNumber; }
-  get strikeDamage(): number { return this.attackBow ? BOWS[this.attackBow].damage : this.attackStaff ? STAVES[this.attackStaff].damage : WEAPONS[this.attackWeapon].damage; }
+  get strikeDamage(): number { return this.attackBow ? BOWS[this.attackBow].damage : this.attackStaff ? CASTERS[this.attackStaff].damage : WEAPONS[this.attackWeapon].damage; }
   /** O golpe em andamento é uma magia do cajado? */
   get attackIsSpell(): boolean { return this.attackStaff !== null; }
   startAttack(weapon: WeaponId = "starter"): boolean {
@@ -235,9 +235,9 @@ export class Player {
    * Começa uma magia do cajado (ADR 0069). Só gasta a mana se o herói pode atacar agora (recarga, vida e atordoamento valem como no golpe
    * de espada); `spend` paga o custo e diz se havia mana. Devolve se a magia saiu.
    */
-  startCast(staff: StaffId, spend: (cost: number) => boolean): boolean {
+  startCast(staff: CasterId, spend: (cost: number) => boolean): boolean {
     if (this.attackCooldown > 0 || this.hp <= 0 || this.stunned) return false;
-    const definition = STAVES[staff];
+    const definition = CASTERS[staff];
     if (!spend(definition.manaCost)) return false;
     this.attackTime = ATTACK_DURATION;
     this.attackCooldown = definition.interval * (this.effects["attack-slow"] > 0 ? 1.8 : 1);

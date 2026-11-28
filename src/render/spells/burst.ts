@@ -1,4 +1,4 @@
-import { STAVES, type StaffId } from "../../engine/character/Staves.ts";
+import { CASTERS, type CasterId } from "../../engine/character/Casters.ts";
 import { ellipse, mix, rgba } from "../draw.ts";
 
 const FLY_DIRECTIONS = 8;
@@ -8,8 +8,8 @@ const FLY_DIRECTIONS = 8;
  * `progress` (0..1) é a idade do estouro; `kill` faz o estouro maior, para a magia que derrota o alvo. As faíscas saem em direções fixas
  * (sem sorteio) para a cena ser reproduzível em teste e captura.
  */
-export function drawSpellBurst(ctx: CanvasRenderingContext2D, staff: StaffId, progress: number, kill = false): void {
-  const gem = STAVES[staff].visual.gem;
+export function drawSpellBurst(ctx: CanvasRenderingContext2D, staff: CasterId, progress: number, kill = false): void {
+  const gem = CASTERS[staff].visual.gem;
   const p = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0)), fade = 1 - p, open = 1 - fade * fade;
   const size = kill ? 1.6 : 1;
   const deep = mix(gem.dark, "#000000", 0.78), lit = mix(gem.mid, gem.light, 0.5), bright = mix(gem.light, "#ffffff", 0.6), shade = mix(gem.dark, gem.mid, 0.5);
