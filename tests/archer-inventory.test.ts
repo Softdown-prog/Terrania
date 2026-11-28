@@ -36,8 +36,8 @@ test("o Arqueiro não compra nem equipa espada nem cajado (e a Academia e o ferr
 });
 
 test("as mensagens de recusa dizem de quem é cada arma e o que as outras vocações usam", () => {
-  assert.equal(NO_SWORDS_MESSAGE, "Espadas são para o Cavaleiro: o Mago luta com cajado e o Arqueiro, com arco.");
-  assert.equal(NO_STAVES_MESSAGE, "Cajados são para o Mago: o Cavaleiro luta com espadas e o Arqueiro, com arco.");
+  assert.equal(NO_SWORDS_MESSAGE, "Espadas são para o Cavaleiro: o Mago luta com cajado, o Arqueiro, com arco e o Druida, com bordão.");
+  assert.equal(NO_STAVES_MESSAGE, "Cajados são para o Mago: o Cavaleiro luta com espadas, o Arqueiro, com arco e o Druida, com bordão.");
 });
 
 test("o ícone do arco: um por arco (`bow-<id>`), com o desenho no componente; as flechas usam o ícone de flechas", () => {

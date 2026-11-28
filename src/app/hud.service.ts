@@ -7,9 +7,10 @@ import { EQUIPMENT_SLOTS, GEAR, gearDefense, gearIdsFor, gearLevel, gearSetName,
 import type { BattleCreature } from '../engine/combat/ClassicBattleList.ts';
 import { questPanel, trackedEntry, type JournalEntry } from '../engine/quests/journal/index.ts';
 import type { ExperienceProgress } from '../engine/character/Experience.ts';
-import { bowItemIcon, foodItemIcon, gearItemIcon, slotItemIcon, staffItemIcon, weaponItemIcon, type ItemIconId } from './item-icon.component.ts';
+import { bowItemIcon, crookItemIcon, foodItemIcon, gearItemIcon, slotItemIcon, staffItemIcon, weaponItemIcon, type ItemIconId } from './item-icon.component.ts';
 import { ARROWS, ARROW_IDS, ARROW_PACK, MAX_ARROWS, type ArrowId } from '../engine/character/Arrows.ts';
 import { BOWS, BOW_IDS, DEFAULT_BOW, bowUnlocked, type BowId } from '../engine/character/Bows.ts';
+import { CROOKS, CROOK_IDS, DEFAULT_CROOK, type CrookId } from '../engine/character/Crooks.ts';
 import { EMPTY_QUIVER, type Quiver } from '../engine/character/Quiver.ts';
 import { DEFAULT_STAFF, STAFF_IDS, STAVES, isStaffId, staffUnlocked, type StaffId } from '../engine/character/Staves.ts';
 import type { StaffLoadout } from '../engine/character/StaffLoadout.ts';
@@ -160,6 +161,13 @@ export class HudService implements GameUi {
   readonly usesSwords = computed(() => HERO_CLASSES[this.heroClass()].usesSwords);
   /** Com o que o herói luta (ADR 0113): decide o painel da arma, o ícone e o nome do espaço. */
   readonly weaponKind = computed(() => HERO_CLASSES[this.heroClass()].weapon);
+  /** O bordão em mãos do Druida (ADR 0128): por ora só o de Galho (a troca de bordão vem com os outros dez, lote D3). */
+  readonly equippedCrook = computed(() => CROOKS[DEFAULT_CROOK]);
+  readonly crookIds = CROOK_IDS;
+  crookIcon(id: CrookId): ItemIconId { return crookItemIcon(id); }
+  readonly crookEffectText = computed(() => describeStaffEffect(CROOKS[DEFAULT_CROOK].effect));
+  /** Os bordões do Druida para a tela, na ordem do catálogo; o que está em mãos aparece como equipado. */
+  readonly crookRows = computed(() => CROOK_IDS.map(id => ({ id, def: CROOKS[id], status: id === DEFAULT_CROOK ? 'equipped' as const : 'locked' as const })));
   /** O arco em mãos e a aljava do Arqueiro (ADR 0113). */
   readonly bow = signal<BowId>(DEFAULT_BOW);
   readonly quiver = signal<Quiver>(EMPTY_QUIVER);
@@ -507,11 +515,13 @@ export class HudService implements GameUi {
   slotIcon(slot: EquipmentSlot): ItemIconId {
     if (slot === 'weapon' && this.weaponKind() === 'bow') return bowItemIcon(this.bow());
     if (slot === 'weapon' && this.weaponKind() === 'staff') return staffItemIcon(this.staff());
+    if (slot === 'weapon' && this.weaponKind() === 'crook') return crookItemIcon(DEFAULT_CROOK);
     return slotItemIcon(slot, this.loadout()?.equipped ?? 'starter', this.heroClass());
   }
   equippedName(slot: EquipmentSlot): string {
     if (slot === 'weapon' && this.weaponKind() === 'bow') return BOWS[this.bow()].name;
     if (slot === 'weapon' && this.weaponKind() === 'staff') return STAVES[this.staff()].name;
+    if (slot === 'weapon' && this.weaponKind() === 'crook') return CROOKS[DEFAULT_CROOK].name;
     if (slot === 'ammo' && this.weaponKind() === 'bow') return this.arrowTotal() > 0 ? ARROWS[this.quiver().equipped].name + ' × ' + this.arrowCount(this.quiver().equipped) : '';
     if (slot === 'weapon') {
       const loadout = this.loadout();

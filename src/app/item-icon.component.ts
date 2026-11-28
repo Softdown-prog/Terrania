@@ -5,6 +5,7 @@ import type { FoodId } from '../engine/character/Food.ts';
 import type { WeaponId } from '../engine/character/Weapons.ts';
 import type { StaffId } from '../engine/character/Staves.ts';
 import type { BowId } from '../engine/character/Bows.ts';
+import type { CrookId } from '../engine/character/Crooks.ts';
 import type { HeroClassId } from '../engine/character/classes/index.ts';
 import type { SouthRareLootId } from '../monsters/rareLoot.ts';
 import type { CoinId } from '../engine/character/coins/index.ts';
@@ -16,6 +17,7 @@ export type ItemIconId =
   | 'sword-dunes' | 'sword-boreal' | 'sword-obsidian' | 'sword-marsh'
   | 'sword-tempest' | 'sword-astral'
   | 'staff-apprentice' | 'staff-breeze' | 'staff-stone' | 'staff-tide' | 'staff-ember' | 'staff-thorn' | 'staff-frost' | 'staff-sun' | 'staff-moon' | 'staff-storm' | 'staff-astral'
+  | 'crook-branch'
   | 'bow-hunting' | 'bow-horn' | 'bow-yew' | 'bow-bone' | 'bow-ember' | 'bow-thorn' | 'bow-boreal' | 'bow-sun' | 'bow-moon' | 'bow-storm' | 'bow-astral'
   | 'ring' | 'helm' | 'pendant' | 'shield' | 'chest' | 'pack' | 'legs' | 'arrows' | 'boots'
   | 'mage-hat' | 'mage-robe' | 'mage-trousers' | 'mage-boots' | 'mage-book'
@@ -49,6 +51,10 @@ export function gearItemIcon(slot: GearSlot, heroClass: HeroClassId): ItemIconId
 /** O ícone do cajado em mãos (ADR 0072); cada cajado novo ganha o seu `staff-<id>`. */
 export function staffItemIcon(staff: StaffId): ItemIconId {
   return `staff-${staff}`;
+}
+/** O ícone do bordão em mãos (ADR 0128); cada bordão novo ganha o seu `crook-<id>`. */
+export function crookItemIcon(crook: CrookId): ItemIconId {
+  return `crook-${crook}`;
 }
 /** O ícone do arco em mãos (ADR 0113); cada arco novo ganha o seu `bow-<id>`. */
 export function bowItemIcon(bow: BowId): ItemIconId {
@@ -561,6 +567,20 @@ export function foodItemIcon(food: FoodId): ItemIconId { return FOOD_ICONS[food]
           <path d="M9 26V15L7 12.6V8.4H9.6V11.6H10.8V5H13.4V11H14.4V4H17V11H18V5.6H20.6V12.4L24 14.6V19.6L21.4 26Z" fill="#8f6a3e"/>
           <path d="M9 22.4H21.8V26H9Z" fill="#3d2a1c" stroke="none"/>
           <path d="M10.6 17.6H20.6" fill="none" stroke="#e1c48f" stroke-width="1.1" stroke-dasharray="2 1.6"/>
+        }
+        @case ('crook-branch') {
+          <g transform="rotate(-38 16 16)">
+            <path d="M16 29V13" fill="none" stroke="#43301a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M16 29V13" fill="none" stroke="#765328" stroke-width="3" stroke-linecap="round"/>
+            <path d="M15 27V15" fill="none" stroke="#a47a46" stroke-width="1" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#43301a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#765328" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9 7.5Q5.6 6 5.4 2.6Q9.2 3 9.8 6.8Z" fill="#6fbf4a" stroke-width="1"/>
+            <path d="M22.5 7Q26.4 5.4 26.8 1.8Q22.4 2.4 21.8 6.4Z" fill="#6fbf4a" stroke-width="1"/>
+            <circle cx="16" cy="9" r="2.4" fill="#7ccf58"/>
+            <circle cx="15.2" cy="8.2" r=".8" fill="#d9f7b4" stroke="none"/>
+            <rect x="14" y="21" width="4" height="2.6" rx=".6" fill="#3b7a2c" stroke-width="1"/>
+          </g>
         }
         @case ('bow-hunting') {
           <g transform="rotate(-40 16 16)">

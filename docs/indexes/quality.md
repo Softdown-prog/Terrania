@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (257)
+## Todos os arquivos deste módulo (259)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -68,6 +68,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/coin-drops.spec.ts`](../../tests/browser/coin-drops.spec.ts)
 - [`tests/browser/coin-shop.spec.ts`](../../tests/browser/coin-shop.spec.ts)
 - [`tests/browser/coins.spec.ts`](../../tests/browser/coins.spec.ts)
+- [`tests/browser/druid-inventory.spec.ts`](../../tests/browser/druid-inventory.spec.ts)
 - [`tests/browser/hero-select.spec.ts`](../../tests/browser/hero-select.spec.ts)
 - [`tests/browser/journey.spec.ts`](../../tests/browser/journey.spec.ts)
 - [`tests/browser/mage-cast.spec.ts`](../../tests/browser/mage-cast.spec.ts)
@@ -150,6 +151,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/creature-facing.test.ts`](../../tests/creature-facing.test.ts)
 - [`tests/druid-class.test.ts`](../../tests/druid-class.test.ts)
 - [`tests/druid-crook.test.ts`](../../tests/druid-crook.test.ts)
+- [`tests/druid-inventory.test.ts`](../../tests/druid-inventory.test.ts)
 - [`tests/dungeons.test.ts`](../../tests/dungeons.test.ts)
 - [`tests/engine-invariants.test.ts`](../../tests/engine-invariants.test.ts)
 - [`tests/engine-layout.test.ts`](../../tests/engine-layout.test.ts)
