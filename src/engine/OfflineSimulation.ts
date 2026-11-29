@@ -27,9 +27,12 @@ import { Bank, type BankState } from "./character/center/bank/index.ts";
 import { type StaffId } from "./character/Staves.ts";
 import { CASTERS, type CasterId } from "./character/Casters.ts";
 import type { CrookId } from "./character/Crooks.ts";
+import { Companion } from "./companion/Companion.ts";
+import { isCompanionClass, normalizeCompanion, type CompanionSave } from "./companion/companionSave.ts";
 import { BOWS, type BowId } from "./character/Bows.ts";
 import { arrowStrikeTarget, resolveArrowStrike } from "./combat/ArrowCombat.ts";
 import { TILE_SIZE } from "../world/terrain.ts";
+import { protectedSurfaceTile } from "../world/village.ts";
 import { resolveSpellStrike, spellReach, spellStrikeTargets } from "./combat/SpellCombat.ts";
 import { NO_GEAR_BONUS, gearBonus, scaledMaxMana, type GearBonus } from "./character/gearBonus.ts";
 import type { CombatProfile } from "./combat/CombatProfile.ts";
@@ -65,6 +68,8 @@ export interface OfflineSave {
   heroClass?: HeroClassId;
   /** Mana atual do Mago; ausente = cheia (ou nenhuma, para o Cavaleiro). */
   mana?: number;
+  /** O companheiro (ADR 0133): só a vocação dele; o nível vem do herói e a posição, de perto do herói ao carregar. Ausente = sem companheiro. */
+  companion?: CompanionSave;
   /** Versão do tamanho do mapa em que o save foi feito (ADR 0059); sem ela, o save é do mapa antigo e a posição é migrada ao carregar. */
   mapVersion?: number;
   /** Relógio da aventura, em segundos de jogo (ADR 0029). */
@@ -86,6 +91,8 @@ const RESPAWN_MIN_DISTANCE = 700;
 export class OfflineSimulation {
   player = new Player();
   readonly slimes = new Map<string, Slime>();
+  /** O companheiro controlado pelo jogo (ADR 0133); `null` sem companheiro. */
+  companion: Companion | null = null;
   readonly defeated = new Set<string>();
   readonly inventory: Inventory;
   /** Missão "A Água Escura" (ADR 0031). */
@@ -168,6 +175,34 @@ export class OfflineSimulation {
     if (!(saved && saved.seed === seed)) { this.player.maxHp = maxHpForExperience(this.experience, this.heroClass); this.player.hp = this.player.maxHp; }
     // Sem mana no save (mundo novo ou save antigo), o Mago começa de mana cheia.
     this.manaPoints = saved?.seed === seed && saved.mana !== undefined ? normalizeMana(saved.mana, this.maxMana) : this.maxMana;
+    // O companheiro volta junto do herói, com o nível dele (ADR 0133).
+    const companion = saved?.seed === seed ? normalizeCompanion(saved.companion) : undefined;
+    if (companion) this.companion = new Companion(companion.heroClass, this.player.x + 28, this.player.y + 12, levelForExperience(this.experience));
+  }
+
+  /** Recruta o companheiro de uma vocação (ADR 0133): um só por vez nesta fatia. Aparece junto do herói; `recruited`, `already-recruited` (já tem um) ou `unknown-class`. */
+  recruitCompanion(heroClass: unknown): "recruited" | "already-recruited" | "unknown-class" {
+    if (!isCompanionClass(heroClass)) return "unknown-class";
+    if (this.companion) return "already-recruited";
+    this.companion = new Companion(heroClass, this.player.x + 28, this.player.y + 12, levelForExperience(this.experience));
+    return "recruited";
+  }
+  /** Dispensa o companheiro; `true` se havia um. */
+  dismissCompanion(): boolean {
+    const had = this.companion !== null;
+    this.companion = null;
+    return had;
+  }
+  /** Um passo do companheiro: segue o herói e luta ao lado dele; o que ele derruba rende saque e experiência ao herói, como se fosse do herói. */
+  private tickCompanion(dt: number, strikeTargetId: string | null | undefined, defense: number): boolean {
+    if (!this.companion) return false;
+    let changed = false;
+    this.companion.update(dt, {
+      hero: this.player, level: levelForExperience(this.experience), monsters: this.slimes, collision: this.collision,
+      preferredTargetId: typeof strikeTargetId === "string" ? strikeTargetId : null,
+      safeZone: protectedSurfaceTile(Math.floor(this.player.x / TILE_SIZE), Math.floor(this.player.y / TILE_SIZE)),
+    }, mob => { const slime = this.slimes.get(mob.id); if (slime) { this.registerDefeat(mob.id, slime, defense); changed = true; } });
+    return changed;
   }
 
   /** Segundos de jogo desde o começo da aventura. */
@@ -388,6 +423,8 @@ export class OfflineSimulation {
       });
       }
     }
+    // O companheiro luta ao lado do herói (ADR 0133).
+    if (this.tickCompanion(dt, strikeTargetId, defense)) changed = true;
     // O jogador recolhe automaticamente o gel e as moedas ao se aproximar (a mesma regra da caverna).
     if (collectDrops(this.drops, this.player, this.inventory)) changed = true;
     // Derrota por veneno, queimadura ou espinhos também é progresso: salvar na hora.
@@ -413,6 +450,7 @@ export class OfflineSimulation {
       ...(rootsQuestStarted(this.roots.view) ? { rootsQuest: this.roots.snapshot() } : {}),
       ...(this.bank.used ? { bank: this.bank.snapshot() } : {}),
       ...(this.respawnPoint !== DEFAULT_RESPAWN_POINT ? { respawnPoint: this.respawnPoint } : {}),
+      ...(this.companion ? { companion: { heroClass: this.companion.heroClass } } : {}),
       ...(this.heroClass !== DEFAULT_HERO_CLASS ? { heroClass: this.heroClass, mana: Math.round(this.manaPoints * 100) / 100 } : {}),
       ...(hasNutrition(this.player.nutrition) ? { nutrition: this.player.nutrition } : {}),
       drops: [...this.drops.values()].slice(0, MAX_WORLD_DROPS),

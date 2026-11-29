@@ -20,7 +20,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
 
-## Todos os arquivos deste módulo (189)
+## Todos os arquivos deste módulo (193)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -176,6 +176,10 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/combat/SwordCombat.ts`](../../src/engine/combat/SwordCombat.ts)
 - [`src/engine/combat/combat.ts`](../../src/engine/combat/combat.ts)
 - [`src/engine/combat/respawn.ts`](../../src/engine/combat/respawn.ts)
+- [`src/engine/companion/Companion.ts`](../../src/engine/companion/Companion.ts)
+- [`src/engine/companion/CompanionProfile.ts`](../../src/engine/companion/CompanionProfile.ts)
+- [`src/engine/companion/companionSave.ts`](../../src/engine/companion/companionSave.ts)
+- [`src/engine/companion/companionTarget.ts`](../../src/engine/companion/companionTarget.ts)
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/mounts/MountQuestState.ts`](../../src/engine/mounts/MountQuestState.ts)
 - [`src/engine/mounts/MountStable.ts`](../../src/engine/mounts/MountStable.ts)

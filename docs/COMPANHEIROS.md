@@ -25,12 +25,20 @@ O multiplayer, quando vier, reaproveita o mesmo "personagem aliado": um jogador 
 ## Antes de começar: as travadinhas
 Companheiros são mais personagens se mexendo na tela, então somam com os monstros. **Primeiro uma fatia só para medir** onde o quadro demora com muitos monstros (a conta por monstro, o desenho, a busca de alvo) e consertar o que for fácil, apoiada nos orçamentos de custo que o jogo já tem (ADR do custo do chunk). Só depois entram os companheiros.
 
-## Perguntas que precisam da decisão do dono (com a minha sugestão)
-1. **Como se recruta?** Sugestão: em missões e nas guildas das cidades (as guildas da capital já existem).
-2. **Quantos ao mesmo tempo?** Sugestão: começar com 1 e chegar a 2.
-3. **Sobem de nível e vestem equipamento?** Sugestão: sobem junto com o herói, com equipamento simples e automático.
-4. **E se um morrer?** Sugestão: cai e volta no Templo, sem perda permanente.
-5. **Usam as mesmas magias do sistema de F1 a F12?** Sugestão: sim, mas só depois do sistema de magias ([MAGIAS.md](MAGIAS.md)).
+## Decisões do dono (2026-11-29)
+O dono aprovou **todas** as sugestões:
+1. **Recrutamento:** em missões e nas guildas das cidades.
+2. **Quantidade:** começar com 1 e chegar a 2 ao mesmo tempo.
+3. **Nível e equipamento:** sobem junto com o herói, com equipamento simples e automático (a melhor arma do catálogo da vocação para o nível).
+4. **Se um morrer:** cai e volta no Templo, sem perda permanente.
+5. **Magias:** usam as mesmas do sistema de F1 a F12, mas só depois que esse sistema existir ([MAGIAS.md](MAGIAS.md)).
+O comportamento fino do companheiro (as características dele) o dono vai definindo aos poucos, depois que ele já existir no jogo.
 
-## Decidido por enquanto
-Nada além do pedido. A ordem proposta: terminar o Druida em andamento (D3), **medir e consertar as travadinhas**, depois o primeiro companheiro (C1), depois as respostas às perguntas acima.
+## Fatias do C1 (proposta)
+- **C1a (motor):** o companheiro como personagem da simulação: segue o herói, escolhe um alvo e ataca no estilo da vocação dele (a arma vem do catálogo da vocação para o nível do herói, com 60% do dano do herói), no save, com recrutar e dispensar. Ainda **não leva dano** (morrer e voltar no Templo vêm no C2, junto com as decisões e a cura do Druida).
+- **C1b:** o desenho do companheiro na tela (superfície e caverna).
+- **C1c:** recrutar nas guildas da capital (conversa, preço), a linha dele no HUD e dispensar.
+- **C1d:** companheiro dentro das cavernas.
+
+## Andamento
+As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento.
