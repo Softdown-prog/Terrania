@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (29)
+## Todos os arquivos deste módulo (30)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -37,6 +37,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/index-project.mjs`](../../scripts/index-project.mjs)
 - [`scripts/mcp/navigator.mjs`](../../scripts/mcp/navigator.mjs)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
+- [`scripts/perf-creatures.mjs`](../../scripts/perf-creatures.mjs)
 - [`scripts/qa-bot.mjs`](../../scripts/qa-bot.mjs)
 - [`scripts/resolve-worker-target.mjs`](../../scripts/resolve-worker-target.mjs)
 - [`scripts/routes.json`](../../scripts/routes.json)

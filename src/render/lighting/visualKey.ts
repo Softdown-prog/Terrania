@@ -23,6 +23,17 @@ const tenths = (value: number | undefined): number => Math.round(Math.max(0, fin
 /** O tempo no degrau de 1/10 s (sempre para baixo: o quadro só muda quando o degrau muda). */
 export const stepTime = (time: number): number => Math.floor(finite(time) * FRAMES_PER_SECOND) / FRAMES_PER_SECOND;
 
+/**
+ * O atraso do degrau de tempo de cada criatura (ADR 0132): de 0 a 99 ms, em passos de 1 ms, sempre o mesmo para o mesmo indivíduo. Sem ele todas as criaturas mudavam de quadro no mesmo instante (o tempo é
+ * global) e as iluminações novas vinham juntas, de seis em seis quadros de tela, como um tranco; com ele a conta se espalha entre os quadros. 99 ms cabe dentro de um degrau (100 ms), então
+ * ninguém anda mais que um quadro "de cinema" fora do compasso, e o desenho de cada degrau continua o mesmo.
+ */
+export const stepStagger = (actor: Pick<VisualState, "kind" | "id">): number => {
+  let hash = 2166136261;
+  for (const ch of `${actor.kind}|${actor.id ?? ""}`) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return (hash % 100) / 1000;
+};
+
 /** A mesma criatura com o estado nos degraus (campos além do estado visual passam como estão). */
 export function stepVisual<T extends VisualState>(actor: T): T {
   return { ...actor, motionPhase: Math.round(finite(actor.motionPhase) / TAU * PHASE_STEPS) / PHASE_STEPS * TAU, moving: tenths(actor.moving), casting: tenths(actor.casting),

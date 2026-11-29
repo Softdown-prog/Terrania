@@ -5,7 +5,7 @@
 export type Surface = HTMLCanvasElement;
 
 /** Quantos quadros prontos o cache guarda, no máximo, e o teto de pixels de todos juntos (cerca de 40 MB): o que bater primeiro limita. Cabe em celular de 2018. */
-export const FRAME_CACHE_MAX = 64;
+export const FRAME_CACHE_MAX = 192;
 export const FRAME_CACHE_PIXELS = 10_000_000;
 
 const scratch = new Map<string, Surface>();

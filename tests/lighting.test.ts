@@ -5,7 +5,7 @@ import { beginLightingFrame, drawLit, lightingEnabled, setLightingEnabled } from
 import { FRAME_CACHE_MAX, FRAME_CACHE_PIXELS, poolStats, resetPool } from "../src/render/lighting/spritePool.ts";
 import { LIGHT, CREATURE_BOX, MOUNT_BOX } from "../src/render/lighting/lightRig.ts";
 import { LIGHT_DOWNSCALE, relightSprite } from "../src/render/lighting/relight.ts";
-import { FRAMES_PER_SECOND, PHASE_STEPS, stepTime, stepVisual, visualGroup, visualKey } from "../src/render/lighting/visualKey.ts";
+import { FRAMES_PER_SECOND, PHASE_STEPS, stepStagger, stepTime, stepVisual, visualGroup, visualKey } from "../src/render/lighting/visualKey.ts";
 import { renderRegionalCreature } from "../src/render/regionalCreatures.ts";
 import { renderMount } from "../src/render/mounts.ts";
 
@@ -48,7 +48,7 @@ test("a luz vem do alto à esquerda, e as peças do desenho (caixa, passos de te
   assert.equal(CREATURE_BOX.left, -CREATURE_BOX.right, "a caixa é simétrica");
   assert.ok(CREATURE_BOX.bottom > 0 && CREATURE_BOX.top < -60, "os pés (a origem) ficam dentro da caixa, com folga embaixo");
   assert.equal(FRAMES_PER_SECOND, 10); assert.equal(PHASE_STEPS, 8); assert.equal(LIGHT_DOWNSCALE, 2);
-  assert.equal(FRAME_CACHE_MAX, 64); assert.equal(FRAME_CACHE_PIXELS, 10_000_000);
+  assert.equal(FRAME_CACHE_MAX, 192); assert.equal(FRAME_CACHE_PIXELS, 10_000_000);
 });
 
 test("degraus do estado visual: o mesmo degrau dá a mesma chave e o mesmo grupo; degraus diferentes, chaves diferentes", () => {
@@ -148,7 +148,8 @@ test("o quadro pronto volta do cache: o mesmo estado não é redesenhado, outro 
     h.setScale(3.4); drawLit({ key: "q" }, h.ctx, draw); assert.equal(drawn, afterQ + 1, "3,4 é outro quadro");
     assert.deepEqual(h.log.find(op => op.name === "drawImage" && op.canvas === h.main.id)!.args.slice(3), [128, 90], "o quadro vai na caixa em unidades do mundo, qualquer que seja a escala");
     assert.equal(h.log.find(op => op.name === "setTransform" && op.args[0] === 3.5)!.args[4], -CREATURE_BOX.left * 3.5, "o desenho usa a escala em degraus (3,5)");
-    // teto de quadros: passar de 64 recicla os mais antigos e devolve as telas ao reservatório
+    // teto de quadros: passar do teto recicla os mais antigos e devolve as telas ao reservatório (na escala 1 o teto de pixels ainda não manda)
+    h.setScale(1);
     for (let i = 0; i < FRAME_CACHE_MAX + 10; i++) drawLit({ key: "k" + i }, h.ctx, draw);
     assert.equal(poolStats().frames, FRAME_CACHE_MAX); assert.ok(poolStats().free >= 1, "as telas dos quadros antigos voltam ao reservatório");
     const before = drawn; drawLit({ key: "k" + (FRAME_CACHE_MAX + 9) }, h.ctx, draw); assert.equal(drawn, before, "o mais novo ainda está no cache");
@@ -158,7 +159,7 @@ test("o quadro pronto volta do cache: o mesmo estado não é redesenhado, outro 
     const mark = drawn; drawLit({ key: "k20" }, h.ctx, draw); assert.equal(drawn, mark, "o tocado continua no cache");
     drawLit({ key: "k21" }, h.ctx, draw); assert.equal(drawn, mark + 1, "o não tocado já saiu");
   } finally { h.done(); fresh(); }
-  // teto de pixels: telas grandes enchem o teto antes dos 64 quadros
+  // teto de pixels: telas grandes enchem o teto antes dos 192 quadros
   const big = harness(4);
   try {
     let drawn = 0; const draw = (): void => { drawn++; };
@@ -250,7 +251,7 @@ test("a ligação: as três molduras de criatura e as montarias desenham o corpo
   assert.match(mounts, /drawLit\(\{key,group:`mount\|\$\{id\}`,box:MOUNT_BOX\},ctx,lit=>\{/);
   assert.ok(mounts.indexOf("softShadow(ctx,0,3") < mounts.indexOf("drawLit("), "a sombra no chão fica fora da luz");
   const registry = readFileSync("src/render/regionalCreatures.ts", "utf8");
-  assert.match(registry, /CREATURE_RENDERERS\[creature\.kind\]\(ctx,stepVisual\(creature\),sx,sy,stepTime\(time\)\);/);
+  assert.match(registry, /CREATURE_RENDERERS\[creature\.kind\]\(ctx,stepVisual\(creature\),sx,sy,stepTime\(time\+stepStagger\(creature\)\)\);/);
   for (const [file, call] of [["src/ui/CanvasScene.ts", "beginLightingFrame();"], ["src/render/cave.ts", "beginLightingFrame();"]] as const) assert.ok(readFileSync(file, "utf8").includes(call), file + " abre o orçamento do quadro");
 });
 
@@ -266,5 +267,50 @@ test("a montaria montada (ADR 0092) volta do cache na mesma posição de passada
     assert.ok(scratch(at({ phase: .01, moving: .5, facing: 1 })) > 0, "outro movimento refaz");
     assert.ok(scratch(at({ phase: .01, moving: 1, facing: 1 }, 1.2)) > 0, "outro quadro de enfeite refaz");
     assert.equal(scratch(at({ phase: .01, moving: 1, facing: 1 }, 1.2)), 0, "e volta ao repetir");
+  } finally { h.done(); fresh(); }
+});
+
+/** Quantas iluminações novas (cada uma termina com uma só aplicação `source-atop`) entraram no registro a partir da posição `from`. */
+const relights = (h: ReturnType<typeof harness>, from: number): number => h.log.slice(from).filter(op => op.name === "=globalCompositeOperation" && op.args[0] === "source-atop" && op.canvas !== h.main.id).length;
+const KINDS = ["giant-rat", "cave-bat", "root-spider", "vine-snake", "root-beetle", "wild-boar", "gray-wolf", "walking-mushroom", "living-root", "moss-slime"] as const;
+/** Uma multidão: andando (a passada avança) ou parada (só o tempo muda o quadro, de 0,1 em 0,1 s). */
+const crowd = (n: number, time: number, walking = true) => Array.from({ length: n }, (_, i) => ({ kind: KINDS[i % KINDS.length]!, hp: 20, id: "m" + i, moving: walking ? 1 : 0, motionPhase: walking ? time * 7 + i : 0, facing: i % 2 ? 1 : -1 }));
+
+test("o atraso do degrau (ADR 0132): de 0 a 99 ms, sempre o mesmo para o mesmo indivíduo, e diferente de um indivíduo para outro", () => {
+  const ids = Array.from({ length: 80 }, (_, i) => "m" + i);
+  const values = ids.map(id => stepStagger({ kind: "giant-rat", id }));
+  for (const v of values) assert.ok(v >= 0 && v <= 0.099 + 1e-9, "dentro de um degrau: " + v);
+  assert.deepEqual(ids.map(id => stepStagger({ kind: "giant-rat", id })), values, "o mesmo indivíduo, sempre o mesmo atraso");
+  assert.ok(new Set(values).size >= 50, "os indivíduos se espalham por muitos atrasos diferentes: " + new Set(values).size);
+  assert.notEqual(stepStagger({ kind: "giant-rat", id: "x" }), stepStagger({ kind: "cave-bat", id: "x" }) + 1, "a espécie entra na conta");
+  assert.equal(stepStagger({ kind: "giant-rat" }), stepStagger({ kind: "giant-rat" }), "sem id também vale");
+  assert.ok(stepStagger({ kind: "giant-rat" }) >= 0);
+});
+
+test("as criaturas não trocam de quadro iluminado todas no mesmo instante: as iluminações novas se espalham entre os quadros de tela", () => {
+  fresh(); const h = harness(1.5);
+  try {
+    const n = 60, frames = 120, perFrame: number[] = [];
+    for (let f = 0; f < frames; f++) {
+      const time = f / 60, from = h.log.length;
+      beginLightingFrame(1e9);
+      for (const [i, m] of crowd(n, time, false).entries()) renderRegionalCreature(h.ctx, m, 40 + (i % 12) * 65, 80 + Math.floor(i / 12) * 90, time);
+      perFrame.push(relights(h, from));
+    }
+    assert.equal(perFrame[0], n, "no primeiro quadro todas são iluminadas pela primeira vez");
+    const steady = perFrame.slice(12), total = steady.reduce((a, b) => a + b, 0), worst = Math.max(...steady);
+    assert.ok(worst <= n * 0.35, `nenhum quadro de tela refaz mais de um terço da multidão parada (pior: ${worst} de ${n}; sem o atraso seriam as ${n} de uma vez)`);
+    assert.ok(total >= n * 10 * (steady.length / 60) * 0.8 && total <= n * 10 * (steady.length / 60) * 1.2, `o ritmo continua o mesmo, 10 quadros novos por segundo por criatura (${total} em ${steady.length / 60} s)`);
+    assert.ok(steady.filter(x => x === 0).length <= steady.length * 0.2, "e poucos quadros de tela passam sem trabalho nenhum");
+  } finally { h.done(); fresh(); }
+});
+
+test("o cache comporta uma multidão: cem criaturas pedidas duas vezes no mesmo instante são iluminadas uma vez só", () => {
+  fresh(); const h = harness(1.5);
+  try {
+    const n = 100, time = 1.234, pass = (): number => { const from = h.log.length; beginLightingFrame(1e9); for (const [i, m] of crowd(n, time).entries()) renderRegionalCreature(h.ctx, m, 40 + (i % 12) * 65, 80 + Math.floor(i / 12) * 90, time); return relights(h, from); };
+    assert.equal(pass(), n, "a primeira vez ilumina as cem");
+    assert.equal(pass(), 0, "a segunda volta sai toda do cache (com o teto antigo de 64 quadros, refazia 36)");
+    assert.ok(poolStats().frames >= n, "o cache guarda as cem");
   } finally { h.done(); fresh(); }
 });

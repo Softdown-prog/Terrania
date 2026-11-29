@@ -41,7 +41,7 @@ import { renderGrayWolfCreature } from "./creatures/center/wolves/grayWolf.ts";
 import { renderWalkingMushroomCreature } from "./creatures/center/mushrooms/walkingMushroom.ts";
 import { renderLivingRootCreature } from "./creatures/center/roots/livingRoot.ts";
 import { renderElderCaveEntCreature } from "./creatures/center/ents/elderCaveEnt.ts";
-import { stepTime, stepVisual } from "./lighting/visualKey.ts";
+import { stepTime, stepVisual, stepStagger } from "./lighting/visualKey.ts";
 /** Dados visuais de leitura: renderização não aplica dano ou loot. */
 export interface RegionalCreatureVisual {
  readonly kind:RegionalCreatureKind;
@@ -104,5 +104,5 @@ const CREATURE_RENDERERS:Readonly<Record<RegionalCreatureKind,CreatureRenderer>>
 export function renderRegionalCreature(ctx:CanvasRenderingContext2D,
  creature:RegionalCreatureVisual,sx:number,sy:number,time=0):void {
  // O estado visual entra em degraus (10 quadros por segundo, oito posições de passada): é o que deixa a luz comum guardar e reaproveitar quadros.
- CREATURE_RENDERERS[creature.kind](ctx,stepVisual(creature),sx,sy,stepTime(time));
+ CREATURE_RENDERERS[creature.kind](ctx,stepVisual(creature),sx,sy,stepTime(time+stepStagger(creature)));
 }
