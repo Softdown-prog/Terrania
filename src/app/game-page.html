@@ -302,19 +302,28 @@
                   <strong id="equippedWeapon">{{ crook.name }}</strong>
                   <p id="equippedCrookStats">{{ crook.damage }} de dano · {{ crook.interval }} s entre magias · {{ crook.manaCost }} de mana · alcance de {{ crook.range }} tiles</p>
                   <p id="equippedCrookEffect">Efeito: {{ hud.crookEffectText() }}</p>
-                  <p class="weapon-roster-caption">Bordões do druida · {{ hud.crookIds.length }} de 11 · os outros chegam nos próximos lotes</p>
+                  <p class="weapon-roster-caption">Bordões do druida · {{ hud.crookIds.length }} de 11{{ hud.crookIds.length < 11 ? ' · os outros chegam nos próximos lotes' : ' · coleção completa' }}</p>
                   <div class="weapon-picker crook-picker" role="group" aria-label="Bordões do druida">
                     @for (row of hud.crookRows(); track row.id) {
-                      <button type="button" class="sword-choice is-equipped"
+                      <button type="button" class="sword-choice"
                         [attr.id]="'equip-slot-crook-' + row.id"
                         [attr.data-crook-id]="row.id"
                         [attr.aria-pressed]="row.status === 'equipped'"
                         [attr.title]="row.def.name + ' · ' + (row.def.level > 0 ? 'nível ' + row.def.level : 'inicial') + ' · dano ' + row.def.damage"
-                        disabled>
+                        [class.is-equipped]="row.status === 'equipped'"
+                        [class.is-locked]="row.status === 'locked'"
+                        [disabled]="row.status !== 'available'"
+                        (click)="hud.equipCrook(row.id)">
                         <app-item-icon class="sword-choice-icon" [name]="hud.crookIcon(row.id)" />
                         <strong class="sword-choice-name">{{ row.def.name }}</strong>
                         <small class="sword-choice-stats">{{ row.def.level > 0 ? "Nível " + row.def.level : "Inicial" }} · {{ row.def.damage }} dano</small>
-                        <span class="sword-choice-status">{{ row.status === 'equipped' ? 'Equipado' : 'Bloqueado' }}</span>
+                        <span class="sword-choice-status">
+                          @switch (row.status) {
+                            @case ('equipped') { Equipado }
+                            @case ('available') { Equipar }
+                            @default { Bloqueado }
+                          }
+                        </span>
                       </button>
                     }
                   </div>

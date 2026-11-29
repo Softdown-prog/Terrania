@@ -26,7 +26,7 @@ import { RootsQuest, rootsQuestStarted, type RootsQuestState } from "./quests/ce
 import { Bank, type BankState } from "./character/center/bank/index.ts";
 import { type StaffId } from "./character/Staves.ts";
 import { CASTERS, type CasterId } from "./character/Casters.ts";
-import { DEFAULT_CROOK } from "./character/Crooks.ts";
+import type { CrookId } from "./character/Crooks.ts";
 import { BOWS, type BowId } from "./character/Bows.ts";
 import { arrowStrikeTarget, resolveArrowStrike } from "./combat/ArrowCombat.ts";
 import { TILE_SIZE } from "../world/terrain.ts";
@@ -200,8 +200,10 @@ export class OfflineSimulation {
   }
   /** O cajado que o Mago segura; com um só cajado, o de Aprendiz (a escolha entre vários vem com o inventário, fatia F). */
   get equippedStaff(): StaffId { return this.inventory.staves.equipped; }
-  /** A arma com que o herói conjura a magia (ADR 0127): o cajado do Mago ou o bordão do Druida (por ora só o de Galho); a mesma tabela dá a mana, o alcance e a cor da magia. */
-  get equippedCaster(): CasterId { return this.heroClass === "druid" ? DEFAULT_CROOK : this.equippedStaff; }
+  /** O bordão que o Druida segura (ADR 0131): o da bolsa, que começa no de Galho. */
+  get equippedCrook(): CrookId { return this.inventory.crooks.equipped; }
+  /** A arma com que o herói conjura a magia (ADR 0127): o cajado do Mago ou o bordão do Druida; a mesma tabela dá a mana, o alcance e a cor da magia. */
+  get equippedCaster(): CasterId { return this.heroClass === "druid" ? this.equippedCrook : this.equippedStaff; }
   /** O arco que o Arqueiro segura (ADR 0120): o da bolsa, que começa no de Caça. */
   get equippedBow(): BowId { return this.inventory.bows.equipped; }
   /** Como o herói ataca agora: o Cavaleiro de perto com a espada; o Mago de longe com o cajado, se houver mana (ADR 0069). */

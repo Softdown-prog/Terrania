@@ -91,7 +91,7 @@ test("o herói desenhado: o Druida é diferente do Cavaleiro, do Mago e do Arque
 test("a ligação: o desenho do herói usa a aparência do Druida e, com ela, o bordão na mão; a tela de escolha desenha o corpo dele", () => {
   const actors = read("src/render/actors.ts");
   assert.match(actors, /player\.heroClass === "druid" \? druidWear\(player\.gear\) : null;/); assert.match(actors, /\(player\.heroClass === "mage" \|\| player\.heroClass === "druid"\) && player\.attackStaff \? castPhase/);
-  assert.match(actors, /if \(player\.heroClass === "druid"\) renderCrook\(ctx, staffMount\(player, staffSway, cast\), tone, t, cast\.charge\); else renderStaff/);
-  assert.match(actors, /drawCrook\(ctx, DEFAULT_CROOK, time, tone, charge\);/);
+  assert.match(actors, /if \(player\.heroClass === "druid"\) renderCrook\(ctx, staffMount\(player, staffSway, cast\), player\.equippedCrook \?\? DEFAULT_CROOK, tone, t, cast\.charge\); else renderStaff/);
+  assert.match(actors, /drawCrook\(ctx, crook, time, tone, charge\);/);
   assert.equal(ATTACK_DURATION, 0.28);
 });

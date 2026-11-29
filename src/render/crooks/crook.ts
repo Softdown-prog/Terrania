@@ -1,4 +1,4 @@
-import { CROOKS, type CrookId } from "../../engine/character/Crooks.ts";
+import { CROOKS, type CrookId, type CrookVisualProfile } from "../../engine/character/Crooks.ts";
 import { ellipse, rgba } from "../draw.ts";
 
 /**
@@ -24,6 +24,7 @@ export function drawCrook(ctx: CanvasRenderingContext2D, crook: CrookId, time = 
   ctx.strokeStyle = tone(v.leafDark); ctx.lineWidth = 1.2;
   for (let i = 0; i < 4; i++) { const y = 3 - i * 1.9; ctx.beginPath(); ctx.moveTo(-2.4, y + 0.9); ctx.lineTo(2.4, y - 0.7); ctx.stroke(); }
   ellipse(ctx, 2.2, -2.6, 1.2, 0.6, tone(v.leaf));
+  adornShaft(ctx, v, base, top, tone);
   // a forquilha: dois galhos que abrem no alto, com folhas
   for (const k of [-1, 1] as const) {
     ctx.strokeStyle = tone(v.shaft.dark); ctx.lineWidth = 2.4; ctx.lineCap = "round";
@@ -56,4 +57,20 @@ export function drawCrook(ctx: CanvasRenderingContext2D, crook: CrookId, time = 
   }
   // a ponteira de madeira escura na base
   ellipse(ctx, 0, base, 2.4, 1, tone(v.shaft.dark));
+}
+
+/** O que distingue cada bordão na haste e na forquilha (ADR 0131): a hera que sobe enrolada, os ramos finos do salgueiro que caem e os tufos de musgo. O Galho não leva nada. */
+function adornShaft(ctx: CanvasRenderingContext2D, v: CrookVisualProfile, base: number, top: number, tone: (color: string) => string): void {
+  if (v.adorn === "ivy") {
+    ctx.strokeStyle = tone(v.leafDark); ctx.lineWidth = 0.9; ctx.beginPath();
+    for (let i = 0; i <= 12; i++) { const y = base - 2 - i * 2.4, x = Math.sin(i * 1.3) * 2.9; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.stroke();
+    for (const [lx, ly, a] of [[-2.9, -2, -0.6], [2.8, -9, 0.6], [-2.6, -15, -0.5]] as const) { ctx.save(); ctx.translate(lx, ly); ctx.rotate(a); ellipse(ctx, 0, -1.2, 1.2, 2.1, tone(v.leaf)); ellipse(ctx, 0, -1.4, 0.4, 1.4, tone(v.leafDark)); ctx.restore(); }
+  } else if (v.adorn === "willow") {
+    ctx.strokeStyle = tone(v.leafDark); ctx.lineWidth = 0.7; ctx.lineCap = "round";
+    for (const [sx, ex] of [[-4.2, -6.6], [-3.4, -4.8], [4.2, 6.6], [3.4, 4.8]] as const) { ctx.beginPath(); ctx.moveTo(sx, top - 4); ctx.quadraticCurveTo(ex * 1.15, top + 2, ex, top + 11); ctx.stroke(); ellipse(ctx, ex, top + 11.6, 0.7, 1.3, tone(v.leaf)); }
+    ctx.lineCap = "butt";
+  } else if (v.adorn === "moss") {
+    for (const [mx, my, mr] of [[-2.4, 8, 1.9], [2.3, 0, 1.6], [-2.2, -7, 1.7], [2.2, -14, 1.5], [-1.2, 11, 1.3]] as const) { ellipse(ctx, mx, my, mr, mr * 0.7, tone(v.leaf)); ellipse(ctx, mx + 0.4, my - 0.4, mr * 0.55, mr * 0.4, tone(v.leafDark)); }
+  }
 }

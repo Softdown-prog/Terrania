@@ -303,12 +303,12 @@ test("de verdade, no jogo: o Mago conjura contra um monstro e vê-se um projéti
 const read = (p: string): string => readFileSync(p, "utf8");
 test("a ligação com as telas: a vocação chega ao desenho do herói na superfície e na caverna, e a caverna mostra a magia", () => {
   const scene = read("src/ui/CanvasScene.ts"), cave = read("src/render/cave.ts"), surface = read("src/game/modes/surfaceMode.ts"), caveMode = read("src/game/modes/caveMode.ts");
-  assert.match(surface, /playerClass: \{ heroClass: host\.sim\.heroClass, equippedStaff: host\.sim\.equippedStaff \}/, "a superfície diz qual é o herói");
+  assert.match(surface, /playerClass: heroClassLook\(host\.sim\)/, "a superfície diz qual é o herói");
   assert.match(scene, /\{ \.\.\.player, gear: playerGear, equippedWeapon: playerWeapon, \.\.\.playerClass, ride \}/, "e a cena desenha com isso");
   assert.match(scene, /drawCaveView\(this\.ctx,room,left,top,width,height,time,gear,weapon,playerClass,loot\);\s*\n\s*spells\?\.render\(this\.ctx,left,top\);/, "a caverna desenha o herói e a magia");
   assert.match(cave, /\{\.\.\.player,gear,equippedWeapon:weapon,\.\.\.playerClass\}/);
   assert.match(caveMode, /host\.effects\.spells\.update\(paused \? 0 : dt, cave\.player, cave\.monsters\.values\(\)\);/, "a caverna alimenta a magia a cada quadro");
-  assert.match(caveMode, /\{heroClass:host\.sim\.heroClass,equippedStaff:host\.sim\.equippedStaff\},host\.effects\.spells\);/);
+  assert.match(caveMode, /heroClassLook\(host\.sim\),host\.effects\.spells\);/);
 });
 
 /** Tudo que o desenho chamou, com os argumentos como foram (inclusive texto), e os valores atribuídos à fonte. */

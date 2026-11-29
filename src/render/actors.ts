@@ -7,7 +7,7 @@ import { CASTERS } from "../engine/character/Casters.ts";
 import { NO_CAST, castBody, castPhase } from "./spells/castPose.ts";
 import { drawMageStaff } from "./staves.ts";
 import { drawCrook } from "./crooks/crook.ts";
-import { DEFAULT_CROOK } from "../engine/character/Crooks.ts";
+import { DEFAULT_CROOK, type CrookId } from "../engine/character/Crooks.ts";
 import { attackBody, bowMount, staffMount, swordMount, swingTrail, type BowMountFrame, type StaffMountFrame, type SwordMountFrame } from "./heroPose.ts";
 import { drawBow } from "./bows/bow.ts";
 import { BOWS, DEFAULT_BOW, type BowId } from "../engine/character/Bows.ts";
@@ -34,10 +34,11 @@ export type HeroVisual = Pick<
     /** Vocação do herói (ADR 0067): sem ela, é o Cavaleiro. */ heroClass?: HeroClassId | undefined;
     /** O cajado que o Mago segura (ADR 0068); sem ele, o de Aprendiz. */ equippedStaff?: StaffId | undefined;
     /** O arco que o Arqueiro segura (ADR 0116); sem ele, o de Caça. */ equippedBow?: BowId | undefined;
+    /** O bordão que o Druida segura (ADR 0131); sem ele, o de Galho. */ equippedCrook?: CrookId | undefined;
     /** O andar da montaria sob o herói (ADR 0092): com ele, o herói senta, sobe e desce com o lombo e leva a rédea; sem ele, anda a pé. */ ride?: MountRide | undefined };
 
 /** O que a tela precisa saber da vocação do herói para desenhá-lo (ADR 0067/0068): sem isso, é o Cavaleiro. */
-export type HeroClassLook = Pick<HeroVisual, "heroClass" | "equippedStaff">;
+export type HeroClassLook = Pick<HeroVisual, "heroClass" | "equippedStaff" | "equippedBow" | "equippedCrook">;
 
 const PAL = {
   skin: "#e2bb91", skinD: "#b98a64", skinL: "#f3d6b2",
@@ -84,9 +85,9 @@ function renderStaff(ctx: CanvasRenderingContext2D, mount: StaffMountFrame, staf
 }
 
 /** O bordão do Druida na mão (ADR 0129): na origem da empunhadura, pendendo para fora como o cajado do Mago (a mesma pose e a mesma conjuração). */
-function renderCrook(ctx: CanvasRenderingContext2D, mount: StaffMountFrame, tone: (c: string) => string, time: number, charge: number): void {
+function renderCrook(ctx: CanvasRenderingContext2D, mount: StaffMountFrame, crook: CrookId, tone: (c: string) => string, time: number, charge: number): void {
   ctx.save(); ctx.translate(mount.ox, mount.oy); ctx.rotate(mount.rot);
-  drawCrook(ctx, DEFAULT_CROOK, time, tone, charge);
+  drawCrook(ctx, crook, time, tone, charge);
   ctx.restore();
 }
 
@@ -217,7 +218,7 @@ export function renderHero(
   const held: { readonly hand: number; readonly gripX: number; readonly gripY: number } = bow ?? (look ? staffMount(player, staffSway, cast) : frame);
   const drawHeld = (): void => {
     if (bow) renderBow(ctx, bow, player.equippedBow ?? DEFAULT_BOW, tone);
-    else if (look) { if (player.heroClass === "druid") renderCrook(ctx, staffMount(player, staffSway, cast), tone, t, cast.charge); else renderStaff(ctx, staffMount(player, staffSway, cast), player.equippedStaff ?? DEFAULT_STAFF, tone, t, cast.charge); }
+    else if (look) { if (player.heroClass === "druid") renderCrook(ctx, staffMount(player, staffSway, cast), player.equippedCrook ?? DEFAULT_CROOK, tone, t, cast.charge); else renderStaff(ctx, staffMount(player, staffSway, cast), player.equippedStaff ?? DEFAULT_STAFF, tone, t, cast.charge); }
     else renderWeapon(ctx, frame, player, tone, atk.impact, t);
   };
   const hasHelm = gear?.head === "trail-helm";

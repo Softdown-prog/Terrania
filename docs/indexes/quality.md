@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (263)
+## Todos os arquivos deste módulo (265)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -68,6 +68,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/coin-drops.spec.ts`](../../tests/browser/coin-drops.spec.ts)
 - [`tests/browser/coin-shop.spec.ts`](../../tests/browser/coin-shop.spec.ts)
 - [`tests/browser/coins.spec.ts`](../../tests/browser/coins.spec.ts)
+- [`tests/browser/druid-crooks.spec.ts`](../../tests/browser/druid-crooks.spec.ts)
 - [`tests/browser/druid-gear.spec.ts`](../../tests/browser/druid-gear.spec.ts)
 - [`tests/browser/druid-inventory.spec.ts`](../../tests/browser/druid-inventory.spec.ts)
 - [`tests/browser/hero-select.spec.ts`](../../tests/browser/hero-select.spec.ts)
@@ -154,6 +155,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/druid-class.test.ts`](../../tests/druid-class.test.ts)
 - [`tests/druid-crook-render.test.ts`](../../tests/druid-crook-render.test.ts)
 - [`tests/druid-crook.test.ts`](../../tests/druid-crook.test.ts)
+- [`tests/druid-crooks.test.ts`](../../tests/druid-crooks.test.ts)
 - [`tests/druid-gear.test.ts`](../../tests/druid-gear.test.ts)
 - [`tests/druid-inventory.test.ts`](../../tests/druid-inventory.test.ts)
 - [`tests/dungeons.test.ts`](../../tests/dungeons.test.ts)

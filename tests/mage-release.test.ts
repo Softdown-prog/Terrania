@@ -89,6 +89,6 @@ test("a ligação: o jogo diz a vocação ao HUD, que esconde espadas e armadura
   assert.match(page, /@if \(hud\.wearsArmor\(\) && hud\.gear\(\) !== null\) \{ <span>Defesa/, "o Mago mostra a defesa das roupas");
   assert.match(page, /\{\{ row\.def\.level > 0 \? "Nível " \+ row\.def\.level : "Inicial" \}\} · \{\{ row\.def\.damage \}\} dano/, "o cajado inicial é \"Inicial\", não \"Nível 0\"");
   assert.match(component, /gear: this\.hud\.wearsArmor\(\) \? this\.hud\.gear\(\) \?\? undefined : undefined,\s*\n\s*heroClass: this\.hud\.heroClass\(\), equippedStaff: this\.hud\.staff\(\),/, "a prévia desenha o herói de verdade");
-  assert.match(interior, /\{ heroClass: host\.sim\.heroClass, equippedStaff: host\.sim\.equippedStaff \}\);/, "dentro das casas o Mago aparece como Mago");
+  assert.match(interior, /heroClassLook\(host\.sim\)\);/, "dentro das casas o Mago aparece como Mago");
   assert.match(css, /\.equipment-grid\.single-slot \.hero-preview \{ grid-area: 1 \/ 2 \/ span 1 \/ span 2; \}/);
 });

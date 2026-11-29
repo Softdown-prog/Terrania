@@ -6,6 +6,7 @@ import { TILE_SIZE } from "../../world/terrain.ts";
 import { NO_AMMO_MESSAGE } from "../messages/noAmmo.ts";
 import { NO_MANA_MESSAGE } from "../messages/noMana.ts";
 import type { Frame, ModeHost } from "./types.ts";
+import { heroClassLook } from "../heroLook.ts";
 
 /** Um quadro na caverna: `true` = terminou aqui; `false` = o herói saiu (escada ou queda) e a superfície ainda roda NESTE quadro. */
 export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean {
@@ -72,7 +73,7 @@ export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean 
     }
     host.scene.renderCave(cave,host.camera.zoom,timers.clock,host.travel.navigator.target,
       host.sim.inventory.gear,host.sim.inventory.loadout.equipped,
-      {heroClass:host.sim.heroClass,equippedStaff:host.sim.equippedStaff},host.effects.spells);
+      heroClassLook(host.sim),host.effects.spells);
     return true;
   }
   return false;

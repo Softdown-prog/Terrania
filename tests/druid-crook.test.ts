@@ -32,7 +32,7 @@ function druidWorld(distance = 150, heroClass: "druid" | "mage" = "druid") {
 
 test("o Bordão de Galho: o primeiro do Druida, 8 de dano, 1 s entre magias, 5 tiles e 4 de mana (mais perto e mais barato que o cajado de Aprendiz)", () => {
   const crook = CROOKS.branch;
-  assert.deepEqual([...CROOK_IDS], ["branch"]); assert.equal(DEFAULT_CROOK, "branch"); assert.equal(isCrookId("branch"), true);
+  assert.deepEqual([...CROOK_IDS], ["branch", "ivy", "willow", "moss"]); assert.equal(DEFAULT_CROOK, "branch"); assert.equal(isCrookId("branch"), true);
   for (const bad of ["", "Branch", "apprentice", null, 3]) assert.equal(isCrookId(bad), false, String(bad));
   assert.deepEqual([crook.name, crook.level, crook.damage, crook.interval, crook.windup, crook.manaCost, crook.range, crook.element, crook.effect], ["Bordão de Galho", 0, 8, 1, 0.12, 4, 5, "nature", null]);
   const staff = STAVES.apprentice;
@@ -43,8 +43,8 @@ test("o Bordão de Galho: o primeiro do Druida, 8 de dano, 1 s entre magias, 5 t
   assert.notEqual(crook.visual.gem.mid, staff.visual.gem.mid, "a magia do Druida tem a cor dela (verde), não a do Mago");
 });
 
-test("as armas de conjurar: a tabela junta os onze cajados e o bordão, sem id repetido, e dá a mesma ficha de cada um", () => {
-  assert.equal(Object.keys(CASTERS).length, STAFF_IDS.length + CROOK_IDS.length); assert.equal(Object.keys(CASTERS).length, 12);
+test("as armas de conjurar: a tabela junta os onze cajados e os bordões, sem id repetido, e dá a mesma ficha de cada um", () => {
+  assert.equal(Object.keys(CASTERS).length, STAFF_IDS.length + CROOK_IDS.length); assert.equal(Object.keys(CASTERS).length, 15);
   for (const id of STAFF_IDS) assert.strictEqual(CASTERS[id], STAVES[id], id);
   for (const id of CROOK_IDS) assert.strictEqual(CASTERS[id], CROOKS[id], id);
   assert.equal(STAFF_IDS.some(id => (CROOK_IDS as readonly string[]).includes(id)), false, "nenhum id está nos dois catálogos");
@@ -115,7 +115,7 @@ test("a recarga de mana: o Druida recarrega 25% mais depressa ao ar livre e nada
 
 test("a ligação: a simulação, a caverna e o jogo usam a arma de conjurar; o desenho da magia lê a tabela comum", () => {
   const sim = read("src/engine/OfflineSimulation.ts"), cave = read("src/game/modes/caveMode.ts"), game = read("src/game/Game.ts");
-  assert.match(sim, /get equippedCaster\(\): CasterId \{ return this\.heroClass === "druid" \? DEFAULT_CROOK : this\.equippedStaff; \}/);
+  assert.match(sim, /get equippedCaster\(\): CasterId \{ return this\.heroClass === "druid" \? this\.equippedCrook : this\.equippedStaff; \}/);
   assert.match(sim, /this\.player\.startCast\(this\.equippedCaster, cost =>/); assert.match(sim, /const staff = CASTERS\[this\.equippedCaster\], reach = spellReach\(this\.equippedCaster\);/);
   assert.match(sim, /this\.regenerateMana\(dt, true\);/); assert.match(sim, /this\.regenerateMana\(Math\.min\(dt, 0\.1\), false\);/);
   assert.match(cave, /staff: host\.sim\.equippedCaster, spend/); assert.match(game, /CASTERS\[this\.sim\.equippedCaster\]\.manaCost/);

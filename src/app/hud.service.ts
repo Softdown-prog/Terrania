@@ -10,7 +10,7 @@ import type { ExperienceProgress } from '../engine/character/Experience.ts';
 import { bowItemIcon, crookItemIcon, foodItemIcon, gearItemIcon, slotItemIcon, staffItemIcon, weaponItemIcon, type ItemIconId } from './item-icon.component.ts';
 import { ARROWS, ARROW_IDS, ARROW_PACK, MAX_ARROWS, type ArrowId } from '../engine/character/Arrows.ts';
 import { BOWS, BOW_IDS, DEFAULT_BOW, bowUnlocked, type BowId } from '../engine/character/Bows.ts';
-import { CROOKS, CROOK_IDS, DEFAULT_CROOK, type CrookId } from '../engine/character/Crooks.ts';
+import { CROOKS, CROOK_IDS, DEFAULT_CROOK, crookUnlocked, type CrookId } from '../engine/character/Crooks.ts';
 import { EMPTY_QUIVER, type Quiver } from '../engine/character/Quiver.ts';
 import { DEFAULT_STAFF, STAFF_IDS, STAVES, isStaffId, staffUnlocked, type StaffId } from '../engine/character/Staves.ts';
 import type { StaffLoadout } from '../engine/character/StaffLoadout.ts';
@@ -161,13 +161,17 @@ export class HudService implements GameUi {
   readonly usesSwords = computed(() => HERO_CLASSES[this.heroClass()].usesSwords);
   /** Com o que o herói luta (ADR 0113): decide o painel da arma, o ícone e o nome do espaço. */
   readonly weaponKind = computed(() => HERO_CLASSES[this.heroClass()].weapon);
-  /** O bordão em mãos do Druida (ADR 0128): por ora só o de Galho (a troca de bordão vem com os outros dez, lote D3). */
-  readonly equippedCrook = computed(() => CROOKS[DEFAULT_CROOK]);
+  /** O bordão em mãos do Druida (ADR 0128, troca por nível no ADR 0131). */
+  readonly crook = signal<CrookId>(DEFAULT_CROOK);
+  readonly equippedCrook = computed(() => CROOKS[this.crook()]);
   readonly crookIds = CROOK_IDS;
   crookIcon(id: CrookId): ItemIconId { return crookItemIcon(id); }
-  readonly crookEffectText = computed(() => describeStaffEffect(CROOKS[DEFAULT_CROOK].effect));
-  /** Os bordões do Druida para a tela, na ordem do catálogo; o que está em mãos aparece como equipado. */
-  readonly crookRows = computed(() => CROOK_IDS.map(id => ({ id, def: CROOKS[id], status: id === DEFAULT_CROOK ? 'equipped' as const : 'locked' as const })));
+  readonly crookEffectText = computed(() => describeStaffEffect(CROOKS[this.crook()].effect));
+  /** Os bordões do Druida para a tela, na ordem do catálogo: em mãos, disponível ou bloqueado pelo nível (ADR 0131). */
+  readonly crookRows = computed(() => {
+    const level = this.progression()?.level ?? 1;
+    return CROOK_IDS.map(id => ({ id, def: CROOKS[id], status: id === this.crook() ? 'equipped' as const : crookUnlocked(id, level) ? 'available' as const : 'locked' as const }));
+  });
   /** O arco em mãos e a aljava do Arqueiro (ADR 0113). */
   readonly bow = signal<BowId>(DEFAULT_BOW);
   readonly quiver = signal<Quiver>(EMPTY_QUIVER);
@@ -359,6 +363,7 @@ export class HudService implements GameUi {
   private weaponEquipCallback: (weapon: WeaponId) => string = () => '';
   private staffEquipCallback: (staff: StaffId) => string = () => '';
   private bowEquipCallback: (bow: BowId) => string = () => '';
+  private crookEquipCallback: (crook: CrookId) => string = () => '';
   private staffBuyCallback: (staff: StaffId) => string = () => '';
   private arrowBuyCallback: (arrow: ArrowId) => string = () => '';
   private arrowEquipCallback: (arrow: ArrowId) => string = () => '';
@@ -416,6 +421,7 @@ export class HudService implements GameUi {
   onWeaponEquip(callback: (weapon: WeaponId) => string): void { this.weaponEquipCallback = callback; }
   onStaffEquip(callback: (staff: StaffId) => string): void { this.staffEquipCallback = callback; }
   onBowEquip(callback: (bow: BowId) => string): void { this.bowEquipCallback = callback; }
+  onCrookEquip(callback: (crook: CrookId) => string): void { this.crookEquipCallback = callback; }
   onStaffBuy(callback: (staff: StaffId) => string): void { this.staffBuyCallback = callback; }
   onArrowBuy(callback: (arrow: ArrowId) => string): void { this.arrowBuyCallback = callback; }
   onArrowEquip(callback: (arrow: ArrowId) => string): void { this.arrowEquipCallback = callback; }
@@ -504,6 +510,7 @@ export class HudService implements GameUi {
   equipWeapon(weapon: WeaponId): void { this.inventoryFeedback.set(this.weaponEquipCallback(weapon)); }
   equipStaff(staff: StaffId): void { this.inventoryFeedback.set(this.staffEquipCallback(staff)); }
   equipBow(bow: BowId): void { this.inventoryFeedback.set(this.bowEquipCallback(bow)); }
+  equipCrook(crook: CrookId): void { this.inventoryFeedback.set(this.crookEquipCallback(crook)); }
   buyStaff(staff: StaffId): void { this.npcTradeFeedback.set(this.staffBuyCallback(staff)); }
   buyArrows(arrow: ArrowId): void { this.npcTradeFeedback.set(this.arrowBuyCallback(arrow)); }
   equipArrow(arrow: ArrowId): void { this.npcTradeFeedback.set(this.arrowEquipCallback(arrow)); }
@@ -515,13 +522,13 @@ export class HudService implements GameUi {
   slotIcon(slot: EquipmentSlot): ItemIconId {
     if (slot === 'weapon' && this.weaponKind() === 'bow') return bowItemIcon(this.bow());
     if (slot === 'weapon' && this.weaponKind() === 'staff') return staffItemIcon(this.staff());
-    if (slot === 'weapon' && this.weaponKind() === 'crook') return crookItemIcon(DEFAULT_CROOK);
+    if (slot === 'weapon' && this.weaponKind() === 'crook') return crookItemIcon(this.crook());
     return slotItemIcon(slot, this.loadout()?.equipped ?? 'starter', this.heroClass());
   }
   equippedName(slot: EquipmentSlot): string {
     if (slot === 'weapon' && this.weaponKind() === 'bow') return BOWS[this.bow()].name;
     if (slot === 'weapon' && this.weaponKind() === 'staff') return STAVES[this.staff()].name;
-    if (slot === 'weapon' && this.weaponKind() === 'crook') return CROOKS[DEFAULT_CROOK].name;
+    if (slot === 'weapon' && this.weaponKind() === 'crook') return CROOKS[this.crook()].name;
     if (slot === 'ammo' && this.weaponKind() === 'bow') return this.arrowTotal() > 0 ? ARROWS[this.quiver().equipped].name + ' × ' + this.arrowCount(this.quiver().equipped) : '';
     if (slot === 'weapon') {
       const loadout = this.loadout();
@@ -605,7 +612,7 @@ export class HudService implements GameUi {
   updateHero(hero: HeroHudState): void {
     this.hp.set(hero.hp); this.maxHp.set(hero.maxHp);
     this.mana.set(hero.mana);
-    this.heroClass.set(hero.heroClass); this.staff.set(hero.equippedStaff); this.bow.set(hero.equippedBow);
+    this.heroClass.set(hero.heroClass); this.staff.set(hero.equippedStaff); this.bow.set(hero.equippedBow); this.crook.set(hero.equippedCrook);
     this.nutrition.set(hero.nutrition);
     this.awaitingRespawn.set(hero.awaitingRespawn);
     this.progression.set(hero.progression);

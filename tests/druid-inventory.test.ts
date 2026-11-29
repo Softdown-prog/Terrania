@@ -49,9 +49,9 @@ test("o ícone do bordão: um por bordão (`crook-<id>`), com o desenho no compo
   const icons = read("src/app/item-icon.component.ts"), service = read("src/app/hud.service.ts");
   assert.match(icons, /\| 'crook-branch'/); assert.match(icons, /@case \('crook-branch'\) \{/);
   assert.match(icons, /export function crookItemIcon\(crook: CrookId\): ItemIconId \{\s*return `crook-\$\{crook\}`;\s*\}/);
-  assert.deepEqual(CROOK_IDS.map(id => `crook-${id}`), ["crook-branch"], "todo bordão do catálogo tem o ícone com o nome previsto");
-  assert.match(service, /if \(slot === 'weapon' && this\.weaponKind\(\) === 'crook'\) return crookItemIcon\(DEFAULT_CROOK\);/);
-  assert.match(service, /if \(slot === 'weapon' && this\.weaponKind\(\) === 'crook'\) return CROOKS\[DEFAULT_CROOK\]\.name;/);
+  assert.deepEqual(CROOK_IDS.map(id => `crook-${id}`), ["crook-branch", "crook-ivy", "crook-willow", "crook-moss"], "todo bordão do catálogo tem o ícone com o nome previsto");
+  assert.match(service, /if \(slot === 'weapon' && this\.weaponKind\(\) === 'crook'\) return crookItemIcon\(this\.crook\(\)\);/);
+  assert.match(service, /if \(slot === 'weapon' && this\.weaponKind\(\) === 'crook'\) return CROOKS\[this\.crook\(\)\]\.name;/);
   assert.equal(DRUID.slotLabels.weapon, "Bordão");
 });
 
@@ -59,8 +59,8 @@ test("a tela: o painel do espaço da arma do Druida mostra o bordão, os número
   const page = read("src/app/game-page.html"), service = read("src/app/hud.service.ts"), crook = CROOKS.branch;
   assert.match(page, /@else if \(hud\.selectedSlot\(\) === 'weapon' && hud\.weaponKind\(\) === 'crook'\) \{/);
   assert.match(page, /id="equippedCrookStats">\{\{ crook\.damage \}\} de dano · \{\{ crook\.interval \}\} s entre magias · \{\{ crook\.manaCost \}\} de mana · alcance de \{\{ crook\.range \}\} tiles/);
-  assert.match(page, /Bordões do druida · \{\{ hud\.crookIds\.length \}\} de 11 · os outros chegam nos próximos lotes/);
-  assert.match(page, /\[attr\.id\]="'equip-slot-crook-' \+ row\.id"[\s\S]*?\n\s*disabled>/, "o botão do bordão em mãos fica desligado: ainda não há outro para trocar");
-  assert.match(service, /readonly crookRows = computed\(\(\) => CROOK_IDS\.map\(id => \(\{ id, def: CROOKS\[id\], status: id === DEFAULT_CROOK \? 'equipped' as const : 'locked' as const \}\)\)\);/);
-  assert.equal(crook.effect, null); assert.match(service, /readonly crookEffectText = computed\(\(\) => describeStaffEffect\(CROOKS\[DEFAULT_CROOK\]\.effect\)\);/);
+  assert.match(page, /Bordões do druida · \{\{ hud\.crookIds\.length \}\} de 11\{\{ hud\.crookIds\.length < 11 \? ' · os outros chegam nos próximos lotes' : ' · coleção completa' \}\}/);
+  assert.match(page, /\[disabled\]="row\.status !== 'available'"\s*\n\s*\(click\)="hud\.equipCrook\(row\.id\)"/, "o botão do bordão só liga quando ele está liberado (ADR 0131)");
+  assert.match(service, /status: id === this\.crook\(\) \? 'equipped' as const : crookUnlocked\(id, level\) \? 'available' as const : 'locked' as const/);
+  assert.equal(crook.effect, null); assert.match(service, /readonly crookEffectText = computed\(\(\) => describeStaffEffect\(CROOKS\[this\.crook\(\)\]\.effect\)\);/);
 });

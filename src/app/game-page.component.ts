@@ -192,7 +192,7 @@ export class GamePageComponent implements AfterViewInit {
           attackWeapon: this.hud.loadout()?.equipped ?? 'starter',
           equippedWeapon: this.hud.loadout()?.equipped ?? 'starter',
           gear: this.hud.wearsArmor() ? this.hud.gear() ?? undefined : undefined,
-          heroClass: this.hud.heroClass(), equippedStaff: this.hud.staff(),
+          heroClass: this.hud.heroClass(), equippedStaff: this.hud.staff(), equippedBow: this.hud.bow(), equippedCrook: this.hud.crook(),
           vx: 0, vy: 0, id: 'inventory-preview',
         }, 0, 0, time / 1000);
         ctx.restore();

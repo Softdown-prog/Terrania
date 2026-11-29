@@ -22,5 +22,6 @@ export const BRANCH_CROOK = {
     leaf: "#6fbf4a",
     leafDark: "#3b7a2c",
     gem: { light: "#d9f7b4", mid: "#7ccf58", dark: "#2f7a2c", glow: "#9be873" },
+    adorn: "none",
   },
 } as const satisfies CrookDefinition;

@@ -17,7 +17,7 @@ export type ItemIconId =
   | 'sword-dunes' | 'sword-boreal' | 'sword-obsidian' | 'sword-marsh'
   | 'sword-tempest' | 'sword-astral'
   | 'staff-apprentice' | 'staff-breeze' | 'staff-stone' | 'staff-tide' | 'staff-ember' | 'staff-thorn' | 'staff-frost' | 'staff-sun' | 'staff-moon' | 'staff-storm' | 'staff-astral'
-  | 'crook-branch'
+  | 'crook-branch' | 'crook-ivy' | 'crook-willow' | 'crook-moss'
   | 'bow-hunting' | 'bow-horn' | 'bow-yew' | 'bow-bone' | 'bow-ember' | 'bow-thorn' | 'bow-boreal' | 'bow-sun' | 'bow-moon' | 'bow-storm' | 'bow-astral'
   | 'ring' | 'helm' | 'pendant' | 'shield' | 'chest' | 'pack' | 'legs' | 'arrows' | 'boots'
   | 'mage-hat' | 'mage-robe' | 'mage-trousers' | 'mage-boots' | 'mage-book'
@@ -617,6 +617,47 @@ export function foodItemIcon(food: FoodId): ItemIconId { return FOOD_ICONS[food]
             <circle cx="16" cy="9" r="2.4" fill="#7ccf58"/>
             <circle cx="15.2" cy="8.2" r=".8" fill="#d9f7b4" stroke="none"/>
             <rect x="14" y="21" width="4" height="2.6" rx=".6" fill="#3b7a2c" stroke-width="1"/>
+          </g>
+        }
+        @case ('crook-ivy') {
+          <g transform="rotate(-38 16 16)">
+            <path d="M16 29V13" fill="none" stroke="#4a4130" stroke-width="5" stroke-linecap="round"/>
+            <path d="M16 29V13" fill="none" stroke="#7f7050" stroke-width="3" stroke-linecap="round"/>
+            <path d="M15 27V15" fill="none" stroke="#b3a57a" stroke-width="1" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#4a4130" stroke-width="4" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#7f7050" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17.8 26Q13 23 17.6 20Q13 17.4 17.8 15" fill="none" stroke="#1f6130" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12.6 22.4Q10.4 22 10.6 19.8Q13 20 12.6 22.4ZM19.2 18.6Q21.6 18.2 21.4 16Q19 16.2 19.2 18.6Z" fill="#3f9d4a" stroke-width="1"/>
+            <path d="M9 7.5Q5.6 6 5.4 2.6Q9.2 3 9.8 6.8Z" fill="#3f9d4a" stroke-width="1"/>
+            <path d="M22.5 7Q26.4 5.4 26.8 1.8Q22.4 2.4 21.8 6.4Z" fill="#3f9d4a" stroke-width="1"/>
+            <circle cx="16" cy="9" r="2.4" fill="#4fd08a"/>
+            <circle cx="15.2" cy="8.2" r=".8" fill="#c9f5d6" stroke="none"/>
+          </g>
+        }
+        @case ('crook-willow') {
+          <g transform="rotate(-38 16 16)">
+            <path d="M16 29V13" fill="none" stroke="#5c5530" stroke-width="5" stroke-linecap="round"/>
+            <path d="M16 29V13" fill="none" stroke="#968c55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M15 27V15" fill="none" stroke="#c9c08a" stroke-width="1" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#5c5530" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#968c55" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M9 7Q6 11 7.6 16M5.8 6.4Q3.4 10 4.6 14.4M22.5 6.6Q25.4 10.6 24 15.6M26 6Q28.6 9.6 27.6 14" fill="none" stroke="#6b8f3a" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M7.6 16.6Q6.4 18.2 7.8 18.8Q8.8 17.6 7.6 16.6ZM24 16.2Q22.8 17.8 24.2 18.4Q25.2 17.2 24 16.2Z" fill="#a5cf6a" stroke-width="1"/>
+            <path d="M16 6.2Q19 10 16 12.4Q13 10 16 6.2Z" fill="#5fb8e8"/>
+            <circle cx="15.2" cy="8.8" r=".7" fill="#d6f3ff" stroke="none"/>
+          </g>
+        }
+        @case ('crook-moss') {
+          <g transform="rotate(-38 16 16)">
+            <path d="M16 29V13" fill="none" stroke="#352c22" stroke-width="5.4" stroke-linecap="round"/>
+            <path d="M16 29V13" fill="none" stroke="#5e5040" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M15 27V15" fill="none" stroke="#8a7a64" stroke-width="1" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#352c22" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M16 14Q9 12 9 6M16 14Q23 12 22.5 5.5" fill="none" stroke="#5e5040" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M13.6 25.6Q16 24 18.4 25.6M13.4 21.4Q16 19.6 18.6 21.4M13.8 17.4Q16 16 18.2 17.4" fill="none" stroke="#5f8f3a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="10.6" cy="9.4" r="1.7" fill="#5f8f3a" stroke="none"/><circle cx="21.4" cy="8.4" r="1.6" fill="#2f5a22" stroke="none"/><circle cx="12.2" cy="12.2" r="1.2" fill="#5f8f3a" stroke="none"/>
+            <path d="M16 5.6L19.2 9L16 12.6L12.8 9Z" fill="#c99a4a"/>
+            <path d="M16 5.6L19.2 9L16 9Z" fill="#f0d9a0" stroke="none"/>
           </g>
         }
         @case ('bow-hunting') {

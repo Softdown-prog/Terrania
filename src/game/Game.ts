@@ -23,7 +23,7 @@ import { driveJourney, type JourneyEvent } from "./journeyDriver.ts";
 import { JOURNEY_MESSAGES } from "./messages/journeyMessages.ts";
 import type { MountAction } from "../engine/mounts/MountStable.ts";
 import { runMountAction } from "../engine/mounts/MountActions.ts";
-import { buyArrows, buyFood, buyStaff, buySword, eatFood, equipArrow, equipBow, equipGear, equipStaff, equipWeapon, restAtInn, sellMaterial, tradeGelForPotion, usePotion,
+import { buyArrows, buyFood, buyStaff, buySword, eatFood, equipArrow, equipBow, equipCrook, equipGear, equipStaff, equipWeapon, restAtInn, sellMaterial, tradeGelForPotion, usePotion,
   type ShopContext, type ShopResult } from "./actions/shopActions.ts";
 import { craftElixir, drinkElixir } from "./actions/south/alchemyActions.ts";
 import { TravelState } from "./TravelState.ts";
@@ -113,6 +113,7 @@ export class Game {
     this.hud.onWeaponEquip(weapon => this.shop(context => equipWeapon(context, weapon)));
     this.hud.onStaffEquip(staff => this.shop(context => equipStaff(context, staff)));
     this.hud.onBowEquip(bow => this.shop(context => equipBow(context, bow)));
+    this.hud.onCrookEquip(crook => this.shop(context => equipCrook(context, crook)));
     this.hud.onStaffBuy(staff => this.shop(context => buyStaff(context, staff)));
     this.hud.onArrowBuy(arrow => this.shop(context => buyArrows(context, arrow)));
     this.hud.onArrowEquip(arrow => this.shop(context => equipArrow(context, arrow)));
@@ -150,6 +151,7 @@ export class Game {
       heroClass: this.sim.heroClass,
       equippedStaff: this.sim.equippedStaff,
       equippedBow: this.sim.equippedBow,
+      equippedCrook: this.sim.equippedCrook,
       mana: this.sim.usesMana ? manaMeter(this.sim.mana, this.sim.maxMana, CASTERS[this.sim.equippedCaster].manaCost) : null,
     });
     const mounts = this.sim.mounts.view(kills), starter = caveEntranceInCell(0, 0, this.sim.seed);

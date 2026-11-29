@@ -7,6 +7,7 @@ import type { RespawnPointId } from '../engine/character/center/shrine/index.ts'
 import type { HeroClassId, ManaMeter } from '../engine/character/classes/index.ts';
 import type { StaffId } from '../engine/character/Staves.ts';
 import type { BowId } from '../engine/character/Bows.ts';
+import type { CrookId } from '../engine/character/Crooks.ts';
 import type { ArrowId } from '../engine/character/Arrows.ts';
 import type { Quiver } from '../engine/character/Quiver.ts';
 import type { StaffLoadout } from '../engine/character/StaffLoadout.ts';
@@ -37,6 +38,8 @@ export interface HeroHudState {
   readonly equippedStaff: StaffId;
   /** O arco do Arqueiro (ADR 0113). */
   readonly equippedBow: BowId;
+  /** O bordão do Druida (ADR 0131). */
+  readonly equippedCrook: CrookId;
 }
 
 export type NearbyAction = 'talk' | 'read' | 'enter' | 'leave' | 'ascend' | 'descend' | 'tracks' | 'tame';
@@ -85,6 +88,7 @@ export interface GameUi {
   onWeaponEquip(callback: (weapon: WeaponId) => string): void;
   onStaffEquip(callback: (staff: StaffId) => string): void;
   onBowEquip(callback: (bow: BowId) => string): void;
+  onCrookEquip(callback: (crook: CrookId) => string): void;
   onStaffBuy(callback: (staff: StaffId) => string): void;
   /** A compra de um pacote de flechas na Irmandade dos Arqueiros e a troca da flecha em uso (ADR 0118). */
   onArrowBuy(callback: (arrow: ArrowId) => string): void;

@@ -40,8 +40,9 @@ test("Druida: oito espaços com nomes próprios, o Bordão de Galho com os núme
   await expect(page.locator("#equippedWeapon")).toHaveText("Bordão de Galho");
   await expect(page.locator("#equippedCrookStats")).toHaveText("8 de dano · 1 s entre magias · 4 de mana · alcance de 5 tiles");
   await expect(page.locator("#equippedCrookEffect")).toHaveText("Efeito: dano simples");
-  await expect(page.locator(".weapon-roster-caption")).toContainText("Bordões do druida · 1 de 11");
-  await expect(page.locator(".crook-picker .sword-choice")).toHaveCount(1);
+  await expect(page.locator(".weapon-roster-caption")).toContainText("Bordões do druida · 4 de 11");
+  await expect(page.locator(".crook-picker .sword-choice")).toHaveCount(4);
+  for (const id of ["ivy", "willow", "moss"]) { await expect(page.locator(`#equip-slot-crook-${id}`)).toContainText("Bloqueado"); await expect(page.locator(`#equip-slot-crook-${id}`)).toBeDisabled(); }
   await expect(page.locator("#equip-slot-crook-branch")).toContainText("Equipado"); await expect(page.locator("#equip-slot-crook-branch")).toBeDisabled();
   await expect(page.locator("#equip-slot-crook-branch app-item-icon")).toHaveAttribute("data-icon", "crook-branch");
   for (const other of [".bow-picker", ".staff-picker"]) await expect(page.locator(other)).toHaveCount(0);

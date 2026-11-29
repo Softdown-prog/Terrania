@@ -1,11 +1,15 @@
 import { BRANCH_CROOK } from "./weapons/crooks/branch.ts";
+import { IVY_CROOK } from "./weapons/crooks/ivy.ts";
+import { WILLOW_CROOK } from "./weapons/crooks/willow.ts";
+import { MOSS_CROOK } from "./weapons/crooks/moss.ts";
 import type { StaffEffect, StaffElement, StaffRamp } from "./Staves.ts";
 
 /**
  * Catálogo dos bordões do Druida (ADR 0127; plano em `docs/DRUIDA.md`): onze, um por nível, como os cajados do Mago, com um efeito natural cada
- * (veneno, lentidão, raízes). Por ora só o primeiro existe, e os outros dez entram em lotes (D3). Só dados, sem Canvas.
+ * (veneno, lentidão, raízes). O Galho é o primeiro; os outros dez entram em lotes (D3): o lote D3a traz a Hera, o Salgueiro e o Musgo (ADR 0131). Os bordões liberam sozinhos
+ * no nível. Só dados, sem Canvas.
  */
-export const CROOK_IDS = ["branch"] as const;
+export const CROOK_IDS = ["branch", "ivy", "willow", "moss"] as const;
 export type CrookId = typeof CROOK_IDS[number];
 export const DEFAULT_CROOK: CrookId = "branch";
 
@@ -15,6 +19,8 @@ export interface CrookVisualProfile {
   readonly leaf: string;
   readonly leafDark: string;
   readonly gem: StaffRamp & { readonly glow: string };
+  /** O que cresce no bordão além da forquilha (ADR 0131): nada (o Galho), a hera enrolada, os ramos caídos do salgueiro ou os tufos de musgo. */
+  readonly adorn: "none" | "ivy" | "willow" | "moss";
 }
 export interface CrookDefinition {
   readonly name: string;
@@ -35,8 +41,13 @@ export interface CrookDefinition {
   readonly visual: CrookVisualProfile;
 }
 
-export const CROOKS: Readonly<Record<CrookId, CrookDefinition>> = { branch: BRANCH_CROOK };
+export const CROOKS: Readonly<Record<CrookId, CrookDefinition>> = { branch: BRANCH_CROOK, ivy: IVY_CROOK, willow: WILLOW_CROOK, moss: MOSS_CROOK };
 
 export function isCrookId(value: unknown): value is CrookId {
   return typeof value === "string" && CROOK_IDS.some(id => id === value);
+}
+
+/** O bordão já pode ser empunhado neste nível? Libera sozinho ao chegar no nível dele (o de Galho vale desde o começo). */
+export function crookUnlocked(id: CrookId, level: number): boolean {
+  return Number.isInteger(level) && level >= CROOKS[id].level;
 }

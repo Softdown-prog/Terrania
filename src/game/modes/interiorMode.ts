@@ -1,5 +1,6 @@
 import { interiorPlace, type InteriorRoom } from "../../engine/rooms/InteriorRoom.ts";
 import type { Frame, ModeHost } from "./types.ts";
+import { heroClassLook } from "../heroLook.ts";
 
 /**
  * Um quadro dentro de um interior (casa da vila). Devolve `true` se o quadro terminou aqui e `false`
@@ -16,6 +17,6 @@ export function tickInterior(host: ModeHost, room: InteriorRoom, frame: Frame): 
   if (timers.saveClock > 12) { timers.saveClock = 0; host.save(); }
   host.updateHud();
   host.hud.setInterior(room.building.name, interiorPlace(room.building.id));
-  host.scene.renderInterior(room, host.travel.navigator.target, timers.clock, { heroClass: host.sim.heroClass, equippedStaff: host.sim.equippedStaff });
+  host.scene.renderInterior(room, host.travel.navigator.target, timers.clock, heroClassLook(host.sim));
   return true;
 }

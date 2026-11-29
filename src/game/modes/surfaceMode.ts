@@ -5,6 +5,7 @@ import { questStepId, surfaceNearbyAction } from "../interactions.ts";
 import { NO_AMMO_MESSAGE } from "../messages/noAmmo.ts";
 import { NO_MANA_MESSAGE } from "../messages/noMana.ts";
 import type { Frame, ModeHost } from "./types.ts";
+import { heroClassLook } from "../heroLook.ts";
 
 /** Um quadro na superfície: simulação a 60 Hz, efeitos, câmera, HUD e desenho do mundo. */
 export function tickSurface(host: ModeHost, frame: Frame): void {
@@ -101,6 +102,6 @@ export function tickSurface(host: ModeHost, frame: Frame): void {
     stableBuilt: host.sim.mounts.stableTier>0,
     tracksVisible: !!quest && currentMountQuestStep(quest)?.id==="tracks",
     leadingHorse: !!quest && currentMountQuestStep(quest)?.id==="return",
-    playerClass: { heroClass: host.sim.heroClass, equippedStaff: host.sim.equippedStaff },
+    playerClass: heroClassLook(host.sim),
   });
 }
