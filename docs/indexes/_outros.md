@@ -23,6 +23,7 @@
 - [`docs/CAPACITY-LAB.md`](../../docs/CAPACITY-LAB.md)
 - [`docs/CAPITAL_CONCORDIA.md`](../../docs/CAPITAL_CONCORDIA.md)
 - [`docs/CAPITAL_EDIFICIOS.md`](../../docs/CAPITAL_EDIFICIOS.md)
+- [`docs/COMPANHEIROS.md`](../../docs/COMPANHEIROS.md)
 - [`docs/CONTRATO_ARTE_PROCEDURAL.md`](../../docs/CONTRATO_ARTE_PROCEDURAL.md)
 - [`docs/DEPLOY-VPS.md`](../../docs/DEPLOY-VPS.md)
 - [`docs/DEPLOY_CLOUDFLARE.md`](../../docs/DEPLOY_CLOUDFLARE.md)
