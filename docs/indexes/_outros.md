@@ -34,6 +34,7 @@
 - [`docs/GO_ENGINE_VPS_ACTIONS.md`](../../docs/GO_ENGINE_VPS_ACTIONS.md)
 - [`docs/GO_SCALE_1000.md`](../../docs/GO_SCALE_1000.md)
 - [`docs/MACRO_REGIONS.md`](../../docs/MACRO_REGIONS.md)
+- [`docs/MAGIAS.md`](../../docs/MAGIAS.md)
 - [`docs/MAGO_APARENCIA.md`](../../docs/MAGO_APARENCIA.md)
 - [`docs/MAGO_CAJADOS.md`](../../docs/MAGO_CAJADOS.md)
 - [`docs/MAGO_ROUPAS.md`](../../docs/MAGO_ROUPAS.md)
