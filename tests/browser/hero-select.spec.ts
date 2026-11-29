@@ -12,7 +12,7 @@ const save = (extra: Record<string, unknown> = {}) => JSON.stringify({ mapVersio
 type Saved = { seed: number; heroClass?: string };
 const readSave = (page: import("@playwright/test").Page) => page.evaluate((key) => { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) as Saved : null; }, KEY);
 
-test("jogador novo: a tela de escolha abre com os três heróis liberados e o Druida bloqueado, Esc não fecha e escolher o Cavaleiro começa e salva (desktop/Android)", async ({ page }, info) => {
+test("jogador novo: a tela de escolha abre com os quatro heróis liberados, Esc não fecha e escolher o Cavaleiro começa e salva (desktop/Android)", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.addInitScript(() => localStorage.setItem("terrania-preferences-v1", JSON.stringify({ zoom: 1, effects: false, cameraMotion: false })));
@@ -31,10 +31,10 @@ test("jogador novo: a tela de escolha abre com os três heróis liberados e o Dr
   await expect(dialog.locator("[data-hero=archer] .hero-card-badge")).toHaveCount(0);
   await expect(dialog.locator("[data-hero=archer] canvas")).toBeVisible();
   await expect(dialog.locator("[data-hero=archer]")).toContainText("até 7 tiles");
-  // O Druida (ADR 0124) aparece bloqueado: "Em breve", botão desligado, os três traços e o corpo dele (ADR 0129) desenhado no cartão.
+  // O Druida (ADR 0130) está liberado como os outros: botão ligado, sem faixa "Em breve", os três traços e o corpo dele (ADR 0129) desenhado no cartão.
   const druid = dialog.locator("#choose-druid");
-  await expect(druid).toBeDisabled(); await expect(druid).toContainText("Druida · Em breve");
-  await expect(dialog.locator("[data-hero=druid] .hero-card-badge")).toHaveText("Em breve");
+  await expect(druid).toBeEnabled(); await expect(druid).toContainText("Jogar como Druida");
+  await expect(dialog.locator("[data-hero=druid] .hero-card-badge")).toHaveCount(0);
   await expect(dialog.locator("[data-hero=druid] canvas")).toBeVisible(); await expect(dialog.locator("[data-hero=druid] .hero-card-glyph")).toHaveCount(0);
   await expect(dialog.locator("[data-hero=druid]")).toContainText("bordão"); await expect(dialog.locator("[data-hero=druid]")).toContainText("mana");
   await expect(dialog.locator(".hero-card")).toHaveCount(4);
@@ -144,6 +144,35 @@ test("jogador novo escolhe o Arqueiro: o mundo começa de Arqueiro, sem mana, co
   await expect(page.locator("canvas#game")).toBeVisible();
   await expect(page.getByRole("dialog", { name: "Escolha o seu herói" })).toBeHidden();
   await expect(page.locator("#hpText")).toHaveText("85 / 85");
+  expect(errors).toEqual([]);
+});
+
+test("jogador novo escolhe o Druida: o mundo começa de Druida, com 90 de vida, mana, o Bordão de Galho e o conjunto Coelho vestido (desktop/Android)", async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.addInitScript(() => localStorage.setItem("terrania-preferences-v1", JSON.stringify({ zoom: 1, effects: false, cameraMotion: false })));
+  await page.goto("/jogar/?modo=solo");
+  const dialog = page.getByRole("dialog", { name: "Escolha o seu herói" });
+  await expect(dialog).toBeVisible();
+  const press = async (locator: ReturnType<typeof page.locator>): Promise<void> => { if (info.project.name === "android") await locator.tap(); else await locator.click(); };
+  await press(dialog.locator("#choose-druid"));
+  await expect(dialog).toBeHidden();
+  await expect.poll(async () => (await readSave(page))?.heroClass).toBe("druid");
+  await expect(page.locator("#hpText")).toHaveText("90 / 90");
+  await expect(page.locator("#manaText")).toHaveText(/^\d+ \/ 50$/);
+  await press(page.locator("#gameMenuButton")); await press(page.locator("#inventoryButton"));
+  await expect(page.locator("#inventoryTitle")).toHaveText("Inventário do druida");
+  if (info.project.name === "android") await press(page.locator("#inventoryTabEquipment"));
+  await expect(page.locator("[data-equipment-slot]")).toHaveCount(8);
+  await expect(page.locator("[data-equipment-slot=weapon] small")).toHaveText("Bordão de Galho");
+  await expect(page.locator("[data-equipment-slot=head] small")).toHaveText("Cocar de Coelho");
+  await expect(page.locator("#equipmentDefense")).toHaveText("Defesa 3");
+  await expect(page.locator(".preview-eyebrow")).toHaveText("SEU DRUIDA");
+  await page.locator("#inventoryDialog .dialog-x").click();
+  await page.reload();
+  await expect(page.locator("canvas#game")).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Escolha o seu herói" })).toBeHidden();
+  await expect(page.locator("#hpText")).toHaveText("90 / 90");
   expect(errors).toEqual([]);
 });
 

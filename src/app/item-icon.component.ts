@@ -22,6 +22,7 @@ export type ItemIconId =
   | 'ring' | 'helm' | 'pendant' | 'shield' | 'chest' | 'pack' | 'legs' | 'arrows' | 'boots'
   | 'mage-hat' | 'mage-robe' | 'mage-trousers' | 'mage-boots' | 'mage-book'
   | 'archer-hood' | 'archer-jerkin' | 'archer-trousers' | 'archer-boots' | 'archer-gloves'
+  | 'druid-headdress' | 'druid-vest' | 'druid-trousers' | 'druid-boots' | 'druid-totem'
   | 'greater-potion' | 'antidote'
   | CoinId
   | SouthRareLootId;
@@ -38,7 +39,11 @@ const MAGE_SLOT_ICONS: Record<GearSlot, ItemIconId> = {
 const ARCHER_SLOT_ICONS: Record<GearSlot, ItemIconId> = {
   ...SLOT_ICONS, head: 'archer-hood', chest: 'archer-jerkin', legs: 'archer-trousers', feet: 'archer-boots', shield: 'archer-gloves',
 };
-const CLASS_SLOT_ICONS: Partial<Record<HeroClassId, Record<GearSlot, ItemIconId>>> = { mage: MAGE_SLOT_ICONS, archer: ARCHER_SLOT_ICONS };
+/** Os ícones das roupas do Druida (ADR 0130): cocar, peitoral, calça, botas e o totem de mão no lugar do escudo; o anel e o colar usam os mesmos desenhos do Cavaleiro. */
+const DRUID_SLOT_ICONS: Record<GearSlot, ItemIconId> = {
+  ...SLOT_ICONS, head: 'druid-headdress', chest: 'druid-vest', legs: 'druid-trousers', feet: 'druid-boots', shield: 'druid-totem',
+};
+const CLASS_SLOT_ICONS: Partial<Record<HeroClassId, Record<GearSlot, ItemIconId>>> = { mage: MAGE_SLOT_ICONS, archer: ARCHER_SLOT_ICONS, druid: DRUID_SLOT_ICONS };
 const FOOD_ICONS: Record<FoodId, ItemIconId> = { apple: 'apple', bread: 'bread', meat: 'meat' };
 
 export function slotItemIcon(slot: EquipmentSlot, weapon: WeaponId, heroClass: HeroClassId = 'knight'): ItemIconId {
@@ -567,6 +572,38 @@ export function foodItemIcon(food: FoodId): ItemIconId { return FOOD_ICONS[food]
           <path d="M9 26V15L7 12.6V8.4H9.6V11.6H10.8V5H13.4V11H14.4V4H17V11H18V5.6H20.6V12.4L24 14.6V19.6L21.4 26Z" fill="#8f6a3e"/>
           <path d="M9 22.4H21.8V26H9Z" fill="#3d2a1c" stroke="none"/>
           <path d="M10.6 17.6H20.6" fill="none" stroke="#e1c48f" stroke-width="1.1" stroke-dasharray="2 1.6"/>
+        }
+        @case ('druid-headdress') {
+          <path d="M9.4 14C9 9 9.6 3.4 12 3.4C14 3.4 14.2 9 14 12.6Z" fill="#e6dccb"/>
+          <path d="M22.6 14C23 9 22.4 3.4 20 3.4C18 3.4 17.8 9 18 12.6Z" fill="#e6dccb"/>
+          <path d="M11 5.6C11.4 8 11.8 10.4 12.2 12M21 5.6C20.6 8 20.2 10.4 19.8 12" fill="none" stroke="#d99aa6" stroke-width="1.3"/>
+          <path d="M6.6 17C6.6 12.6 10.6 10.6 16 10.6C21.4 10.6 25.4 12.6 25.4 17L24 26H8Z" fill="#c9bba4"/>
+          <path d="M10 16.4C11.4 15 13.6 14.4 16 14.4C18.4 14.4 20.6 15 22 16.4V22.4H10Z" fill="#3b2a1a"/>
+          <path d="M8 24.6H24" fill="none" stroke="#7f6a4c" stroke-width="1.3" stroke-dasharray="2 1.6"/>
+        }
+        @case ('druid-vest') {
+          <path d="M11 4L6.4 7.6L4.4 14L9 15.6L10 14V27H22V14L23 15.6L27.6 14L25.6 7.6L21 4C20 6.6 18 7.8 16 7.8C14 7.8 12 6.6 11 4Z" fill="#c9bba4"/>
+          <path d="M16 8.6V27" fill="none" stroke="#7f6a4c" stroke-width="1.3"/>
+          <path d="M12.4 11.6L14 13.4L12.4 15.2M19.6 11.6L18 13.4L19.6 15.2M12.4 18.8L14 20.6L12.4 22.4M19.6 18.8L18 20.6L19.6 22.4" fill="none" stroke="#9a8a6e" stroke-width="1.1"/>
+          <path d="M10 24H22L21 27.4H11Z" fill="#8a7658" stroke="none"/>
+        }
+        @case ('druid-trousers') {
+          <path d="M8 4H24L25.2 12L22 28H17.4L16 14.5L14.6 28H10L6.8 12Z" fill="#c9bba4"/>
+          <rect x="8" y="4" width="16" height="3.4" fill="#6a553a"/>
+          <path d="M16 8V14.5M10.4 18.4L14 19.6M18 19.6L21.6 18.4M10.2 24.2H14M18 24.2H21.8" fill="none" stroke="#7f6a4c" stroke-width="1.2"/>
+        }
+        @case ('druid-boots') {
+          <path d="M10 4.6H19V16.4C19 18.4 21.6 19.4 24.8 21C27.4 22.4 27.8 26.2 25.4 27.4H8.4C6.4 27.4 5.8 25.8 5.8 24.4V21.6L10 18Z" fill="#b8a98f"/>
+          <path d="M9 4.6H20V9.4H9Z" fill="#e6dccb"/>
+          <path d="M5.8 25.2H26.8L26.4 27.4H7Z" fill="#5a4630"/>
+          <path d="M10.4 12.4H18.6M10.4 15.4H18.6" fill="none" stroke="#7f6a4c" stroke-width="1" stroke-dasharray="2 1.6"/>
+        }
+        @case ('druid-totem') {
+          <path d="M16 29V13" fill="none" stroke="#43301a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M16 29V13" fill="none" stroke="#765328" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M16 12C11.4 12 9.6 8.4 10.6 5.4C11.2 3.6 13.2 3.6 14 5.6L16 9.6L18 5.6C18.8 3.6 20.8 3.6 21.4 5.4C22.4 8.4 20.6 12 16 12Z" fill="#e6dccb" stroke="#7f6a4c" stroke-width="0.8"/>
+          <path d="M12.4 6.4C12.2 7.8 12.8 9 13.6 9.8M19.6 6.4C19.8 7.8 19.2 9 18.4 9.8" fill="none" stroke="#d99aa6" stroke-width="1"/>
+          <path d="M13.2 17.4L18.8 19.2M13.2 21.6L18.8 23.4" fill="none" stroke="#a7c87a" stroke-width="1.2"/>
         }
         @case ('crook-branch') {
           <g transform="rotate(-38 16 16)">

@@ -192,6 +192,7 @@
 - [`docs/adr/0127-druida-d1b-bordao-e-magia.md`](../../docs/adr/0127-druida-d1b-bordao-e-magia.md)
 - [`docs/adr/0128-druida-d1c-inventario.md`](../../docs/adr/0128-druida-d1c-inventario.md)
 - [`docs/adr/0129-druida-d2a-corpo-e-bordao-na-mao.md`](../../docs/adr/0129-druida-d2a-corpo-e-bordao-na-mao.md)
+- [`docs/adr/0130-druida-d2b-conjunto-coelho-e-liberacao.md`](../../docs/adr/0130-druida-d2b-conjunto-coelho-e-liberacao.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

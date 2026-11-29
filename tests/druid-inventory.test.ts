@@ -5,7 +5,7 @@ import { OfflineSimulation } from "../src/engine/OfflineSimulation.ts";
 import { Inventory } from "../src/engine/character/Inventory.ts";
 import { DRUID, HERO_CLASS_IDS, heroClassSheet } from "../src/engine/character/classes/index.ts";
 import { CROOKS, CROOK_IDS } from "../src/engine/character/Crooks.ts";
-import { GEAR, gearIdsFor } from "../src/engine/character/Equipment.ts";
+import { DRUID_STARTING_GEAR, GEAR, gearIdsFor } from "../src/engine/character/Equipment.ts";
 import { buyArrows, buyStaff, buySword, equipBow, equipGear, equipStaff, equipWeapon } from "../src/game/actions/shopActions.ts";
 import type { ShopContext } from "../src/game/actions/shopContext.ts";
 import { INVENTORY_FEEDBACK } from "../src/game/messages/inventoryFeedback.ts";
@@ -28,12 +28,12 @@ test("o Druida não compra nem equipa espada, cajado, arco ou flecha: cada tenta
   assert.equal(JSON.stringify(sim.snapshot()), before, "nada foi mexido no save");
 });
 
-test("a bolsa do Druida: sem aljava, sem arcos, sem cajados à venda; nasce sem roupa (as de pele vêm no lote D2) e as peças das outras vocações não servem", () => {
+test("a bolsa do Druida: sem aljava, sem arcos, sem cajados à venda; nasce vestido com o Coelho (ADR 0130) e as peças das outras vocações não servem", () => {
   const bag = new Inventory(undefined, 1, "druid"), snapshot = bag.snapshot() as Record<string, unknown>;
-  assert.deepEqual(bag.gear, {}); assert.equal(bag.defense, 0); assert.equal(bag.quiver.counts.reed, 0); assert.equal(bag.bows.equipped, "hunting");
-  for (const key of ["quiver", "bows", "gear", "staves"]) assert.equal(key in snapshot, false, `o save do Druida novo não tem ${key}`);
-  assert.deepEqual(gearIdsFor("druid"), [], "ainda não há peça de pele");
-  for (const id of Object.keys(GEAR) as Array<keyof typeof GEAR>) assert.equal(bag.equipGear(GEAR[id].slot, id, 99), "gear-wrong-class", String(id));
+  assert.deepEqual(bag.gear, DRUID_STARTING_GEAR); assert.equal(bag.defense, 3); assert.equal(bag.quiver.counts.reed, 0); assert.equal(bag.bows.equipped, "hunting");
+  for (const key of ["quiver", "bows", "staves"]) assert.equal(key in snapshot, false, `o save do Druida novo não tem ${key}`);
+  assert.deepEqual(snapshot.gear, DRUID_STARTING_GEAR, "o registro de roupa do Druida é guardado (quem tirar tudo não volta vestido)");
+  for (const id of Object.keys(GEAR) as Array<keyof typeof GEAR>) if (!gearIdsFor("druid").includes(id)) assert.equal(bag.equipGear(GEAR[id].slot, id, 99), "gear-wrong-class", String(id));
   const sim = druid();
   assert.deepEqual(equipGear(context(sim), "head", "leather-hood"), { message: WRONG_GEAR_CLASS_MESSAGE, changed: false });
   assert.deepEqual(equipGear(context(sim), "head", "apprentice-hat"), { message: WRONG_GEAR_CLASS_MESSAGE, changed: false });

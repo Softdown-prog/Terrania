@@ -10,10 +10,10 @@ import { HERO_CLASS_INTRO, HERO_CLASS_LOCKED } from "../src/game/messages/classI
 const SEED = 842136;
 const read = (path: string): string => readFileSync(path, "utf8");
 
-test("a ficha do Druida: nome, bordão, usa mana, 90% de vida, anda como o Cavaleiro, veste pele e ainda não é jogável", () => {
-  assert.deepEqual([DRUID.id, DRUID.name, DRUID.weapon, DRUID.usesMana, DRUID.usesSwords, DRUID.wearsArmor, DRUID.playable], ["druid", "Druida", "crook", true, false, true, false]);
+test("a ficha do Druida: nome, bordão, usa mana, 90% de vida, anda como o Cavaleiro, veste pele e foi liberado (ADR 0130)", () => {
+  assert.deepEqual([DRUID.id, DRUID.name, DRUID.weapon, DRUID.usesMana, DRUID.usesSwords, DRUID.wearsArmor, DRUID.playable], ["druid", "Druida", "crook", true, false, true, true]);
   assert.deepEqual([DRUID_HP_PERCENT, DRUID.hpPercent, DRUID.speedPercent], [90, 90, 100]);
-  assert.strictEqual(heroClassSheet("druid"), DRUID); assert.strictEqual(HERO_CLASSES.druid, DRUID); assert.equal(isHeroClassPlayable("druid"), false);
+  assert.strictEqual(heroClassSheet("druid"), DRUID); assert.strictEqual(HERO_CLASSES.druid, DRUID); assert.equal(isHeroClassPlayable("druid"), true);
   assert.equal(normalizeHeroClass("druid"), "druid"); assert.equal(HERO_CLASS_IDS.at(-1), "druid"); assert.equal(HERO_CLASS_IDS.length, 4);
   assert.deepEqual(new Set([KNIGHT.weapon, MAGE.weapon, ARCHER.weapon, DRUID.weapon]).size, 4, "uma arma de cada tipo");
 });
@@ -44,7 +44,7 @@ test("a mana: a do Mago, 50 no nível 1, mais 10 por nível, e a barra enche int
   const sim = new OfflineSimulation(SEED, undefined, "druid"); assert.equal(sim.maxMana, 50);
 });
 
-test("o cartão bloqueado: o Druida aparece na tela de escolha com a faixa 'Em breve', os três traços e o corpo dele desenhado", () => {
+test("o cartão: o Druida aparece na tela de escolha (liberado, ADR 0130) com os três traços e o corpo dele desenhado; o mecanismo 'Em breve' continua na tela", () => {
   assert.deepEqual(Object.keys(HERO_CLASS_INTRO), [...HERO_CLASS_IDS]); assert.equal(HERO_CLASS_INTRO.druid.traits.length, 3);
   assert.match(HERO_CLASS_INTRO.druid.tagline, /natureza`?/); assert.match(HERO_CLASS_INTRO.druid.traits.join(" "), /bordão/); assert.match(HERO_CLASS_INTRO.druid.traits.join(" "), /mana/);
   assert.equal(HERO_CLASS_LOCKED, "Em breve");

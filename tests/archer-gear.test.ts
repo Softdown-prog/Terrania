@@ -79,7 +79,7 @@ test("a mensagem de vocação errada fala das três vocações; o ícone de cada
   const icons = read("src/app/item-icon.component.ts"), service = read("src/app/hud.service.ts"), page = read("src/app/game-page.html");
   assert.match(icons, /\| 'archer-hood' \| 'archer-jerkin' \| 'archer-trousers' \| 'archer-boots' \| 'archer-gloves'/);
   assert.match(icons, /\.\.\.SLOT_ICONS, head: 'archer-hood', chest: 'archer-jerkin', legs: 'archer-trousers', feet: 'archer-boots', shield: 'archer-gloves',/);
-  assert.match(icons, /const CLASS_SLOT_ICONS: Partial<Record<HeroClassId, Record<GearSlot, ItemIconId>>> = \{ mage: MAGE_SLOT_ICONS, archer: ARCHER_SLOT_ICONS \};/);
+  assert.match(icons, /const CLASS_SLOT_ICONS: Partial<Record<HeroClassId, Record<GearSlot, ItemIconId>>> = \{ mage: MAGE_SLOT_ICONS, archer: ARCHER_SLOT_ICONS, druid: DRUID_SLOT_ICONS \};/);
   for (const id of ["hood", "jerkin", "trousers", "boots", "gloves"]) assert.match(icons, new RegExp(`@case \\('archer-${id}'\\) \\{`));
   assert.match(service, /const mage = this\.heroClass\(\) !== 'knight';/); assert.match(page, /hud\.heroClass\(\) !== 'knight' \? hud\.gearSetOf\(id\) : "inicial"/);
 });

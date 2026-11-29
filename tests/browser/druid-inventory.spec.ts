@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { NEW_PLAYER_STATE } from "./support/returning-player.ts";
 
 /**
- * O inventário do Druida no jogo de verdade (ADR 0128, lote D1c): ainda bloqueado na tela de escolha, mas um mundo de Druida (por um save) já mostra os oito espaços
- * com os nomes dele, o Bordão de Galho no espaço da arma (com os números e o ícone), a barra de mana e nada de aljava, mochila nem espadas.
+ * O inventário do Druida no jogo de verdade (ADR 0128, lote D1c): um mundo de Druida (por um save) mostra os oito espaços
+ * com os nomes dele, o Bordão de Galho no espaço da arma (com os números e o ícone), a barra de mana e nada de aljava, mochila nem espadas (as roupas de pele têm o `druid-gear`, ADR 0130).
  */
 test.use({ storageState: NEW_PLAYER_STATE });
 const KEY = "terrania-origins-v1";
@@ -33,7 +33,7 @@ test("Druida: oito espaços com nomes próprios, o Bordão de Galho com os núme
   await expect(page.locator("[data-equipment-slot=weapon] small")).toHaveText("Bordão de Galho");
   await expect(page.locator("[data-equipment-slot=weapon] app-item-icon")).toHaveAttribute("data-icon", "crook-branch");
   await expect(page.locator(".preview-eyebrow")).toHaveText("SEU DRUIDA");
-  await expect(page.locator("#equipmentDefense")).toHaveText("Defesa 0");
+  await expect(page.locator("#equipmentDefense")).toHaveText("Defesa 3");
   // o espaço da arma abre o painel do bordão, não o de espadas, cajados nem arcos
   await press(page.locator("[data-equipment-slot=weapon]"));
   await expect(page.locator("#selectedSlotTitle")).toContainText("Bordão");

@@ -3,6 +3,7 @@ import { KNIGHT_GEAR } from "./knight/gear/index.ts";
 import { APPRENTICE_GEAR } from "./mage/gear/apprentice/index.ts";
 import { BREEZE_GEAR } from "./mage/gear/breeze/index.ts";
 import { LEATHER_GEAR } from "./archer/gear/leather/index.ts";
+import { RABBIT_GEAR } from "./druid/gear/rabbit/index.ts";
 
 export const EQUIPMENT_SLOTS = [
   { id: "ring", label: "Anel", icon: "◈" },
@@ -35,13 +36,14 @@ export const GEAR = {
   ...APPRENTICE_GEAR,
   ...BREEZE_GEAR,
   ...LEATHER_GEAR,
+  ...RABBIT_GEAR,
 } as const satisfies Record<string, GearDefinition>;
 
 export type GearId = keyof typeof GEAR;
 export type GearState = Readonly<Partial<Record<GearSlot, GearId>>>;
 export type GearResult = "gear-equipped" | "gear-removed" | "gear-unchanged" | "wrong-slot" | "gear-wrong-class" | "gear-level-too-low";
 
-/** De quem é a peça: do Mago se assim marcada; o resto é do Cavaleiro. */
+/** De quem é a peça: da vocação marcada na peça; o resto é do Cavaleiro. */
 export function gearHeroClass(id: GearId): HeroClassId {
   const owner: HeroClassId | undefined = (GEAR[id] as GearDefinition).heroClass;
   return owner ?? "knight";
@@ -75,9 +77,13 @@ export const MAGE_STARTING_GEAR: GearState = Object.fromEntries(
 export const ARCHER_STARTING_GEAR: GearState = Object.fromEntries(
   (Object.keys(LEATHER_GEAR) as Array<keyof typeof LEATHER_GEAR>).map(id => [LEATHER_GEAR[id].slot, id]));
 
-/** O que a vocação veste ao nascer, sem registro de equipamento no save: o conjunto do Mago ou o do Arqueiro; o Cavaleiro nasce sem nada (`undefined`). */
+/** O que o Druida veste ao nascer: o conjunto Coelho inteiro (ADR 0130). */
+export const DRUID_STARTING_GEAR: GearState = Object.fromEntries(
+  (Object.keys(RABBIT_GEAR) as Array<keyof typeof RABBIT_GEAR>).map(id => [RABBIT_GEAR[id].slot, id]));
+
+/** O que a vocação veste ao nascer, sem registro de equipamento no save: o conjunto do Mago, do Arqueiro ou do Druida; o Cavaleiro nasce sem nada (`undefined`). */
 export function startingGearFor(heroClass: HeroClassId): GearState | undefined {
-  return heroClass === "mage" ? MAGE_STARTING_GEAR : heroClass === "archer" ? ARCHER_STARTING_GEAR : undefined;
+  return heroClass === "mage" ? MAGE_STARTING_GEAR : heroClass === "archer" ? ARCHER_STARTING_GEAR : heroClass === "druid" ? DRUID_STARTING_GEAR : undefined;
 }
 
 /** Só fica o que é da vocação: um save com peças da outra vocação não as veste. */
