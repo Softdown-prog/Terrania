@@ -93,7 +93,7 @@ test("o herói Arqueiro inteiro: é outro desenho que o do Cavaleiro e o do Mago
 test("a fiação: o desenho do herói usa a aparência do Arqueiro e, com ela, o arco na mão (ADR 0116)", () => {
   const actors = readFileSync("src/render/actors.ts", "utf8");
   assert.match(actors, /import \{ archerWear \} from "\.\/hero\/archer\/index\.ts";/);
-  assert.match(actors, /const wear = player\.heroClass === "mage" \? mageWear\(player\.gear\) : player\.heroClass === "archer" \? archerWear\(player\.gear\) : null;/);
+  assert.match(actors, /const wear = player\.heroClass === "mage" \? mageWear\(player\.gear\) : player\.heroClass === "archer" \? archerWear\(player\.gear\) : player\.heroClass === "druid" \? druidWear\(player\.gear\) : null;/);
   assert.match(actors, /const bowman = player\.heroClass === "archer";/);
   assert.match(actors, /const bow = bowman \? bowMount\(player, staffSway, cast\) : null;/);
 });

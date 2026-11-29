@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (259)
+## Todos os arquivos deste módulo (261)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -149,7 +149,9 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/coins.test.ts`](../../tests/coins.test.ts)
 - [`tests/creature-catalog.test.ts`](../../tests/creature-catalog.test.ts)
 - [`tests/creature-facing.test.ts`](../../tests/creature-facing.test.ts)
+- [`tests/druid-body.test.ts`](../../tests/druid-body.test.ts)
 - [`tests/druid-class.test.ts`](../../tests/druid-class.test.ts)
+- [`tests/druid-crook-render.test.ts`](../../tests/druid-crook-render.test.ts)
 - [`tests/druid-crook.test.ts`](../../tests/druid-crook.test.ts)
 - [`tests/druid-inventory.test.ts`](../../tests/druid-inventory.test.ts)
 - [`tests/dungeons.test.ts`](../../tests/dungeons.test.ts)

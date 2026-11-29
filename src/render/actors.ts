@@ -6,6 +6,8 @@ import { DEFAULT_STAFF, type StaffId } from "../engine/character/Staves.ts";
 import { CASTERS } from "../engine/character/Casters.ts";
 import { NO_CAST, castBody, castPhase } from "./spells/castPose.ts";
 import { drawMageStaff } from "./staves.ts";
+import { drawCrook } from "./crooks/crook.ts";
+import { DEFAULT_CROOK } from "../engine/character/Crooks.ts";
 import { attackBody, bowMount, staffMount, swordMount, swingTrail, type BowMountFrame, type StaffMountFrame, type SwordMountFrame } from "./heroPose.ts";
 import { drawBow } from "./bows/bow.ts";
 import { BOWS, DEFAULT_BOW, type BowId } from "../engine/character/Bows.ts";
@@ -15,6 +17,7 @@ import type { HeroClassId } from "../engine/character/classes/index.ts";
 import type { HeroDrawContext } from "./hero/context.ts";
 import { mageWear } from "./hero/mage/index.ts";
 import { archerWear } from "./hero/archer/index.ts";
+import { druidWear } from "./hero/druid/index.ts";
 import { drawMageBook } from "./hero/mage/gear/book.ts";
 import { drawMagePendant } from "./hero/mage/gear/pendant.ts";
 import { drawMageRing } from "./hero/mage/gear/ring.ts";
@@ -77,6 +80,13 @@ function renderStaff(ctx: CanvasRenderingContext2D, mount: StaffMountFrame, staf
   tone: (c: string) => string, time: number, charge: number): void {
   ctx.save(); ctx.translate(mount.ox, mount.oy); ctx.rotate(mount.rot);
   drawMageStaff(ctx, staff, time, tone, charge);
+  ctx.restore();
+}
+
+/** O bordão do Druida na mão (ADR 0129): na origem da empunhadura, pendendo para fora como o cajado do Mago (a mesma pose e a mesma conjuração). */
+function renderCrook(ctx: CanvasRenderingContext2D, mount: StaffMountFrame, tone: (c: string) => string, time: number, charge: number): void {
+  ctx.save(); ctx.translate(mount.ox, mount.oy); ctx.rotate(mount.rot);
+  drawCrook(ctx, DEFAULT_CROOK, time, tone, charge);
   ctx.restore();
 }
 
@@ -179,7 +189,7 @@ export function renderHero(
   // O Arqueiro atirando (ADR 0116) usa as mesmas fases do preparo e da saída: o arco ergue, a corda puxa e solta.
   const shooting = player.heroClass === "archer" && player.attackBow ? player.attackBow : null;
   const windup = player.attackWindup ?? (shooting ? BOWS[shooting].windup : CASTERS[player.attackStaff ?? DEFAULT_STAFF].windup);
-  const cast = player.heroClass === "mage" && player.attackStaff ? castPhase(player.attackTime, windup) : shooting ? castPhase(player.attackTime, windup) : NO_CAST;
+  const cast = (player.heroClass === "mage" || player.heroClass === "druid") && player.attackStaff ? castPhase(player.attackTime, windup) : shooting ? castPhase(player.attackTime, windup) : NO_CAST;
   const afoot = cast.active ? castBody(player.attackTime, windup) : attackBody(player.attackTime, player.attackWeapon);
   // Em cima da montaria o golpe quase não avança o corpo: ele não sai da sela.
   const atk = player.ride ? { ...afoot, lunge: afoot.lunge * .3 } : afoot;
@@ -196,7 +206,7 @@ export function renderHero(
   const dirX = Math.cos(Math.atan2(player.faceY, player.faceX));
   const frame = swordMount(player);
   // A aparência da vocação (ADR 0067): sem ela, é o Cavaleiro. O Mago veste as roupas dele (ADR 0078) e não o kit do Cavaleiro.
-  const wear = player.heroClass === "mage" ? mageWear(player.gear) : player.heroClass === "archer" ? archerWear(player.gear) : null;
+  const wear = player.heroClass === "mage" ? mageWear(player.gear) : player.heroClass === "archer" ? archerWear(player.gear) : player.heroClass === "druid" ? druidWear(player.gear) : null;
   const look = wear?.look ?? null;
   const gear = wear ? undefined : player.gear;
   // O que o herói segura: a espada do Cavaleiro ou o cajado do Mago (ADR 0068); o braço, a mão e a ordem de camadas são os mesmos.
@@ -207,7 +217,7 @@ export function renderHero(
   const held: { readonly hand: number; readonly gripX: number; readonly gripY: number } = bow ?? (look ? staffMount(player, staffSway, cast) : frame);
   const drawHeld = (): void => {
     if (bow) renderBow(ctx, bow, player.equippedBow ?? DEFAULT_BOW, tone);
-    else if (look) renderStaff(ctx, staffMount(player, staffSway, cast), player.equippedStaff ?? DEFAULT_STAFF, tone, t, cast.charge);
+    else if (look) { if (player.heroClass === "druid") renderCrook(ctx, staffMount(player, staffSway, cast), tone, t, cast.charge); else renderStaff(ctx, staffMount(player, staffSway, cast), player.equippedStaff ?? DEFAULT_STAFF, tone, t, cast.charge); }
     else renderWeapon(ctx, frame, player, tone, atk.impact, t);
   };
   const hasHelm = gear?.head === "trail-helm";

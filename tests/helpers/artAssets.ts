@@ -104,6 +104,9 @@ import { paintStaffHead } from "../../src/render/staves/head.ts";
 import { drawArcherHead } from "../../src/render/hero/archer/head.ts";
 import { drawArcherQuiver } from "../../src/render/hero/archer/quiver.ts";
 import { drawArcherTorso } from "../../src/render/hero/archer/torso.ts";
+import { drawDruidHead } from "../../src/render/hero/druid/head.ts";
+import { drawDruidTorso } from "../../src/render/hero/druid/torso.ts";
+import { drawCrook } from "../../src/render/crooks/crook.ts";
 import { drawWizardHat } from "../../src/render/hero/mage/hat.ts";
 import { drawMageCloak } from "../../src/render/hero/mage/cloak.ts";
 import { drawMageHead } from "../../src/render/hero/mage/head.ts";
@@ -199,6 +202,13 @@ export const ASSETS: ArtAsset[] = [
   { id: "arqueiro: aljava de costas", tier: "prop", fn: "drawArcherQuiver", draw: c => drawArcherQuiver(c, mageCtx({ back: true })) },
   { id: "arqueiro: tronco de frente", tier: "prop", fn: "drawArcherTorso", draw: c => drawArcherTorso(c, mageCtx()) },
   { id: "arqueiro: tronco de costas", tier: "prop", fn: "drawArcherTorso", draw: c => drawArcherTorso(c, mageCtx({ back: true })) },
+  { id: "hero druida de frente", tier: "character", fn: "renderHero", draw: c => renderHero(c, { ...hero, heroClass: "druid" }, 0, 0, 1) },
+  { id: "hero druida de costas", tier: "character", fn: "renderHero", draw: c => renderHero(c, { ...hero, faceY: -1, heroClass: "druid" }, 0, 0, 1) },
+  { id: "druida: cabeça de frente", tier: "prop", fn: "drawDruidHead", draw: c => drawDruidHead(c, mageCtx()) },
+  { id: "druida: cabeça de lado", tier: "prop", fn: "drawDruidHead", draw: c => drawDruidHead(c, mageCtx({ side: 1, faceX: 1, faceY: 0 })) },
+  { id: "druida: cabeça de costas", tier: "prop", fn: "drawDruidHead", draw: c => drawDruidHead(c, mageCtx({ back: true, faceY: -1 })) },
+  { id: "druida: tronco de frente", tier: "prop", fn: "drawDruidTorso", draw: c => drawDruidTorso(c, mageCtx()) },
+  { id: "druida: tronco de costas", tier: "prop", fn: "drawDruidTorso", draw: c => drawDruidTorso(c, mageCtx({ back: true })) },
   { id: "mago: chapéu pontudo", tier: "prop", fn: "drawWizardHat", draw: c => drawWizardHat(c, mageCtx()) },
   { id: "mago: manto escuro com capuz", tier: "prop", fn: "drawMageCloak", draw: c => drawMageCloak(c, mageCtx({ back: true })) },
   { id: "mago: barra da túnica", tier: "prop", fn: "drawMageRobe", draw: c => drawMageRobe(c, mageCtx()) },
@@ -232,6 +242,8 @@ export const ASSETS: ArtAsset[] = [
   ...STAFF_IDS.map<ArtAsset>(kind => ({ id: "magia: projétil " + kind, tier: "prop", fn: "drawSpellBolt", draw: c => drawSpellBolt(c, kind, 0.5, 1) })),
   ...STAFF_IDS.map<ArtAsset>(kind => ({ id: "magia: estouro " + kind, tier: "prop", fn: "drawSpellBurst", draw: c => drawSpellBurst(c, kind, 0.2) })),
   ...STAFF_IDS.map<ArtAsset>(kind => ({ id: "magia: estouro de abate " + kind, tier: "prop", fn: "drawSpellBurst", draw: c => drawSpellBurst(c, kind, 0.2, true) })),
+  { id: "druida: Bordão de Galho parado", tier: "prop", fn: "drawCrook", draw: c => drawCrook(c, "branch", 0, t => t, 0) },
+  { id: "druida: Bordão de Galho com a magia carregada", tier: "prop", fn: "drawCrook", draw: c => drawCrook(c, "branch", 1.2, t => t, 1) },
   { id: "arqueiro: Arco de Caça em repouso", tier: "prop", fn: "drawBow", draw: c => drawBow(c, "hunting", 0, t => t) },
   { id: "arqueiro: Arco de Caça com a corda puxada", tier: "prop", fn: "drawBow", draw: c => drawBow(c, "hunting", 1, t => t) },
   { id: "arqueiro: flecha encaixada", tier: "prop", fn: "drawNockedArrow", draw: c => drawNockedArrow(c, -8, 10, t => t) },

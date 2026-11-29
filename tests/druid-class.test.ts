@@ -44,13 +44,14 @@ test("a mana: a do Mago, 50 no nível 1, mais 10 por nível, e a barra enche int
   const sim = new OfflineSimulation(SEED, undefined, "druid"); assert.equal(sim.maxMana, 50);
 });
 
-test("o cartão bloqueado: o Druida aparece na tela de escolha com a faixa 'Em breve', os três traços e uma folha no lugar do desenho", () => {
+test("o cartão bloqueado: o Druida aparece na tela de escolha com a faixa 'Em breve', os três traços e o corpo dele desenhado", () => {
   assert.deepEqual(Object.keys(HERO_CLASS_INTRO), [...HERO_CLASS_IDS]); assert.equal(HERO_CLASS_INTRO.druid.traits.length, 3);
   assert.match(HERO_CLASS_INTRO.druid.tagline, /natureza`?/); assert.match(HERO_CLASS_INTRO.druid.traits.join(" "), /bordão/); assert.match(HERO_CLASS_INTRO.druid.traits.join(" "), /mana/);
   assert.equal(HERO_CLASS_LOCKED, "Em breve");
   const page = read("src/app/game-page.html"), css = read("src/app/styles/hero-select.css");
-  assert.match(page, /@else if \(id === 'archer'\) \{ <canvas #classArcher width="170" height="190"><\/canvas> \}\s*\n\s*@else \{ <span class="hero-card-glyph">❦<\/span> \}/);
+  assert.match(page, /@else if \(id === 'archer'\) \{ <canvas #classArcher width="170" height="190"><\/canvas> \}\s*\n\s*@else \{ <canvas #classDruid width="170" height="190"><\/canvas> \}/, "o Druida tem o canvas dele, com o corpo desenhado");
+  assert.equal(page.includes("hero-card-glyph"), false, "a folha provisória de antes saiu"); assert.match(read("src/app/game-page.component.ts"), /\[this\.classDruid\(\), 'druid', 2\.5\]/, "o corpo do Druida é desenhado na prévia da escolha");
   assert.match(page, /\[class\.locked\]="!sheet\.playable"/); assert.match(page, /\[disabled\]="!sheet\.playable"/);
-  assert.match(css, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); gap: 12px; \}/, "quatro cartões lado a lado"); assert.match(css, /\.hero-card-glyph \{/);
+  assert.match(css, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); gap: 12px; \}/, "quatro cartões lado a lado"); assert.equal(css.includes("hero-card-glyph"), false);
   assert.match(css, /@media \(max-width: 1100px\) \{\s*\n\s*\.hero-select-grid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/, "duas por linha em telas médias");
 });

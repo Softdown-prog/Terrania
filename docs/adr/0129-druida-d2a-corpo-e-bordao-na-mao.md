@@ -1,0 +1,18 @@
+# ADR 0129 — O corpo do Druida, o bordão na mão e a pose de conjurar (lote D2a)
+
+**Estado:** entregue em 2026-11-28, quarta fatia do Druida de [DRUIDA.md](../DRUIDA.md). O lote D2 do plano (o desenho do personagem e o conjunto de pele) foi cortado em dois: **D2a (este)** o corpo, o bordão na mão e a pose de conjurar; **D2b** o conjunto de pele Coelho e a liberação. O Druida continua bloqueado na tela de escolha, mas agora aparece **desenhado** no cartão dele, no inventário e no mundo.
+
+![O Druida de frente, de lado, de costas, conjurando (preparo e saída) e andando](../screenshots/corpo-do-druida.png)
+
+## O que mudou
+- **A aparência própria** (`src/render/hero/druid/`, uma peça por arquivo, como a do Arqueiro): **rosto** de maçãs suaves e olhos cor de âmbar, com a **pintura de folhas** verdes (uma risca na testa e três folhinhas em cada bochecha; uma só de perfil), que pisca, franze e abre a boca como os outros; **cabelo comprido repartido ao meio**, preso atrás numa **trança de seis gomos** que balança com o passo e termina em laço de fibra e uma folha, e uma **coroa de cipó com folhas e uma florzinha** na testa; **túnica de couro curtido** com **gola de pelo** de frente e **manto de pelo** de costas, **cipó com folhas** cruzando o peito, **cinto de corda** com a **cabaça** e um osso de amuleto; **calça de couro esverdeado e pés descalços** (a bota tem a cor da pele; o conjunto de botas vem com as roupas de pele). Sem chapéu: o cocar de chifres vem com os conjuntos altos.
+- **O bordão na mão** (`src/render/crooks/crook.ts`): madeira torta e grossa com nós e cipó enrolado na empunhadura, forquilha com folhas e a **gota de seiva** da cor da magia, que pulsa e, com a magia carregada, acende e solta faíscas. Cores da ficha do bordão.
+- **A pose de conjurar:** o Druida usa o mesmo preparo e a mesma saída do Mago (recua e ergue o bordão, depois o aponta para o alvo); o bordão ocupa a mão que o cajado ocupa.
+- **O cartão da tela de escolha** passa a desenhar o corpo (no lugar da folha provisória do ADR 0124).
+- **Contrato de arte:** os desenhos entraram em `tests/helpers/artAssets.ts` (herói de frente e de costas, cabeça de frente, de lado e de costas, tronco de frente e de costas e o bordão parado e carregado) e passam **sem baixar nenhum limite**.
+
+## Testes
+`tests/druid-body.test.ts` (8): a aparência, o que ele veste (pés descalços), as cores, a cabeça (e que de costas não há rosto nem pintura), o rosto (pisca, franze, boca, olhar, as seis folhinhas), o cabelo (trança de seis gomos, laço, coroa), o tronco (gola de frente, manto de costas, cabaça e osso só de frente) e o herói inteiro (diferente das outras três vocações, em quatro direções, andando); `tests/druid-crook-render.test.ts` (4): as cores da ficha, a gota que pulsa e acende (faíscas a partir de 5% de carga), o brilho de dano e a pose de conjurar (parado, preparo e saída são três desenhos). Ajustados `archer-body` e `archer-class` (as ligações de texto). Navegador (desktop e Android): `hero-select` (o cartão do Druida com o canvas do corpo). **Mutações:** 18 tentadas (a cor da pintura, o número de folhas, o comprimento e o balanço da trança, a gola só de frente, o manto, as botas, a carga das faíscas e o brilho, a pose, o bordão na mão e o cartão), todas pegas; quatro sobreviveram à primeira rodada e ganharam asserções com valores literais.
+
+## O que vem depois
+**D2b:** o conjunto de pele **Coelho** (sete peças, cada uma no seu arquivo, nível 1, nascendo vestido como o Couro Cru do Arqueiro) e a **liberação** do Druida na tela de escolha. Depois D3 (os dez bordões, com a troca por nível), D4 (as magias especiais), D5 (os outros dez conjuntos) e D6 (as formas de lobo e urso).
