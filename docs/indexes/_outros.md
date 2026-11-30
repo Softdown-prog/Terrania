@@ -203,6 +203,7 @@
 - [`docs/adr/0131-druida-d3a-troca-de-bordao-e-lote-1.md`](../../docs/adr/0131-druida-d3a-troca-de-bordao-e-lote-1.md)
 - [`docs/adr/0132-travadinhas-iluminacao-espalhada.md`](../../docs/adr/0132-travadinhas-iluminacao-espalhada.md)
 - [`docs/adr/0133-companheiro-c1a-motor.md`](../../docs/adr/0133-companheiro-c1a-motor.md)
+- [`docs/adr/0134-velocidade-por-nivel.md`](../../docs/adr/0134-velocidade-por-nivel.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

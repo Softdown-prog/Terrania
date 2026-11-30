@@ -20,6 +20,7 @@ import { rollCoinDrop } from "./character/coins/index.ts";
 import { LEGACY_RESPAWN_SECONDS, respawnSecondsForId } from "./combat/respawn.ts";
 import type { CreatureKind } from "../actors/CreatureCatalog.ts";
 import { grantExperience, levelForExperience, maxHpForExperience, normalizeExperience } from "./character/Experience.ts";
+import { walkSpeedScale } from "./character/walkSpeed.ts";
 import { foodMana, hasNutrition, type FoodId, type FoodUseResult, type NutritionState } from "./character/Food.ts";
 import { WellInvestigation, wellQuestStarted, type WellQuestState } from "./quests/south/well/index.ts";
 import { RootsQuest, rootsQuestStarted, type RootsQuestState } from "./quests/center/roots/index.ts";
@@ -175,6 +176,8 @@ export class OfflineSimulation {
     if (!(saved && saved.seed === seed)) { this.player.maxHp = maxHpForExperience(this.experience, this.heroClass); this.player.hp = this.player.maxHp; }
     // Sem mana no save (mundo novo ou save antigo), o Mago começa de mana cheia.
     this.manaPoints = saved?.seed === seed && saved.mana !== undefined ? normalizeMana(saved.mana, this.maxMana) : this.maxMana;
+    // A velocidade de caminhada sai do nível (ADR 0134): vale para o nível do save, já carregado.
+    this.player.speedScale = walkSpeedScale(this.heroClass, levelForExperience(this.experience));
     // O companheiro volta junto do herói, com o nível dele (ADR 0133).
     const companion = saved?.seed === seed ? normalizeCompanion(saved.companion) : undefined;
     if (companion) this.companion = new Companion(companion.heroClass, this.player.x + 28, this.player.y + 12, levelForExperience(this.experience));
@@ -291,7 +294,7 @@ export class OfflineSimulation {
     if (!this.awaitingRespawn) return false;
     this.mounts.dismount();
     this.player = new Player(maxHpForExperience(this.experience, this.heroClass));
-    this.player.speedScale = heroClassSheet(this.heroClass).speedPercent / 100;
+    this.player.speedScale = walkSpeedScale(this.heroClass, levelForExperience(this.experience));
     this.player.x = RESPAWN_POINTS[this.respawnPoint].x;
     this.player.y = RESPAWN_POINTS[this.respawnPoint].y;
     this.spawnedChunk = "";

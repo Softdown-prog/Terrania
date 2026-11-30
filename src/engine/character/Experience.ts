@@ -1,4 +1,5 @@
 import { DEFAULT_HERO_CLASS, heroClassSheet, type HeroClassId } from "./classes/index.ts";
+import { walkSpeedScale } from "./walkSpeed.ts";
 
 export const BASE_MAX_HP = 100;
 export const MAX_LEVEL = 100;
@@ -46,8 +47,10 @@ export function experienceProgress(experience: number): ExperienceProgress {
 
 /** Called only after the simulation has credited a kill. */
 export function grantExperience(current: number, reward: number,
-  hero: { hp: number; maxHp: number }, heroClass: HeroClassId = DEFAULT_HERO_CLASS): number {
+  hero: { hp: number; maxHp: number; speedScale?: number }, heroClass: HeroClassId = DEFAULT_HERO_CLASS): number {
   const next = Math.min(MAX_EXPERIENCE, current + reward);
+  // A velocidade de caminhada cresce com o nível (ADR 0134): quem tem o campo (o herói, na superfície e na caverna) já sai do passo com a nova velocidade.
+  if (hero.speedScale !== undefined) hero.speedScale = walkSpeedScale(heroClass, levelForExperience(next));
   const maxHp = maxHpForExperience(next, heroClass);
   if (maxHp > hero.maxHp) {
     // Subir de nível aumenta a vida de quem está de pé; herói derrotado só volta por `respawn()`.
