@@ -196,6 +196,7 @@ input:focus-visible {
   background: #b986ff;
 }
 .quest {
+  position: relative;
   border-left: 1px solid var(--line);
   padding-left: 24px;
   min-width: 188px;
@@ -307,4 +308,33 @@ input:focus-visible {
 }
 .keyboard-hint span {
   opacity: 0.4;
+}
+/* O botão que esconde o painel da missão (ADR 0135): um × pequeno no canto, grande o bastante para o toque. */
+.quest-close {
+  pointer-events: auto; /* o cabeçalho ignora cliques para não tapar o jogo; o botão precisa receber o dele */
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  color: #d6cfaf;
+  font: 18px/1 Georgia, serif;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.quest-close:hover,
+.quest-close:focus-visible {
+  opacity: 1;
+  color: #fff;
+}
+@media (pointer: coarse) {
+  .quest-close {
+    width: 36px;
+    height: 36px;
+  }
 }

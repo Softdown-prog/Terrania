@@ -20,7 +20,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
 
-## Todos os arquivos deste módulo (194)
+## Todos os arquivos deste módulo (195)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -197,6 +197,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/quests/journal/clearing.ts`](../../src/engine/quests/journal/clearing.ts)
 - [`src/engine/quests/journal/guide.ts`](../../src/engine/quests/journal/guide.ts)
 - [`src/engine/quests/journal/index.ts`](../../src/engine/quests/journal/index.ts)
+- [`src/engine/quests/journal/panelReveal.ts`](../../src/engine/quests/journal/panelReveal.ts)
 - [`src/engine/quests/journal/roots.ts`](../../src/engine/quests/journal/roots.ts)
 - [`src/engine/quests/journal/types.ts`](../../src/engine/quests/journal/types.ts)
 - [`src/engine/quests/journal/warhorse.ts`](../../src/engine/quests/journal/warhorse.ts)

@@ -21,6 +21,8 @@ export interface Preferences {
   zoom: number;
   effects: boolean;
   cameraMotion: boolean;
+  /** O painel da missão no alto da tela está à vista (ADR 0135); o jogador pode fechá-lo e trazê-lo de volta pelo menu Opções. */
+  questPanel: boolean;
 }
 
 export interface HeroHudState {

@@ -255,6 +255,9 @@ export class GamePageComponent implements AfterViewInit {
     if (event.target instanceof HTMLInputElement)
       this.hud.changePreferences({ ...this.hud.preferences(), zoom: Number(event.target.value) });
   }
+  /** Fecha o painel da missão no alto da tela; o botão "Mostrar missão" do menu Opções o traz de volta. */
+  hideQuestPanel(): void { this.hud.setQuestPanel(false); }
+  showQuestPanel(): void { this.toolsExpanded.set(false); this.hud.setQuestPanel(true); }
   togglePreference(key: 'effects' | 'cameraMotion', event: Event): void {
     if (event.target instanceof HTMLInputElement)
       this.hud.changePreferences({ ...this.hud.preferences(), [key]: event.target.checked });

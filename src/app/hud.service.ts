@@ -6,6 +6,7 @@ import { WEAPONS, WEAPON_IDS, weaponUnlocked, type WeaponId, type WeaponLoadout 
 import { EQUIPMENT_SLOTS, GEAR, gearDefense, gearIdsFor, gearLevel, gearSetName, gearUnlocked, type GearDefinition, type EquipmentSlot, type GearId, type GearSlot, type GearState } from '../engine/character/Equipment.ts';
 import type { BattleCreature } from '../engine/combat/ClassicBattleList.ts';
 import { questPanel, trackedEntry, type JournalEntry } from '../engine/quests/journal/index.ts';
+import { questPanelReveal } from '../engine/quests/journal/panelReveal.ts';
 import type { ExperienceProgress } from '../engine/character/Experience.ts';
 import { bowItemIcon, crookItemIcon, foodItemIcon, gearItemIcon, slotItemIcon, staffItemIcon, weaponItemIcon, type ItemIconId } from './item-icon.component.ts';
 import { ARROWS, ARROW_IDS, ARROW_PACK, MAX_ARROWS, type ArrowId } from '../engine/character/Arrows.ts';
@@ -338,7 +339,7 @@ export class HudService implements GameUi {
   readonly npcOffer = signal<NpcOffer | null>(null);
   readonly npcTradeFeedback = signal('');
   readonly dialogueRequested = signal(0);
-  readonly preferences = signal<Preferences>({ zoom: 1.65, effects: true, cameraMotion: true });
+  readonly preferences = signal<Preferences>({ zoom: 1.65, effects: true, cameraMotion: true, questPanel: true });
   menuOpen = false;
   private npcLines: readonly string[] = [];
   private npcPage = 0;
@@ -384,6 +385,7 @@ export class HudService implements GameUi {
       zoom: typeof saved.zoom === 'number' && Number.isFinite(saved.zoom) ? Math.min(2.5, Math.max(1, saved.zoom)) : innerWidth < 600 ? 1.5 : 1.65,
       effects: typeof saved.effects === 'boolean' ? saved.effects : !reduce,
       cameraMotion: typeof saved.cameraMotion === 'boolean' ? saved.cameraMotion : !reduce,
+      questPanel: typeof saved.questPanel === 'boolean' ? saved.questPanel : true,
     };
     this.preferences.set(p);
     return p;
@@ -394,6 +396,10 @@ export class HudService implements GameUi {
     this.preferencesCallback(value);
   }
   onPreferences(callback: (p: Preferences) => void): void { this.preferencesCallback = callback; }
+  /** Esconde ou mostra o painel da missão no alto da tela (ADR 0135); a escolha fica nas preferências do navegador. */
+  setQuestPanel(visible: boolean): void {
+    if (this.preferences().questPanel !== visible) this.changePreferences({ ...this.preferences(), questPanel: visible });
+  }
   onNewWorld(callback: () => void): void { this.newWorldCallback = callback; }
   onTalk(callback: () => void): void { this.talkCallback = callback; }
   onPotionTrade(callback: () => string): void { this.potionTradeCallback = callback; }
@@ -622,8 +628,14 @@ export class HudService implements GameUi {
   /** O diário e o painel da tela: o painel acompanha uma missão em andamento (a escolhida, ou a primeira) e some quando ela termina; sem missão em andamento, aponta para o diário. */
   updateJournal(entries: readonly JournalEntry[]): void {
     this.journal.set(entries);
+    // Se a missão mostrada mudou para outra, o painel escondido volta (ADR 0135).
+    const shown = trackedEntry(entries, this.trackedQuestId())?.id ?? null;
+    if (questPanelReveal(this.shownQuestId, shown)) this.setQuestPanel(true);
+    this.shownQuestId = shown;
     const panel = questPanel(entries, this.trackedQuestId());
     this.questHeading.set(panel.heading); this.quest.set(panel.title); this.questProgress.set(panel.progress); this.questPercent.set(panel.percent);
   }
-  trackQuest(id: string): void { this.trackedQuestId.set(id); this.updateJournal(this.journal()); }
+  /** O id da missão que o painel mostrou da última vez (`undefined` antes da primeira vez). */
+  private shownQuestId: string | null | undefined = undefined;
+  trackQuest(id: string): void { this.trackedQuestId.set(id); this.setQuestPanel(true); this.updateJournal(this.journal()); }
 }

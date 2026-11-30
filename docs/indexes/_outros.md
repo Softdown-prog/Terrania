@@ -204,6 +204,7 @@
 - [`docs/adr/0132-travadinhas-iluminacao-espalhada.md`](../../docs/adr/0132-travadinhas-iluminacao-espalhada.md)
 - [`docs/adr/0133-companheiro-c1a-motor.md`](../../docs/adr/0133-companheiro-c1a-motor.md)
 - [`docs/adr/0134-velocidade-por-nivel.md`](../../docs/adr/0134-velocidade-por-nivel.md)
+- [`docs/adr/0135-fechar-o-painel-de-missao.md`](../../docs/adr/0135-fechar-o-painel-de-missao.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

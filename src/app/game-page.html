@@ -42,7 +42,9 @@
             <span id="quickPotionFeedback" role="status" [attr.title]="hud.quickPotionFeedback()">{{ hud.quickPotionFeedback() }}</span>
           </div>
         </div>
+        @if (hud.preferences().questPanel) {
         <div class="quest">
+          <button id="questClose" class="quest-close" type="button" aria-label="Esconder o painel da missão" title="Esconder o painel (volta pelo menu Opções)" (click)="hideQuestPanel()">×</button>
           <span class="stat-heading">{{ hud.cave() ? (hud.cave()!.floor.entrance.tower ? "EXPLORAÇÃO · TORRE" : "EXPLORAÇÃO · SUBSOLO") : hud.questHeading() }}</span
           ><b id="quest">{{ hud.quest() }}</b>
           <div class="quest-bottom">
@@ -50,6 +52,7 @@
             <span id="questProgress">{{ hud.questProgress() }}</span>
           </div>
         </div>
+        }
       </header>
       <nav class="game-tools" aria-label="Opções do jogo">
         <button id="gameMenuButton" class="game-menu-toggle" type="button"
@@ -61,6 +64,9 @@
           }
           <button id="inventoryButton" (click)="open(inventoryDialog)" type="button" aria-haspopup="dialog" aria-controls="inventoryDialog">Inventário / Mapa</button>
           <button id="playersButton" (click)="open(playersDialog)" type="button" aria-haspopup="dialog" aria-controls="playersDialog">Jogadores online</button>
+          @if (!hud.preferences().questPanel) {
+            <button id="showQuestPanel" type="button" (click)="showQuestPanel()">Mostrar missão</button>
+          }
           <button id="helpButton" (click)="open(helpDialog)" type="button" title="Como jogar">Ajuda</button>
           <button id="settingsButton" (click)="open(settingsDialog)" type="button">Ajustes</button>
           <button id="fullscreenButton" (click)="toolsExpanded.set(false); fullscreen()" type="button">{{ fullscreenActive() ? "Sair da tela cheia" : "Tela cheia" }}</button>

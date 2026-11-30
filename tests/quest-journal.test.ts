@@ -171,7 +171,7 @@ test("a ligação: o jogo alimenta o diário, a tela mostra a aba Missões e o p
   assert.match(ui, /updateJournal\(entries: readonly JournalEntry\[\]\): void;/); assert.match(ui, /updateHero\(hero: HeroHudState\): void;/);
   assert.doesNotMatch(hud, /Clareira protegida|Missão concluída ✓|Proteja a clareira/, "o painel não guarda mais missão concluída nem a clareira fixa");
   assert.match(hud, /const panel = questPanel\(entries, this\.trackedQuestId\(\)\);/);
-  assert.match(hud, /trackQuest\(id: string\): void \{ this\.trackedQuestId\.set\(id\); this\.updateJournal\(this\.journal\(\)\); \}/);
+  assert.match(hud, /trackQuest\(id: string\): void \{ this\.trackedQuestId\.set\(id\); this\.setQuestPanel\(true\); this\.updateJournal\(this\.journal\(\)\); \}/);
   assert.match(hud, /type InventoryTab = 'bag' \| 'equipment' \| 'map' \| 'quests';/);
   for (const id of ["inventoryTabQuests", "questJournal", "questJournalTitle"]) assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /hud\.inventoryTab\(\) === 'quests'/); assert.match(html, /hud\.questHeading\(\)/); assert.doesNotMatch(html, /MISSÃO DA CLAREIRA/);
