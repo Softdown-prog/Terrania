@@ -109,7 +109,7 @@ export function renderStableFence(ctx:CanvasRenderingContext2D,x:number,y:number
   ctx.restore();
 }
 
-/** Rastros no Bosque Oeste, prop físico fiscalizado pelo contrato procedural. */
+/** Rastros na borda oeste da vila, prop físico fiscalizado pelo contrato procedural. */
 export function renderMountTracks(ctx:CanvasRenderingContext2D,x:number,y:number):void {
   ctx.save();ctx.translate(x,y);
   softShadow(ctx,0,3,31,10,.28);

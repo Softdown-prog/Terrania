@@ -19,14 +19,14 @@ const step=(id:string,event:QuestEventKind,target:string,count:number,hint:strin
   ({id,event,target,count,hint});
 export const MOUNT_QUESTS: Readonly<Record<MountId,MountQuestDefinition>> = {
   warhorse:{
-    id:"warhorse",title:"O Garrano Fugitivo",region:"Vila Inicial · Bosque Oeste",
+    id:"warhorse",title:"O Garrano Fugitivo",region:"Vila Inicial · borda oeste",
     origin:"Eron · estábulos",minimumLevel:15,trigger:"Consertar o cercado e treinar Cavalaria I.",
     playable:true,initialGift:"Maçã Silvestre Doce",
-    introduction:"Slimes romperam as cercas durante a noite. O cavalo ferido da guarnição fugiu ao Bosque Oeste. Eron teme que ele avance para o território dos monstros.",
-    steps:[step("tracks","inspect","garrano-tracks",1,"Siga as marcas de cascos no chão, na saída oeste da vila, e examine-as (tecla E perto delas): elas levam ao garrano, o cavalo de batalha que fugiu."),
+    introduction:"Slimes romperam as cercas durante a noite. O cavalo ferido da guarnição fugiu para a borda oeste da vila, a poucos passos do estábulo do Eron. Ele teme que o animal avance para o território dos monstros.",
+    steps:[step("tracks","inspect","garrano-tracks",1,"Siga as marcas de cascos no chão, a 3 passos a oeste do estábulo do Eron (dentro da vila, na saída oeste), e examine-as (tecla E perto delas): elas levam ao garrano, o cavalo de batalha que fugiu."),
       step("slimes","defeat","slime",5,"Derrote 5 slimes para afastá-los do cavalo (só contam os que você derrotar depois de aceitar a missão)."),
       step("halter","craft","cabresto",1,"Fale com Eron no estábulo e fabrique um cabresto (custa 3 gel). A maçã doce você já tem."),
-      step("calm","interact","warhorse",1,"Encontre o garrano no bosque a oeste da vila e ofereça a maçã doce (tecla E perto dele) para acalmá-lo."),
+      step("calm","interact","warhorse",1,"Encontre o garrano na borda oeste da vila, a 6 passos a oeste do estábulo do Eron, e ofereça a maçã doce (tecla E perto dele) para acalmá-lo."),
       step("return","escort","stablemaster",1,"Volte ao estábulo e fale com Eron (tecla E): o garrano fica com você e você ganha a sela.")],
   },
   "mountain-goat":{

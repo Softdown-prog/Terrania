@@ -5,7 +5,7 @@ import { clearingEntry } from "./clearing.ts";
 import { warhorseEntry } from "./warhorse.ts";
 import { rootsEntry } from "./roots.ts";
 import { wellEntry } from "./well.ts";
-import type { JournalEntry, JournalStatus } from "./types.ts";
+import type { JournalEntry, JournalPlace, JournalStatus } from "./types.ts";
 
 export type { JournalEntry, JournalPlace, JournalStatus, JournalStep, StepState } from "./types.ts";
 export { GUIDE_HERE_TILES, questGuide, type QuestGuide } from "./guide.ts";
@@ -53,11 +53,13 @@ export interface QuestPanel {
   readonly title: string;
   readonly progress: string;
   readonly percent: number;
+  /** Onde fazer a etapa atual, quando se sabe (ADR 0136): o painel da tela mostra a direção e a distância e o Atlas marca o ponto. */
+  readonly place?: JournalPlace;
 }
 
 export function questPanel(entries: readonly JournalEntry[], preferredId: string | null): QuestPanel {
   const tracked = trackedEntry(entries, preferredId);
   if (!tracked) return { heading: "MISSÕES", title: "Nenhuma missão em andamento", progress: "Veja o Diário: Mochila → Missões", percent: 0 };
   const more = entries.filter(entry => entry.status === "active").length - 1;
-  return { heading: more > 0 ? `MISSÃO · +${more} EM ANDAMENTO` : "MISSÃO", title: tracked.title, progress: currentStep(tracked)?.short ?? currentStep(tracked)?.text ?? "", percent: tracked.percent };
+  return { heading: more > 0 ? `MISSÃO · +${more} EM ANDAMENTO` : "MISSÃO", title: tracked.title, progress: currentStep(tracked)?.short ?? currentStep(tracked)?.text ?? "", percent: tracked.percent, ...(currentStep(tracked)?.place ? { place: currentStep(tracked)!.place! } : {}) };
 }

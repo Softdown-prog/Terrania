@@ -34,7 +34,7 @@ O NPC Eron apresenta o cercado e o primeiro resgate; `HudService` só envia aç�
 ### CSS da tela do jogo
 
 A tela Angular usa `styleUrls` para carregar os arquivos de `src/app/styles/`
-**na ordem original de cascata**. Os arquivos são: `game-core.css` (HUD),
+**na ordem original de cascata**. Os arquivos são: `game-core.css` (HUD), `quest-panel.css` (painel da missão),
 `dialogs-and-controls.css` (diálogos e interação), `responsive.css` (Android),
 `inventory.css` (mochila e equipamentos), `game-overlays.css` (menu e status),
 `battle-list.css` (combate), `world-atlas.css` (mapa) e `mounts.css` (montarias).

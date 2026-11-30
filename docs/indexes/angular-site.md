@@ -11,7 +11,7 @@ Páginas do site, navegação, HUD e ações de interface. Não calcula regras a
 - [`src/app/routes.ts`](../../src/app/routes.ts)
 - [`src/app/game-page.component.ts`](../../src/app/game-page.component.ts)
 
-## Todos os arquivos deste módulo (36)
+## Todos os arquivos deste módulo (37)
 
 - [`src/app/README.md`](../../src/app/README.md)
 - [`src/app/catalog-page.component.ts`](../../src/app/catalog-page.component.ts)
@@ -44,6 +44,7 @@ Páginas do site, navegação, HUD e ações de interface. Não calcula regras a
 - [`src/app/styles/hero-select.css`](../../src/app/styles/hero-select.css)
 - [`src/app/styles/inventory.css`](../../src/app/styles/inventory.css)
 - [`src/app/styles/mounts.css`](../../src/app/styles/mounts.css)
+- [`src/app/styles/quest-panel.css`](../../src/app/styles/quest-panel.css)
 - [`src/app/styles/responsive.css`](../../src/app/styles/responsive.css)
 - [`src/app/styles/world-atlas.css`](../../src/app/styles/world-atlas.css)
 - [`src/site/site.css`](../../src/site/site.css)

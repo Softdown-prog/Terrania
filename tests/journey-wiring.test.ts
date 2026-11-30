@@ -63,7 +63,7 @@ test("o HUD e a tela do mapa: clique escolhe, botão viaja, cancelar para, e o m
   assert.match(hud, /cancelJourney\(\): void \{ this\.journeyCancelCallback\(\); \}/);
   assert.match(page, /atlasTileAt\(this\.atlasView\(\), \(event\.clientX - rect\.left\) \/ rect\.width, \(event\.clientY - rect\.top\) \/ rect\.height\)/);
   assert.match(page, /if \(this\.hud\.cave\(\) \|\| !\(event\.currentTarget instanceof HTMLCanvasElement\)\) return;/, "dentro de caverna o mapa não escolhe destino");
-  assert.match(page, /drawWorldAtlas\(ctx, scale, x, y, seed, sector, this\.atlasTarget\(\)\);/, "o marcador é desenhado no mapa");
+  assert.match(page, /drawWorldAtlas\(ctx, scale, x, y, seed, sector, this\.atlasTarget\(\), place \? \{ x: place\.x \/ TILE_SIZE, y: place\.y \/ TILE_SIZE \} : null\);/, "o marcador é desenhado no mapa");
   assert.match(page, /if \(this\.hud\.journeyRemaining\(\) === null\) return;/, "se a viagem não começou, o mapa continua aberto");
   assert.match(page, /this\.inventoryDialog\(\)\.nativeElement\.close\(\);/, "ao começar, fecha o mapa");
   assert.match(html, /id="worldAtlasCanvas"[^>]*class="atlas-pickable"\s+\(click\)="pickAtlasTarget\(\$event\)"/);

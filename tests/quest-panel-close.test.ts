@@ -17,9 +17,9 @@ test("o painel escondido só volta quando a missão mostrada muda para outra: n�
 });
 
 test("a ligação: o painel tem o botão ×, some quando escondido, a escolha vai nas preferências do navegador e o menu Opções o traz de volta", () => {
-  const page = read("src/app/game-page.html"), service = read("src/app/hud.service.ts"), component = read("src/app/game-page.component.ts"), ui = read("src/ui/GameUi.ts"), css = read("src/app/styles/game-core.css");
+  const page = read("src/app/game-page.html"), service = read("src/app/hud.service.ts"), component = read("src/app/game-page.component.ts"), ui = read("src/ui/GameUi.ts"), css = read("src/app/styles/quest-panel.css");
   assert.match(page, /@if \(hud\.preferences\(\)\.questPanel\) \{\s*\n\s*<div class="quest">\s*\n\s*<button id="questClose" class="quest-close" type="button" aria-label="Esconder o painel da missão"[^>]*\(click\)="hideQuestPanel\(\)">×<\/button>/);
-  assert.match(page, /<span id="questProgress">\{\{ hud\.questProgress\(\) \}\}<\/span>\s*\n\s*<\/div>\s*\n\s*<\/div>\s*\n\s*\}/, "o painel inteiro some, não só o botão");
+  assert.match(page, /<span id="questProgress">\{\{ hud\.questProgress\(\) \}\}<\/span>\s*\n\s*<\/div>\s*\n\s*@if \(hud\.questGuide\(\); as guide\) \{[\s\S]*?\n\s*\}\s*\n\s*<\/div>\s*\n\s*\}/, "o painel inteiro some, não só o botão (a direção da etapa fica dentro dele)");
   assert.match(page, /@if \(!hud\.preferences\(\)\.questPanel\) \{\s*\n\s*<button id="showQuestPanel" type="button" \(click\)="showQuestPanel\(\)">Mostrar missão<\/button>/);
   assert.match(component, /hideQuestPanel\(\): void \{ this\.hud\.setQuestPanel\(false\); \}/); assert.match(component, /showQuestPanel\(\): void \{ this\.toolsExpanded\.set\(false\); this\.hud\.setQuestPanel\(true\); \}/);
   assert.match(ui, /questPanel: boolean;/); assert.match(service, /questPanel: true \}\);/); assert.match(service, /questPanel: typeof saved\.questPanel === 'boolean' \? saved\.questPanel : true,/, "sem a escolha salva, o painel aparece");

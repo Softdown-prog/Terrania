@@ -5,7 +5,7 @@ import type { MountAction, MountView } from '../engine/mounts/MountStable.ts';
 import { WEAPONS, WEAPON_IDS, weaponUnlocked, type WeaponId, type WeaponLoadout } from '../engine/character/Weapons.ts';
 import { EQUIPMENT_SLOTS, GEAR, gearDefense, gearIdsFor, gearLevel, gearSetName, gearUnlocked, type GearDefinition, type EquipmentSlot, type GearId, type GearSlot, type GearState } from '../engine/character/Equipment.ts';
 import type { BattleCreature } from '../engine/combat/ClassicBattleList.ts';
-import { questPanel, trackedEntry, type JournalEntry } from '../engine/quests/journal/index.ts';
+import { questGuide, questPanel, trackedEntry, type JournalEntry, type JournalPlace, type QuestGuide } from '../engine/quests/journal/index.ts';
 import { questPanelReveal } from '../engine/quests/journal/panelReveal.ts';
 import type { ExperienceProgress } from '../engine/character/Experience.ts';
 import { bowItemIcon, crookItemIcon, foodItemIcon, gearItemIcon, slotItemIcon, staffItemIcon, weaponItemIcon, type ItemIconId } from './item-icon.component.ts';
@@ -104,6 +104,10 @@ export class HudService implements GameUi {
   readonly questPercent = signal(0);
   /** O rótulo do painel de missão da tela: "MISSÃO" (com quantas outras estão em andamento) ou "MISSÕES" quando nenhuma está (ADR 0100). */
   readonly questHeading = signal('MISSÃO');
+  /** Onde fazer a etapa atual da missão do painel (ADR 0136), em unidades do mundo; `null` quando não se sabe. */
+  readonly questPlace = signal<JournalPlace | null>(null);
+  /** Para onde e a que distância fica esse lugar, a partir de onde o herói está; `null` sem lugar. Só vale na superfície (na caverna as coordenadas são outras). */
+  readonly questGuide = computed<QuestGuide | null>(() => { const place = this.questPlace(); return place && !this.cave() ? questGuide(this.mapTile(), place) : null; });
   /** O diário de missões (ADR 0100) e a missão que o jogador escolheu acompanhar na tela. */
   readonly journal = signal<readonly JournalEntry[]>([], { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
   readonly trackedQuestId = signal<string | null>(null);
@@ -634,6 +638,7 @@ export class HudService implements GameUi {
     this.shownQuestId = shown;
     const panel = questPanel(entries, this.trackedQuestId());
     this.questHeading.set(panel.heading); this.quest.set(panel.title); this.questProgress.set(panel.progress); this.questPercent.set(panel.percent);
+    this.questPlace.set(panel.place ?? null);
   }
   /** O id da missão que o painel mostrou da última vez (`undefined` antes da primeira vez). */
   private shownQuestId: string | null | undefined = undefined;

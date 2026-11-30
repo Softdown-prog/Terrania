@@ -12,7 +12,7 @@ async function start(page: Page, x: number, y: number): Promise<string[]> {
   page.on("pageerror", error => errors.push(error.message));
   await page.addInitScript(({ seed, x, y }) => {
     localStorage.setItem("terrania-origins-v1", JSON.stringify({ mapVersion: 2, seed, x, y, hp: 100, kills: 0, defeated: [], experience: 3000 }));
-    localStorage.setItem("terrania-preferences-v1", JSON.stringify({ zoom: 1, effects: false, cameraMotion: false }));
+    localStorage.setItem("terrania-preferences-v1", JSON.stringify({ zoom: 1, effects: false, cameraMotion: false, questPanel: false })); // sem o painel da missão: o teste mede a arte do mundo, e o painel (agora com a direção da etapa) cobre parte da tela
   }, { seed: SEED, x, y });
   await page.goto("/jogar/?modo=solo");
   await expect(page.locator("canvas#game")).toBeVisible();

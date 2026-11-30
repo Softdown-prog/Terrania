@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (269)
+## Todos os arquivos deste módulo (271)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -97,6 +97,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/south-well-quest.spec.ts`](../../tests/browser/south-well-quest.spec.ts)
 - [`tests/browser/support/returning-player.ts`](../../tests/browser/support/returning-player.ts)
 - [`tests/browser/tower-interior.spec.ts`](../../tests/browser/tower-interior.spec.ts)
+- [`tests/browser/warhorse-guide.spec.ts`](../../tests/browser/warhorse-guide.spec.ts)
 - [`tests/bundle-budget.test.ts`](../../tests/bundle-budget.test.ts)
 - [`tests/capital-citizens.test.ts`](../../tests/capital-citizens.test.ts)
 - [`tests/capital-decor.test.ts`](../../tests/capital-decor.test.ts)
@@ -285,4 +286,5 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/travel-state.test.ts`](../../tests/travel-state.test.ts)
 - [`tests/village.test.ts`](../../tests/village.test.ts)
 - [`tests/walk-speed.test.ts`](../../tests/walk-speed.test.ts)
+- [`tests/warhorse-guide.test.ts`](../../tests/warhorse-guide.test.ts)
 - [`tests/world.test.ts`](../../tests/world.test.ts)

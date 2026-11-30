@@ -5,7 +5,7 @@ export const eronNpc={id:"stablemaster",name:"Eron",role:"Mestre de Estábulos",
 export function eronDialogue():readonly string[] {
   return [
     "Sou Eron, guardião das montarias da Travessia. Antes de montar, construa o cercado e treine sua Cavalaria.",
-    "Slimes romperam a cerca e o cavalo da guarnição fugiu ferido ao Bosque Oeste. O carpinteiro reparou o cercado, mas precisamos de sua ajuda.",
+    "Slimes romperam a cerca e o cavalo da guarnição fugiu ferido para a borda oeste da vila, a poucos passos do estábulo. O carpinteiro reparou o cercado, mas precisamos de sua ajuda.",
     "Depois de reconstruir o cercado e treinar Cavalaria I, entregarei a Maçã Silvestre Doce. Siga os cascos, afaste os slimes e traga o Garrano de volta.",
     "Cada montaria tem nível, sela e região próprios. As criaturas selvagens precisam de missões especiais.",
   ];

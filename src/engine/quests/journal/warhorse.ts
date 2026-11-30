@@ -15,7 +15,7 @@ const PLACES: Readonly<Record<string, JournalPlace>> = {
 const REWARD = "Cavalo de Batalha e Sela de Couro Simples";
 /** As etapas da missão em poucas palavras, para o painel da tela. A de derrotar slimes leva a contagem (ver `shortFor`). */
 const SHORT: Readonly<Record<string, string>> = {
-  tracks: "Examine as marcas de cascos (oeste da vila)", slimes: "Derrote 5 slimes", halter: "Fale com Eron: cabresto (3 gel)",
+  tracks: "Examine as marcas de cascos (3 passos a oeste)", slimes: "Derrote 5 slimes", halter: "Fale com Eron: cabresto (3 gel)",
   calm: "Acalme o garrano com a maçã doce", return: "Volte a falar com Eron",
 };
 
@@ -25,7 +25,7 @@ const SHORT: Readonly<Record<string, string>> = {
  */
 export function warhorseEntry(mounts: MountView, level: number): JournalEntry {
   const definition = MOUNT_QUESTS.warhorse, base = { id: "warhorse", title: definition.title, giver: "Eron · estábulo da vila", reward: REWARD } as const;
-  const summary = "Slimes romperam as cercas à noite e o garrano (o cavalo de batalha da guarnição, forte e de pequeno porte) fugiu para o bosque a oeste da vila. Eron quer que você o ache, acalme e traga de volta.";
+  const summary = "Slimes romperam as cercas à noite e o garrano (o cavalo de batalha da guarnição, forte e de pequeno porte) fugiu para a borda oeste da vila, a poucos passos do estábulo do Eron. Eron quer que você o ache, acalme e traga de volta.";
   if (mounts.owned.includes("warhorse"))
     return { ...base, summary, status: "completed", percent: 100, steps: definition.steps.map(step => ({ text: step.hint, state: "done" as const })) };
   const quest = mounts.quest?.id === "warhorse" ? mounts.quest : null;

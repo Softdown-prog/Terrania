@@ -588,6 +588,8 @@ export function drawWorldAtlas(
   tileX: number, tileY: number, seed: number, selectedSector: number,
   /** O destino da viagem escolhido no mapa (ADR 0099), em tiles: uma linha tracejada do herói até ele e um marcador dourado. */
   destination: { readonly x: number; readonly y: number } | null = null,
+  /** Onde fazer a etapa atual da missão acompanhada (ADR 0136), em tiles: um ponto laranja com uma estrela, para o jogador achar no mapa grande. */
+  quest: { readonly x: number; readonly y: number } | null = null,
 ): void {
   const { centerX, centerY, spanTiles } = atlasFrame(scale, tileX, tileY, selectedSector);
   const width = ctx.canvas.width, height = ctx.canvas.height;
@@ -646,6 +648,15 @@ export function drawWorldAtlas(
       ctx.moveTo(dx - 7, dy); ctx.lineTo(dx + 7, dy); ctx.moveTo(dx, dy - 7); ctx.lineTo(dx, dy + 7); ctx.stroke();
     }
   }
-  // A posição do herói vence a vila e o destino quando se sobrepõem.
+  if (quest && Number.isFinite(quest.x) && Number.isFinite(quest.y)) {
+    const qx = (quest.x - startX) / spanTiles * width, qy = (quest.y - startY) / spanTiles * height;
+    if (qx >= 0 && qx <= width && qy >= 0 && qy <= height) {
+      mark(quest.x, quest.y, "#ff7a3d", 7);
+      // a estrela da missão: quatro pontas finas em volta do ponto, para ele se destacar dos marcos
+      ctx.save(); ctx.strokeStyle = "#ff7a3d"; ctx.lineWidth = 1.6; ctx.beginPath();
+      ctx.moveTo(qx - 10, qy); ctx.lineTo(qx + 10, qy); ctx.moveTo(qx, qy - 10); ctx.lineTo(qx, qy + 10); ctx.stroke(); ctx.restore();
+    }
+  }
+  // A posição do herói vence a vila, o destino e a missão quando se sobrepõem.
   mark(tileX, tileY, "#ffffff", 6);
 }

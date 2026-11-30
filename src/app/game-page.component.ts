@@ -14,9 +14,9 @@ import { questGuide, type QuestGuide } from '../engine/quests/journal/index.ts';
 import { atlasFrame, atlasTileAt, GROUND_NAMES, BIOME_NAMES, sectorIndex, surveySectors, type AtlasScale } from '../world/atlas.ts';
 import { REGIONS, getWorldRegion } from '../world/regions.ts';
 import { getRegionDifficulty } from '../world/regionDifficulty.ts';
-import { getTile } from '../world/terrain.ts';
+import { TILE_SIZE, getTile } from '../world/terrain.ts';
 
-@Component({ selector: 'app-game-page', templateUrl: './game-page.html', styleUrls: ['./styles/game-core.css', './styles/dialogs-and-controls.css', './styles/responsive.css', './styles/inventory.css', './styles/game-overlays.css', './styles/battle-list.css', './styles/world-atlas.css', './styles/mounts.css', './styles/hero-select.css'],
+@Component({ selector: 'app-game-page', templateUrl: './game-page.html', styleUrls: ['./styles/game-core.css', './styles/quest-panel.css', './styles/dialogs-and-controls.css', './styles/responsive.css', './styles/inventory.css', './styles/game-overlays.css', './styles/battle-list.css', './styles/world-atlas.css', './styles/mounts.css', './styles/hero-select.css'],
   imports: [RouterLink, OnlinePlayersComponent, ItemIconComponent], providers: [HudService], changeDetection: ChangeDetectionStrategy.OnPush })
 export class GamePageComponent implements AfterViewInit {
   readonly hud = inject(HudService);
@@ -101,7 +101,8 @@ export class GamePageComponent implements AfterViewInit {
         const seed = this.hud.seed();
         const scale = this.atlasScale();
         const sector = this.selectedSector();
-        drawWorldAtlas(ctx, scale, x, y, seed, sector, this.atlasTarget());
+        const place = this.hud.questPlace();
+        drawWorldAtlas(ctx, scale, x, y, seed, sector, this.atlasTarget(), place ? { x: place.x / TILE_SIZE, y: place.y / TILE_SIZE } : null);
       }
     });
     effect(() => {

@@ -151,7 +151,7 @@ test("o painel da tela é pequeno: toda etapa atual tem uma versão curta (até 
   }
   assert.ok(checked > 40, `conferiu ${checked} etapas`);
   const panel = (entry: JournalEntry) => questPanel([entry], null).progress;
-  assert.equal(panel(warhorseEntry(stable.view(0), 15)), "Examine as marcas de cascos (oeste da vila)");
+  assert.equal(panel(warhorseEntry(stable.view(0), 15)), "Examine as marcas de cascos (3 passos a oeste)");
   assert.equal(panel(warhorseEntry(stable.view(0), 15)).length <= 48, true);
   stable.inspectTracks(WILD_HOOFPRINTS.x, WILD_HOOFPRINTS.y);
   assert.equal(panel(warhorseEntry(stable.view(2), 15)), "Derrote 5 slimes (2/5)", "a contagem vai no painel");
@@ -182,9 +182,9 @@ test("a ligação: o jogo alimenta o diário, a tela mostra a aba Missões e o p
 
 test("as dicas da missão do Garrano estão em linguagem simples: dizem o que é o garrano, o que fazer, onde e a tecla", () => {
   const [tracks, slimes, halter, calm, ret] = MOUNT_QUESTS.warhorse.steps.map(step => step.hint);
-  assert.match(tracks!, /marcas de cascos no chão, na saída oeste da vila/); assert.match(tracks!, /tecla E/); assert.match(tracks!, /garrano, o cavalo de batalha que fugiu/);
+  assert.match(tracks!, /marcas de cascos no chão, a 3 passos a oeste do estábulo do Eron/); assert.match(tracks!, /tecla E/); assert.match(tracks!, /garrano, o cavalo de batalha que fugiu/);
   assert.match(slimes!, /Derrote 5 slimes/); assert.match(halter!, /Fale com Eron no estábulo/); assert.match(halter!, /3 gel/);
-  assert.match(calm!, /garrano no bosque a oeste/); assert.match(calm!, /maçã doce/); assert.match(calm!, /tecla E/);
+  assert.match(calm!, /garrano na borda oeste da vila, a 6 passos a oeste do estábulo do Eron/); assert.match(calm!, /maçã doce/); assert.match(calm!, /tecla E/);
   assert.match(ret!, /fale com Eron/i);
   const messages = readFileSync("src/game/messages/mountMessages.ts", "utf8");
   assert.match(messages, /Diário de Missões \(Mochila → Missões\)/); assert.match(messages, /elas levam ao garrano, o cavalo que fugiu/);

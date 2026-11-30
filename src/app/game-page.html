@@ -51,6 +51,9 @@
             <div class="quest-meter"><div id="questFill" [style.width.%]="hud.questPercent()"></div></div>
             <span id="questProgress">{{ hud.questProgress() }}</span>
           </div>
+          @if (hud.questGuide(); as guide) {
+            <small id="questGuide" class="quest-guide">{{ guide.arrow }} {{ hud.questPlace()!.label }}: {{ guide.text }}</small>
+          }
         </div>
         }
       </header>
@@ -589,6 +592,9 @@
                 <span id="atlasBiome">Bioma local: {{ currentBiomeName() }}</span>
                 <span id="atlasDifficulty">Perigo regional: {{ currentWorldDifficulty() }} / 5</span>
                 <span id="atlasCoordinates">Sua posição: {{ hud.coords() }}</span>
+                @if (hud.questGuide(); as guide) {
+                  <span id="atlasQuestPlace">★ Missão: {{ hud.questPlace()!.label }}, {{ guide.text }} (ponto laranja no mapa)</span>
+                }
                 <span id="atlasGround">Terreno atual: {{ currentAtlasGround() }}</span>
                 <span id="atlasScaleDetails">Largura da visão: {{ atlasView().spanTiles.toFixed(0) }} tiles</span>
                 <div class="atlas-travel" aria-label="Viagem pelo mapa">
