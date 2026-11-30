@@ -10,6 +10,7 @@ import { ARCHER_MASTER_ID, INNKEEPER_ID, MAGE_MASTER_ID } from "../../npcs/cente
 import { MARKET_NPC, describeCoins, type MarketId } from "../../engine/character/coins/index.ts";
 import { INVENTORY_FEEDBACK, ateManaMessage } from "../messages/inventoryFeedback.ts";
 import { CAPITAL_INN_RESTED } from "../messages/capitalInn.ts";
+import { foodBoughtMessage, potionsTradedMessage } from "../messages/bulkTradeMessages.ts";
 import { heroClassSheet } from "../../engine/character/classes/index.ts";
 import { NO_BOWS_MESSAGE, NO_CROOKS_MESSAGE, NO_STAVES_MESSAGE, NO_SWORDS_MESSAGE } from "../messages/classRules.ts";
 import type { StaffId } from "../../engine/character/Staves.ts";
@@ -33,12 +34,14 @@ export function usePotion({ sim, hero, caveHeroDown, effectsEnabled = true }: Sh
   return say("healed", true);
 }
 
-export function tradeGelForPotion({ sim, inInterior, menuOpen }: ShopContext): ShopResult {
+/** Troca gel por poções com a Lina: `quantity` poções de uma vez (1 por padrão), limitado pelo gel e pela pilha; o texto diz quantas saíram e o que sobrou. */
+export function tradeGelForPotion({ sim, inInterior, menuOpen }: ShopContext, quantity = 1): ShopResult {
   if (inInterior || !menuOpen) return say("too-far");
   if (sim.player.hp <= 0) return say("unavailable");
   if (!nearLina(sim)) return say("too-far");
-  const result = sim.inventory.tradeGelForPotion();
-  return say(result, result === "traded");
+  const trade = sim.inventory.tradeGelForPotions(quantity);
+  if (trade.result !== "traded") return say(trade.result);
+  return { message: potionsTradedMessage({ traded: trade.traded, gel: trade.gel, potions: sim.inventory.potion, gelLeft: sim.inventory.gel, wanted: Math.max(1, quantity), limit: trade.limit }), changed: true };
 }
 
 /**
@@ -78,14 +81,15 @@ export function eatFood({ sim }: ShopContext, id: FoodId): ShopResult {
   return { message: `${FOODS[id].name}: ${mana > 0 ? ateManaMessage(mana) : INVENTORY_FEEDBACK.ate}`, changed: true };
 }
 
-export function buyFood({ sim, inInterior, menuOpen }: ShopContext, id: FoodId): ShopResult {
+/** Compra alimento da Lina: `quantity` unidades de uma vez (1 por padrão), limitado pelas moedas e pela pilha de 99; o texto diz quantas vieram e quantas o herói tem. */
+export function buyFood({ sim, inInterior, menuOpen }: ShopContext, id: FoodId, quantity = 1): ShopResult {
   if (inInterior || !menuOpen) return say("too-far");
   if (sim.awaitingRespawn) return say("unavailable");
   if (!nearLina(sim)) return say("too-far");
-  const outcome = sim.inventory.buyFood(id);
-  return outcome === "food-traded"
-    ? { message: `Lina entregou ${FOODS[id].name}.`, changed: true }
-    : say(outcome);
+  const purchase = sim.inventory.buyFoods(id, quantity);
+  return purchase.result === "food-traded"
+    ? { message: foodBoughtMessage({ name: FOODS[id].name, bought: purchase.bought, owned: sim.inventory.food[id], wanted: Math.max(1, quantity), limit: purchase.limit }), changed: true }
+    : say(purchase.result);
 }
 
 export function buySword({ sim, inInterior, menuOpen }: ShopContext): ShopResult {

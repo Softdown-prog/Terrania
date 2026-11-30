@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 const STYLES=[
   "./styles/game-core.css","./styles/quest-panel.css","./styles/dialogs-and-controls.css",
-  "./styles/responsive.css","./styles/inventory.css",
+  "./styles/responsive.css","./styles/inventory.css","./styles/trade-quantity.css",
   "./styles/game-overlays.css","./styles/battle-list.css",
   "./styles/world-atlas.css","./styles/mounts.css","./styles/hero-select.css",
 ] as const;

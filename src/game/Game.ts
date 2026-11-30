@@ -99,7 +99,7 @@ export class Game {
       this.timers.accumulator = 0;
     }, { signal: this.lifecycle.signal });
     this.hud.onNewWorld(() => this.newWorld());
-    this.hud.onPotionTrade(() => this.shop(tradeGelForPotion));
+    this.hud.onPotionTrade(quantity => this.shop(context => tradeGelForPotion(context, quantity)));
     this.hud.onSwordPurchase(() => this.shop(buySword));
     this.hud.onInnRest(() => this.shop(restAtInn));
     this.hud.onShrineChoose(point => this.shop(context => chooseRespawnPoint(context, point)));
@@ -109,7 +109,7 @@ export class Game {
     this.hud.onElixirCraft(id => this.shop(context => craftElixir(context, id)));
     this.hud.onElixirUse(id => this.shop(context => drinkElixir(context, id)));
     this.hud.onFoodUse(id => this.shop(context => eatFood(context, id)));
-    this.hud.onFoodTrade(id => this.shop(context => buyFood(context, id)));
+    this.hud.onFoodTrade((id, quantity) => this.shop(context => buyFood(context, id, quantity)));
     this.hud.onWeaponEquip(weapon => this.shop(context => equipWeapon(context, weapon)));
     this.hud.onStaffEquip(staff => this.shop(context => equipStaff(context, staff)));
     this.hud.onBowEquip(bow => this.shop(context => equipBow(context, bow)));

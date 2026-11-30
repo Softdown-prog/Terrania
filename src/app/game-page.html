@@ -734,13 +734,42 @@
         @if (hud.npcOffer(); as offer) {
           @if (offer.item === 'potion') {
             <p class="dialog-note">Gel {{ hud.gel() }} · Poções {{ hud.potions() }}</p>
-            <button (click)="hud.tradePotion()" class="secondary-button" type="button">Trocar {{ offer.price }} de gel por 1 poção</button>
+            @let potionMax = hud.potionMax();
+            @let potionQty = hud.potionQty();
+            @if (potionMax > 0) {
+              <p id="potionSuggestion" class="dialog-note">Você tem {{ hud.gel() }} de gel: dá para trocar por {{ potionMax }} {{ potionMax === 1 ? 'poção' : 'poções' }} ({{ hud.potionGelCost(potionMax) }} de gel).</p>
+              @if (potionMax > 1) {
+                <div class="trade-qty" data-qty="potion">
+                  <button id="potion-minus" type="button" class="secondary-button" aria-label="Uma poção a menos" [disabled]="potionQty <= 1" (click)="hud.stepPotionQty(-1)">−</button>
+                  <input id="potion-qty" type="number" inputmode="numeric" min="1" [max]="potionMax" [value]="potionQty" aria-label="Quantas poções trocar" (change)="hud.setPotionQty($any($event.target).value)" />
+                  <button id="potion-plus" type="button" class="secondary-button" aria-label="Uma poção a mais" [disabled]="potionQty >= potionMax" (click)="hud.stepPotionQty(1)">+</button>
+                  <button id="potion-max" type="button" class="secondary-button" [disabled]="potionQty >= potionMax" (click)="hud.maxPotionQty()">máx</button>
+                </div>
+              }
+            }
+            <button id="tradePotion" (click)="hud.tradePotion()" class="secondary-button" type="button">Trocar {{ hud.potionGelCost(potionQty) }} de gel por {{ potionQty }} {{ potionQty === 1 ? 'poção' : 'poções' }}</button>
+            @if (potionMax > 1) {
+              <button id="tradeAllPotions" (click)="hud.tradeAllPotions()" class="secondary-button" type="button">Trocar tudo ({{ potionMax }} poções · {{ hud.potionGelCost(potionMax) }} de gel)</button>
+            }
             <p class="dialog-note">Alimentos para recuperação gradual (você tem {{ hud.coinText(hud.coins()) }}):</p>
             @for (id of hud.foodIds; track id) {
               @let item = hud.foodCatalog[id];
-              <button [attr.id]="'buy-' + id" type="button" class="secondary-button"
-                [disabled]="hud.coins() < item.price || hud.food()[id] >= 99"
-                (click)="hud.tradeFood(id)">Comprar {{ item.name }} · {{ hud.coinText(item.price) }}</button>
+              @let foodMax = hud.foodMax(id);
+              @let foodQty = hud.foodQty(id);
+              <div class="trade-food" [attr.data-food-row]="id">
+                <span class="trade-food-name">{{ item.name }} · {{ hud.coinText(item.price) }} cada · você tem {{ hud.food()[id] }}</span>
+                @if (foodMax > 1) {
+                  <div class="trade-qty" [attr.data-qty]="id">
+                    <button [attr.id]="'minus-' + id" type="button" class="secondary-button" [attr.aria-label]="'Um ' + item.name + ' a menos'" [disabled]="foodQty <= 1" (click)="hud.stepFoodQty(id, -1)">−</button>
+                    <input [attr.id]="'qty-' + id" type="number" inputmode="numeric" min="1" [max]="foodMax" [value]="foodQty" [attr.aria-label]="'Quantos ' + item.name + ' comprar'" (change)="hud.setFoodQty(id, $any($event.target).value)" />
+                    <button [attr.id]="'plus-' + id" type="button" class="secondary-button" [attr.aria-label]="'Um ' + item.name + ' a mais'" [disabled]="foodQty >= foodMax" (click)="hud.stepFoodQty(id, 1)">+</button>
+                    <button [attr.id]="'max-' + id" type="button" class="secondary-button" [disabled]="foodQty >= foodMax" (click)="hud.maxFoodQty(id)">máx</button>
+                  </div>
+                }
+                <button [attr.id]="'buy-' + id" type="button" class="secondary-button"
+                  [disabled]="foodMax < 1"
+                  (click)="hud.tradeFood(id)">Comprar {{ foodQty }} × {{ item.name }} · {{ hud.coinText(hud.foodTotal(id)) }}</button>
+              </div>
             }
           } @else if (offer.item === 'desert-stable') {
             <section class="mount-stable-panel" aria-label="Cercado do Domador Rukh">

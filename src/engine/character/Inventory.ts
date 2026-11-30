@@ -1,4 +1,5 @@
 import { MAX_STACK } from "../Limits.ts";
+import { planFoodPurchase, planPotionTrade, type TradeLimit } from "./trade/bulkTrade.ts";
 export { MAX_STACK } from "../Limits.ts";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS } from "../../actors/CreatureCatalog.ts";
 import { MOUNT_IDS, MOUNTS } from "../../actors/MountCatalog.ts";
@@ -285,12 +286,19 @@ export class Inventory {
     return true;
   }
 
-  tradeGelForPotion(): PotionTradeResult {
-    if (this.gelCount < POTION_GEL_PRICE) return "insufficient-gel";
-    if (this.potionCount >= MAX_STACK) return "potions-full";
-    this.gelCount -= POTION_GEL_PRICE;
-    this.potionCount++;
-    return "traded";
+  tradeGelForPotion(): PotionTradeResult { return this.tradeGelForPotions(1).result; }
+
+  /**
+   * Troca gel por várias poções de uma vez: troca o pedido, limitado pelo gel e pelo espaço na pilha (99), e diz quantas saíram.
+   * Atômico por troca (tudo ou nada para o que saiu). Pedido menor que 1 vale como 1.
+   */
+  tradeGelForPotions(quantity: number): { result: PotionTradeResult; traded: number; gel: number; limit: TradeLimit } {
+    const plan = planPotionTrade({ gel: this.gelCount, potions: this.potionCount, price: POTION_GEL_PRICE, quantity: Math.max(1, quantity) });
+    if (this.gelCount < POTION_GEL_PRICE) return { result: "insufficient-gel", traded: 0, gel: 0, limit: "gel" };
+    if (this.potionCount >= MAX_STACK) return { result: "potions-full", traded: 0, gel: 0, limit: "stack" };
+    this.gelCount -= plan.gel;
+    this.potionCount += plan.count;
+    return { result: "traded", traded: plan.count, gel: plan.gel, limit: plan.limit };
   }
 
   /** Paga o descanso: vida cheia e sem status. Não cobra se o herói já está bem. */
@@ -305,11 +313,18 @@ export class Inventory {
   }
 
   /** Compra um alimento com moedas (ADR 0025). */
-  buyFood(id: FoodId): FoodTradeResult {
-    if (this.foods[id] >= MAX_STACK) return "food-stack-full";
-    if (!this.spendCoins(FOODS[id].price)) return "insufficient-food-coins";
-    this.foods[id]++;
-    return "food-traded";
+  buyFood(id: FoodId): FoodTradeResult { return this.buyFoods(id, 1).result; }
+
+  /**
+   * Compra vários de um alimento de uma vez: compra o pedido, limitado pelo que cabe na pilha (99) e pelo que as moedas pagam,
+   * e diz quantos saíram e quanto custou. Pedido menor que 1 vale como 1.
+   */
+  buyFoods(id: FoodId, quantity: number): { result: FoodTradeResult; bought: number; cost: number; limit: TradeLimit } {
+    const plan = planFoodPurchase({ coins: this.coinCount, price: FOODS[id].price, owned: this.foods[id], quantity: Math.max(1, quantity) });
+    if (this.foods[id] >= MAX_STACK) return { result: "food-stack-full", bought: 0, cost: 0, limit: "stack" };
+    if (plan.count < 1 || !this.spendCoins(plan.cost)) return { result: "insufficient-food-coins", bought: 0, cost: 0, limit: "coins" };
+    this.foods[id] += plan.count;
+    return { result: "food-traded", bought: plan.count, cost: plan.cost, limit: plan.limit };
   }
   useFood(id: FoodId, hero: Player): FoodUseResult {
     if (this.foods[id] < 1) return "no-food";

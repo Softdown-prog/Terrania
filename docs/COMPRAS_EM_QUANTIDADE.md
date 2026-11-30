@@ -1,6 +1,6 @@
 # Comprar, vender e trocar em quantidade
 
-**Proposta** do dono (2026-11-29). **Nada disto está feito ainda:** este documento junta o relato, o que o código faz hoje e o que falta decidir. **Todos os números e escolhas abaixo são propostas que o dono ajusta.**
+**Proposta** do dono (2026-11-29). **Fatia 1 feita (ADR 0137): Lina, alimentos e gel → poção em quantidade.** Falta: vender em quantidade e "Vender tudo", e as outras lojas. O resto do texto abaixo é a proposta original: este documento junta o relato, o que o código faz hoje e o que falta decidir. **Todos os números e escolhas abaixo são propostas que o dono ajusta.**
 
 ## O relato do dono
 - Na hora de **comprar**, parece que só dá para comprar **2 ou 3** maçãs ou carnes assadas por vez.
@@ -30,3 +30,9 @@ O motor passa a aceitar **uma quantidade** nessas ações (`comprar N`, `trocar 
 
 ## Decidido por enquanto
 Nada além do pedido. A ordem proposta: **reproduzir o defeito**, depois **a Lina e a troca de gel em quantidade**, depois **vender em quantidade e "vender tudo"**, depois as outras lojas.
+
+## Andamento (2026-11-30, ADR 0137)
+- **Feito:** seletor − / número / + / máx para comprar alimento da Lina; sugestão "dá para trocar por N poções" e botão "Trocar tudo"; cada clique mostra quanto veio e quanto o herói tem; o motor aceita a quantidade (`buyFoods`, `tradeGelForPotions`).
+- **O "fecha e abre" não foi reproduzido** (8 trocas e 6 compras seguidas funcionaram, desktop e Android). A mensagem idêntica a cada clique escondia o resultado; agora ela muda. **Se o defeito continuar, preciso saber: qual NPC, qual aparelho e o que aparece.**
+- **Decisão tomada:** o número do seletor começa em 1 (não no máximo), para um clique distraído não comprar 99 maçãs; o "máx" vai ao limite. Se o dono preferir começar no máximo, é uma linha.
+- **Falta:** vender em quantidade e "Vender tudo" (com o total à vista antes de confirmar), Casa de Venenos e flechas.

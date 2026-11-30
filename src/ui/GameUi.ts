@@ -64,7 +64,7 @@ export interface GameUi {
   onPreferences(callback: (preferences: Preferences) => void): void;
   onNewWorld(callback: () => void): void;
   onTalk(callback: () => void): void;
-  onPotionTrade(callback: () => string): void;
+  onPotionTrade(callback: (quantity: number) => string): void;
   onPotionUse(callback: () => string): void;
   /** O jogador escolheu um destino no mapa do mundo (em tiles); devolve o aviso. A viagem de longa distância (ADR 0099). */
   onJourneyStart(callback: (tileX: number, tileY: number) => string): void;
@@ -72,7 +72,7 @@ export interface GameUi {
   /** Quantos tiles faltam da viagem em andamento; `null` sem viagem. */
   setJourney(remainingTiles: number | null): void;
   onFoodUse(callback: (id: FoodId) => string): void;
-  onFoodTrade(callback: (id: FoodId) => string): void;
+  onFoodTrade(callback: (id: FoodId, quantity: number) => string): void;
   onSwordPurchase(callback: () => string): void;
   onInnRest(callback: () => string): void;
   /** Banco da Casa da Moeda (ADR 0063): guardar e retirar moedas (valor em Terrania Gold ou "all"). */

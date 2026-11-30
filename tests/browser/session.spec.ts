@@ -148,7 +148,7 @@ test('Lina troca gel no solo e a poção permanece utilizável depois de recarre
   const dialogue = page.getByRole('dialog', { name: 'Lina' });
   const trade = dialogue.getByRole('button', { name: 'Trocar 3 de gel por 1 poção' });
   await activate(trade);
-  await expect(dialogue.getByRole('status')).toContainText('colocou uma poção');
+  await expect(dialogue.getByRole('status')).toContainText('trocou 3 de gel por 1 poção de cura');
   await expect(dialogue.getByText('Gel 2 · Poções 1')).toBeVisible();
   await activate(trade);
   await expect(dialogue.getByRole('status')).toContainText('precisa de 3 unidades de gel');

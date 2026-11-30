@@ -1,0 +1,43 @@
+/* O seletor de quantidade da Lina (ADR 0137): − / número / + / máx para comprar alimento e trocar gel por poção. */
+.trade-food {
+  margin: 0.55rem 0 0.2rem;
+}
+.trade-food-name {
+  display: block;
+  font-size: 0.88rem;
+  color: #d4d9be;
+}
+.trade-qty {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 8px;
+}
+/* Os botões do seletor não herdam a largura cheia e a margem dos botões de ação da janela. */
+.trade-qty > .secondary-button {
+  width: auto;
+  margin-top: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+.trade-qty > input {
+  flex: 1 1 72px;
+  min-width: 60px;
+  min-height: 44px;
+  text-align: center;
+  font: inherit;
+  font-size: 15px;
+  color: #f0ead8;
+  background: #0f2420;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.trade-qty > .secondary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.trade-food > .secondary-button {
+  margin-top: 8px;
+}

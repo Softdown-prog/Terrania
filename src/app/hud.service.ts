@@ -27,6 +27,7 @@ import { NO_GEAR_BONUS, gearBonus } from '../engine/character/gearBonus.ts';
 import { HERO_CLASS_HINT, HERO_CLASS_INTRO, HERO_CLASS_LOCKED, HERO_CLASS_TITLE } from '../game/messages/classIntro.ts';
 import { COIN_TIERS, coinBreakdown, describeCoins, marketFor, materialSalePrice, type MarketId } from '../engine/character/coins/index.ts';
 import { ELIXIR_RECIPES, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
+import { INITIAL_TRADE_QUANTITY, foodPlanFor, foodTotalCost, potionGelCostOf, foodQuantityShown, maxFoodQuantity, maxPotionQuantity, potionPlanFor, potionQuantityShown, setFoodQuantity, setPotionQuantity, stepFoodQuantity, stepPotionQuantity, type TradeQuantityState, type TradeWallet } from './tradeQuantity.ts';
 import { FOOD_IDS, FOODS, MAX_NUTRITION, emptyFoodCounts, type FoodCounts, type FoodId, type NutritionState } from '../engine/character/Food.ts';
 
 const ACTION_LABELS: Record<NearbyAction, string> = {
@@ -350,7 +351,7 @@ export class HudService implements GameUi {
   private preferencesCallback: (value: Preferences) => void = () => {};
   private newWorldCallback: () => void = () => {};
   private talkCallback: () => void = () => {};
-  private potionTradeCallback: () => string = () => '';
+  private potionTradeCallback: (quantity: number) => string = () => '';
   private innRestCallback: () => string = () => '';
   private heroClassCallback: (heroClass: HeroClassId) => void = () => {};
   private shrineChooseCallback: (point: RespawnPointId) => string = () => '';
@@ -363,7 +364,7 @@ export class HudService implements GameUi {
   private journeyStartCallback: (tileX: number, tileY: number) => string = () => '';
   private journeyCancelCallback: () => void = () => undefined;
   private foodCallback: (id: FoodId) => string = () => '';
-  private foodTradeCallback: (id: FoodId) => string = () => '';
+  private foodTradeCallback: (id: FoodId, quantity: number) => string = () => '';
   private swordPurchaseCallback: () => string = () => '';
   private weaponEquipCallback: (weapon: WeaponId) => string = () => '';
   private staffEquipCallback: (staff: StaffId) => string = () => '';
@@ -406,7 +407,7 @@ export class HudService implements GameUi {
   }
   onNewWorld(callback: () => void): void { this.newWorldCallback = callback; }
   onTalk(callback: () => void): void { this.talkCallback = callback; }
-  onPotionTrade(callback: () => string): void { this.potionTradeCallback = callback; }
+  onPotionTrade(callback: (quantity: number) => string): void { this.potionTradeCallback = callback; }
   onPotionUse(callback: () => string): void { this.potionCallback = callback; }
   onJourneyStart(callback: (tileX: number, tileY: number) => string): void { this.journeyStartCallback = callback; }
   onJourneyCancel(callback: () => void): void { this.journeyCancelCallback = callback; }
@@ -421,7 +422,7 @@ export class HudService implements GameUi {
   onElixirCraft(callback: (id: ElixirId) => string): void { this.elixirCraftCallback = callback; }
   onElixirUse(callback: (id: ElixirId) => string): void { this.elixirUseCallback = callback; }
   onFoodUse(callback: (id: FoodId) => string): void { this.foodCallback = callback; }
-  onFoodTrade(callback: (id: FoodId) => string): void { this.foodTradeCallback = callback; }
+  onFoodTrade(callback: (id: FoodId, quantity: number) => string): void { this.foodTradeCallback = callback; }
   onSwordPurchase(callback: () => string): void { this.swordPurchaseCallback = callback; }
   onInnRest(callback: () => string): void { this.innRestCallback = callback; }
   onShrineChoose(callback: (point: RespawnPointId) => string): void { this.shrineChooseCallback = callback; }
@@ -460,7 +461,6 @@ export class HudService implements GameUi {
   stopCombat(): void { this.stopCombatCallback(); }
   newWorld(): void { this.newWorldCallback(); }
   talk(): void { this.talkCallback(); }
-  tradePotion(): void { this.npcTradeFeedback.set(this.potionTradeCallback()); }
   restAtInn(): void { this.npcTradeFeedback.set(this.innRestCallback()); }
   promptHeroClass(onChoose: (heroClass: HeroClassId) => void): void { this.heroClassCallback = onChoose; this.heroClassPrompt.set(true); }
   /** Só uma vocação jogável fecha a tela; a bloqueada ("Em breve") não faz nada. */
@@ -500,7 +500,27 @@ export class HudService implements GameUi {
     this.quickPotionFeedback.set(message);
   }
   useFood(id: FoodId): void { this.inventoryFeedback.set(this.foodCallback(id)); }
-  tradeFood(id: FoodId): void { this.npcTradeFeedback.set(this.foodTradeCallback(id)); }
+  // --- Comprar e trocar em quantidade com a Lina (ADR 0137): o seletor − / número / + / máx; a conta é de `tradeQuantity.ts`. ---
+  readonly tradeQuantity = signal<TradeQuantityState>(INITIAL_TRADE_QUANTITY);
+  private readonly tradeWallet = computed<TradeWallet>(() => ({ coins: this.coins(), gel: this.gel(), potions: this.potions(), food: this.food() }));
+  foodQty(id: FoodId): number { return foodQuantityShown(this.tradeQuantity(), this.tradeWallet(), id); }
+  /** O "máx" do alimento: o que as moedas pagam e ainda cabe na pilha de 99. */
+  foodMax(id: FoodId): number { return foodPlanFor(this.tradeWallet(), id, 1).max; }
+  foodTotal(id: FoodId): number { return foodTotalCost(id, this.foodQty(id)); }
+  setFoodQty(id: FoodId, value: number | string): void { this.tradeQuantity.update(state => setFoodQuantity(state, this.tradeWallet(), id, Number(value))); }
+  stepFoodQty(id: FoodId, delta: number): void { this.tradeQuantity.update(state => stepFoodQuantity(state, this.tradeWallet(), id, delta)); }
+  maxFoodQty(id: FoodId): void { this.tradeQuantity.update(state => maxFoodQuantity(state, this.tradeWallet(), id)); }
+  tradeFood(id: FoodId): void { this.npcTradeFeedback.set(this.foodTradeCallback(id, this.foodQty(id))); }
+  potionQty(): number { return potionQuantityShown(this.tradeQuantity(), this.tradeWallet()); }
+  /** O "máx" da troca: quantas poções o gel paga e ainda cabem na pilha. */
+  potionMax(): number { return potionPlanFor(this.tradeWallet(), 1).max; }
+  potionGelCost(quantity: number): number { return potionGelCostOf(quantity); }
+  setPotionQty(value: number | string): void { this.tradeQuantity.update(state => setPotionQuantity(state, this.tradeWallet(), Number(value))); }
+  stepPotionQty(delta: number): void { this.tradeQuantity.update(state => stepPotionQuantity(state, this.tradeWallet(), delta)); }
+  maxPotionQty(): void { this.tradeQuantity.update(state => maxPotionQuantity(state, this.tradeWallet())); }
+  tradePotion(): void { this.npcTradeFeedback.set(this.potionTradeCallback(this.potionQty())); }
+  /** "Trocar tudo": todas as poções que o gel paga e a pilha comporta. */
+  tradeAllPotions(): void { this.npcTradeFeedback.set(this.potionTradeCallback(Math.max(1, this.potionMax()))); }
   selectBagItem(id: string): void { this.selectedBagId.set(id); }
   /** O clique solicita operações existentes; a UI nunca desconta itens localmente. */
   useSelectedBagItem(): void {

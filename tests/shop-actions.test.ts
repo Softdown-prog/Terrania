@@ -34,7 +34,7 @@ test("loja: trocar gel por poção exige menu aberto, fora de interior, vivo e p
   w.sim.player.hp = 0;
   assert.deepEqual(tradeGelForPotion(w.context()), { message: INVENTORY_FEEDBACK.unavailable, changed: false });
   w.sim.player.hp = w.sim.player.maxHp;
-  assert.deepEqual(tradeGelForPotion(w.context()), { message: INVENTORY_FEEDBACK.traded, changed: true });
+  assert.deepEqual(tradeGelForPotion(w.context()), { message: "Lina trocou 3 de gel por 1 poção de cura (você tem 1 poções e 0 de gel).", changed: true });
   assert.equal(w.sim.inventory.potion, 1);
   assert.equal(w.sim.inventory.gel, 0, "o preço foi pago");
   assert.deepEqual(tradeGelForPotion(w.context()), { message: INVENTORY_FEEDBACK["insufficient-gel"], changed: false });
@@ -47,7 +47,7 @@ test("loja: comida é comprada da Lina com moedas (o gel não paga) e comida aca
   assert.deepEqual(buyFood(w.context(), "bread"), { message: INVENTORY_FEEDBACK["insufficient-food-coins"], changed: false },
     "9 de gel não compram um pão de " + FOODS.bread.price + " Terrania Gold");
   assert.equal(w.sim.inventory.coins, FOODS.apple.price, "a recusa não cobrou nada");
-  assert.deepEqual(buyFood(w.context(), "apple"), { message: "Lina entregou Maçã.", changed: true });
+  assert.deepEqual(buyFood(w.context(), "apple"), { message: "Lina entregou Maçã (você tem 1).", changed: true });
   assert.equal(w.sim.inventory.coins, 0, "a maçã foi paga em moedas");
   assert.equal(w.sim.inventory.gel, 9, "o gel não foi tocado");
   assert.equal(buyFood(w.context({ menuOpen: false }), "apple").changed, false);
@@ -142,4 +142,17 @@ test("hospedaria do Poço Negro: sem gel não cura, e quem já está bem não pa
   w.sim.inventory.addCoins(INN_REST_PRICE);
   assert.deepEqual(restAtInn(w.context()), { message: INVENTORY_FEEDBACK.unavailable, changed: false }, "herói caído só volta por respawn");
   assert.equal(w.sim.player.hp, 0);
+});
+
+test("loja: a quantidade chega ao motor, na compra de alimento e na troca de gel, e o texto conta o resultado", () => {
+  const w = world({}, POTION_GEL_PRICE * 6 + 2, FOODS.apple.price * 9 + 1);
+  w.goTo("lina");
+  assert.deepEqual(buyFood(w.context(), "apple", 5), { message: "Lina entregou 5 × Maçã (você tem 5).", changed: true });
+  assert.equal(w.sim.inventory.food.apple, 5);
+  assert.equal(w.sim.inventory.coins, FOODS.apple.price * 4 + 1, "pagou as cinco de uma vez");
+  assert.deepEqual(buyFood(w.context(), "apple", 20), { message: "Lina entregou 4 × Maçã (você tem 9). Você pediu 20, mas faltaram moedas.", changed: true });
+  assert.deepEqual(tradeGelForPotion(w.context(), 4), { message: "Lina trocou 12 de gel por 4 poções de cura (você tem 4 poções e 8 de gel).", changed: true });
+  assert.equal(w.sim.inventory.gel, POTION_GEL_PRICE * 2 + 2);
+  assert.deepEqual(tradeGelForPotion(w.context(), 9), { message: "Lina trocou 6 de gel por 2 poções de cura (você tem 6 poções e 2 de gel). Você pediu 9, mas faltou gel.", changed: true });
+  assert.equal(tradeGelForPotion(w.context(), 3).changed, false, "com 2 de gel nada sai");
 });

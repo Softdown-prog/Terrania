@@ -18,7 +18,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/modes/caveMode.ts`](../../src/game/modes/caveMode.ts)
 - [`src/game/modes/interiorMode.ts`](../../src/game/modes/interiorMode.ts)
 
-## Todos os arquivos deste módulo (44)
+## Todos os arquivos deste módulo (45)
 
 - [`src/game/Game.ts`](../../src/game/Game.ts)
 - [`src/game/PhaserGame.ts`](../../src/game/PhaserGame.ts)
@@ -33,6 +33,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/heroLook.ts`](../../src/game/heroLook.ts)
 - [`src/game/interactions.ts`](../../src/game/interactions.ts)
 - [`src/game/journeyDriver.ts`](../../src/game/journeyDriver.ts)
+- [`src/game/messages/bulkTradeMessages.ts`](../../src/game/messages/bulkTradeMessages.ts)
 - [`src/game/messages/capitalInn.ts`](../../src/game/messages/capitalInn.ts)
 - [`src/game/messages/center/bank.ts`](../../src/game/messages/center/bank.ts)
 - [`src/game/messages/center/roots/accepted.ts`](../../src/game/messages/center/roots/accepted.ts)

@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (271)
+## Todos os arquivos deste módulo (274)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -44,6 +44,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/archer-gear.spec.ts`](../../tests/browser/archer-gear.spec.ts)
 - [`tests/browser/archer-inventory.spec.ts`](../../tests/browser/archer-inventory.spec.ts)
 - [`tests/browser/archer-shot.spec.ts`](../../tests/browser/archer-shot.spec.ts)
+- [`tests/browser/bulk-trade.spec.ts`](../../tests/browser/bulk-trade.spec.ts)
 - [`tests/browser/capital-academy.spec.ts`](../../tests/browser/capital-academy.spec.ts)
 - [`tests/browser/capital-archers.spec.ts`](../../tests/browser/capital-archers.spec.ts)
 - [`tests/browser/capital-bank.spec.ts`](../../tests/browser/capital-bank.spec.ts)
@@ -98,6 +99,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/support/returning-player.ts`](../../tests/browser/support/returning-player.ts)
 - [`tests/browser/tower-interior.spec.ts`](../../tests/browser/tower-interior.spec.ts)
 - [`tests/browser/warhorse-guide.spec.ts`](../../tests/browser/warhorse-guide.spec.ts)
+- [`tests/bulk-trade.test.ts`](../../tests/bulk-trade.test.ts)
 - [`tests/bundle-budget.test.ts`](../../tests/bundle-budget.test.ts)
 - [`tests/capital-citizens.test.ts`](../../tests/capital-citizens.test.ts)
 - [`tests/capital-decor.test.ts`](../../tests/capital-decor.test.ts)
@@ -283,6 +285,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/sword-strike.test.ts`](../../tests/sword-strike.test.ts)
 - [`tests/tap-navigation.test.ts`](../../tests/tap-navigation.test.ts)
 - [`tests/terrain-ground-blend.test.ts`](../../tests/terrain-ground-blend.test.ts)
+- [`tests/trade-quantity.test.ts`](../../tests/trade-quantity.test.ts)
 - [`tests/travel-state.test.ts`](../../tests/travel-state.test.ts)
 - [`tests/village.test.ts`](../../tests/village.test.ts)
 - [`tests/walk-speed.test.ts`](../../tests/walk-speed.test.ts)
