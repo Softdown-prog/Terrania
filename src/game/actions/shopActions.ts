@@ -10,7 +10,7 @@ import { ARCHER_MASTER_ID, INNKEEPER_ID, MAGE_MASTER_ID } from "../../npcs/cente
 import { MARKET_NPC, describeCoins, type MarketId } from "../../engine/character/coins/index.ts";
 import { INVENTORY_FEEDBACK, ateManaMessage } from "../messages/inventoryFeedback.ts";
 import { CAPITAL_INN_RESTED } from "../messages/capitalInn.ts";
-import { foodBoughtMessage, potionsTradedMessage } from "../messages/bulkTradeMessages.ts";
+import { foodBoughtMessage, potionsTradedMessage, soldAllMessage } from "../messages/bulkTradeMessages.ts";
 import { heroClassSheet } from "../../engine/character/classes/index.ts";
 import { NO_BOWS_MESSAGE, NO_CROOKS_MESSAGE, NO_STAVES_MESSAGE, NO_SWORDS_MESSAGE } from "../messages/classRules.ts";
 import type { StaffId } from "../../engine/character/Staves.ts";
@@ -70,6 +70,18 @@ export function sellMaterial({ sim, inInterior, menuOpen }: ShopContext, market:
   const sale = sim.inventory.sellMaterial(market, material, quantity);
   return sale.result === "sold"
     ? { message: `Vendeu ${sale.sold} × ${material} por ${describeCoins(sale.coins)}.`, changed: true }
+    : say(sale.result);
+}
+
+/** "Vender tudo": vende de uma vez tudo o que a banca compra, com as mesmas regras de `sellMaterial` (diálogo aberto, fora de interior, ao lado do comprador). */
+export function sellAllMaterials({ sim, inInterior, menuOpen }: ShopContext, market: MarketId): ShopResult {
+  if (inInterior || !menuOpen || nearestNpc(sim.player.x, sim.player.y)?.id !== MARKET_NPC[market])
+    return { message: market === "bazaar" ? "Aproxime-se de Zinha, no Bazar das Raridades, para vender." :
+      "Aproxime-se do Coletor Marn, no Ossuário, para vender.", changed: false };
+  if (sim.awaitingRespawn) return say("unavailable");
+  const sale = sim.inventory.sellAllMaterials(market);
+  return sale.result === "sold"
+    ? { message: soldAllMessage({ items: sale.items, kinds: sale.kinds, paid: describeCoins(sale.coins) }), changed: true }
     : say(sale.result);
 }
 

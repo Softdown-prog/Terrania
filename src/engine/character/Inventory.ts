@@ -1,4 +1,5 @@
 import { MAX_STACK } from "../Limits.ts";
+import { planSellAll } from "./trade/sellAll.ts";
 import { planFoodPurchase, planPotionTrade, type TradeLimit } from "./trade/bulkTrade.ts";
 export { MAX_STACK } from "../Limits.ts";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS } from "../../actors/CreatureCatalog.ts";
@@ -184,6 +185,18 @@ export class Inventory {
     this.addCoins(total);
     if (owned - sold > 0) this.materialCounts[material] = owned - sold; else delete this.materialCounts[material];
     return { result: "sold", coins: total, sold };
+  }
+  /**
+   * Vende de uma vez TUDO o que esta banca compra (`planSellAll`) e paga o total em moedas. Atômico: se a carteira não comporta o total
+   * nada é vendido; sem nada que a banca compre, nada muda.
+   */
+  sellAllMaterials(market: MarketId): { result: MaterialSaleResult; coins: number; items: number; kinds: number } {
+    const plan = planSellAll(this.materialCounts, market);
+    if (plan.items < 1) return { result: "no-material", coins: 0, items: 0, kinds: 0 };
+    if (MAX_COINS - this.coinCount < plan.coins) return { result: "wallet-full", coins: 0, items: 0, kinds: 0 };
+    for (const line of plan.lines) delete this.materialCounts[line.name];
+    this.addCoins(plan.coins);
+    return { result: "sold", coins: plan.coins, items: plan.items, kinds: plan.kinds };
   }
   /** Gasta `quantity` de um material. Atômico: sem o suficiente nada muda. */
   spendMaterial(id: string, quantity: number): boolean {

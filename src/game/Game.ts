@@ -23,7 +23,7 @@ import { driveJourney, type JourneyEvent } from "./journeyDriver.ts";
 import { JOURNEY_MESSAGES } from "./messages/journeyMessages.ts";
 import type { MountAction } from "../engine/mounts/MountStable.ts";
 import { runMountAction } from "../engine/mounts/MountActions.ts";
-import { buyArrows, buyFood, buyStaff, buySword, eatFood, equipArrow, equipBow, equipCrook, equipGear, equipStaff, equipWeapon, restAtInn, sellMaterial, tradeGelForPotion, usePotion,
+import { buyArrows, buyFood, buyStaff, buySword, eatFood, equipArrow, equipBow, equipCrook, equipGear, equipStaff, equipWeapon, restAtInn, sellAllMaterials, sellMaterial, tradeGelForPotion, usePotion,
   type ShopContext, type ShopResult } from "./actions/shopActions.ts";
 import { craftElixir, drinkElixir } from "./actions/south/alchemyActions.ts";
 import { TravelState } from "./TravelState.ts";
@@ -106,6 +106,7 @@ export class Game {
     this.hud.onBankDeposit(amount => this.shop(context => bankDeposit(context, amount)));
     this.hud.onBankWithdraw(amount => this.shop(context => bankWithdraw(context, amount)));
     this.hud.onMaterialSale((market, material, quantity) => this.shop(context => sellMaterial(context, market, material, quantity)));
+    this.hud.onMaterialSellAll(market => this.shop(context => sellAllMaterials(context, market)));
     this.hud.onElixirCraft(id => this.shop(context => craftElixir(context, id)));
     this.hud.onElixirUse(id => this.shop(context => drinkElixir(context, id)));
     this.hud.onFoodUse(id => this.shop(context => eatFood(context, id)));

@@ -27,6 +27,7 @@ import { NO_GEAR_BONUS, gearBonus } from '../engine/character/gearBonus.ts';
 import { HERO_CLASS_HINT, HERO_CLASS_INTRO, HERO_CLASS_LOCKED, HERO_CLASS_TITLE } from '../game/messages/classIntro.ts';
 import { COIN_TIERS, coinBreakdown, describeCoins, marketFor, materialSalePrice, type MarketId } from '../engine/character/coins/index.ts';
 import { ELIXIR_RECIPES, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
+import { planSellAll, type SellAllPlan } from '../engine/character/trade/sellAll.ts';
 import { INITIAL_TRADE_QUANTITY, foodPlanFor, foodTotalCost, potionGelCostOf, foodQuantityShown, maxFoodQuantity, maxPotionQuantity, potionPlanFor, potionQuantityShown, setFoodQuantity, setPotionQuantity, stepFoodQuantity, stepPotionQuantity, type TradeQuantityState, type TradeWallet } from './tradeQuantity.ts';
 import { FOOD_IDS, FOODS, MAX_NUTRITION, emptyFoodCounts, type FoodCounts, type FoodId, type NutritionState } from '../engine/character/Food.ts';
 
@@ -360,6 +361,7 @@ export class HudService implements GameUi {
   private elixirCraftCallback: (id: ElixirId) => string = () => '';
   private elixirUseCallback: (id: ElixirId) => string = () => '';
   private materialSaleCallback: (market: MarketId, material: string, quantity: number) => string = () => '';
+  private materialSellAllCallback: (market: MarketId) => string = () => '';
   private potionCallback: () => string = () => '';
   private journeyStartCallback: (tileX: number, tileY: number) => string = () => '';
   private journeyCancelCallback: () => void = () => undefined;
@@ -429,6 +431,7 @@ export class HudService implements GameUi {
   onBankDeposit(callback: (amount: number | 'all') => string): void { this.bankDepositCallback = callback; }
   onBankWithdraw(callback: (amount: number | 'all') => string): void { this.bankWithdrawCallback = callback; }
   onMaterialSale(callback: (market: MarketId, material: string, quantity: number) => string): void { this.materialSaleCallback = callback; }
+  onMaterialSellAll(callback: (market: MarketId) => string): void { this.materialSellAllCallback = callback; }
   onWeaponEquip(callback: (weapon: WeaponId) => string): void { this.weaponEquipCallback = callback; }
   onStaffEquip(callback: (staff: StaffId) => string): void { this.staffEquipCallback = callback; }
   onBowEquip(callback: (bow: BowId) => string): void { this.bowEquipCallback = callback; }
@@ -486,6 +489,17 @@ export class HudService implements GameUi {
   /** Vende `quantity` unidades (ou tudo, com um número grande) do material à banca aberta (ADR 0026). */
   sellMaterial(market: MarketId, material: string, quantity: number): void {
     this.npcTradeFeedback.set(this.materialSaleCallback(market, material, quantity));
+  }
+  // --- "Vender tudo" (ADR 0138): o total à vista e uma confirmação, porque estes materiais também são ingredientes dos elixires do Ixtal. ---
+  /** A banca que está pedindo a confirmação de "Vender tudo" (nenhuma, quase sempre). */
+  readonly sellAllPending = signal<MarketId | null>(null);
+  /** O que a banca pagaria por tudo o que o herói tem e ela compra, com o total de itens, de tipos e de moedas. */
+  sellAllPlan(market: MarketId): SellAllPlan { return planSellAll(this.creatureMaterials(), market); }
+  askSellAll(market: MarketId): void { this.sellAllPending.set(market); }
+  cancelSellAll(): void { this.sellAllPending.set(null); }
+  confirmSellAll(market: MarketId): void {
+    this.sellAllPending.set(null);
+    this.npcTradeFeedback.set(this.materialSellAllCallback(market));
   }
   /** O que o herói tem e esta banca compra, com o preço de cada unidade em Terrania Gold. */
   sellableMaterials(market: MarketId): ReadonlyArray<{ name: string; quantity: number; price: number }> {
@@ -620,6 +634,7 @@ export class HudService implements GameUi {
     this.npcPage = 0;
     this.npcOffer.set(offer ?? null);
     this.npcTradeFeedback.set('');
+    this.sellAllPending.set(null);
     this.npcName.set(name); this.npcRole.set(role); this.updateNpcPage();
     // Pause synchronously; the component opens the native dialog on the next render.
     this.menuOpen = true;

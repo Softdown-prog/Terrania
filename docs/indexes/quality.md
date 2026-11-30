@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mount-quests.test.ts`](../../tests/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (274)
+## Todos os arquivos deste módulo (276)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -86,6 +86,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/quest-panel-close.spec.ts`](../../tests/browser/quest-panel-close.spec.ts)
 - [`tests/browser/roads.spec.ts`](../../tests/browser/roads.spec.ts)
 - [`tests/browser/rocks.spec.ts`](../../tests/browser/rocks.spec.ts)
+- [`tests/browser/sell-all.spec.ts`](../../tests/browser/sell-all.spec.ts)
 - [`tests/browser/session.spec.ts`](../../tests/browser/session.spec.ts)
 - [`tests/browser/south-alchemy.spec.ts`](../../tests/browser/south-alchemy.spec.ts)
 - [`tests/browser/south-black-lake.spec.ts`](../../tests/browser/south-black-lake.spec.ts)
@@ -248,6 +249,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/roots-quest.test.ts`](../../tests/roots-quest.test.ts)
 - [`tests/sand-beetle.test.ts`](../../tests/sand-beetle.test.ts)
 - [`tests/scenery-registry.test.ts`](../../tests/scenery-registry.test.ts)
+- [`tests/sell-all.test.ts`](../../tests/sell-all.test.ts)
 - [`tests/shop-actions.test.ts`](../../tests/shop-actions.test.ts)
 - [`tests/simulation.test.ts`](../../tests/simulation.test.ts)
 - [`tests/site-theme.test.ts`](../../tests/site-theme.test.ts)

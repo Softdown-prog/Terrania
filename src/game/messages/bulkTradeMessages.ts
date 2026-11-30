@@ -19,3 +19,10 @@ export function potionsTradedMessage(input: { readonly traded: number; readonly 
   const what = input.traded === 1 ? "1 poção de cura" : `${input.traded} poções de cura`;
   return `Lina trocou ${input.gel} de gel por ${what} (você tem ${input.potions} poções e ${input.gelLeft} de gel).${limitNote(input.limit, input.wanted, input.traded)}`;
 }
+
+/** O herói vendeu tudo o que a banca compra: quantos itens, de quantos tipos, e o que recebeu (o texto das moedas vem pronto). */
+export function soldAllMessage(input: { readonly items: number; readonly kinds: number; readonly paid: string }): string {
+  const items = input.items === 1 ? "1 item" : `${input.items} itens`;
+  const kinds = input.kinds === 1 ? "1 tipo" : `${input.kinds} tipos`;
+  return `Vendeu tudo: ${items} (${kinds}) por ${input.paid}.`;
+}

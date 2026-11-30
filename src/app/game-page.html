@@ -797,6 +797,16 @@
           } @else if (offer.item === 'bazaar' || offer.item === 'ossuary') {
             <p class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }}.
               {{ offer.item === 'bazaar' ? 'O Bazar das Raridades compra os dez loots raros do Sul.' : 'O Ossuário compra o saque comum das criaturas.' }}</p>
+            @let sellAll = hud.sellAllPlan(offer.item);
+            @if (sellAll.items > 0) {
+              @if (hud.sellAllPending() === offer.item) {
+                <p id="sellAllConfirm" class="dialog-note">Vender tudo o que esta banca compra: {{ sellAll.items }} {{ sellAll.items === 1 ? 'item' : 'itens' }} ({{ sellAll.kinds }} {{ sellAll.kinds === 1 ? 'tipo' : 'tipos' }}) por {{ hud.coinText(sellAll.coins) }}? Isso inclui o que você guarda para preparar elixires.</p>
+                <button id="sellAllYes" type="button" class="secondary-button" (click)="hud.confirmSellAll(offer.item)">Sim, vender tudo por {{ hud.coinText(sellAll.coins) }}</button>
+                <button id="sellAllNo" type="button" class="secondary-button" (click)="hud.cancelSellAll()">Não, voltar</button>
+              } @else {
+                <button id="sellAll" type="button" class="secondary-button" (click)="hud.askSellAll(offer.item)">Vender tudo: {{ sellAll.items }} {{ sellAll.items === 1 ? 'item' : 'itens' }} por {{ hud.coinText(sellAll.coins) }}</button>
+              }
+            }
             @for (entry of hud.sellableMaterials(offer.item); track entry.name) {
               <div class="market-row">
                 <span>{{ entry.name }} × {{ entry.quantity }} · {{ hud.coinText(entry.price) }} cada</span>

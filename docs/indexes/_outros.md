@@ -207,6 +207,7 @@
 - [`docs/adr/0135-fechar-o-painel-de-missao.md`](../../docs/adr/0135-fechar-o-painel-de-missao.md)
 - [`docs/adr/0136-garrano-achavel.md`](../../docs/adr/0136-garrano-achavel.md)
 - [`docs/adr/0137-compras-em-quantidade.md`](../../docs/adr/0137-compras-em-quantidade.md)
+- [`docs/adr/0138-vender-tudo.md`](../../docs/adr/0138-vender-tudo.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

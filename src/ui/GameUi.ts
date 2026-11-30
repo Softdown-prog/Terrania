@@ -87,6 +87,8 @@ export interface GameUi {
   onElixirCraft(callback: (id: ElixirId) => string): void;
   onElixirUse(callback: (id: ElixirId) => string): void;
   onMaterialSale(callback: (market: MarketId, material: string, quantity: number) => string): void;
+  /** "Vender tudo": vende de uma vez tudo o que a banca compra (ADR 0138). */
+  onMaterialSellAll(callback: (market: MarketId) => string): void;
   onWeaponEquip(callback: (weapon: WeaponId) => string): void;
   onStaffEquip(callback: (staff: StaffId) => string): void;
   onBowEquip(callback: (bow: BowId) => string): void;
