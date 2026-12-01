@@ -110,6 +110,8 @@ input:focus-visible {
   white-space: nowrap;
 }
 #nutritionStatus { display: block; max-width: 100%; font-size: 9px; line-height: 1.2; color: #d2dfaa; }
+/* A linha do companheiro recrutado (ADR 0140): só informa; dispensar é na conversa com a guilda. */
+.companion-line { display: block; max-width: 100%; font-size: 9px; line-height: 1.2; color: #8fe6d4; }
 #quickPotion:disabled { opacity: .55; cursor: not-allowed; }
 .quick-potion-icon { font-size: 16px; vertical-align: -4px; }
 #quickPotionFeedback {

@@ -31,7 +31,9 @@ import type { Frame, FrameTimers, ModeHost } from "./modes/types.ts";
 import { tickCave } from "./modes/caveMode.ts";
 import { tickSurface } from "./modes/surfaceMode.ts";
 import { tickInterior } from "./modes/interiorMode.ts";
-import { mountQuestAction, npcOffer, questStepId } from "./interactions.ts";
+import { mountQuestAction, npcCompanionOffer, npcOffer, questStepId } from "./interactions.ts";
+import { dismissCompanion, recruitCompanion } from "./actions/companionActions.ts";
+import { heroClassSheet } from "../engine/character/classes/index.ts";
 import { bankDeposit, bankOnTalk, bankWithdraw } from "./actions/center/bankActions.ts";
 import { chooseRespawnPoint } from "./actions/center/shrineActions.ts";
 import { isHeroClassPlayable, manaMeter, type HeroClassId } from "../engine/character/classes/index.ts";
@@ -119,6 +121,8 @@ export class Game {
     this.hud.onArrowBuy(arrow => this.shop(context => buyArrows(context, arrow)));
     this.hud.onArrowEquip(arrow => this.shop(context => equipArrow(context, arrow)));
     this.hud.onGearEquip((slot, item) => this.shop(context => equipGear(context, slot, item)));
+    this.hud.onCompanionRecruit(() => this.shop(recruitCompanion));
+    this.hud.onCompanionDismiss(() => this.shop(dismissCompanion));
     this.hud.onTalk(() => this.talkToNpc());
     this.hud.onMountAction(action=>this.mountAction(action));
     this.hud.onRespawn(() => this.respawn());
@@ -171,6 +175,8 @@ export class Game {
     this.hud.updateQuiver(inventory.quiver);
     this.hud.updateGear(inventory.gear);
     this.hud.updateMount(mounts);
+    const companion = this.sim.companion;
+    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon } : null);
   }
   /** Battle entries are derived from the same camera/viewport as the canvas. */
   private battleCreatures() {
@@ -323,7 +329,7 @@ export class Game {
       if (bank?.changed) { this.save(); this.updateHud(); }
       const extra = [...(bank?.line ? [bank.line] : []),...(rewarded ? [`Recompensa de Aela: ${QUEST_REWARD_POTIONS} poções de cura guardadas na sua bolsa!`] : []),
         ...(well.event ? WELL_LINES[well.event] : []),...(roots.event ? ROOTS_LINES[roots.event] : [])];
-      this.hud.showNpcDialogue(npc.name, npc.role, extra.length ? [...lines, ...extra] : lines, offer);
+      this.hud.showNpcDialogue(npc.name, npc.role, extra.length ? [...lines, ...extra] : lines, offer, npcCompanionOffer(npc.id));
     }
   }
 

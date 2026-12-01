@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import type { CaveMapState, GameUi, HeroHudState, NearbyAction, NpcOffer, Preferences } from '../ui/GameUi.ts';
+import type { CaveMapState, CompanionHud, CompanionOffer, GameUi, HeroHudState, NearbyAction, NpcOffer, Preferences } from '../ui/GameUi.ts';
 import { MOUNTS, MOUNT_IDS, RIDING_LEVEL, STABLE_UPGRADE_PRICE, type MountId } from '../actors/MountCatalog.ts';
 import type { MountAction, MountView } from '../engine/mounts/MountStable.ts';
 import { WEAPONS, WEAPON_IDS, weaponUnlocked, type WeaponId, type WeaponLoadout } from '../engine/character/Weapons.ts';
@@ -343,6 +343,11 @@ export class HudService implements GameUi {
   readonly npcStep = signal('');
   readonly npcLast = signal(false);
   readonly npcOffer = signal<NpcOffer | null>(null);
+  /** O companheiro que a guilda da conversa aberta oferece (ADR 0140), e o que o jogador tem agora. */
+  readonly npcCompanionOffer = signal<CompanionOffer | null>(null);
+  readonly companion = signal<CompanionHud | null>(null);
+  private companionRecruitCallback: () => string = () => '';
+  private companionDismissCallback: () => string = () => '';
   readonly npcTradeFeedback = signal('');
   readonly dialogueRequested = signal(0);
   readonly preferences = signal<Preferences>({ zoom: 1.65, effects: true, cameraMotion: true, questPanel: true });
@@ -443,6 +448,11 @@ export class HudService implements GameUi {
   onRespawn(callback: () => void): void { this.respawnCallback = callback; }
   onMountAction(callback:(action:MountAction)=>string):void {this.mountActionCallback=callback;}
   updateMount(view:MountView):void {this.mountView.set(view);}
+  updateCompanion(companion: CompanionHud | null): void { this.companion.set(companion); }
+  onCompanionRecruit(callback: () => string): void { this.companionRecruitCallback = callback; }
+  onCompanionDismiss(callback: () => string): void { this.companionDismissCallback = callback; }
+  recruitCompanion(): void { this.npcTradeFeedback.set(this.companionRecruitCallback()); }
+  dismissCompanion(): void { this.npcTradeFeedback.set(this.companionDismissCallback()); }
   mountAction(action:MountAction):void {
     const message=this.mountActionCallback(action);
     this.mountFeedback.set(message);
@@ -629,10 +639,11 @@ export class HudService implements GameUi {
     this.talkVisible.set(action !== null);
     if (action) this.talkLabel.set(`${ACTION_LABELS[action]} (E)`);
   }
-  showNpcDialogue(name: string, role: string, lines: readonly string[], offer?: NpcOffer): void {
+  showNpcDialogue(name: string, role: string, lines: readonly string[], offer?: NpcOffer, companionOffer?: CompanionOffer): void {
     this.npcLines = lines;
     this.npcPage = 0;
     this.npcOffer.set(offer ?? null);
+    this.npcCompanionOffer.set(companionOffer ?? null);
     this.npcTradeFeedback.set('');
     this.sellAllPending.set(null);
     this.npcName.set(name); this.npcRole.set(role); this.updateNpcPage();

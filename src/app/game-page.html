@@ -34,6 +34,9 @@
           }
           <div class="quick-potion-actions">
             <small id="nutritionStatus">Comida: {{ hud.nutrition().reserve }} HP</small>
+            @if (hud.companion(); as companion) {
+              <small id="companionLine" class="companion-line">Companheiro: {{ companion.className }}</small>
+            }
             <button id="quickPotion" type="button" (click)="hud.usePotion()"
               [disabled]="hud.potions() === 0 || hud.hp() <= 0 || hud.hp() >= hud.maxHp()"
               [attr.aria-label]="'Usar poção de cura; disponíveis: ' + hud.potions()">
@@ -959,6 +962,23 @@
             </section>
           }
           <p id="npcTradeFeedback" role="status">{{ hud.npcTradeFeedback() }}</p>
+        }
+        @if (hud.npcCompanionOffer(); as guild) {
+          <section class="companion-offer" aria-label="Companheiro da guilda">
+            <p class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }}.</p>
+            @if (hud.companion(); as companion) {
+              <p id="companionHave" class="dialog-note">Seu companheiro: {{ companion.className }} · {{ companion.weapon }}</p>
+              <button id="companionDismiss" type="button" class="secondary-button" (click)="hud.dismissCompanion()">Dispensar o companheiro (sem custo)</button>
+            } @else {
+              <button id="companionRecruit" type="button" class="secondary-button" [disabled]="hud.coins() < guild.price" (click)="hud.recruitCompanion()">Recrutar um companheiro {{ guild.className }} · {{ hud.coinText(guild.price) }}</button>
+              @if (hud.coins() < guild.price) {
+                <p id="companionMissing" class="dialog-note">Faltam {{ hud.coinText(guild.price - hud.coins()) }}.</p>
+              }
+            }
+          </section>
+          @if (!hud.npcOffer()) {
+            <p id="npcTradeFeedback" role="status">{{ hud.npcTradeFeedback() }}</p>
+          }
         }
         <small class="dialog-note" id="npcStep">{{ hud.npcStep() }}</small>
         <button id="npcNext" (click)="nextNpc(npcDialog)" class="primary-button" type="button">{{ hud.npcLast() ? "Encerrar conversa" : "Continuar" }}</button>

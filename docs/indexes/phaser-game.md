@@ -18,7 +18,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/modes/caveMode.ts`](../../src/game/modes/caveMode.ts)
 - [`src/game/modes/interiorMode.ts`](../../src/game/modes/interiorMode.ts)
 
-## Todos os arquivos deste módulo (45)
+## Todos os arquivos deste módulo (47)
 
 - [`src/game/Game.ts`](../../src/game/Game.ts)
 - [`src/game/PhaserGame.ts`](../../src/game/PhaserGame.ts)
@@ -26,6 +26,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/TravelState.ts`](../../src/game/TravelState.ts)
 - [`src/game/actions/center/bankActions.ts`](../../src/game/actions/center/bankActions.ts)
 - [`src/game/actions/center/shrineActions.ts`](../../src/game/actions/center/shrineActions.ts)
+- [`src/game/actions/companionActions.ts`](../../src/game/actions/companionActions.ts)
 - [`src/game/actions/say.ts`](../../src/game/actions/say.ts)
 - [`src/game/actions/shopActions.ts`](../../src/game/actions/shopActions.ts)
 - [`src/game/actions/shopContext.ts`](../../src/game/actions/shopContext.ts)
@@ -44,6 +45,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/messages/center/shrine.ts`](../../src/game/messages/center/shrine.ts)
 - [`src/game/messages/classIntro.ts`](../../src/game/messages/classIntro.ts)
 - [`src/game/messages/classRules.ts`](../../src/game/messages/classRules.ts)
+- [`src/game/messages/companionMessages.ts`](../../src/game/messages/companionMessages.ts)
 - [`src/game/messages/gearBonus.ts`](../../src/game/messages/gearBonus.ts)
 - [`src/game/messages/inventoryFeedback.ts`](../../src/game/messages/inventoryFeedback.ts)
 - [`src/game/messages/journeyMessages.ts`](../../src/game/messages/journeyMessages.ts)

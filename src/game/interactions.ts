@@ -1,4 +1,5 @@
-import { ARCHER_MASTER_ID, BANKER_ID, INNKEEPER_ID, MAGE_MASTER_ID, PRIESTESS_ID } from "../npcs/center/capital/index.ts";
+import { ARCHER_MASTER_ID, BANKER_ID, INNKEEPER_ID, MAGE_MASTER_ID, PRIESTESS_ID, companionGuildClass } from "../npcs/center/capital/index.ts";
+import { COMPANION_RECRUIT_PRICE } from "../engine/companion/recruit.ts";
 import { BREEZE_STAFF } from "../engine/character/weapons/staves/breeze.ts";
 import type { MountAction } from "../engine/mounts/MountStable.ts";
 import { currentMountQuestStep, type MountQuestProgress } from "../engine/mounts/MountQuestState.ts";
@@ -8,7 +9,7 @@ import { DEFAULT_HERO_CLASS, heroClassSheet, type HeroClassId } from "../engine/
 import { INN_REST_PRICE, POTION_GEL_PRICE } from "../engine/character/Inventory.ts";
 import type { Npc } from "../world/npcs.ts";
 import { MOUNT_INTERACT_DISTANCE, STABLE_MASTER, WILD_HOOFPRINTS, WILD_WARHORSE } from "../world/mountLocations.ts";
-import type { NearbyAction, NpcOffer } from "../ui/GameUi.ts";
+import type { CompanionOffer, NearbyAction, NpcOffer } from "../ui/GameUi.ts";
 
 /**
  * Decisões puras sobre "o que o jogador pode fazer aqui": sem estado, sem HUD, sem simulação.
@@ -70,4 +71,10 @@ export function npcOffer(npcId: string, heroClass: HeroClassId = DEFAULT_HERO_CL
   if (npcId === ARCHER_MASTER_ID) return heroClassSheet(heroClass).weapon === "bow" ? { item: "archery", price: ARROWS.reed.price * ARROW_PACK } : undefined;
   if (npcId === "stablemaster") return { item: "stable", price: 0 };
   return undefined;
+}
+
+/** O que a guilda deste NPC oferece como companheiro (a vocação dele e o preço), ou nada (ADR 0140). Vale para qualquer vocação do herói. */
+export function npcCompanionOffer(npcId: string): CompanionOffer | undefined {
+  const heroClass = companionGuildClass(npcId);
+  return heroClass ? { heroClass, className: heroClassSheet(heroClass).name, price: COMPANION_RECRUIT_PRICE } : undefined;
 }

@@ -24,7 +24,7 @@
 - **Todos:** **roupas e armaduras de nenhuma vocação têm vendedor**: tudo vem pelo nível. As regiões Leste, Oeste e Norte ainda não têm cidades com comércio.
 
 ## Proposta (o dono ajusta)
-1. **Círculo dos Druidas** na capital, com um mestre druida (porta, interior e NPC), no mesmo molde da Academia e da Irmandade: vende o que faz sentido ao Druida (o primeiro bordão do lote, sementes e poções naturais, a definir).
+1. **Círculo dos Druidas** na capital, com um mestre druida (porta, interior e NPC), no mesmo molde da Academia e da Irmandade: vende o que faz sentido ao Druida (o primeiro bordão do lote, sementes e poções naturais, a definir) **e entrega o companheiro Druida** (o recrutamento do C1c, ADR 0140, hoje só tem as guildas de Cavaleiros, Mago e Arqueiro; o **Comandante Aldren** da Ordem dos Cavaleiros já foi criado nessa fatia).
 2. **Mais tipos de flecha** à venda na Irmandade, em degraus (junco, ferro e as de nível alto), e **arcos à venda** (o primeiro de cada lote, como o Cajado da Brisa), mantendo os demais pelo nível.
 3. **Um ferreiro de armaduras e uma alfaiataria/curtume** (ou um mercador de roupas) que **vendam e melhorem** as roupas e armaduras de cada vocação; as peças atuais continuam vindo pelo nível, e o mercador vende as de conjuntos mais altos (junto com as roupas como recompensa de missão, pendência #88).
 4. **Cada cidade nova** (Leste, Oeste, Norte) nasce **com os NPCs certos** para as quatro vocações (um mestre por vocação e as lojas básicas): essa regra entra na lista de pendências de cada cidade.

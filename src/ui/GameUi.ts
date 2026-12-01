@@ -57,6 +57,11 @@ export interface CaveMapState {
 }
 export type NpcOffer = { item: 'potion' | 'sword' | 'stable' | 'rest' | 'bazaar' | 'ossuary' | 'desert-stable' | 'alchemy' | 'bank' | 'shrine' | 'academy' | 'archery'; price: number };
 
+/** O companheiro recrutado, como a tela o mostra (ADR 0140). */
+export interface CompanionHud { readonly heroClass: string; readonly className: string; readonly weapon: string }
+/** O que a guilda oferece no diálogo: o companheiro da vocação dela e o preço (ADR 0140). */
+export interface CompanionOffer { readonly heroClass: string; readonly className: string; readonly price: number }
+
 /** Data and commands exchanged between the game coordinator and the HUD. */
 export interface GameUi {
   readonly menuOpen: boolean;
@@ -124,6 +129,10 @@ export interface GameUi {
   setSeed(seed: number): void;
   setCave(location: CaveMapState | null): void;
   setNearbyAction(action: NearbyAction | null): void;
-  showNpcDialogue(name: string, role: string, lines: readonly string[], offer?: NpcOffer): void;
+  showNpcDialogue(name: string, role: string, lines: readonly string[], offer?: NpcOffer, companionOffer?: CompanionOffer): void;
+  /** O companheiro recrutado (ou `null`): a linha dele na tela (ADR 0140). */
+  updateCompanion(companion: CompanionHud | null): void;
+  onCompanionRecruit(callback: () => string): void;
+  onCompanionDismiss(callback: () => string): void;
   setInterior(name: string, place?: string): void;
 }
