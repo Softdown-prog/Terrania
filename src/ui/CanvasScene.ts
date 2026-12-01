@@ -34,6 +34,8 @@ import { screenToWorld, screenToInterior } from '../input/tap.ts';
 import { clamp01, rgba, softShadow } from '../render/draw.ts';
 import { coinDropTier, renderCoinDrop } from '../render/coinDrop.ts';
 
+import type { CompanionView } from '../render/companion/companionView.ts';
+import { renderCompanionMarker } from '../render/companion/companionMarker.ts';
 import type { LootDrop } from '../engine/character/loot.ts';
 
 /** Cristal de gel procedural, independente de sprite ou imagem externa. */
@@ -83,7 +85,7 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   drops: ReadonlyArray<LootDrop> = [], effects?: Effects,
   playerGear?: GearState, playerWeapon?: WeaponId,
   mount: MountId | null = null, wildHorse=true, stableBuilt=false,
-  tracksVisible=false, leadingHorse=false, playerClass?: HeroClassLook): void {
+  tracksVisible=false, leadingHorse=false, playerClass?: HeroClassLook, companion?: CompanionView): void {
   beginLightingFrame(); // a luz comum das criaturas e montarias gasta, no máximo, poucas iluminações novas por quadro (ADR 0090)
   ctx.fillStyle = '#506f50'; ctx.fillRect(0, 0, width, height);
   world.render(ctx, cameraX, cameraY, width, height, time, animated);
@@ -147,6 +149,14 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
       ? renderCoinDrop(ctx, coinDropTier(drop.amount), drop.x - left, drop.y - top, time)
       : renderGel(ctx, drop.x - left, drop.y - top, time) });
   }
+  // O companheiro (ADR 0139): o mesmo desenho do herói, com a marca verde-água no chão e sobre a cabeça; entra na mesma ordem de profundidade dos outros personagens.
+  if (companion && Math.abs(companion.x - cameraX) < width / 2 + 40 && Math.abs(companion.y - cameraY) < height / 2 + 70)
+    actors.push({ y: companion.y, draw: () => {
+      const cx = companion.x - left, cy = companion.y - top;
+      renderCompanionMarker(ctx, cx, cy, time, "ground");
+      renderHero(ctx, companion.visual, cx, cy, time);
+      renderCompanionMarker(ctx, cx, cy, time, "above");
+    } });
   actors.push({ y: player.y, draw: () => {
     // Montado (ADR 0092): a montaria olha para onde o herói olha e anda só quando ele anda; o herói senta no centro da sela e acompanha o lombo.
     const ride = mount ? rideOf(player, "player", time) : undefined;
@@ -240,6 +250,8 @@ export interface SurfaceFrame {
   readonly leadingHorse: boolean;
   /** A vocação e o cajado do herói (ADR 0070); sem isso é o Cavaleiro. */
   readonly playerClass?: HeroClassLook;
+  /** O companheiro recrutado (ADR 0139), se houver. */
+  readonly companion?: CompanionView | undefined;
 }
 
 /** Partículas flutuantes (pólen/vaga-lumes) em espaço de tela; sem estado nem alocação. */
@@ -345,11 +357,11 @@ export class CanvasScene {
   }
   render(frame: SurfaceFrame): void {
     const { world, camera, player, mobs, time, effects, destination, drops, combatTargetId,
-      playerGear, playerWeapon, mount, wildHorse, stableBuilt, tracksVisible, leadingHorse, playerClass } = frame;
+      playerGear, playerWeapon, mount, wildHorse, stableBuilt, tracksVisible, leadingHorse, playerClass, companion } = frame;
     const scale = camera.zoom, width = this.width / scale, height = this.height / scale;
     this.ctx.setTransform(this.dpr * scale, 0, 0, this.dpr * scale, 0, 0);
     drawWorldView(this.ctx, world, camera.renderX, camera.renderY, width, height, player, mobs, time, effects.enabled, drops, effects, playerGear, playerWeapon,
-      mount,wildHorse,stableBuilt,tracksVisible,leadingHorse,playerClass);
+      mount,wildHorse,stableBuilt,tracksVisible,leadingHorse,playerClass,companion);
     // Original Terrania visual: um anel dourado procedural, nunca arte copiada.
     if (combatTargetId) {
       const target = mobs.find(mob => mob.id === combatTargetId);

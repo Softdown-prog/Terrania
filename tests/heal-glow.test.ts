@@ -107,7 +107,10 @@ test("a ligação: a superfície e a caverna desenham o brilho nas duas camadas,
   const scene = readFileSync("src/ui/CanvasScene.ts", "utf8"), cave = readFileSync("src/render/cave.ts", "utf8");
   assert.match(scene, /if\(glow>0\)renderHealGlow\(ctx,player\.x-left,player\.y-top,time,glow,"back"\);/);
   assert.match(scene, /if\(glow>0\)renderHealGlow\(ctx,player\.x-left,player\.y-top,time,glow,"front",mount\?mountRiderLift\(mount\):0\);/);
-  assert.ok(scene.indexOf('glow,"back"') < scene.indexOf("renderHero(ctx,") && scene.indexOf("renderHero(ctx,") < scene.indexOf('glow,"front"'), "superfície: chão, herói, aura");
+  // o desenho do HERÓI é o que leva `...player` (o do companheiro, que vem antes no arquivo, leva a figura dele)
+  const hero = scene.indexOf("{ ...player, gear: playerGear");
+  assert.ok(hero > 0 && scene.lastIndexOf("renderHero(ctx,", hero) > 0, "o desenho do herói existe");
+  assert.ok(scene.indexOf('glow,"back"') < hero && hero < scene.indexOf('glow,"front"'), "superfície: chão, herói, aura");
   assert.match(cave, /if\(player\.healGlow>0\)renderHealGlow\(ctx,player\.x-left,player\.y-top,time,player\.healGlow,"back"\)/);
   assert.match(cave, /if\(player\.healGlow>0\)renderHealGlow\(ctx,player\.x-left,player\.y-top,time,player\.healGlow,"front"\)/);
   assert.ok(cave.indexOf('player.healGlow,"back"') < cave.indexOf("renderHero(ctx,") && cave.indexOf("renderHero(ctx,") < cave.indexOf('player.healGlow,"front"'), "caverna: chão, herói, aura");

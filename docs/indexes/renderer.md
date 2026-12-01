@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (374)
+## Todos os arquivos deste módulo (376)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -91,6 +91,8 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/center/sceneryPainters.ts`](../../src/render/center/sceneryPainters.ts)
 - [`src/render/chunkPrefetch.ts`](../../src/render/chunkPrefetch.ts)
 - [`src/render/coinDrop.ts`](../../src/render/coinDrop.ts)
+- [`src/render/companion/companionMarker.ts`](../../src/render/companion/companionMarker.ts)
+- [`src/render/companion/companionView.ts`](../../src/render/companion/companionView.ts)
 - [`src/render/creatures/center/bats/caveBat.ts`](../../src/render/creatures/center/bats/caveBat.ts)
 - [`src/render/creatures/center/beetles/rootBeetle.ts`](../../src/render/creatures/center/beetles/rootBeetle.ts)
 - [`src/render/creatures/center/boars/wildBoar.ts`](../../src/render/creatures/center/boars/wildBoar.ts)

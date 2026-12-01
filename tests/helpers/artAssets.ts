@@ -38,6 +38,7 @@ import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PAL
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
 import { renderHealGlow } from "../../src/render/healGlow.ts";
+import { renderCompanionMarker } from "../../src/render/companion/companionMarker.ts";
 import { renderLivingRootCreature, drawLivingRoot, CREATURE_PALETTE as LIVING_ROOT_PALETTE } from "../../src/render/creatures/center/roots/livingRoot.ts";
 import { renderElderCaveEntCreature, drawElderCaveEnt, CREATURE_PALETTE as ELDER_CAVE_ENT_PALETTE } from "../../src/render/creatures/center/ents/elderCaveEnt.ts";
 import { renderGiantRatCreature, drawGiantRat, CREATURE_PALETTE as GIANT_RAT_PALETTE } from "../../src/render/creatures/center/rats/giantRat.ts";
@@ -392,6 +393,16 @@ export const ASSETS: ArtAsset[] = [
         renderHealGlow(c,x,0,time!,seconds!,"front");
       }
       renderHealGlow(c,0,0,1,.9,"front",12);
+    }},
+  {id:"companheiro: marca verde-água (anel no chão e seta sobre a cabeça, em três momentos)",tier:"prop",fn:"renderCompanionMarker",
+    draw:c=>{
+      // o herói de bota e túnica entre as duas camadas, em três momentos da respiração do anel e da flutuação da seta
+      for(const [i,time] of [0,1.3,2.6].entries()){
+        const x=i*44-44;renderCompanionMarker(c,x,0,time,"ground");
+        c.fillStyle="#1b1410";c.fillRect(x-6,-6,12,6);c.fillStyle="#4c3a2d";c.fillRect(x-5,-5,10,4);c.fillStyle="#1f3558";c.fillRect(x-7,-27,14,24);c.fillStyle="#35568a";c.fillRect(x-6,-26,12,22);
+        renderCompanionMarker(c,x,0,time,"above");
+      }
+      renderCompanionMarker(c,0,0,.7,"above",12);
     }},
   {id:"desenho da Raiz-Viva (sem moldura)",tier:"creature",fn:"drawLivingRoot",
     draw:c=>drawLivingRoot(c,LIVING_ROOT_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},

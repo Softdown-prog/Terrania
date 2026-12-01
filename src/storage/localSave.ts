@@ -10,6 +10,7 @@ import { normalizeBank } from '../engine/character/center/bank/index.ts';
 import { DEFAULT_RESPAWN_POINT, normalizeRespawnPoint } from '../engine/character/center/shrine/index.ts';
 import { DEFAULT_HERO_CLASS, heroClassSheet, normalizeHeroClass, normalizeMana } from '../engine/character/classes/index.ts';
 import { levelForExperience } from '../engine/character/Experience.ts';
+import { normalizeCompanion } from '../engine/companion/companionSave.ts';
 import { MAP_VERSION } from '../world/mapSize.ts';
 import { migrateMapPoint, needsMapMigration } from '../world/mapMigration.ts';
 
@@ -29,6 +30,7 @@ export function loadLocalSave(): OfflineSave | null {
     const clock = typeof save.time === 'number' && Number.isFinite(save.time) && save.time > 0 ? save.time : 0;
     const bank = normalizeBank(save.bank, clock);
     const respawnPoint = normalizeRespawnPoint(save.respawnPoint);
+    const companion = normalizeCompanion(save.companion);
     const heroClass = normalizeHeroClass(save.heroClass);
     const maxMana = heroClassSheet(heroClass).maxMana(levelForExperience(experience));
     const awaitingRespawn = save.awaitingRespawn === true && save.hp === 0;
@@ -57,7 +59,9 @@ export function loadLocalSave(): OfflineSave | null {
       // O lugar onde o herói renasce (ADR 0064); só o que não é a Vila ocupa espaço.
       ...(respawnPoint !== DEFAULT_RESPAWN_POINT ? { respawnPoint } : {}),
       // Vocação do herói e a mana do Mago (ADR 0065); o Cavaleiro não ganha campo novo no save.
-      ...(heroClass !== DEFAULT_HERO_CLASS ? { heroClass, ...(save.mana !== undefined ? { mana: normalizeMana(save.mana, maxMana) } : {}) } : {}) };
+      ...(heroClass !== DEFAULT_HERO_CLASS ? { heroClass, ...(save.mana !== undefined ? { mana: normalizeMana(save.mana, maxMana) } : {}) } : {}),
+      // O companheiro recrutado volta com o herói (ADR 0133): sem isto o jogo o salvava e o descartava ao carregar (achado ao desenhá-lo, ADR 0139).
+      ...(companion ? { companion } : {}) };
   } catch { return null; }
 }
 /** Leva os itens no chão de um save do mapa antigo para o novo; o que não é um item com posição segue como está (e `normalizeDrops` descarta). */
