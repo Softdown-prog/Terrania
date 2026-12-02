@@ -913,29 +913,55 @@
           } @else {
             <section class="mount-stable-panel" aria-label="Estábulo e montarias">
               <p id="stableProgress">Estábulo {{ hud.mountView().stableTier }}/3 · Cavalaria {{ hud.mountView().ridingTier }}/3 · {{ hud.coinText(hud.coins()) }} · Nível {{ hud.progression()?.level ?? 1 }}</p>
+              @if (hud.warhorseJournal(); as entry) {
+                <strong>{{ entry.title }}</strong>
+                <ol class="quest-steps" [attr.aria-label]="entry.title">
+                  @for (step of entry.steps; track $index) {
+                    <li [class]="'step-' + step.state" [attr.aria-current]="step.state === 'current' ? 'step' : null">
+                      <span class="step-mark" role="img" [attr.aria-label]="step.state === 'done' ? 'Concluído' : 'Pendente'">{{ step.state === 'done' ? '✔' : '○' }}</span>
+                      <span>{{ step.short ?? step.text }}</span>
+                    </li>
+                  }
+                </ol>
+              }
               <p id="mountQuestHint">{{ hud.mountView().questHint }}</p>
               @if (hud.mountView().quest) {
                 <p id="mountQuestGift" class="dialog-note">Item de missão: {{ hud.mountView().quest?.gift }}</p>
               }
               @if (hud.mountView().stableTier === 0) {
-                <button id="buildStable" type="button" class="secondary-button"
+                <button id="buildStable" type="button" [disabled]="hud.stableUpgradeReason() !== ''" [attr.aria-describedby]="hud.stableUpgradeReason() ? 'buildStableReason' : null" class="secondary-button"
                   (click)="hud.mountAction('build')">Construir cercado · {{ hud.coinText(hud.stableUpgradeCost[1]) }} · nível 15</button>
+                @if (hud.stableUpgradeReason()) {
+                  <p id="buildStableReason" class="dialog-note">{{ hud.stableUpgradeReason() }}</p>
+                }
               } @else {
                 @if (hud.mountView().stableTier < 3) {
-                  <button id="upgradeStable" class="secondary-button" type="button"
+                  <button id="upgradeStable" class="secondary-button" type="button" [disabled]="hud.stableUpgradeReason() !== ''" [attr.aria-describedby]="hud.stableUpgradeReason() ? 'upgradeStableReason' : null"
                     (click)="hud.mountAction('upgrade')">Ampliar estábulo (II: {{ hud.coinText(hud.stableUpgradeCost[2]) }} / III: {{ hud.coinText(hud.stableUpgradeCost[3]) }})</button>
+                  @if (hud.stableUpgradeReason()) {
+                    <p id="upgradeStableReason" class="dialog-note">{{ hud.stableUpgradeReason() }}</p>
+                  }
                 }
                 @if (hud.mountView().ridingTier < hud.mountView().stableTier) {
-                  <button id="trainRiding" class="secondary-button" type="button"
+                  <button id="trainRiding" class="secondary-button" type="button" [disabled]="hud.ridingTrainingReason() !== ''" [attr.aria-describedby]="hud.ridingTrainingReason() ? 'trainRidingReason' : null"
                     (click)="hud.mountAction('train')">Treinar Cavalaria (I: 15 / II: 35 / III: 55)</button>
+                  @if (hud.ridingTrainingReason()) {
+                    <p id="trainRidingReason" class="dialog-note">{{ hud.ridingTrainingReason() }}</p>
+                  }
                 }
                 @if (!hud.mountView().owned.includes('warhorse')) {
                   @if (!hud.mountView().quest) {
-                    <button id="startWarhorseQuest" class="secondary-button" type="button"
+                    <button id="startWarhorseQuest" class="secondary-button" type="button" [disabled]="hud.warhorseStartReason() !== ''" [attr.aria-describedby]="hud.warhorseStartReason() ? 'startWarhorseQuestReason' : null"
                       (click)="hud.mountAction('start-warhorse')">Começar: O Garrano Fugitivo da Vila</button>
+                    @if (hud.warhorseStartReason()) {
+                      <p id="startWarhorseQuestReason" class="dialog-note">{{ hud.warhorseStartReason() }}</p>
+                    }
                   } @else if (hud.mountView().quest?.step === 2) {
-                    <button id="craftHalter" class="secondary-button" type="button"
-                      (click)="hud.mountAction('make-halter')">Fabricar cabresto · 3 gel</button>
+                    <button id="craftHalter" class="secondary-button" type="button" [disabled]="hud.gel() < hud.halterGelCost" [attr.aria-describedby]="hud.gel() < hud.halterGelCost ? 'craftHalterReason' : null"
+                      (click)="hud.mountAction('make-halter')">Fabricar cabresto · {{ hud.halterGelCost }} gel</button>
+                    @if (hud.gel() < hud.halterGelCost) {
+                      <p id="craftHalterReason" class="dialog-note">Falta gel para o cabresto ({{ hud.gel() }}/{{ hud.halterGelCost }}).</p>
+                    }
                   } @else if (hud.mountView().quest?.step === 4) {
                     <button id="returnWarhorse" class="secondary-button" type="button"
                       (click)="hud.mountAction('return-warhorse')">Entregar Garrano a Eron e receber a sela</button>

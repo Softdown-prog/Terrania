@@ -1,7 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import type { CaveMapState, CompanionHud, CompanionOffer, GameUi, HeroHudState, NearbyAction, NpcOffer, Preferences } from '../ui/GameUi.ts';
 import { MOUNTS, MOUNT_IDS, RIDING_LEVEL, STABLE_UPGRADE_PRICE, type MountId } from '../actors/MountCatalog.ts';
-import type { MountAction, MountView } from '../engine/mounts/MountStable.ts';
+import { HALTER_GEL_COST, type MountAction, type MountView } from '../engine/mounts/MountStable.ts';
 import { WEAPONS, WEAPON_IDS, weaponUnlocked, type WeaponId, type WeaponLoadout } from '../engine/character/Weapons.ts';
 import { EQUIPMENT_SLOTS, GEAR, gearDefense, gearIdsFor, gearLevel, gearSetName, gearUnlocked, type GearDefinition, type EquipmentSlot, type GearId, type GearSlot, type GearState } from '../engine/character/Equipment.ts';
 import type { BattleCreature } from '../engine/combat/ClassicBattleList.ts';
@@ -114,6 +114,26 @@ export class HudService implements GameUi {
   readonly journal = signal<readonly JournalEntry[]>([], { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
   readonly trackedQuestId = signal<string | null>(null);
   readonly trackedQuest = computed(() => trackedEntry(this.journal(), this.trackedQuestId()));
+  readonly warhorseJournal = computed(() => this.journal().find(entry => entry.id === 'warhorse'));
+  readonly halterGelCost = HALTER_GEL_COST;
+  readonly stableUpgradeReason = computed(() => {
+    const tier = this.mountView().stableTier;
+    if (tier === 3) return '';
+    const next = tier === 0 ? 1 : tier === 1 ? 2 : 3;
+    const level = RIDING_LEVEL[next], price = STABLE_UPGRADE_PRICE[next];
+    if ((this.progression()?.level ?? 1) < level) return `Requer nível ${level}.`;
+    const missing = price - this.coins();
+    return missing > 0 ? `Consiga mais ${this.coinText(missing)}.` : '';
+  });
+  readonly ridingTrainingReason = computed(() => {
+    const tier = this.mountView().ridingTier;
+    const required = RIDING_LEVEL[tier === 0 ? 1 : tier === 1 ? 2 : 3];
+    return (this.progression()?.level ?? 1) < required ? `Requer nível ${required}.` : '';
+  });
+  readonly warhorseStartReason = computed(() => {
+    if ((this.progression()?.level ?? 1) < MOUNTS.warhorse.level) return `Requer nível ${MOUNTS.warhorse.level}.`;
+    return this.mountView().ridingTier < 1 ? 'Treine Cavalaria I com Eron.' : '';
+  });
   readonly journalActive = computed(() => this.journal().filter(entry => entry.status === 'active'));
   readonly journalAvailable = computed(() => this.journal().filter(entry => entry.status === 'available'));
   readonly journalCompleted = computed(() => this.journal().filter(entry => entry.status === 'completed'));

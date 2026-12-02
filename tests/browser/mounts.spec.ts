@@ -21,12 +21,21 @@ test("Estábulo: construir, treinar e iniciar quest na UI Android/desktop", asyn
   await expect(npc).toBeVisible();
   await expect(page.locator("#npcName")).toHaveText("Eron");
   await expect(page.locator("#stableProgress")).toContainText("Estábulo 0/3");
+  const checklist = page.getByRole("list", { name: "O Garrano Fugitivo" });
+  await expect(checklist.getByRole("listitem")).toHaveCount(4);
+  await expect(checklist.getByRole("listitem").first()).toContainText("✔");
+  await expect(checklist.getByRole("listitem").nth(1)).toContainText("○");
   await page.locator("#buildStable").click();
   await expect(page.locator("#stableProgress")).toContainText("Estábulo 1/3");
   await expect(page.locator("#stableProgress")).toContainText("28 Terrania Gold"); // 100 - 72 do cercado
+  await expect(checklist.getByRole("listitem").nth(1)).toContainText("✔");
+  await expect(page.locator("#startWarhorseQuest")).toBeDisabled();
+  await expect(page.locator("#startWarhorseQuest")).toHaveAccessibleDescription(/Cavalaria I/);
   await page.locator("#trainRiding").click();
   await expect(page.locator("#stableProgress")).toContainText("Cavalaria 1/3");
+  await expect(checklist.getByRole("listitem").nth(2)).toContainText("✔");
   await page.locator("#startWarhorseQuest").click();
+  await expect(checklist.getByRole("listitem").first()).toContainText("marcas de cascos");
   await expect(page.locator("#mountQuestHint")).toContainText("marcas de cascos");
   await expect(page.locator("#mountQuestGift")).toContainText("Maçã Silvestre Doce");
   await expect(page.locator(".mount-roster-entry")).toHaveCount(10);
@@ -46,6 +55,8 @@ test("Montaria: save validado não pode exigir multiplayer; UI exibe desmontar",
   if(info.project.name==="android")await page.locator("#talkButton").tap();
   else await page.locator("#talkButton").click();
   await expect(page.locator("#rideWarhorse")).toBeVisible();
+  const checklist = page.getByRole("list", { name: "O Garrano Fugitivo" });
+  await expect(checklist.getByRole("img", { name: "Concluído" })).toHaveCount(5);
   await page.locator("#rideWarhorse").click();
   await expect(page.locator("#mountStatus")).toContainText("Cavalo de Batalha");
   await expect(page.locator("#mountStatus")).toContainText("180");
@@ -100,3 +111,24 @@ test("Entrega: com cavalo acalmado, Eron concede selo uma única vez",async ({pa
   await expect(page.locator("#rideWarhorse")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+for (const scenario of [
+  { name: "nível insuficiente para o cercado", level: 1, coins: 100, button: "buildStable", reason: /nível 15/ },
+  { name: "moedas insuficientes para o cercado", level: 15, coins: 71, button: "buildStable", reason: /1 Terrania Gold/ },
+  { name: "gel insuficiente para o cabresto", level: 15, coins: 0, button: "craftHalter", reason: /2\/3/ },
+]) {
+  test(`Eron explica o bloqueio: ${scenario.name}`, async ({ page }, info) => {
+    const saved = { seed: 842136, x: 384, y: 112, hp: 100, kills: 5, defeated: [],
+      experience: experienceForLevel(scenario.level), inventory: { coins: scenario.coins, gel: 2 },
+      ...(scenario.button === "craftHalter" ? { mounts: { stableTier: 1, ridingTier: 1,
+        quest: { id: "warhorse", step: 2, count: 0, killsAtStart: 0, gift: "Maçã Silvestre Doce" } } } : {}) };
+    await page.addInitScript(data => localStorage.setItem("terrania-origins-v1", JSON.stringify(data)), saved);
+    await page.goto("/jogar/?modo=solo");
+    const talk = page.locator("#talkButton");
+    if (info.project.name === "android") await talk.tap(); else await talk.click();
+    const button = page.locator("#" + scenario.button);
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAccessibleDescription(scenario.reason);
+    await expect(page.locator("#" + scenario.button + "Reason")).toBeVisible();
+  });
+}
