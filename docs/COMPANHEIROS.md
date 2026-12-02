@@ -42,5 +42,6 @@ O comportamento fino do companheiro (as características dele) o dono vai defini
 
 ## Andamento
 - **C2a (feito, ADR 0142):** a ordem **Esperar/Seguir** pelo botão ao lado da linha do companheiro: esperando, ele fica onde está (não segue, não reaparece junto do herói) e só luta contra o que chega ao alcance da arma dele; a ordem acompanha o herói pelas escadas e não vai para o save.
+- **C2b (feito, ADR 0143):** o companheiro **tem vida** (70% da do herói), leva o golpe de contato dos monstros, se recupera devagar, **cai** (some da tela) e volta inteiro quando o herói renasce ou fica 5 s em zona segura; a linha da tela mostra a vida e há uma barrinha sobre ele quando falta vida.
 
-As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento: C1a (motor), C1b (desenho), C1c (recrutar nas guildas) e C1d (cavernas) feitos; do C2, a ordem Esperar/Seguir (C2a).
+As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento: C1a (motor), C1b (desenho), C1c (recrutar nas guildas) e C1d (cavernas) feitos; do C2, a ordem Esperar/Seguir (C2a) e a vida, queda e volta (C2b).

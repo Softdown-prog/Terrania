@@ -308,6 +308,8 @@ export class OfflineSimulation {
     this.player.y = RESPAWN_POINTS[this.respawnPoint].y;
     this.spawnedChunk = "";
     this.manaPoints = this.maxMana;
+    // o companheiro (caído ou não) volta inteiro junto do herói, no ponto de renascimento (ADR 0143)
+    this.companion?.revive(this.player, this.collision);
     return true;
   }
 

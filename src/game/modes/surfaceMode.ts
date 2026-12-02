@@ -104,6 +104,6 @@ export function tickSurface(host: ModeHost, frame: Frame): void {
     tracksVisible: !!quest && currentMountQuestStep(quest)?.id==="tracks",
     leadingHorse: !!quest && currentMountQuestStep(quest)?.id==="return",
     playerClass: heroClassLook(host.sim),
-    companion: host.sim.companion ? companionView(host.sim.companion) : undefined,
+    companion: host.sim.companion && !host.sim.companion.down ? companionView(host.sim.companion) : undefined,
   });
 }

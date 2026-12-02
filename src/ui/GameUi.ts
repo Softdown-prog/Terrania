@@ -58,7 +58,7 @@ export interface CaveMapState {
 export type NpcOffer = { item: 'potion' | 'sword' | 'stable' | 'rest' | 'bazaar' | 'ossuary' | 'desert-stable' | 'alchemy' | 'bank' | 'shrine' | 'academy' | 'archery'; price: number };
 
 /** O companheiro recrutado, como a tela o mostra (ADR 0140). */
-export interface CompanionHud { readonly heroClass: string; readonly className: string; readonly weapon: string; /** "follow" ou "wait" (ADR 0142). */ readonly order: "follow" | "wait" }
+export interface CompanionHud { readonly heroClass: string; readonly className: string; readonly weapon: string; /** "follow" ou "wait" (ADR 0142). */ readonly order: "follow" | "wait"; /** Vida atual (inteira) e máxima, e se ele caiu (ADR 0143). */ readonly hp: number; readonly maxHp: number; readonly down: boolean }
 /** O que a guilda oferece no diálogo: o companheiro da vocação dela e o preço (ADR 0140). */
 export interface CompanionOffer { readonly heroClass: string; readonly className: string; readonly price: number }
 

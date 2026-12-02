@@ -83,6 +83,13 @@ function drawCompanion(ctx: CanvasRenderingContext2D, companion: CompanionView, 
   renderCompanionMarker(ctx, cx, cy, time, "ground");
   renderHero(ctx, companion.visual, cx, cy, time);
   renderCompanionMarker(ctx, cx, cy, time, "above");
+  // a barrinha de vida só aparece quando falta vida (ADR 0143): fina, sobre a seta
+  if (companion.health < 1) {
+    const w = 22, h = 3, x = Math.round(cx - w / 2), y = Math.round(cy - 46);
+    ctx.fillStyle = "rgba(10, 18, 20, 0.85)"; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = companion.health > 0.5 ? "#6fd08c" : companion.health > 0.25 ? "#e0b44a" : "#d8583f";
+    ctx.fillRect(x, y, Math.max(1, Math.round(w * companion.health)), h);
+  }
 }
 
 /** Shared by the game and honest, static world previews on the website. */

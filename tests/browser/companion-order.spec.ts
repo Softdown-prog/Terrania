@@ -19,14 +19,14 @@ test("o botão Esperar/Seguir muda a ordem do companheiro e a linha dele na tela
   await expect(page.locator("canvas#game")).toBeVisible();
   const line = page.locator("#companionLine"), button = page.locator("#companionOrder");
   const press = async (): Promise<void> => { if (info.project.name === "android") await button.tap(); else await button.click(); };
-  await expect(line).toHaveText("Companheiro: Cavaleiro");
+  await expect(line).toHaveText(/^Companheiro: Cavaleiro \d+\/\d+$/);
   await expect(button).toHaveText("Esperar");
   await press();
-  await expect(line).toHaveText("Companheiro: Cavaleiro (esperando)");
+  await expect(line).toHaveText(/^Companheiro: Cavaleiro \d+\/\d+ \(esperando\)$/);
   await expect(button).toHaveText("Seguir");
   await expect(button).toHaveAttribute("aria-label", "Mandar o companheiro seguir você");
   await press();
-  await expect(line).toHaveText("Companheiro: Cavaleiro");
+  await expect(line).toHaveText(/^Companheiro: Cavaleiro \d+\/\d+$/);
   await expect(button).toHaveText("Esperar");
   expect(errors).toEqual([]);
 });

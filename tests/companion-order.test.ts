@@ -97,7 +97,7 @@ test("a simulação alterna a ordem e devolve a nova; sem companheiro devolve nu
 test("o botão da tela liga ao jogo: o HUD recebe a ordem e o jogo a alterna", () => {
   const game = read("src/game/Game.ts");
   assert.match(game, /this\.hud\.onCompanionOrder\(\(\) => \{ if \(this\.sim\.toggleCompanionOrder\(\)\) this\.updateHud\(\); \}\);/);
-  assert.match(game, /order: companion\.order \}/);
+  assert.match(game, /order: companion\.order, hp:/);
   const hud = read("src/app/hud.service.ts");
   assert.match(hud, /toggleCompanionOrder\(\): void \{ this\.companionOrderCallback\(\); \}/);
   const page = read("src/app/game-page.html");

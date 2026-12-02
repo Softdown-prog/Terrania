@@ -15,10 +15,12 @@ export interface CompanionView {
   readonly x: number;
   readonly y: number;
   readonly visual: HeroVisual;
+  /** A vida dele de 0 a 1 (1 quando cheia ou desconhecida): a cena desenha a barrinha só quando falta vida (ADR 0143). */
+  readonly health: number;
 }
 
 /** O que a vista precisa do companheiro (a classe `Companion` cumpre isto; os testes passam um objeto simples). */
-export type CompanionPose = Pick<Companion, "heroClass" | "x" | "y" | "faceX" | "faceY" | "walkTime" | "moving" | "attackTime"> & { readonly profile: { readonly weaponId: string } };
+export type CompanionPose = Pick<Companion, "heroClass" | "x" | "y" | "faceX" | "faceY" | "walkTime" | "moving" | "attackTime"> & { readonly profile: { readonly weaponId: string } } & Partial<Pick<Companion, "hp" | "maxHp">>;
 
 /** O id interno do companheiro no desenho: separa as suavizações dele das do herói (o herói usa `self`). */
 export const COMPANION_VISUAL_ID = "companion";
@@ -26,6 +28,7 @@ export const COMPANION_VISUAL_ID = "companion";
 export function companionView(companion: CompanionPose): CompanionView {
   const weaponId = companion.profile.weaponId;
   const attacking = companion.attackTime > 0;
+  const health = companion.hp !== undefined && companion.maxHp !== undefined && companion.maxHp > 0 ? Math.min(1, Math.max(0, companion.hp / companion.maxHp)) : 1;
   const speed = companion.moving > 0 ? COMPANION_SPEED : 0;
   const base: HeroVisual = {
     id: COMPANION_VISUAL_ID,
@@ -37,9 +40,9 @@ export function companionView(companion: CompanionPose): CompanionView {
   };
   switch (companion.heroClass) {
     // A pose de conjurar do Mago e do Druida usa o cajado/bordão em `attackStaff` só durante o golpe; o do arco, `attackBow`; o do Cavaleiro, a espada (`attackWeapon`).
-    case "mage": return { x: companion.x, y: companion.y, visual: { ...base, equippedStaff: weaponId as StaffId, ...(attacking ? { attackStaff: weaponId as StaffId } : {}) } };
-    case "druid": return { x: companion.x, y: companion.y, visual: { ...base, equippedCrook: weaponId as CrookId, ...(attacking ? { attackStaff: weaponId as CrookId } : {}) } };
-    case "archer": return { x: companion.x, y: companion.y, visual: { ...base, equippedBow: weaponId as BowId, ...(attacking ? { attackBow: weaponId as BowId } : {}) } };
-    default: return { x: companion.x, y: companion.y, visual: { ...base, equippedWeapon: weaponId as WeaponId, attackWeapon: weaponId as WeaponId } };
+    case "mage": return { x: companion.x, y: companion.y, health, visual: { ...base, equippedStaff: weaponId as StaffId, ...(attacking ? { attackStaff: weaponId as StaffId } : {}) } };
+    case "druid": return { x: companion.x, y: companion.y, health, visual: { ...base, equippedCrook: weaponId as CrookId, ...(attacking ? { attackStaff: weaponId as CrookId } : {}) } };
+    case "archer": return { x: companion.x, y: companion.y, health, visual: { ...base, equippedBow: weaponId as BowId, ...(attacking ? { attackBow: weaponId as BowId } : {}) } };
+    default: return { x: companion.x, y: companion.y, health, visual: { ...base, equippedWeapon: weaponId as WeaponId, attackWeapon: weaponId as WeaponId } };
   }
 }

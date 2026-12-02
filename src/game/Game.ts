@@ -177,7 +177,7 @@ export class Game {
     this.hud.updateGear(inventory.gear);
     this.hud.updateMount(mounts);
     const companion = this.sim.companion;
-    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon, order: companion.order } : null);
+    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon, order: companion.order, hp: Math.ceil(companion.hp), maxHp: companion.maxHp, down: companion.down } : null);
   }
   /** Battle entries are derived from the same camera/viewport as the canvas. */
   private battleCreatures() {

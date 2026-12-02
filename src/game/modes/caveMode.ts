@@ -75,7 +75,7 @@ export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean 
     host.scene.renderCave(cave,host.camera.zoom,timers.clock,host.travel.navigator.target,
       host.sim.inventory.gear,host.sim.inventory.loadout.equipped,
       heroClassLook(host.sim),host.effects.spells,
-      host.sim.companion ? companionView(host.sim.companion) : undefined);
+      host.sim.companion && !host.sim.companion.down ? companionView(host.sim.companion) : undefined);
     return true;
   }
   return false;

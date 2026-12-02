@@ -449,7 +449,14 @@ export class HudService implements GameUi {
   onRespawn(callback: () => void): void { this.respawnCallback = callback; }
   onMountAction(callback:(action:MountAction)=>string):void {this.mountActionCallback=callback;}
   updateMount(view:MountView):void {this.mountView.set(view);}
-  updateCompanion(companion: CompanionHud | null): void { this.companion.set(companion); }
+  /** Chamado a cada quadro: só troca o sinal quando algo mudou (a vida do companheiro muda o tempo todo, o resto quase nunca). */
+  updateCompanion(companion: CompanionHud | null): void {
+    const now = this.companion();
+    if (now === companion) return;
+    if (now && companion && now.heroClass === companion.heroClass && now.className === companion.className && now.weapon === companion.weapon && now.order === companion.order
+      && now.hp === companion.hp && now.maxHp === companion.maxHp && now.down === companion.down) return;
+    this.companion.set(companion);
+  }
   onCompanionRecruit(callback: () => string): void { this.companionRecruitCallback = callback; }
   onCompanionDismiss(callback: () => string): void { this.companionDismissCallback = callback; }
   onCompanionOrder(callback: () => void): void { this.companionOrderCallback = callback; }

@@ -100,6 +100,8 @@ export class Slime implements CreatureView {
       default: return 0;
     }
   }
+  /** O dano do golpe de contato da criatura antes da defesa (o companheiro leva esse golpe, ADR 0143). */
+  get contactPower(): number { return CREATURE_CATALOG[this.kind].contactDamage; }
   readonly id: string;
   constructor(id: string, x: number, y: number, kind: CreatureKind = "slime") {
     this.kind = kind;

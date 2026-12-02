@@ -129,7 +129,7 @@ test("a marca do companheiro: o chão e a cabeça são camadas diferentes, e a e
 
 test("a ligação: a tela entrega o companheiro à cena, que o desenha entre a marca do chão e a da cabeça", () => {
   const mode = read("src/game/modes/surfaceMode.ts"), scene = read("src/ui/CanvasScene.ts");
-  assert.match(mode, /companion: host\.sim\.companion \? companionView\(host\.sim\.companion\) : undefined,/);
+  assert.match(mode, /companion: host\.sim\.companion && !host\.sim\.companion\.down \? companionView\(host\.sim\.companion\) : undefined,/);
   assert.match(scene, /readonly companion\?: CompanionView \| undefined;/);
   assert.match(scene, /playerClass, companion \} = frame;/);
   assert.match(scene, /leadingHorse,playerClass,companion\);/);

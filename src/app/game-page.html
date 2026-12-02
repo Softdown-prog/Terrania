@@ -35,7 +35,7 @@
           <div class="quick-potion-actions">
             <small id="nutritionStatus">Comida: {{ hud.nutrition().reserve }} HP</small>
             @if (hud.companion(); as companion) {
-              <small id="companionLine" class="companion-line">Companheiro: {{ companion.className }}{{ companion.order === 'wait' ? ' (esperando)' : '' }}</small>
+              <small id="companionLine" class="companion-line">Companheiro: {{ companion.className }} {{ companion.down ? '(caiu)' : companion.hp + '/' + companion.maxHp }}{{ !companion.down && companion.order === 'wait' ? ' (esperando)' : '' }}</small>
               <button id="companionOrder" type="button" class="companion-order" (click)="hud.toggleCompanionOrder()"
                 [attr.aria-label]="companion.order === 'wait' ? 'Mandar o companheiro seguir você' : 'Mandar o companheiro esperar aqui'">{{ companion.order === 'wait' ? 'Seguir' : 'Esperar' }}</button>
             }
