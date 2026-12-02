@@ -1,22 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { MOUNT_IDS, type MountId } from "../src/actors/MountCatalog.ts";
-import { legPose, type LegSpec } from "../src/render/creatures/shared/anatomy/limbs.ts";
-import { GAIT_RATE, quadrupedLegs } from "../src/render/creatures/shared/anatomy/quadruped.ts";
-import { QUADRUPED_MOUNTS, isQuadrupedMount, mountRiderLift, LEGACY_RIDER_LIFT } from "../src/render/creatures/mounts/quadrupeds.ts";
-import { riderLiftFor } from "../src/render/creatures/mounts/saddle.ts";
-import { neckTop } from "../src/render/creatures/mounts/neck.ts";
-import { renderMount } from "../src/render/mounts.ts";
-import { PALETTES } from "../src/render/creatures/mounts/geometry.ts";
-import { drawQuadruped } from "../src/render/creatures/shared/anatomy/quadruped.ts";
-import { drawSaddle } from "../src/render/creatures/mounts/saddle.ts";
-import { drawTidalHippocampus } from "../src/render/creatures/mounts/tidalHippocampus.ts";
-import { renderSandBasiliskDetail } from "../src/render/creatures/mounts/sandBasilisk.ts";
-import { renderCargoBeetleDetail } from "../src/render/creatures/mounts/cargoBeetle.ts";
-import { stepTime } from "../src/render/lighting/visualKey.ts";
-import { MOUNT_BOX } from "../src/render/lighting/lightRig.ts";
-import { Recorder, withFakeDocument } from "./helpers/recordingContext.ts";
+import { MOUNT_IDS, type MountId } from "../../src/actors/MountCatalog.ts";
+import { legPose, type LegSpec } from "../../src/render/creatures/shared/anatomy/limbs.ts";
+import { GAIT_RATE, quadrupedLegs } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
+import { QUADRUPED_MOUNTS, isQuadrupedMount, mountRiderLift, LEGACY_RIDER_LIFT } from "../../src/render/creatures/mounts/quadrupeds.ts";
+import { riderLiftFor } from "../../src/render/creatures/mounts/saddle.ts";
+import { neckTop } from "../../src/render/creatures/mounts/neck.ts";
+import { renderMount } from "../../src/render/mounts.ts";
+import { PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
+import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
+import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
+import { drawTidalHippocampus } from "../../src/render/creatures/mounts/tidalHippocampus.ts";
+import { renderSandBasiliskDetail } from "../../src/render/creatures/mounts/sandBasilisk.ts";
+import { renderCargoBeetleDetail } from "../../src/render/creatures/mounts/cargoBeetle.ts";
+import { stepTime } from "../../src/render/lighting/visualKey.ts";
+import { MOUNT_BOX } from "../../src/render/lighting/lightRig.ts";
+import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
 
 /**
  * Anatomia das dez montarias (ADR 0091): pernas de dois ossos por cinemática inversa, passada em diagonais, tronco com silhueta, sela comum e altura do cavaleiro
@@ -139,7 +139,7 @@ test("o cavaleiro senta no assento de cada montaria (dois abaixo do lombo), e o 
   assert.equal(LEGACY_RIDER_LIFT, 19);
   assert.equal(riderLiftFor({ ...QUADRUPED_MOUNTS.warhorse.body.torso, back: -50 }), 48, "lombo mais alto levanta o cavaleiro: ele senta no assento, dois abaixo do lombo");
   assert.ok(isQuadrupedMount("warhorse") && !isQuadrupedMount("cargo-beetle") && !isQuadrupedMount("tidal-hippocampus") && !isQuadrupedMount("sand-basilisk"));
-  const scene = readFileSync(new URL("../src/ui/CanvasScene.ts", import.meta.url), "utf8");
+  const scene = readFileSync(new URL("../../src/ui/CanvasScene.ts", import.meta.url), "utf8");
   assert.match(scene, /player\.y-top-\(mount\?mountRiderLift\(mount\):0\)/, "a cena usa a altura de cada montaria");
 });
 
@@ -158,7 +158,7 @@ test("as dez montarias desenham dentro da caixa da luz comum, com a mesma imagem
 
 test("o kit de anatomia não usa sorteio nem relógio (a arte tem de ser a mesma a cada quadro)", () => {
   for (const f of ["../shared/anatomy/limbs", "../shared/anatomy/torso", "../shared/anatomy/quadruped", "../shared/anatomy/gait", "../shared/anatomy/palette", "quadrupeds", "neck", "equineHead", "saddle", "warhorse", "mountainGoat", "imperialElk", "silverUnicorn", "fireLion", "cavernBear", "darkGriffin", "tidalHippocampus", "sandBasilisk", "cargoBeetle"]) {
-    const source = readFileSync(new URL(`../src/render/creatures/mounts/${f}.ts`, import.meta.url), "utf8");
+    const source = readFileSync(new URL(`../../src/render/creatures/mounts/${f}.ts`, import.meta.url), "utf8");
     assert.doesNotMatch(source, /Math\.random|Date\.now|performance\.now/, f);
     assert.doesNotMatch(source, /\bany\b\s*[,;)>\]=]|@ts-ignore/, `${f}: sem any`);
   }

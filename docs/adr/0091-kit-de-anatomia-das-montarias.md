@@ -24,7 +24,7 @@ Antes o herói era desenhado 19 unidades acima dos pés em **qualquer** montaria
 - A montaria continua passando por `drawLit` com o cache de quadros (ADR 0090); o corpo entra em degraus de 1/10 s.
 - O contrato de arte ganhou os desenhadores novos como ativos compostos (pernas, troncos, silhuetas, pescoços, crinas, cabeça, sela, corpo de quatro patas), **sem baixar nenhum piso**. Peças pequenas isoladas não passam os pisos de `prop`; por isso entram em ativos que juntam várias espécies e paletas. O pescoço passou a usar curvas suaves em vez de polígono.
 
-## Testes (`tests/mount-anatomy.test.ts`, 14)
+## Testes (`tests/mounts/mount-anatomy.test.ts`, 14)
 Comprimento dos ossos constante, joelho e jarrete para o lado certo (valores exatos), o pé de apoio no chão e o do ar nunca abaixo dele, alcance e piso do alcance, quatro pernas por montaria em diagonais e na ordem de desenho, a forma de cada perna vir da sua posição, silhueta do tronco, linha do pescoço, altura do cavaleiro de cada uma das dez, caixa da luz comum, determinismo, a passada andar ao longo do tempo, a sela, os enfeites da frente e o corpo próprio de cada espécie aparecerem na montaria inteira, e nenhum sorteio ou relógio no kit. Rodei **32 mutações** do kit (joelho invertido, diagonais quebradas, ordem de desenho, altura do cavaleiro etc.); as 32 são pegas (8 sobreviveram na primeira rodada e ganharam teste próprio).
 
 ## Fora desta etapa

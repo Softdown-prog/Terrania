@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { OfflineSimulation } from "../src/engine/OfflineSimulation.ts";
-import { experienceForLevel } from "../src/engine/character/Experience.ts";
-import { runMountAction } from "../src/engine/mounts/MountActions.ts";
-import { STABLE_MASTER, WILD_HOOFPRINTS, WILD_WARHORSE, sampleMountCaptureLoot } from "../src/engine/mounts/MountStable.ts";
-import { STABLE_UPGRADE_PRICE } from "../src/actors/MountCatalog.ts";
-import { MOUNT_MESSAGES } from "../src/game/messages/mountMessages.ts";
+import { OfflineSimulation } from "../../src/engine/OfflineSimulation.ts";
+import { experienceForLevel } from "../../src/engine/character/Experience.ts";
+import { runMountAction } from "../../src/engine/mounts/MountActions.ts";
+import { STABLE_MASTER, WILD_HOOFPRINTS, WILD_WARHORSE, sampleMountCaptureLoot } from "../../src/engine/mounts/MountStable.ts";
+import { STABLE_UPGRADE_PRICE } from "../../src/actors/MountCatalog.ts";
+import { MOUNT_MESSAGES } from "../../src/game/messages/mountMessages.ts";
 
 /** Simulação real no ponto indicado, com nível, gel e moedas dados (o estábulo cobra moedas; o cabresto, gel). */
 function sim(at: { x: number; y: number }, level: number, gel: number, coins = 0): OfflineSimulation {

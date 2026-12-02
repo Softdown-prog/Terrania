@@ -17,7 +17,7 @@ O Poço Negro tinha o Domador Rukh e um cercado, mas ele só dizia que a doma "a
 
 ## Verificação
 
-- `tests/south-mounts.test.ts` (4 testes): o cercado fica onde o Rukh está e vende as duas montarias do Sul; comprar exige o cercado do Rukh, o nível e as moedas, e as recusas não cobram; a montaria vem selada e só se monta com nível, cercado e Cavalaria, nos dois cercados; pelo motor, paga em moedas (e não em gel), salva e volta do save. Mutações conferidas: sem checar nível, sem cobrar, só montar em Eron, sem sela, vender o cavalo e pagar fora das moedas reprovam.
+- `tests/mounts/south-mounts.test.ts` (4 testes): o cercado fica onde o Rukh está e vende as duas montarias do Sul; comprar exige o cercado do Rukh, o nível e as moedas, e as recusas não cobram; a montaria vem selada e só se monta com nível, cercado e Cavalaria, nos dois cercados; pelo motor, paga em moedas (e não em gel), salva e volta do save. Mutações conferidas: sem checar nível, sem cobrar, só montar em Eron, sem sela, vender o cavalo e pagar fora das moedas reprovam.
 - `tests/browser/south-stable.spec.ts` (desktop e Android): comprar o Escaravelho (600 → 150 moedas), montar, guardar, e o Lagarto bloqueado sem 1.200.
 
 ## Limites

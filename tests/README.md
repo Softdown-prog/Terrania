@@ -6,7 +6,7 @@
 
 **Ao alterar:** Adicionar regressão próxima da regra alterada; não aceitar apenas build como prova de comportamento.
 
-**Verificação:** npm test; npm run test:browser; check de arquitetura.
+**Verificação:** `npm test` descobre arquivos `*.test.ts` na raiz e nas subpastas de assunto. As pastas `tests/helpers/` e `tests/browser/` ficam fora da descoberta unitária. Execute `npm run test:browser` para o Playwright e `npm run architecture:check` para a arquitetura.
 
 **Limites:** Testes não substituem observabilidade real nem carga de 500 jogadores.
 
@@ -19,7 +19,7 @@ também o Playwright de desktop/Android com descida, atlas interno e retorno
 pela escada; CI verde sem esse cenário não comprova que a navegação está correta.
 
 ### Montarias
-`mounts.test.ts`: dez fichas, tier/nível, stable, taming, captura idempotente, stamina, save e colisão com velocidade montada. `browser/mounts.spec.ts` exercita controles reais do mestre de estábulos e Android. As dez artes obedecem ao mesmo contrato de criaturas existente.
+`mounts/mounts.test.ts`: dez fichas, tier/nível, stable, taming, captura idempotente, stamina, save e colisão com velocidade montada. `browser/mounts.spec.ts` exercita controles reais do mestre de estábulos e Android. As dez artes obedecem ao mesmo contrato de criaturas existente.
 
 ### Invariantes do motor e portões de qualidade
 `engine-invariants.test.ts` guarda as regressões dos bugs de combate, derrota e save já corrigidos (lista em "Invariantes do motor" no `AGENTS.md`); cada teste falha se a correção correspondente for desfeita. `quality-gates.test.ts` reprova acaso global ou relógio de parede nas regras e no render, TypeScript estrito enfraquecido (`@ts-ignore`, `any`) e testes pulados ou isolados fora da lista de exceções.

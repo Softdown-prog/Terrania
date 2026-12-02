@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MOUNTS } from "../src/actors/MountCatalog.ts";
-import { OfflineSimulation } from "../src/engine/OfflineSimulation.ts";
-import { experienceForLevel } from "../src/engine/character/Experience.ts";
-import { runMountAction } from "../src/engine/mounts/MountActions.ts";
-import { MountStable, STABLE_MASTER, normalizeMountSave } from "../src/engine/mounts/MountStable.ts";
-import { SOUTH_MOUNT_SALES } from "../src/engine/mounts/southMountSales.ts";
-import { SOUTH_STABLE } from "../src/world/mountLocations.ts";
-import { NPCS } from "../src/world/npcs.ts";
-import { MOUNT_MESSAGES } from "../src/game/messages/mountMessages.ts";
-import { npcOffer } from "../src/game/interactions.ts";
+import { MOUNTS } from "../../src/actors/MountCatalog.ts";
+import { OfflineSimulation } from "../../src/engine/OfflineSimulation.ts";
+import { experienceForLevel } from "../../src/engine/character/Experience.ts";
+import { runMountAction } from "../../src/engine/mounts/MountActions.ts";
+import { MountStable, STABLE_MASTER, normalizeMountSave } from "../../src/engine/mounts/MountStable.ts";
+import { SOUTH_MOUNT_SALES } from "../../src/engine/mounts/southMountSales.ts";
+import { SOUTH_STABLE } from "../../src/world/mountLocations.ts";
+import { NPCS } from "../../src/world/npcs.ts";
+import { MOUNT_MESSAGES } from "../../src/game/messages/mountMessages.ts";
+import { npcOffer } from "../../src/game/interactions.ts";
 
 /**
  * Montarias do deserto no cercado do Domador Rukh, no Poço Negro (ADR 0028): quem vende, por quanto,
