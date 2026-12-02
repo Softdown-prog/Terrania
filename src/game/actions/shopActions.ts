@@ -141,10 +141,14 @@ export function equipGear({ sim }: ShopContext, slot: GearSlot, item: GearId | n
 }
 
 /** Compra um pacote de flechas do mestre da Irmandade dos Arqueiros (ADR 0118): só o Arqueiro, fora das casas, com o painel aberto e perto dele; o preço, o tamanho do pacote e a aljava cheia são da bolsa (`Inventory.buyArrows`, ADR 0117). */
-export function buyArrows({ sim, inInterior, menuOpen }: ShopContext, arrow: ArrowId): ShopResult {
+export function buyArrows({ sim, inInterior, menuOpen }: ShopContext, arrow: ArrowId, packs = 1): ShopResult {
   if (heroClassSheet(sim.heroClass).weapon !== "bow") return say("arrows-not-archer");
   if (inInterior || !menuOpen || !nearArcherMaster(sim)) return say("arrows-too-far");
-  const result = sim.inventory.buyArrows(arrow, sim.player);
+  const before = sim.inventory.quiver.counts[arrow];
+  const result = sim.inventory.buyArrows(arrow, sim.player, packs);
+  if (result === "arrows-bought" && packs > 1) {
+    return { changed: true, message: `A Irmandade entregou ${sim.inventory.quiver.counts[arrow] - before} flechas.` };
+  }
   return say(result, result === "arrows-bought");
 }
 

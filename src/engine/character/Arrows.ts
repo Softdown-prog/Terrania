@@ -25,3 +25,14 @@ export const ARROWS: Readonly<Record<ArrowId, ArrowDefinition>> = { reed: REED_A
 export function isArrowId(value: unknown): value is ArrowId {
   return typeof value === "string" && ARROW_IDS.some(id => id === value);
 }
+
+/** O último pacote só pode ser parcial se completar a aljava. */
+export function arrowPurchase(id: ArrowId, count: number, coins: number, requested = 1) {
+  const room = MAX_ARROWS - count;
+  const price = ARROWS[id].price;
+  const affordable = Math.floor(coins / price);
+  const maxPacks = affordable >= room ? Math.ceil(room / ARROW_PACK) : Math.floor(affordable / ARROW_PACK);
+  const packs = Math.max(1, Math.min(Number.isFinite(requested) ? Math.floor(requested) : 1, maxPacks));
+  const amount = Math.min(room, packs * ARROW_PACK);
+  return { room, maxPacks, packs, amount, cost: amount * price };
+}

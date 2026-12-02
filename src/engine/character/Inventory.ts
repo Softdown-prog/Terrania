@@ -15,8 +15,8 @@ import { ELIXIR_IDS, elixirRecipe, emptyElixirCounts, normalizeElixirs, type Eli
 import { DEFAULT_CROOK_LOADOUT, equipCrookResult, isDefaultCrookLoadout, normalizeCrookLoadout, sanitizeCrookLoadout, type CrookEquipResult, type CrookLoadout } from "./CrookLoadout.ts";
 import { DEFAULT_BOW_LOADOUT, equipBowResult, isDefaultBowLoadout, normalizeBowLoadout, sanitizeBowLoadout, type BowEquipResult, type BowLoadout } from "./BowLoadout.ts";
 import { DEFAULT_STAFF_LOADOUT, isDefaultStaffLoadout, normalizeStaffLoadout, sanitizeStaffLoadout, type StaffBuyResult, type StaffEquipResult, type StaffLoadout } from "./StaffLoadout.ts";
-import { EMPTY_QUIVER, STARTING_QUIVER, addArrows, arrowRoom, sanitizeQuiver, selectArrow, spendArrows, type Quiver } from "./Quiver.ts";
-import { ARROWS, ARROW_PACK, isArrowId, type ArrowId } from "./Arrows.ts";
+import { EMPTY_QUIVER, STARTING_QUIVER, addArrows, sanitizeQuiver, selectArrow, spendArrows, type Quiver } from "./Quiver.ts";
+import { arrowPurchase, isArrowId, type ArrowId } from "./Arrows.ts";
 import { STAVES, isStaffId, staffUnlocked, type StaffId } from "./Staves.ts";
 import { FORGE_SWORD_PRICE, WEAPONS, isWeaponId, weaponUnlocked, type WeaponId, type WeaponLoadout } from "./Weapons.ts";
 import { GEAR, gearDefense, gearForClass, gearForLevel, gearHeroClass, gearUnlocked, isGearId, isGearSlot, normalizeGear, startingGearFor, type GearId, type GearResult, type GearSlot, type GearState } from "./Equipment.ts";
@@ -242,12 +242,12 @@ export class Inventory {
    * Compra um pacote de flechas (ADR 0117): `ARROW_PACK` do tipo, ou só o que cabe na aljava (cada flecha custa o preço dela), e o herói precisa estar de pé. Só o
    * Arqueiro tem aljava. Sem moedas para o que cabe, nada muda.
    */
-  buyArrows(id: ArrowId, hero: { hp: number }): ArrowBuyResult {
+  buyArrows(id: ArrowId, hero: { hp: number }, packs = 1): ArrowBuyResult {
     if (this.heroClass !== "archer" || !isArrowId(id)) return "arrows-not-archer";
     if (hero.hp <= 0) return "arrows-unavailable";
-    const amount = Math.min(ARROW_PACK, arrowRoom(this.arrows, id));
+    const { amount, cost } = arrowPurchase(id, this.arrows.counts[id], this.coins, packs);
     if (amount < 1) return "arrows-quiver-full";
-    if (!this.spendCoins(ARROWS[id].price * amount)) return "arrows-insufficient-coins";
+    if (!this.spendCoins(cost)) return "arrows-insufficient-coins";
     this.arrows = addArrows(this.arrows, id, amount).quiver;
     return "arrows-bought";
   }

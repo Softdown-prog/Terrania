@@ -118,7 +118,7 @@ export class Game {
     this.hud.onBowEquip(bow => this.shop(context => equipBow(context, bow)));
     this.hud.onCrookEquip(crook => this.shop(context => equipCrook(context, crook)));
     this.hud.onStaffBuy(staff => this.shop(context => buyStaff(context, staff)));
-    this.hud.onArrowBuy(arrow => this.shop(context => buyArrows(context, arrow)));
+    this.hud.onArrowBuy((arrow, packs) => this.shop(context => buyArrows(context, arrow, packs)));
     this.hud.onArrowEquip(arrow => this.shop(context => equipArrow(context, arrow)));
     this.hud.onGearEquip((slot, item) => this.shop(context => equipGear(context, slot, item)));
     this.hud.onCompanionRecruit(() => this.shop(recruitCompanion));

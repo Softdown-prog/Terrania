@@ -40,4 +40,8 @@ Nada além do pedido. A ordem proposta: **reproduzir o defeito**, depois **a Lin
 
 ## Venda por material no Bazar e no Ossuário
 
-O seletor começa em uma unidade e vai até a quantidade desse material na bolsa. O botão mostra o total em moedas antes de vender. A confirmação de “Vender tudo” continua disponível para vender os vários materiais da banca juntos. Faltam Casa de Venenos e flechas.
+O seletor começa em uma unidade e vai até a quantidade desse material na bolsa. O botão mostra o total em moedas antes de vender. A confirmação de “Vender tudo” continua disponível para vender os vários materiais da banca juntos. Falta a Casa de Venenos.
+
+## Flechas da Irmandade
+
+Orlan começa oferecendo um pacote. Quando há espaço e moedas para mais, o seletor escolhe quantos pacotes comprar. O botão mostra quantas flechas entram e o custo total. Cada pacote segue o ADR 0117, inclusive o último, que pode trazer só o que falta para encher a aljava.

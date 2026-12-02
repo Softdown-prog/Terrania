@@ -83,3 +83,22 @@ test("Capital: para o Cavaleiro o Mestre Orlan só conversa, sem painel de venda
   expect((await readSave(page)).inventory.quiver).toBeUndefined();
   expect(errors).toEqual([]);
 });
+
+test("Orlan vende a quantidade escolhida de pacotes e preserva a flecha equipada", async ({ page }, info) => {
+  const errors = await start(page, master.x, master.y + 22, archer(95));
+  const press = (locator: ReturnType<typeof page.locator>) => info.project.name === "android" ? locator.tap() : locator.click();
+  await press(page.getByRole("button", { name: "Conversar (E)" }));
+  const row = page.locator("[data-arrow-row=iron]");
+  await press(row.getByRole("button", { name: "máx" }));
+  await expect(row.getByRole("spinbutton")).toHaveValue("3");
+  await press(row.getByRole("button", { name: "Um pacote a menos" }));
+  await expect(row.locator("#buy-arrows-iron")).toContainText("Comprar 20 por 60 Terrania Gold");
+  expect((await readSave(page)).inventory.coins).toBe(95);
+  await press(row.locator("#buy-arrows-iron"));
+  await expect(page.locator("#npcTradeFeedback")).toContainText("20 flechas");
+  await expect.poll(async () => (await readSave(page)).inventory).toMatchObject({
+    coins: 35, quiver: { counts: { iron: 20, reed: 30 }, equipped: "reed" },
+  });
+  await expect(row.getByRole("spinbutton")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

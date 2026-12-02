@@ -100,7 +100,7 @@ export interface GameUi {
   onCrookEquip(callback: (crook: CrookId) => string): void;
   onStaffBuy(callback: (staff: StaffId) => string): void;
   /** A compra de um pacote de flechas na Irmandade dos Arqueiros e a troca da flecha em uso (ADR 0118). */
-  onArrowBuy(callback: (arrow: ArrowId) => string): void;
+  onArrowBuy(callback: (arrow: ArrowId, packs: number) => string): void;
   onArrowEquip(callback: (arrow: ArrowId) => string): void;
   onGearEquip(callback: (slot: GearSlot, item: GearId | null) => string): void;
   onRespawn(callback: () => void): void;
