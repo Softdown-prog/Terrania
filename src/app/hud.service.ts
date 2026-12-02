@@ -348,6 +348,7 @@ export class HudService implements GameUi {
   readonly companion = signal<CompanionHud | null>(null);
   private companionRecruitCallback: () => string = () => '';
   private companionDismissCallback: () => string = () => '';
+  private companionOrderCallback: () => void = () => undefined;
   readonly npcTradeFeedback = signal('');
   readonly dialogueRequested = signal(0);
   readonly preferences = signal<Preferences>({ zoom: 1.65, effects: true, cameraMotion: true, questPanel: true });
@@ -451,6 +452,8 @@ export class HudService implements GameUi {
   updateCompanion(companion: CompanionHud | null): void { this.companion.set(companion); }
   onCompanionRecruit(callback: () => string): void { this.companionRecruitCallback = callback; }
   onCompanionDismiss(callback: () => string): void { this.companionDismissCallback = callback; }
+  onCompanionOrder(callback: () => void): void { this.companionOrderCallback = callback; }
+  toggleCompanionOrder(): void { this.companionOrderCallback(); }
   recruitCompanion(): void { this.npcTradeFeedback.set(this.companionRecruitCallback()); }
   dismissCompanion(): void { this.npcTradeFeedback.set(this.companionDismissCallback()); }
   mountAction(action:MountAction):void {

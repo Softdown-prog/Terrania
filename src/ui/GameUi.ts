@@ -58,7 +58,7 @@ export interface CaveMapState {
 export type NpcOffer = { item: 'potion' | 'sword' | 'stable' | 'rest' | 'bazaar' | 'ossuary' | 'desert-stable' | 'alchemy' | 'bank' | 'shrine' | 'academy' | 'archery'; price: number };
 
 /** O companheiro recrutado, como a tela o mostra (ADR 0140). */
-export interface CompanionHud { readonly heroClass: string; readonly className: string; readonly weapon: string }
+export interface CompanionHud { readonly heroClass: string; readonly className: string; readonly weapon: string; /** "follow" ou "wait" (ADR 0142). */ readonly order: "follow" | "wait" }
 /** O que a guilda oferece no diálogo: o companheiro da vocação dela e o preço (ADR 0140). */
 export interface CompanionOffer { readonly heroClass: string; readonly className: string; readonly price: number }
 
@@ -134,5 +134,6 @@ export interface GameUi {
   updateCompanion(companion: CompanionHud | null): void;
   onCompanionRecruit(callback: () => string): void;
   onCompanionDismiss(callback: () => string): void;
+  onCompanionOrder(callback: () => void): void;
   setInterior(name: string, place?: string): void;
 }

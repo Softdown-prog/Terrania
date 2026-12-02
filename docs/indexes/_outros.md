@@ -211,6 +211,7 @@
 - [`docs/adr/0139-companheiro-desenhado.md`](../../docs/adr/0139-companheiro-desenhado.md)
 - [`docs/adr/0140-recrutar-companheiro.md`](../../docs/adr/0140-recrutar-companheiro.md)
 - [`docs/adr/0141-companheiro-nas-cavernas.md`](../../docs/adr/0141-companheiro-nas-cavernas.md)
+- [`docs/adr/0142-companheiro-ordem-esperar.md`](../../docs/adr/0142-companheiro-ordem-esperar.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

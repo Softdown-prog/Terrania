@@ -29,6 +29,7 @@ import { type StaffId } from "./character/Staves.ts";
 import { CASTERS, type CasterId } from "./character/Casters.ts";
 import type { CrookId } from "./character/Crooks.ts";
 import { Companion } from "./companion/Companion.ts";
+import { otherOrder, type CompanionOrder } from "./companion/companionOrder.ts";
 import { isCompanionClass, normalizeCompanion, type CompanionSave } from "./companion/companionSave.ts";
 import { BOWS, type BowId } from "./character/Bows.ts";
 import { arrowStrikeTarget, resolveArrowStrike } from "./combat/ArrowCombat.ts";
@@ -192,6 +193,12 @@ export class OfflineSimulation {
   }
   /** O herói voltou à superfície: o companheiro chega junto dele, no ponto livre mais perto (ADR 0141). */
   regroupCompanion(): void { this.companion?.joinHero(this.player, this.collision); }
+  /** Alterna a ordem do companheiro entre seguir e esperar (ADR 0142); devolve a nova ordem, ou `null` sem companheiro. */
+  toggleCompanionOrder(): CompanionOrder | null {
+    if (!this.companion) return null;
+    this.companion.order = otherOrder(this.companion.order);
+    return this.companion.order;
+  }
   /** Dispensa o companheiro; `true` se havia um. */
   dismissCompanion(): boolean {
     const had = this.companion !== null;

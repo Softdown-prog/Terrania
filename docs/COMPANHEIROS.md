@@ -41,4 +41,6 @@ O comportamento fino do companheiro (as características dele) o dono vai defini
 - **C1d (feito, ADR 0141):** o companheiro dentro das cavernas: entra com o herói, troca de andar junto, luta com os monstros de lá (o que derruba rende saque e experiência ao herói), é desenhado com a marca e volta à superfície junto com ele.
 
 ## Andamento
-As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento: C1a (motor), C1b (desenho), C1c (recrutar nas guildas) e C1d (cavernas) feitos.
+- **C2a (feito, ADR 0142):** a ordem **Esperar/Seguir** pelo botão ao lado da linha do companheiro: esperando, ele fica onde está (não segue, não reaparece junto do herói) e só luta contra o que chega ao alcance da arma dele; a ordem acompanha o herói pelas escadas e não vai para o save.
+
+As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento: C1a (motor), C1b (desenho), C1c (recrutar nas guildas) e C1d (cavernas) feitos; do C2, a ordem Esperar/Seguir (C2a).

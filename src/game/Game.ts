@@ -123,6 +123,7 @@ export class Game {
     this.hud.onGearEquip((slot, item) => this.shop(context => equipGear(context, slot, item)));
     this.hud.onCompanionRecruit(() => this.shop(recruitCompanion));
     this.hud.onCompanionDismiss(() => this.shop(dismissCompanion));
+    this.hud.onCompanionOrder(() => { if (this.sim.toggleCompanionOrder()) this.updateHud(); });
     this.hud.onTalk(() => this.talkToNpc());
     this.hud.onMountAction(action=>this.mountAction(action));
     this.hud.onRespawn(() => this.respawn());
@@ -176,7 +177,7 @@ export class Game {
     this.hud.updateGear(inventory.gear);
     this.hud.updateMount(mounts);
     const companion = this.sim.companion;
-    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon } : null);
+    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon, order: companion.order } : null);
   }
   /** Battle entries are derived from the same camera/viewport as the canvas. */
   private battleCreatures() {

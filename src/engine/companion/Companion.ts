@@ -3,6 +3,7 @@ import type { HeroClassId } from "../character/classes/index.ts";
 import { ATTACK_DURATION } from "../combat/combat.ts";
 import { companionProfile, type CompanionProfile } from "./CompanionProfile.ts";
 import { chooseTarget } from "./companionTarget.ts";
+import type { CompanionOrder } from "./companionOrder.ts";
 
 /** Um monstro como o companheiro o vê e o fere: a posição, a vida, a defesa e o golpe que recebe (a classe `Slime` e as espécies regionais cumprem isto). */
 export interface CompanionMonster {
@@ -56,6 +57,8 @@ export class Companion {
   attackTime = 0;
   /** O id do alvo atual, para a tela e os testes. */
   targetId: string | null = null;
+  /** A ordem do jogador (ADR 0142): `follow` (padrão) ou `wait` (fica onde está e só luta contra o que chega ao alcance dele). */
+  order: CompanionOrder = "follow";
   private cooldown = 0;
   private retarget = 0;
   private stuck = 0;
@@ -97,14 +100,17 @@ export class Companion {
     this.cooldown = Math.max(0, this.cooldown - dt);
     this.retarget -= dt;
     const heroDistance = Math.hypot(world.hero.x - this.x, world.hero.y - this.y);
-    if (heroDistance > COMPANION_TELEPORT_DISTANCE || !Number.isFinite(this.x) || !Number.isFinite(this.y)) this.snapTo(world);
+    const waiting = this.order === "wait";
+    // esperando, ele não corre atrás do herói nem reaparece perto dele; só um corpo quebrado (coordenada inválida) é recolocado
+    if ((!waiting && heroDistance > COMPANION_TELEPORT_DISTANCE) || !Number.isFinite(this.x) || !Number.isFinite(this.y)) this.snapTo(world);
 
     // 1) o alvo: reconsiderado de vez em quando, e na hora se o atual caiu
     const current = this.targetId === null ? undefined : world.monsters.get(this.targetId);
     if (world.safeZone) this.targetId = null;
     else if (this.retarget <= 0 || !current || !(current.hp > 0)) {
       this.retarget = RETARGET_SECONDS;
-      this.targetId = chooseTarget(world.hero, this, world.monsters.values(), world.preferredTargetId, this.targetId);
+      // esperando, o "em volta" é ele mesmo (o herói pode estar longe) e o alvo marcado pelo herói não o puxa
+      this.targetId = chooseTarget(waiting ? this : world.hero, this, world.monsters.values(), waiting ? null : world.preferredTargetId, this.targetId);
     }
     const target = this.targetId === null ? undefined : world.monsters.get(this.targetId);
 
@@ -115,12 +121,12 @@ export class Companion {
       const dx = target.x - this.x, dy = target.y - this.y, d = Math.hypot(dx, dy);
       const hold = profile.ranged ? profile.reach * 0.8 : profile.reach * 0.75;
       const blocked = profile.ranged && !clearPath(this, target, world.collision);
-      if (d > hold || blocked) { toX = dx / (d || 1); toY = dy / (d || 1); wantsToMove = d > 4; }
+      if (!waiting && (d > hold || blocked)) { toX = dx / (d || 1); toY = dy / (d || 1); wantsToMove = d > 4; }
       this.face(dx, dy);
     } else {
       const dx = world.hero.x - this.x, dy = world.hero.y - this.y, d = Math.hypot(dx, dy);
       const limit = this.moving > 0 ? COMPANION_FOLLOW_STOP : COMPANION_FOLLOW_START;
-      if (d > limit) { toX = dx / d; toY = dy / d; wantsToMove = true; this.face(dx, dy); }
+      if (!waiting && d > limit) { toX = dx / d; toY = dy / d; wantsToMove = true; this.face(dx, dy); }
     }
     if (wantsToMove) {
       // quanto mais longe do herói, mais depressa (para acompanhar a montaria)
