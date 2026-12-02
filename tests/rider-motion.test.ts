@@ -101,7 +101,7 @@ test("sem `ride` a montaria anda com o relógio como sempre (cavalo selvagem e o
 test("a montaria montada entra em quadros: a mesma posição, lado e movimento voltam do cache e o resto refaz", () => {
   assert.equal(RIDE_AMBIENT_FPS, 6);
   const src = readFileSync(new URL("../src/render/mounts.ts", import.meta.url), "utf8");
-  assert.match(src, /mount\|\$\{id\}\|r\|\$\{Math\.round\(stepped\.phase\/\(Math\.PI\*2\)\*RIDE_PHASE_STEPS\)\}\|\$\{stepped\.moving\}\|\$\{stepped\.facing\}\|\$\{Math\.round\(t\*RIDE_AMBIENT_FPS\)\}/, "a chave tem a posição, o movimento, o lado e o quadro de enfeite");
+  assert.match(src, /mount\|\$\{id\}\|r\|\$\{Math\.round\(stepped\.phase\/\(Math\.PI\*2\)\*RIDE_PHASE_STEPS\)\}\|\$\{stepped\.moving\}\|\$\{view==="side"\?stepped\.facing:view\}\|\$\{Math\.round\(t\*RIDE_AMBIENT_FPS\)\}/, "a chave tem a posição, o movimento, o lado (ou a vista de frente/costas) e o quadro de enfeite");
   assert.match(src, /group:`mount\|\$\{id\}`/);
 });
 
@@ -188,8 +188,8 @@ test("o cavaleiro senta no centro da sela de cada montaria, e o lado da sela esp
   assert.deepEqual(MOUNT_IDS.map(id => mountRiderShiftX(id)), MOUNT_IDS.map(id => expected[id]));
   for (const id of Object.keys(QUADRUPED_MOUNTS) as Array<keyof typeof QUADRUPED_MOUNTS>) assert.equal(mountRiderShiftX(id), saddleCenterX(QUADRUPED_MOUNTS[id].body.torso), id);
   const scene = readFileSync(new URL("../src/ui/CanvasScene.ts", import.meta.url), "utf8");
-  assert.match(scene, /rideOf\(player, "player", time\)/); assert.match(scene, /renderMount\(ctx,mount,player\.x-left,player\.y-top,time,ride\)/);
-  assert.match(scene, /player\.x-left\+\(mount&&ride\?mountRiderShiftX\(mount\)\*ride\.facing:0\)/, "o herói senta do lado certo quando a montaria olha para a esquerda");
+  assert.match(scene, /rideOf\(player,\s*"player",\s*time,\s*mountHasAxialView\(mount\)\)/); assert.match(scene, /renderMount\(ctx,mount,player\.x-left,player\.y-top,time,ride\)/);
+  assert.match(scene, /player\.x-left\+\(mount&&ride&&!ride\.view\?mountRiderShiftX\(mount\)\*ride\.facing:0\)/, "o herói senta do lado certo quando a montaria olha para a esquerda");
 });
 
 test("as pernas e o corpo seguem a fase dada (e não o relógio): o tronco sobe e desce, as patas se mexem, e os enfeites vão junto", () => {

@@ -32,6 +32,8 @@ import { drawEquineHead } from "../../src/render/creatures/mounts/equineHead.ts"
 import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
 import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
 import { WARHORSE_BODY } from "../../src/render/creatures/mounts/warhorse.ts";
+import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { drawAxialLeg } from "../../src/render/creatures/shared/anatomy/axial.ts";
 import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
 import { renderWildBoarCreature, drawWildBoar, CREATURE_PALETTE as WILD_BOAR_PALETTE } from "../../src/render/creatures/center/boars/wildBoar.ts";
 import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
@@ -457,6 +459,12 @@ export const ASSETS: ArtAsset[] = [
     }},
   {id:"montaria: corpo de quatro patas montado",tier:"creature",fn:"drawQuadruped",
     draw:c=>drawQuadruped(c,MOUNT_PALETTES.warhorse,WARHORSE_BODY,1.2)},
+  {id:"montaria: Cavalo de Batalha visto de frente",tier:"creature",fn:"drawWarhorseFront",
+    draw:c=>drawWarhorseFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Cavalo de Batalha visto de costas",tier:"creature",fn:"drawWarhorseRear",
+    draw:c=>drawWarhorseRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: perna de frente ou de costas (casco)",tier:"prop",fn:"drawAxialLeg",
+    draw:c=>{const spec={x:-8,hipY:-30,top:10,knee:5.4,ankle:3.2,upper:15.5,lower:15,foot:"hoof",far:false,splay:.6} as const;drawAxialLeg(c,MOUNT_PALETTES.warhorse,spec,3);drawAxialLeg(c,MOUNT_PALETTES.warhorse,{...spec,x:8,far:true},0);}},
   {id:"frame de composição regional",tier:"creature",fn:"renderRegionalFrame",
     draw:c=>renderRegionalFrame(c,{kind:"glacial-wolf",hp:CREATURE_CATALOG["glacial-wolf"].maxHp},0,0,1,
       {base:"#368cc4",light:"#a0f0fd",dark:"#24436e",accent:"#5bccf9",eye:"#e9fcfc"},drawWolf)},

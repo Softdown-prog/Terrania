@@ -17,7 +17,11 @@ com pernas articuladas, tronco com silhueta e sela comum
 ([ADR 0091](adr/0091-kit-de-anatomia-das-montarias.md)); o herói senta na sela
 a uma altura própria de cada montaria. Montado, a montaria olha para onde o
 herói olha, anda só quando ele anda e o lombo sobe e desce; o herói senta, leva a
-rédea e acompanha ([ADR 0092](adr/0092-heroi-montado.md)).
+rédea e acompanha ([ADR 0092](adr/0092-heroi-montado.md)). Andando para baixo
+ou para cima a montaria aparece de frente ou de costas, com as patas levantando
+uma de cada vez e o herói com as duas pernas pendentes
+([ADR 0144](adr/0144-montaria-de-frente-e-de-costas.md)); por enquanto só o
+Cavalo de Batalha tem essas vistas, as outras nove seguem de lado.
 
 | Montaria | Tier | Nível | HP | Energia | Velocidade | Ataque | Habilidade planejada |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |

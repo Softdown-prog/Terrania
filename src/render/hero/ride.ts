@@ -7,7 +7,7 @@
  */
 import { smoothTo } from "../animation.ts";
 import { smoothstep } from "../draw.ts";
-import { mountBob, stepRide, type MountRide } from "../creatures/shared/anatomy/gait.ts";
+import { mountBob, stepRide, type MountRide, type MountView } from "../creatures/shared/anatomy/gait.ts";
 
 /** Quantas voltas de passada da montaria por volta do ciclo de caminhada do herói a pé (o cavalo tem passada mais longa que a do herói). */
 export const RIDE_PHASE_PER_WALK = .9;
@@ -22,16 +22,33 @@ function facingOf(id: string, faceX: number): 1 | -1 {
   if (facings.size > 32) { const first = facings.keys().next().value; if (first !== undefined) facings.delete(first); }
   return next;
 }
-export const resetRideMemory = (): void => facings.clear();
 
-export interface RideInput { readonly faceX: number; readonly walkTime: number; readonly vx?: number | undefined; readonly vy?: number | undefined }
+const views = new Map<string, MountView>();
+/**
+ * Por onde a montaria é vista (ADR 0144): andando (ou olhando) quase reto para baixo da tela ela vem de frente; para cima, de costas; o resto, de lado. Com folga entre
+ * entrar e sair da vista (o joystick passa por valores no meio): na faixa intermediária fica a vista de antes. Sem as duas vistas desenhadas (`axial` falso), sempre de lado.
+ */
+function viewOf(id: string, faceX: number, faceY: number, axial: boolean): MountView {
+  if (!axial) return "side";
+  const last = views.get(id) ?? "side";
+  const next: MountView = Math.abs(faceX) < .45 && faceY > .55 ? "front" : Math.abs(faceX) < .45 && faceY < -.55 ? "back"
+    : Math.abs(faceX) > .6 || Math.abs(faceY) < .4 ? "side" : last;
+  views.delete(id); views.set(id, next);
+  if (views.size > 32) { const first = views.keys().next().value; if (first !== undefined) views.delete(first); }
+  return next;
+}
+export const resetRideMemory = (): void => { facings.clear(); views.clear(); };
+
+export interface RideInput { readonly faceX: number; readonly faceY?: number | undefined; readonly walkTime: number; readonly vx?: number | undefined; readonly vy?: number | undefined }
 /** O andar da montaria sob este herói (sem degraus: `renderMount` e `renderHero` os aplicam, cada um onde precisa). */
-export function rideOf(player: RideInput, id: string, time: number | undefined): MountRide {
+export function rideOf(player: RideInput, id: string, time: number | undefined, axial = false): MountRide {
   const speed = Math.hypot(finite(player.vx), finite(player.vy));
+  const view = viewOf(id, finite(player.faceX), finite(player.faceY), axial);
   return {
     phase: finite(player.walkTime) * RIDE_PHASE_PER_WALK,
     moving: smoothTo("ride-m:" + id, smoothstep(speed / 70), time, 12),
     facing: facingOf(id, finite(player.faceX)),
+    ...(view === "side" ? {} : { view }),
   };
 }
 

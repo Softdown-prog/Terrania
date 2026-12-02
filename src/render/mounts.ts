@@ -8,6 +8,7 @@ import { QUADRUPED_MOUNTS, isQuadrupedMount, mountRiderLift, mountRiderShiftX } 
 import { drawTidalHippocampus } from "./creatures/mounts/tidalHippocampus.ts";
 import { renderSandBasiliskDetail } from "./creatures/mounts/sandBasilisk.ts";
 import { renderCargoBeetleDetail } from "./creatures/mounts/cargoBeetle.ts";
+import { AXIAL_MOUNTS } from "./creatures/mounts/axialMounts.ts";
 import { drawLit } from "./lighting/litSprite.ts";
 import { MOUNT_BOX } from "./lighting/lightRig.ts";
 import { FRAMES_PER_SECOND, stepTime } from "./lighting/visualKey.ts";
@@ -24,9 +25,13 @@ export function renderMount(ctx:CanvasRenderingContext2D,id:MountId,x:number,y:n
   // O corpo entra em degraus de 1/10 s e recebe a luz comum (ADR 0090): o mesmo degrau volta do cache em vez de ser redesenhado.
   const stepped=ride?stepRide(ride):undefined;
   const t=stepped?Math.floor(time*RIDE_AMBIENT_FPS)/RIDE_AMBIENT_FPS:stepTime(time);
-  const key=stepped?`mount|${id}|r|${Math.round(stepped.phase/(Math.PI*2)*RIDE_PHASE_STEPS)}|${stepped.moving}|${stepped.facing}|${Math.round(t*RIDE_AMBIENT_FPS)}`:`mount|${id}|${Math.round(t*FRAMES_PER_SECOND)}`;
+  const axial=stepped?.view&&stepped.view!=="side"?AXIAL_MOUNTS[id]:undefined;
+  const view=axial?stepped!.view:"side";
+  const key=stepped?`mount|${id}|r|${Math.round(stepped.phase/(Math.PI*2)*RIDE_PHASE_STEPS)}|${stepped.moving}|${view==="side"?stepped.facing:view}|${Math.round(t*RIDE_AMBIENT_FPS)}`:`mount|${id}|${Math.round(t*FRAMES_PER_SECOND)}`;
   drawLit({key,group:`mount|${id}`,box:MOUNT_BOX},ctx,lit=>{
     // A luz é aplicada depois, do mesmo lado; só o desenho vira para o lado em que a montaria olha.
+    // Andando para baixo ou para cima da tela (ADR 0144) a montaria vem de frente ou de costas: não espelha, tem o desenho dela.
+    if(axial&&stepped){(view==="front"?axial.front:axial.rear)(lit,p,t,stepped);return;}
     if(stepped&&stepped.facing<0)lit.scale(-1,1);
     const bob=stepped?mountBob(stepped):0;
     if(isQuadrupedMount(id)){
@@ -52,6 +57,7 @@ export function renderMount(ctx:CanvasRenderingContext2D,id:MountId,x:number,y:n
   ctx.restore();
 }
 export { mountRiderLift, mountRiderShiftX };
+export { mountHasAxialView } from "./creatures/mounts/axialMounts.ts";
 
 /** Pequeno cercado real na vila: não acrescenta colisões ocultas. */
 export function renderStableFence(ctx:CanvasRenderingContext2D,x:number,y:number,built:boolean):void {

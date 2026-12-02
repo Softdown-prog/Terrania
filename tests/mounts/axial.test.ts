@@ -1,0 +1,149 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { MOUNT_IDS } from "../../src/actors/MountCatalog.ts";
+import { stepRide, type MountRide } from "../../src/render/creatures/shared/anatomy/gait.ts";
+import { axialLifts } from "../../src/render/creatures/shared/anatomy/axial.ts";
+import { AXIAL_MOUNTS } from "../../src/render/creatures/mounts/axialMounts.ts";
+import { renderMount, mountHasAxialView } from "../../src/render/mounts.ts";
+import { resetRideMemory, rideOf } from "../../src/render/hero/ride.ts";
+import { renderHero } from "../../src/render/actors.ts";
+import { resetSmoothing } from "../../src/render/animation.ts";
+import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
+
+/**
+ * A montaria vista de frente e de costas (ADR 0144): andando para baixo ou para cima da tela ela deixa de andar de lado. Escolha da vista (com folga), pernas que só levantam,
+ * o cavaleiro com as duas pernas pendentes e a ligação na cena.
+ */
+const ride = (over: Partial<MountRide> = {}): MountRide => ({ phase: 1, moving: 1, facing: 1, ...over });
+const sig = (r?: MountRide, id: "warhorse" | "mountain-goat" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
+const calls = (draw: (ctx: CanvasRenderingContext2D) => void): Array<{ name: string; args: number[] }> => {
+  const out: Array<{ name: string; args: number[] }> = [];
+  const stub = new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => { out.push({ name, args: args.filter((a): a is number => typeof a === "number") }); return name.startsWith("create") ? { addColorStop() {} } : undefined; }, set: () => true });
+  draw(stub as unknown as CanvasRenderingContext2D);
+  return out;
+};
+const hero = (r: MountRide) => calls(c => renderHero(c, { faceX: 0, faceY: 1, walkTime: 0, attackTime: 0, vx: 0, vy: 0, id: "h", equippedWeapon: "starter", ride: r }, 0, 0, 1));
+const boots = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "ellipse" && c.args[2] === 4.4 && c.args[3] === 2.5).map(c => c.args[0]!);
+const hands = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "ellipse" && c.args[2] === 2.4 && c.args[3] === 2.4).map(c => c.args[0]!);
+const reset = () => { resetRideMemory(); resetSmoothing(); };
+const walk = (faceX: number, faceY: number) => ({ faceX, faceY, walkTime: 1, vx: faceX * 70, vy: faceY * 70 });
+
+test("só o Cavalo de Batalha tem as vistas de frente e de costas por enquanto", () => {
+  assert.deepEqual(Object.keys(AXIAL_MOUNTS), ["warhorse"]);
+  for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), id === "warhorse", id);
+});
+
+test("o passo guarda a vista de frente ou de costas e descarta o resto", () => {
+  assert.equal(stepRide(ride({ view: "front" })).view, "front");
+  assert.equal(stepRide(ride({ view: "back" })).view, "back");
+  assert.equal("view" in stepRide(ride({ view: "side" })), false, "de lado é o padrão e não entra na chave do cache");
+  assert.equal("view" in stepRide(ride()), false);
+  assert.equal("view" in stepRide(ride({ view: "diagonal" as "front" })), false, "valor estranho vira de lado");
+});
+
+test("andar para baixo mostra de frente, para cima de costas e para os lados de lado", () => {
+  reset();
+  assert.equal(rideOf(walk(0, 1), "a", 0, true).view, "front");
+  assert.equal(rideOf(walk(0, -1), "b", 0, true).view, "back");
+  assert.equal(rideOf(walk(1, 0), "c", 0, true).view, undefined);
+  assert.equal(rideOf(walk(-1, 0), "d", 0, true).view, undefined);
+});
+
+test("a vista tem folga: na faixa do meio fica a de antes, sem piscar entre frente e lado", () => {
+  reset();
+  assert.equal(rideOf(walk(0, 1), "h", 0, true).view, "front");
+  assert.equal(rideOf(walk(.5, .5), "h", 0, true).view, "front", "diagonal rasa não tira da frente");
+  assert.equal(rideOf(walk(.7, .6), "h", 0, true).view, undefined, "passou do limite: de lado");
+  assert.equal(rideOf(walk(.5, .5), "h", 0, true).view, undefined, "na faixa do meio continua de lado");
+  assert.equal(rideOf(walk(.2, -.9), "h", 0, true).view, "back");
+  assert.equal(rideOf(walk(.3, .3), "h", 0, true).view, undefined, "olhando quase de lado, de lado");
+});
+
+test("olhar só um pouco para cima não vira de costas, e a vista só troca de frente para costas passando pelo lado ou pela faixa", () => {
+  reset();
+  assert.equal(rideOf(walk(0, -.3), "u", 0, true).view, undefined, "faceY -0,3 ainda é de lado");
+  assert.equal(rideOf(walk(0, -.5), "u", 0, true).view, undefined, "-0,5 ainda não chega ao limite de costas");
+  assert.equal(rideOf(walk(0, -.6), "u", 0, true).view, "back");
+  assert.equal(rideOf(walk(0, .3), "v", 0, true).view, undefined, "faceY 0,3 ainda é de lado");
+  assert.equal(rideOf(walk(0, .5), "v", 0, true).view, undefined, "0,5 ainda não chega ao limite de frente");
+  assert.equal(rideOf(walk(0, .6), "v", 0, true).view, "front");
+});
+
+test("sem as vistas desenhadas a montaria fica sempre de lado, e a memória de cada herói é separada", () => {
+  reset();
+  assert.equal(rideOf(walk(0, 1), "x", 0, false).view, undefined);
+  assert.equal(rideOf(walk(0, 1), "x", 0).view, undefined, "o padrão é sem as vistas");
+  assert.equal(rideOf(walk(0, 1), "y", 0, true).view, "front");
+  assert.equal(rideOf(walk(.5, .5), "z", 0, true).view, undefined, "outro herói não herda a vista do y");
+  rideOf(walk(0, 1), "y", 0, true); resetRideMemory();
+  assert.equal(rideOf(walk(.5, .5), "y", 0, true).view, undefined, "zerar a memória esquece a vista");
+});
+
+test("entradas ruins (NaN, falta de faceY) caem em de lado, sem quebrar", () => {
+  reset();
+  assert.equal(rideOf({ faceX: Number.NaN, faceY: Number.NaN, walkTime: 0 }, "n", 0, true).view, undefined);
+  assert.equal(rideOf({ faceX: 0, walkTime: 0 }, "m", 0, true).view, undefined);
+});
+
+test("as pernas só levantam: lados opostos em oposição, nada quando parado, nada de NaN", () => {
+  const [l, r] = axialLifts(0, 1, 5);
+  assert.deepEqual([l, r], [5, 0]);
+  assert.deepEqual(axialLifts(Math.PI, 1, 5), [0, 5]);
+  assert.deepEqual(axialLifts(0, 0, 5), [0, 0], "parado, nenhuma pata levanta");
+  assert.deepEqual(axialLifts(Number.NaN, Number.NaN, 5), [0, 0]);
+  for (let i = 0; i < 24; i++) { const [a, b] = axialLifts(i * .3, 1, 5); assert.ok(a === 0 || b === 0, "nunca as duas ao mesmo tempo"); }
+});
+
+test("o Cavalo de Batalha desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
+  const side = sig(ride()), front = sig(ride({ view: "front" })), back = sig(ride({ view: "back" }));
+  assert.notEqual(front, side); assert.notEqual(back, side); assert.notEqual(front, back);
+  assert.notEqual(sig(ride({ view: "front", phase: 0 })), sig(ride({ view: "front", phase: Math.PI / 2 })), "de frente, a passada muda o desenho");
+  assert.notEqual(sig(ride({ view: "back", phase: 0 })), sig(ride({ view: "back", phase: Math.PI / 2 })), "de costas também");
+  assert.equal(sig(ride({ view: "front", moving: 0, phase: 0 })), sig(ride({ view: "front", moving: 0, phase: 2 })), "parado, a fase não importa");
+});
+
+test("de frente chama o desenho de frente e de costas o de costas (e só eles)", () => {
+  const horse = AXIAL_MOUNTS.warhorse!, log: string[] = [];
+  const original = { front: horse.front, rear: horse.rear };
+  (horse as { front: unknown }).front = () => { log.push("front"); };
+  (horse as { rear: unknown }).rear = () => { log.push("rear"); };
+  try {
+    sig(ride({ view: "front" }), "warhorse", 901.1); sig(ride({ view: "back" }), "warhorse", 902.2); sig(ride(), "warhorse", 903.3);
+    assert.deepEqual(log, ["front", "rear"], "de lado não chama nenhum dos dois");
+  } finally { Object.assign(horse, original); }
+});
+
+test("a vista não depende do lado em que ele olhava antes", () => {
+  assert.equal(sig(ride({ view: "front", facing: 1 })), sig(ride({ view: "front", facing: -1 })));
+  assert.equal(sig(ride({ view: "back", facing: 1 })), sig(ride({ view: "back", facing: -1 })));
+  assert.notEqual(sig(ride({ facing: 1 })), sig(ride({ facing: -1 })), "de lado o espelho continua valendo");
+});
+
+test("montaria sem vista própria ignora o pedido e continua de lado", () => {
+  assert.equal(sig(ride({ view: "front" }), "mountain-goat"), sig(ride(), "mountain-goat"));
+});
+
+test("o cavaleiro de frente ou de costas fica com as duas pernas, uma de cada lado, e as mãos no meio", () => {
+  const side = hero(ride({ view: undefined })), front = hero(ride({ view: "front" })), back = hero(ride({ view: "back" }));
+  assert.equal(boots(side).length, 1, "de lado só a perna do lado da tela aparece");
+  for (const list of [front, back]) {
+    const b = boots(list);
+    assert.equal(b.length, 2);
+    assert.ok(Math.min(...b) < -5 && Math.max(...b) > 5, "uma bota de cada lado do corpo: " + b.join(","));
+    assert.ok(Math.abs(b[0]! + b[1]!) < 1.5, "simétricas em torno do tronco");
+  }
+  const f = hands(front)[0]!;
+  assert.ok(Math.abs(hands(hero(ride({ facing: 1 })))[0]! - f - 3.2) < 1e-9, "de lado a mão da rédea vai 3,2 para a frente; de frente fica no lugar, sem deslocar");
+  assert.ok(Math.abs(hands(hero(ride({ facing: -1 })))[0]! - f + 3.2) < 1e-9);
+  assert.equal(hands(back)[0], f, "de costas igual");
+});
+
+test("a cena liga a vista: pergunta à montaria se tem as vistas e só desloca o cavaleiro de lado", () => {
+  const scene = readFileSync("src/ui/CanvasScene.ts", "utf8");
+  assert.match(scene, /rideOf\(player,\s*"player",\s*time,\s*mountHasAxialView\(mount\)\)/);
+  assert.match(scene, /mount&&ride&&!ride\.view\?mountRiderShiftX\(mount\)\*ride\.facing:0/);
+  const mounts = readFileSync("src/render/mounts.ts", "utf8");
+  assert.match(mounts, /view==="side"\?stepped\.facing:view/, "a chave do cache distingue as vistas");
+  assert.match(mounts, /export \{[^}]*mountHasAxialView/);
+});
