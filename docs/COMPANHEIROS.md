@@ -38,7 +38,7 @@ O comportamento fino do companheiro (as características dele) o dono vai defini
 - **C1a (motor):** o companheiro como personagem da simulação: segue o herói, escolhe um alvo e ataca no estilo da vocação dele (a arma vem do catálogo da vocação para o nível do herói, com 60% do dano do herói), no save, com recrutar e dispensar. Ainda **não leva dano** (morrer e voltar no Templo vêm no C2, junto com as decisões e a cura do Druida).
 - **C1b (feito, ADR 0139):** o desenho do companheiro na tela, na superfície: o mesmo desenho do herói com a arma da vocação na mão, mais uma marca verde-água (anel no chão e seta sobre a cabeça) para não confundir. Faltam as cavernas (C1d). Achou e corrigiu um defeito do C1a: o save do companheiro era descartado ao carregar.
 - **C1c (feito, ADR 0140):** recrutar nas guildas da capital: cada guilda entrega o companheiro da sua vocação por 200 Terrania Gold (pago uma vez); o NPC novo Comandante Aldren (Ordem dos Cavaleiros); a linha dele na tela; dispensar de graça na conversa com uma guilda. **O Druida ainda não tem guilda** (fica para o Círculo dos Druidas).
-- **C1d:** companheiro dentro das cavernas.
+- **C1d (feito, ADR 0141):** o companheiro dentro das cavernas: entra com o herói, troca de andar junto, luta com os monstros de lá (o que derruba rende saque e experiência ao herói), é desenhado com a marca e volta à superfície junto com ele.
 
 ## Andamento
-As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento: C1a (motor), C1b (desenho na superfície) e C1c (recrutar nas guildas) feitos.
+As travadinhas foram medidas e consertadas em parte ([ADR 0132](adr/0132-travadinhas-iluminacao-espalhada.md)). O C1 está em andamento: C1a (motor), C1b (desenho), C1c (recrutar nas guildas) e C1d (cavernas) feitos.

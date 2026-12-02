@@ -70,9 +70,17 @@ export class Companion {
   get profile(): CompanionProfile { return this.cached; }
 
   /** Põe o companheiro junto do herói, no ponto livre mais perto (ou em cima dele, se não houver). */
-  private snapTo(world: CompanionWorld): void {
+  private snapTo(world: Pick<CompanionWorld, "hero" | "collision">): void {
     const spot = freeSpotNear((x, y) => world.collision.canMove(x, y), world.hero.x + 28, world.hero.y + 12, 96) ?? { x: world.hero.x, y: world.hero.y };
     this.x = spot.x; this.y = spot.y; this.stuck = 0;
+  }
+  /**
+   * O herói mudou de lugar (entrou numa caverna, trocou de andar, voltou à superfície): o companheiro chega junto dele, no ponto livre mais perto, sem alvo nem golpe
+   * em andamento (o alvo era de outro lugar). ADR 0141.
+   */
+  joinHero(hero: { readonly x: number; readonly y: number }, collision: CollisionMap): void {
+    this.snapTo({ hero, collision });
+    this.targetId = null; this.retarget = 0; this.attackTime = 0; this.moving = 0;
   }
   private face(dx: number, dy: number): void {
     const length = Math.hypot(dx, dy);

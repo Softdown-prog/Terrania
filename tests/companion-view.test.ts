@@ -133,5 +133,6 @@ test("a ligação: a tela entrega o companheiro à cena, que o desenha entre a m
   assert.match(scene, /readonly companion\?: CompanionView \| undefined;/);
   assert.match(scene, /playerClass, companion \} = frame;/);
   assert.match(scene, /leadingHorse,playerClass,companion\);/);
-  assert.match(scene, /if \(companion && Math\.abs\(companion\.x - cameraX\) < width \/ 2 \+ 40 && Math\.abs\(companion\.y - cameraY\) < height \/ 2 \+ 70\)\s*\n\s*actors\.push\(\{ y: companion\.y, draw: \(\) => \{\s*\n\s*const cx = companion\.x - left, cy = companion\.y - top;\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "ground"\);\s*\n\s*renderHero\(ctx, companion\.visual, cx, cy, time\);\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "above"\);/);
+  assert.match(scene, /if \(companion && Math\.abs\(companion\.x - cameraX\) < width \/ 2 \+ 40 && Math\.abs\(companion\.y - cameraY\) < height \/ 2 \+ 70\)\s*\n\s*actors\.push\(\{ y: companion\.y, draw: \(\) => drawCompanion\(ctx, companion, left, top, time\) \}\);/);
+  assert.match(scene, /function drawCompanion\(ctx: CanvasRenderingContext2D, companion: CompanionView, left: number, top: number, time: number\): void \{\s*\n\s*const cx = companion\.x - left, cy = companion\.y - top;\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "ground"\);\s*\n\s*renderHero\(ctx, companion\.visual, cx, cy, time\);\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "above"\);/);
 });

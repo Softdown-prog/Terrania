@@ -308,7 +308,7 @@ test("a ligação com as telas: a vocação chega ao desenho do herói na superf
   assert.match(scene, /drawCaveView\(this\.ctx,room,left,top,width,height,time,gear,weapon,playerClass,loot\);\s*\n\s*spells\?\.render\(this\.ctx,left,top\);/, "a caverna desenha o herói e a magia");
   assert.match(cave, /\{\.\.\.player,gear,equippedWeapon:weapon,\.\.\.playerClass\}/);
   assert.match(caveMode, /host\.effects\.spells\.update\(paused \? 0 : dt, cave\.player, cave\.monsters\.values\(\)\);/, "a caverna alimenta a magia a cada quadro");
-  assert.match(caveMode, /heroClassLook\(host\.sim\),host\.effects\.spells\);/);
+  assert.match(caveMode, /heroClassLook\(host\.sim\),host\.effects\.spells,\s*\n\s*host\.sim\.companion \? companionView\(host\.sim\.companion\) : undefined\);/, "e entrega o companheiro (ADR 0141)");
 });
 
 /** Tudo que o desenho chamou, com os argumentos como foram (inclusive texto), e os valores atribuídos à fonte. */

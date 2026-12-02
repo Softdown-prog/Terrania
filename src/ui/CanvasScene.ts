@@ -77,6 +77,14 @@ function renderGel(ctx: CanvasRenderingContext2D, x: number, y: number, time: nu
   ctx.restore();
 }
 
+/** O companheiro (ADR 0139, 0141): a marca no chão, o mesmo desenho do herói e a marca sobre a cabeça; igual na superfície e na caverna. `left` e `top` são o canto da tela no mundo. */
+function drawCompanion(ctx: CanvasRenderingContext2D, companion: CompanionView, left: number, top: number, time: number): void {
+  const cx = companion.x - left, cy = companion.y - top;
+  renderCompanionMarker(ctx, cx, cy, time, "ground");
+  renderHero(ctx, companion.visual, cx, cy, time);
+  renderCompanionMarker(ctx, cx, cy, time, "above");
+}
+
 /** Shared by the game and honest, static world previews on the website. */
 export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRenderer,
   cameraX: number, cameraY: number, width: number, height: number,
@@ -151,12 +159,7 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   }
   // O companheiro (ADR 0139): o mesmo desenho do herói, com a marca verde-água no chão e sobre a cabeça; entra na mesma ordem de profundidade dos outros personagens.
   if (companion && Math.abs(companion.x - cameraX) < width / 2 + 40 && Math.abs(companion.y - cameraY) < height / 2 + 70)
-    actors.push({ y: companion.y, draw: () => {
-      const cx = companion.x - left, cy = companion.y - top;
-      renderCompanionMarker(ctx, cx, cy, time, "ground");
-      renderHero(ctx, companion.visual, cx, cy, time);
-      renderCompanionMarker(ctx, cx, cy, time, "above");
-    } });
+    actors.push({ y: companion.y, draw: () => drawCompanion(ctx, companion, left, top, time) });
   actors.push({ y: player.y, draw: () => {
     // Montado (ADR 0092): a montaria olha para onde o herói olha e anda só quando ele anda; o herói senta no centro da sela e acompanha o lombo.
     const ride = mount ? rideOf(player, "player", time) : undefined;
@@ -319,7 +322,7 @@ export class CanvasScene {
       {x:room.player.x,y:room.player.y},zoom);
   }
   renderCave(room:CaveRoom,zoom:number,time:number,destination:Point|null=null,
-    gear?:GearState,weapon?:WeaponId,playerClass?:HeroClassLook,spells?:SpellBolts):void {
+    gear?:GearState,weapon?:WeaponId,playerClass?:HeroClassLook,spells?:SpellBolts,companion?:CompanionView):void {
     const scale=Math.max(1,zoom),width=this.width/scale,height=this.height/scale;
     const left=room.player.x-width/2,top=room.player.y-height/2;
     this.ctx.setTransform(this.dpr*scale,0,0,this.dpr*scale,0,0);
@@ -335,6 +338,9 @@ export class CanvasScene {
     for(const node of room.gathering.standing.values())
       if(Math.abs(node.x-room.player.x)<=width/2+24&&Math.abs(node.y-room.player.y)<=height/2+30)
         loot.push({y:node.y,render:()=>drawCaveHerb(this.ctx,node.kind,node.x-left,node.y-top,time)});
+    // O companheiro entra na mesma fila de profundidade (ADR 0141).
+    if(companion&&Math.abs(companion.x-room.player.x)<=width/2+40&&Math.abs(companion.y-room.player.y)<=height/2+70)
+      loot.push({y:companion.y,render:()=>drawCompanion(this.ctx,companion,left,top,time)});
     drawCaveView(this.ctx,room,left,top,width,height,time,gear,weapon,playerClass,loot);
     spells?.render(this.ctx,left,top);
     if(destination)drawTarget(this.ctx,{x:destination.x-left,y:destination.y-top},time);

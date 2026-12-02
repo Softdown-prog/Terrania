@@ -190,6 +190,8 @@ export class OfflineSimulation {
     this.companion = new Companion(heroClass, this.player.x + 28, this.player.y + 12, levelForExperience(this.experience));
     return "recruited";
   }
+  /** O herói voltou à superfície: o companheiro chega junto dele, no ponto livre mais perto (ADR 0141). */
+  regroupCompanion(): void { this.companion?.joinHero(this.player, this.collision); }
   /** Dispensa o companheiro; `true` se havia um. */
   dismissCompanion(): boolean {
     const had = this.companion !== null;

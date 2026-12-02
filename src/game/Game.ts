@@ -363,9 +363,14 @@ export class Game {
     this.sim.expireDefeats(); // quem já podia voltar volta antes de a masmorra ser povoada (ADR 0029)
     this.cave=new CaveRoom(entrance,this.sim.player.hp,this.sim.player.maxHp,this.sim.defeated);
     this.cave.player.syncAdventureStateFrom(this.sim.player);
+    this.bringCompanion(this.cave);
     this.hud.setTravelNotice((entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
       ? ". Andar 1 de "+this.cave.floorCount+": "+this.cave.floorName+"."
       : ". O mapa agora acompanha o primeiro andar da caverna."));
+  }
+  /** O companheiro recrutado acompanha o herói ao andar da caverna (ADR 0141): chega junto dele e luta lá com a arma do nível atual. */
+  private bringCompanion(cave: CaveRoom): void {
+    if (this.sim.companion) cave.joinCompanion(this.sim.companion, () => levelForExperience(this.sim.experience));
   }
   private changeCaveFloor(move:"descend"|"ascend"):void {
     if(!this.cave) return;
@@ -379,6 +384,7 @@ export class Game {
     this.hud.setCombatTarget(null);
     this.hud.setBattleCreatures([],null);
     this.cave=next;
+    this.bringCompanion(next);
     this.hud.setTravelNotice((move==="descend"?"Você desceu":"Você subiu")+" para o andar "+next.floorIndex+
       " de "+next.floorCount+": "+next.floorName+".");
     this.save();
@@ -389,6 +395,7 @@ export class Game {
       this.sim.player.syncAdventureStateFrom(this.cave.player);
     }
     this.cave=null;
+    this.sim.regroupCompanion(); // o companheiro volta à superfície junto do herói (ADR 0141)
     this.travel.stopAll();
     this.travel.autoFollow=false;
     this.hud.setCombatTarget(null);
