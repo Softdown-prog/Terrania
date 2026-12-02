@@ -27,6 +27,7 @@ import { NO_GEAR_BONUS, gearBonus } from '../engine/character/gearBonus.ts';
 import { HERO_CLASS_HINT, HERO_CLASS_INTRO, HERO_CLASS_LOCKED, HERO_CLASS_TITLE } from '../game/messages/classIntro.ts';
 import { COIN_TIERS, coinBreakdown, describeCoins, marketFor, materialSalePrice, type MarketId } from '../engine/character/coins/index.ts';
 import { ELIXIR_RECIPES, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
+import { clampQuantity } from '../engine/character/trade/bulkTrade.ts';
 import { planSellAll, type SellAllPlan } from '../engine/character/trade/sellAll.ts';
 import { INITIAL_TRADE_QUANTITY, foodPlanFor, foodTotalCost, potionGelCostOf, foodQuantityShown, maxFoodQuantity, maxPotionQuantity, potionPlanFor, potionQuantityShown, setFoodQuantity, setPotionQuantity, stepFoodQuantity, stepPotionQuantity, type TradeQuantityState, type TradeWallet } from './tradeQuantity.ts';
 import { FOOD_IDS, FOODS, MAX_NUTRITION, emptyFoodCounts, type FoodCounts, type FoodId, type NutritionState } from '../engine/character/Food.ts';
@@ -516,6 +517,15 @@ export class HudService implements GameUi {
     return this.coins() >= recipe.price && this.elixirs()[id] < 99 &&
       recipe.ingredients.every(({ material, quantity }) => this.ingredientOwned(material) >= quantity);
   }
+  private readonly materialQuantities = signal<Record<string, number>>({});
+  materialQty(name: string): number {
+    return clampQuantity(this.materialQuantities()[name] ?? 1, this.ingredientOwned(name));
+  }
+  setMaterialQty(name: string, requested: number): number {
+    const quantity = clampQuantity(requested, this.ingredientOwned(name));
+    this.materialQuantities.update(current => ({ ...current, [name]: quantity }));
+    return quantity;
+  }
   /** Vende `quantity` unidades (ou tudo, com um número grande) do material à banca aberta (ADR 0026). */
   sellMaterial(market: MarketId, material: string, quantity: number): void {
     this.npcTradeFeedback.set(this.materialSaleCallback(market, material, quantity));
@@ -663,6 +673,7 @@ export class HudService implements GameUi {
     this.npcLines = lines;
     this.npcPage = 0;
     this.npcOffer.set(offer ?? null);
+    this.materialQuantities.set({});
     this.npcCompanionOffer.set(companionOffer ?? null);
     this.npcTradeFeedback.set('');
     this.sellAllPending.set(null);

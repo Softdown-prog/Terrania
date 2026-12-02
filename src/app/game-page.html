@@ -811,14 +811,19 @@
               }
             }
             @for (entry of hud.sellableMaterials(offer.item); track entry.name) {
-              <div class="market-row">
+              @let quantity = hud.materialQty(entry.name);
+              <div class="trade-food" [attr.data-material]="entry.name">
                 <span>{{ entry.name }} × {{ entry.quantity }} · {{ hud.coinText(entry.price) }} cada</span>
-                <button type="button" class="secondary-button" [attr.data-sell-one]="entry.name"
-                  (click)="hud.sellMaterial(offer.item, entry.name, 1)">Vender 1</button>
                 @if (entry.quantity > 1) {
-                  <button type="button" class="secondary-button" [attr.data-sell-all]="entry.name"
-                    (click)="hud.sellMaterial(offer.item, entry.name, entry.quantity)">Vender todos</button>
+                  <div class="trade-qty">
+                    <button type="button" class="secondary-button" [attr.aria-label]="'Um ' + entry.name + ' a menos'" [disabled]="quantity <= 1" (click)="hud.setMaterialQty(entry.name, quantity - 1)">−</button>
+                    <input #amount type="number" inputmode="numeric" min="1" [max]="entry.quantity" [value]="quantity" [attr.aria-label]="'Quantos ' + entry.name + ' vender'" (change)="amount.valueAsNumber = hud.setMaterialQty(entry.name, amount.valueAsNumber)" />
+                    <button type="button" class="secondary-button" [attr.aria-label]="'Um ' + entry.name + ' a mais'" [disabled]="quantity >= entry.quantity" (click)="hud.setMaterialQty(entry.name, quantity + 1)">+</button>
+                    <button type="button" class="secondary-button" [disabled]="quantity >= entry.quantity" (click)="hud.setMaterialQty(entry.name, entry.quantity)">máx</button>
+                  </div>
                 }
+                <button type="button" class="secondary-button" [attr.data-sell-material]="entry.name"
+                  (click)="hud.sellMaterial(offer.item, entry.name, quantity)">Vender {{ quantity }} × {{ entry.name }} · {{ hud.coinText(quantity * entry.price) }}</button>
               </div>
             } @empty { <p class="dialog-note">Você não tem nada que esta banca compre.</p> }
           } @else if (offer.item === 'alchemy') {
