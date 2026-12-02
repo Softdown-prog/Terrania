@@ -109,7 +109,7 @@ export class Game {
     this.hud.onBankWithdraw(amount => this.shop(context => bankWithdraw(context, amount)));
     this.hud.onMaterialSale((market, material, quantity) => this.shop(context => sellMaterial(context, market, material, quantity)));
     this.hud.onMaterialSellAll(market => this.shop(context => sellAllMaterials(context, market)));
-    this.hud.onElixirCraft(id => this.shop(context => craftElixir(context, id)));
+    this.hud.onElixirCraft((id, quantity) => this.shop(context => craftElixir(context, id, quantity)));
     this.hud.onElixirUse(id => this.shop(context => drinkElixir(context, id)));
     this.hud.onFoodUse(id => this.shop(context => eatFood(context, id)));
     this.hud.onFoodTrade((id, quantity) => this.shop(context => buyFood(context, id, quantity)));

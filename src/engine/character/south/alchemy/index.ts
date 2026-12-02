@@ -9,3 +9,4 @@ export { ELIXIR_IDS, ELIXIR_RECIPES, elixirRecipe, isElixirId } from "./catalog.
 export { emptyElixirCounts, normalizeElixirs, type ElixirCounts } from "./counts.ts";
 export { ANTIDOTE } from "./recipes/antidote.ts";
 export { GREATER_POTION } from "./recipes/greater-potion.ts";
+export { craftPlan } from "./craftPlan.ts";

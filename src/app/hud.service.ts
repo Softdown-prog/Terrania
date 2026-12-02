@@ -26,7 +26,7 @@ import { describeGearBonus, describeGearTotals } from '../game/messages/gearBonu
 import { NO_GEAR_BONUS, gearBonus } from '../engine/character/gearBonus.ts';
 import { HERO_CLASS_HINT, HERO_CLASS_INTRO, HERO_CLASS_LOCKED, HERO_CLASS_TITLE } from '../game/messages/classIntro.ts';
 import { COIN_TIERS, coinBreakdown, describeCoins, marketFor, materialSalePrice, type MarketId } from '../engine/character/coins/index.ts';
-import { ELIXIR_RECIPES, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
+import { ELIXIR_RECIPES, craftPlan, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
 import { clampQuantity } from '../engine/character/trade/bulkTrade.ts';
 import { planSellAll, type SellAllPlan } from '../engine/character/trade/sellAll.ts';
 import { INITIAL_TRADE_QUANTITY, foodPlanFor, foodTotalCost, potionGelCostOf, foodQuantityShown, maxFoodQuantity, maxPotionQuantity, potionPlanFor, potionQuantityShown, setFoodQuantity, setPotionQuantity, stepFoodQuantity, stepPotionQuantity, type TradeQuantityState, type TradeWallet } from './tradeQuantity.ts';
@@ -386,7 +386,7 @@ export class HudService implements GameUi {
   private shrineChooseCallback: (point: RespawnPointId) => string = () => '';
   private bankDepositCallback: (amount: number | 'all') => string = () => '';
   private bankWithdrawCallback: (amount: number | 'all') => string = () => '';
-  private elixirCraftCallback: (id: ElixirId) => string = () => '';
+  private elixirCraftCallback: (id: ElixirId, quantity: number) => string = () => '';
   private elixirUseCallback: (id: ElixirId) => string = () => '';
   private materialSaleCallback: (market: MarketId, material: string, quantity: number) => string = () => '';
   private materialSellAllCallback: (market: MarketId) => string = () => '';
@@ -449,7 +449,7 @@ export class HudService implements GameUi {
     return message;
   }
   cancelJourney(): void { this.journeyCancelCallback(); }
-  onElixirCraft(callback: (id: ElixirId) => string): void { this.elixirCraftCallback = callback; }
+  onElixirCraft(callback: (id: ElixirId, quantity: number) => string): void { this.elixirCraftCallback = callback; }
   onElixirUse(callback: (id: ElixirId) => string): void { this.elixirUseCallback = callback; }
   onFoodUse(callback: (id: FoodId) => string): void { this.foodCallback = callback; }
   onFoodTrade(callback: (id: FoodId, quantity: number) => string): void { this.foodTradeCallback = callback; }
@@ -510,14 +510,18 @@ export class HudService implements GameUi {
   bankDeposit(amount: number | 'all'): void { this.npcTradeFeedback.set(this.bankDepositCallback(amount)); }
   bankWithdraw(amount: number | 'all'): void { this.npcTradeFeedback.set(this.bankWithdrawCallback(amount)); }
   updateBank(balance: number): void { this.bankBalance.set(balance); }
-  craftElixir(id: ElixirId): void { this.npcTradeFeedback.set(this.elixirCraftCallback(id)); }
+  craftElixir(id: ElixirId, quantity: number): void { this.npcTradeFeedback.set(this.elixirCraftCallback(id, quantity)); }
   drinkElixir(id: ElixirId): void { this.inventoryFeedback.set(this.elixirUseCallback(id)); }
   /** Quantos ingredientes da receita o herói já tem, para a tela da Casa de Venenos. */
   ingredientOwned(material: string): number { return this.creatureMaterials()[material] ?? 0; }
-  canCraft(id: ElixirId): boolean {
-    const recipe = elixirRecipe(id);
-    return this.coins() >= recipe.price && this.elixirs()[id] < 99 &&
-      recipe.ingredients.every(({ material, quantity }) => this.ingredientOwned(material) >= quantity);
+  private readonly elixirQuantities = signal<Partial<Record<ElixirId, number>>>({});
+  elixirPlan(id: ElixirId, requested = this.elixirQuantities()[id] ?? 1) {
+    return craftPlan(elixirRecipe(id), this.elixirs()[id], this.creatureMaterials(), this.coins(), requested);
+  }
+  setElixirQuantity(id: ElixirId, requested: number): number {
+    const { quantity } = this.elixirPlan(id, requested);
+    this.elixirQuantities.update(current => ({ ...current, [id]: quantity }));
+    return quantity;
   }
   private readonly materialQuantities = signal<Record<string, number>>({});
   materialQty(name: string): number {
@@ -682,6 +686,7 @@ export class HudService implements GameUi {
     this.npcOffer.set(offer ?? null);
     this.materialQuantities.set({});
     this.arrowPacks.set({});
+    this.elixirQuantities.set({});
     this.npcCompanionOffer.set(companionOffer ?? null);
     this.npcTradeFeedback.set('');
     this.sellAllPending.set(null);

@@ -830,15 +830,24 @@
             <section class="mount-stable-panel" aria-label="Casa de Venenos">
               <p class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }}. Ixtal usa o saque das criaturas do Sul.</p>
               @for (recipe of hud.elixirRecipes; track recipe.id) {
-                <div class="market-row" [attr.data-recipe]="recipe.id">
+                @let plan = hud.elixirPlan(recipe.id);
+                <div class="trade-food" [attr.data-recipe]="recipe.id">
                   <span>{{ recipe.name }} · {{ hud.coinText(recipe.price) }} · você tem {{ hud.elixirs()[recipe.id] }}<br>
                     @for (ingredient of recipe.ingredients; track ingredient.material) {
                       <small [attr.data-ingredient]="ingredient.material">{{ ingredient.material }}
-                        {{ hud.ingredientOwned(ingredient.material) }}/{{ ingredient.quantity }}</small>{{ ' ' }}
+                        {{ hud.ingredientOwned(ingredient.material) }}/{{ ingredient.quantity * (plan.quantity || 1) }}</small>{{ ' ' }}
                     }
                   </span>
+                  @if (plan.max > 1) {
+                    <div class="trade-qty" role="group" [attr.aria-label]="recipe.name">
+                      <button type="button" class="secondary-button" aria-label="Um frasco a menos" [disabled]="plan.quantity <= 1" (click)="hud.setElixirQuantity(recipe.id, plan.quantity - 1)">−</button>
+                      <input #amount type="number" inputmode="numeric" aria-label="Quantidade de frascos" min="1" [max]="plan.max" [value]="plan.quantity" (change)="amount.valueAsNumber = hud.setElixirQuantity(recipe.id, amount.valueAsNumber)" />
+                      <button type="button" class="secondary-button" aria-label="Um frasco a mais" [disabled]="plan.quantity >= plan.max" (click)="hud.setElixirQuantity(recipe.id, plan.quantity + 1)">+</button>
+                      <button type="button" class="secondary-button" [disabled]="plan.quantity >= plan.max" (click)="hud.setElixirQuantity(recipe.id, plan.max)">máx</button>
+                    </div>
+                  }
                   <button type="button" class="secondary-button" [attr.id]="'craft-' + recipe.id"
-                    [disabled]="!hud.canCraft(recipe.id)" (click)="hud.craftElixir(recipe.id)">Preparar</button>
+                    [disabled]="plan.max < 1" (click)="hud.craftElixir(recipe.id, plan.quantity)">Preparar{{ plan.quantity ? " " + plan.quantity + " · " + hud.coinText(plan.cost) : "" }}</button>
                 </div>
               }
             </section>

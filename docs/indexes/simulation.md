@@ -20,7 +20,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
 
-## Todos os arquivos deste módulo (198)
+## Todos os arquivos deste módulo (199)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -121,6 +121,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/character/south/alchemy/alchemist.ts`](../../src/engine/character/south/alchemy/alchemist.ts)
 - [`src/engine/character/south/alchemy/catalog.ts`](../../src/engine/character/south/alchemy/catalog.ts)
 - [`src/engine/character/south/alchemy/counts.ts`](../../src/engine/character/south/alchemy/counts.ts)
+- [`src/engine/character/south/alchemy/craftPlan.ts`](../../src/engine/character/south/alchemy/craftPlan.ts)
 - [`src/engine/character/south/alchemy/index.ts`](../../src/engine/character/south/alchemy/index.ts)
 - [`src/engine/character/south/alchemy/recipe.ts`](../../src/engine/character/south/alchemy/recipe.ts)
 - [`src/engine/character/south/alchemy/recipes/antidote.ts`](../../src/engine/character/south/alchemy/recipes/antidote.ts)
