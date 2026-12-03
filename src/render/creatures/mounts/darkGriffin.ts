@@ -11,24 +11,41 @@ export const DARK_GRIFFIN_BODY: QuadrupedSpec = {
   frontHipX: 14, rearHipX: -17, hipY: -26, stride: 5, lift: 4.8,
 };
 
-/** Asas atrás do tronco, no dorso, e a cabeça de águia no pescoço de penas. */
-/** Uma asa vista de lado: braço do dorso ao pulso, e as penas primárias saindo em leque do pulso para trás, com as coberteiras por cima. A asa distante vem mais escura e deslocada. */
+/** Uma pena com ponta: a haste clara no meio, o vexilo mais largo em cima, o degradê da base ao fio da ponta. `len` e `w` são o comprimento e a largura. */
+function feather(ctx: CanvasRenderingContext2D, p: Palette, k: number, len: number, w: number, tone: number): void {
+  const g = ctx.createLinearGradient(0, 0, len, 0);
+  g.addColorStop(0, shade(p.accent, k + tone)); g.addColorStop(.55, shade(p.base, k + tone)); g.addColorStop(1, shade(p.dark, k + tone * .5));
+  ctx.beginPath(); ctx.moveTo(0, -w * .4); ctx.quadraticCurveTo(len * .55, -w * .62, len * .97, -w * .2); ctx.quadraticCurveTo(len * 1.05, w * .08, len * .88, w * .3); ctx.quadraticCurveTo(len * .5, w * .54, 0, w * .4); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .85; ctx.stroke();
+  ctx.strokeStyle = rgba(GLINT, .42); ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(1.5, -.1); ctx.quadraticCurveTo(len * .55, -w * .08, len - 1.8, -w * .03); ctx.stroke();
+}
+/** Uma pena posta no ponto (x, y), virada para `ang` (radianos). */
+function put(ctx: CanvasRenderingContext2D, p: Palette, k: number, x: number, y: number, ang: number, len: number, w: number, tone = 0): void {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); feather(ctx, p, k, len, w, tone); ctx.restore();
+}
+
+/**
+ * Uma asa vista de lado, erguida e meio aberta (ADR 0152): o braço sobe do dorso ao pulso e as penas saem dele em três camadas, como numa ave de verdade. As **primárias**
+ * (da mão) abrem em leque para cima e para trás, as mais de fora mais longas, cada uma com ponta; as **secundárias** (do antebraço) saem para trás mais curtas; duas fileiras de
+ * **coberteiras** redondas se sobrepõem por cima da base e escondem a emenda; no pulso, a **álula** (três penas pequenas) aponta para a frente. A asa distante vem mais escura e deslocada.
+ */
 function wing(ctx: CanvasRenderingContext2D, p: Palette, flap: number, near: boolean): void {
   const k = near ? 0 : -.32, ox = near ? 0 : -9, oy = near ? 0 : -4;
-  const root = [-6 + ox, -40 + oy] as const, wrist = [8 + ox, -60 + oy + flap * .5] as const;
-  for (let i = 0; i < 9; i++) {
-    const t = i / 8, bx = wrist[0] - t * 9, by = wrist[1] + t * 17, len = 34 - t * 12, ang = -3.0 + t * .6 + flap * .012;
-    ctx.save(); ctx.translate(bx, by); ctx.rotate(ang);
-    const g = ctx.createLinearGradient(0, 0, len, 0); g.addColorStop(0, shade(p.accent, k)); g.addColorStop(.5, shade(p.base, k)); g.addColorStop(1, shade(p.dark, k));
-    ctx.beginPath(); ctx.moveTo(0, -2.6); ctx.quadraticCurveTo(len * .6, -3.6, len, 0); ctx.quadraticCurveTo(len * .6, 3.6, 0, 2.6); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .9; ctx.stroke();
-    ctx.strokeStyle = rgba(GLINT, .4); ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(2, -.4); ctx.lineTo(len - 2, -.2); ctx.stroke(); ctx.restore();
+  const root = [-6 + ox, -40 + oy] as const, wrist = [8 + ox, -60 + oy + flap * .5] as const, lerp = (t: number): [number, number] => [wrist[0] + (root[0] - wrist[0]) * t, wrist[1] + (root[1] - wrist[1]) * t];
+  // secundárias: do antebraço para trás, em ordem do pulso à raiz, cada vez mais curtas e mais baixas
+  for (let i = 0; i < 6; i++) { const t = i / 5, [bx, by] = lerp(.12 + t * .8); put(ctx, p, k, bx, by, -3.0 - t * .3 + flap * .01, 23 - t * 6, 8.6, -.04 * (i % 2)); }
+  // primárias: da mão, em leque; a de fora (para cima) é a mais longa
+  for (let i = 0; i < 7; i++) { const t = i / 6; put(ctx, p, k, wrist[0] - t * 2, wrist[1] + 1 + t * 3, -2.3 - t * .72 + flap * .012, 33 - t * 7 - Math.abs(t - .3) * 3, 8.4, .04 * (i % 2)); }
+  // coberteiras: duas fileiras redondas que se sobrepõem na base das penas de voo
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 6 - r; i++) {
+    const t = i / (5 - r), [bx, by] = lerp(.06 + t * .86), len = 12 - r * 2.4 - t * 2.5;
+    put(ctx, p, k, bx + 1 - r * 1.2, by + 1.4 - r * 3.2, -2.85 - t * .35 + r * .12, len, 7.6 - r * 1.2, .1 - r * .08 + .05 * (i % 2));
   }
-  for (let i = 0; i < 7; i++) {
-    const t = i / 6, bx = wrist[0] - t * 9 + 1, by = wrist[1] + t * 17 + 1, len = 15 - t * 4, ang = -2.9 + t * .55;
-    ctx.save(); ctx.translate(bx, by); ctx.rotate(ang); ctx.beginPath(); ctx.ellipse(len / 2, 0, len / 2, 3.2, 0, 0, TAU); ctx.fillStyle = shade(p.light, k - .05 * (i % 2)); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .8; ctx.stroke(); ctx.restore();
-  }
-  ctx.strokeStyle = EDGE; ctx.lineWidth = 5.4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(root[0], root[1]); ctx.quadraticCurveTo(root[0] + 9, root[1] - 10, wrist[0], wrist[1]); ctx.stroke();
-  ctx.strokeStyle = shade(p.base, k); ctx.lineWidth = 3.4; ctx.stroke(); ctx.lineCap = "butt";
+  // o braço (a borda da frente), mais grosso na raiz, e o pulso
+  ctx.lineCap = "round"; ctx.strokeStyle = EDGE; ctx.lineWidth = 5.2; ctx.beginPath(); ctx.moveTo(root[0], root[1]); ctx.quadraticCurveTo(root[0] + 9, root[1] - 10, wrist[0], wrist[1]); ctx.stroke();
+  ctx.strokeStyle = shade(p.base, k); ctx.lineWidth = 3.2; ctx.stroke(); ctx.strokeStyle = rgba(GLINT, .3); ctx.lineWidth = .8; ctx.stroke(); ctx.lineCap = "butt";
+  // álula: três penas pequenas que saem do pulso para a frente
+  for (let i = 0; i < 3; i++) put(ctx, p, k, wrist[0] + .8, wrist[1] + 1.2 + i * 1.6, -.95 + i * .5, 8.5 - i * 1.4, 3.8, .12);
   ellipse(ctx, wrist[0], wrist[1], 3, 3, shade(p.light, k)); ctx.strokeStyle = EDGE; ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(wrist[0], wrist[1], 3, 0, TAU); ctx.stroke();
 }
 
