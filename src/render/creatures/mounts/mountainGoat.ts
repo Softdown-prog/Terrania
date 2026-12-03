@@ -20,23 +20,64 @@ export const drawMountainGoatBehind = (ctx: CanvasRenderingContext2D, p: Palette
     ctx.strokeStyle = i % 2 ? p.dark : p.light; ctx.lineWidth = 1.5; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 3.6 + sway, y + 4.4); ctx.stroke(); }
   ctx.lineCap = "butt";
   ctx.save(); ctx.translate(23, -45);
-  // chifres: dois arcos para trás com anéis de crescimento
-  for (const [dx, shadeK] of [[-2.5, -.3], [1.5, 0]] as const) {
-    for (let k = 0; k < 9; k++) { const t = k / 8, x = dx - t * 9 - Math.sin(t * 2.2) * 1.6, y = -2 - t * 9 + t * t * 5, w = 3.4 - t * 2.2;
-      ctx.fillStyle = shade(p.accent, shadeK + t * .15); ctx.strokeStyle = EDGE; ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(x, y, w * .9, w, -.5 + t, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-  }
-  const head = ctx.createLinearGradient(-4, -3, 12, 12); head.addColorStop(0, p.light); head.addColorStop(.5, p.base); head.addColorStop(1, shade(p.dark, .1));
-  ctx.beginPath(); ctx.moveTo(-5, 0); ctx.bezierCurveTo(-1, -4, 5, -3, 12, 5); ctx.bezierCurveTo(14.5, 7.5, 13.5, 11, 10, 11.5); ctx.bezierCurveTo(6, 12, 3, 10, 0, 8); ctx.bezierCurveTo(-4, 8, -7, 4, -5, 0); ctx.closePath();
-  ctx.fillStyle = head; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.3; ctx.stroke();
-  ellipse(ctx, 11.3, 7.4, 2, 1.6, shade(p.light, .05)); ellipse(ctx, 12.4, 6.6, 1, .7, EDGE);
-  // orelha de lado
-  ctx.fillStyle = shade(p.base, -.2); ctx.beginPath(); ctx.moveTo(-3, 1); ctx.quadraticCurveTo(-9, -1, -10, 3); ctx.quadraticCurveTo(-6, 4, -3, 3.4); ctx.closePath(); ctx.fill(); ctx.stroke();
-  // olho de pupila horizontal
-  ellipse(ctx, 3.8, 2.6, 2.3, 1.9, EDGE); ellipse(ctx, 3.7, 2.5, 1.7, 1.4, "#d8c46a"); ctx.fillStyle = EDGE; ctx.beginPath(); ctx.ellipse(3.7, 2.5, 1.3, .45, 0, 0, Math.PI * 2); ctx.fill(); ellipse(ctx, 3.1, 2, .45, .4, GLINT);
-  // barba
-  for (let i = 0; i < 6; i++) { ctx.strokeStyle = i % 2 ? p.light : p.dark; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(7 + i * .6, 10.6); ctx.quadraticCurveTo(6.4 + i * .5, 13.5, 5.6 + i * .6 + Math.sin(time * 2 + i) * .5, 16.4 + (i % 3)); ctx.stroke(); }
-  ctx.strokeStyle = rgba(GLINT, .5); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(-1, -1.4); ctx.bezierCurveTo(3, -2, 8, 0, 11, 4.5); ctx.stroke();
+  horns(ctx, p);
+  ear(ctx, p, time);
+  face(ctx, p, time);
   ctx.restore();
+};
+
+/** Chifres: dois cornos grossos que saem da testa, voltam para trás e a ponta cai; afinam até a ponta e têm sete anéis de crescimento atravessados. */
+const horns = (ctx: CanvasRenderingContext2D, p: Palette): void => {
+  const at = (dx: number, t: number): [number, number] => [dx - t * t * 11 - t * 1.2, -2 - t * 13 + t * t * 4.4];
+  for (const [dx, k] of [[-3, -.32], [2, 0]] as const) {
+    const left: Array<[number, number]> = [], right: Array<[number, number]> = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12, [x, y] = at(dx, t), [nx, ny] = at(dx, Math.min(1, t + .04)), [px, py] = at(dx, Math.max(0, t - .04)), a = Math.atan2(ny - py, nx - px) + Math.PI / 2, w = 3.6 * (1 - t) ** 1.2 + .35;
+      left.push([x + Math.cos(a) * w, y + Math.sin(a) * w]); right.push([x - Math.cos(a) * w, y - Math.sin(a) * w]);
+    }
+    const horn = ctx.createLinearGradient(dx - 10, -12, dx, 0); horn.addColorStop(0, shade(p.accent, k + .05)); horn.addColorStop(1, shade(p.accent, k - .3));
+    ctx.beginPath(); left.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i]![0], right[i]![1]); ctx.closePath();
+    ctx.fillStyle = horn; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = rgba(EDGE, .8); ctx.lineWidth = 1; ctx.lineCap = "round";
+    for (let i = 1; i <= 7; i++) { const [lx, ly] = left[i]!, [rx, ry] = right[i]!; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke(); }
+    ctx.strokeStyle = rgba(GLINT, .4); ctx.lineWidth = .6; ctx.beginPath(); right.slice(0, 9).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.lineCap = "butt";
+  }
+};
+
+/** Orelhas de cabra: duas lâminas curtas que saem para o lado e para trás, a de trás mais escura; a da frente dá um tranco de vez em quando. */
+const ear = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
+  const flick = Math.max(0, Math.sin(time * 1.1 + 2)) ** 8 * .22;
+  ctx.save(); ctx.translate(-2, .6); ctx.rotate(-flick * .6);
+  ctx.fillStyle = shade(p.dark, .1); ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(1, -.4); ctx.quadraticCurveTo(-5, -4.4, -11.6, -3); ctx.quadraticCurveTo(-7, .6, -1.6, 2.4); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(-2.4, 1.4); ctx.rotate(-flick);
+  ctx.fillStyle = shade(p.base, -.16); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(.8, -1); ctx.quadraticCurveTo(-6, -3.6, -13.4, -.8); ctx.quadraticCurveTo(-8, 3.2, -1.8, 3.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = rgba(p.light, .55); ctx.beginPath(); ctx.moveTo(-.8, -.2); ctx.quadraticCurveTo(-6, -2, -10.4, -.6); ctx.quadraticCurveTo(-6.6, 1.6, -1.6, 2); ctx.closePath(); ctx.fill(); ctx.restore();
+};
+
+/** Rosto de cabra: testa larga, perfil levemente arqueado, focinho quadrado e claro com narina, lábio, sobrancelha, olho de pupila horizontal, topete, pelos na bochecha e barbicha pontuda. */
+const face = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
+  const skull = (): void => { ctx.beginPath(); ctx.moveTo(-5.4, 0); ctx.bezierCurveTo(-1, -4.4, 5, -4, 8.4, -.4); ctx.bezierCurveTo(10.2, 1.4, 12, 3.4, 13.4, 5.8); ctx.bezierCurveTo(15, 7.8, 14.4, 10.8, 11.4, 11.4); ctx.bezierCurveTo(7.4, 12, 3.6, 11, .8, 9.4); ctx.bezierCurveTo(-3.6, 9.6, -7.2, 5.2, -5.4, 0); ctx.closePath(); };
+  const fur = ctx.createLinearGradient(-4, -3, 12, 12); fur.addColorStop(0, p.light); fur.addColorStop(.5, p.base); fur.addColorStop(1, shade(p.dark, .1));
+  skull(); ctx.fillStyle = fur; ctx.fill();
+  ctx.save(); skull(); ctx.clip();
+  const muzzle = ctx.createLinearGradient(7, 2, 15, 10); muzzle.addColorStop(0, rgba(p.light, 0)); muzzle.addColorStop(.6, rgba(p.light, .55)); muzzle.addColorStop(1, rgba(shade(p.dark, -.2), .45));
+  ctx.fillStyle = muzzle; ctx.fillRect(6, -2, 12, 15); ctx.restore();
+  skull(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.3; ctx.stroke();
+  // focinho: narina, ponta escura e boca
+  ctx.save(); ctx.translate(13.2, 6.8); ctx.rotate(.55); ellipse(ctx, 0, 0, 1.9, 1.6, shade(p.dark, -.5)); ellipse(ctx, -.5, -.6, .55, .4, rgba(GLINT, .55)); ctx.restore();
+  ctx.strokeStyle = EDGE; ctx.lineWidth = .8; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(14.2, 9.4); ctx.quadraticCurveTo(10.6, 10.6, 6.8, 9.8); ctx.stroke();
+  // sobrancelha, olho de pupila horizontal e pálpebra
+  ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(.8, .2); ctx.quadraticCurveTo(4, -1.6, 6.8, .6); ctx.stroke();
+  ellipse(ctx, 3.8, 2.7, 2.3, 1.9, EDGE); ellipse(ctx, 3.7, 2.6, 1.7, 1.4, "#d8c46a"); ellipse(ctx, 3.7, 2.6, 1.3, .45, EDGE); ellipse(ctx, 3.1, 2.1, .45, .4, GLINT);
+  ctx.strokeStyle = rgba(EDGE, .8); ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(1.6, 1.8); ctx.quadraticCurveTo(3.8, .5, 6, 1.9); ctx.stroke();
+  // topete entre os chifres e pelos na bochecha
+  for (let i = 0; i < 3; i++) { ctx.strokeStyle = i % 2 ? p.light : shade(p.base, -.25); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-1.6 + i * 1.8, -2.6 - i * .2); ctx.quadraticCurveTo(-1.8 + i * 1.8, -4.8, .6 + i * 1.8 + Math.sin(time * 2 + i) * .4, -5.6); ctx.stroke(); }
+  for (let i = 0; i < 3; i++) { ctx.strokeStyle = i % 2 ? p.dark : p.light; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(-3.6 + i * 1.8, 8.2 + i * .3); ctx.quadraticCurveTo(-4.2 + i * 1.8, 10.6, -3.4 + i * 1.8 + Math.sin(time * 1.8 + i) * .5, 12.6 + i * .2); ctx.stroke(); }
+  // barbicha: mecha pontuda que balança
+  const sway = Math.sin(time * 2) * .7;
+  ctx.fillStyle = shade(p.light, -.05); ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(8.2, 10.8); ctx.quadraticCurveTo(6.4, 15, 6.6 + sway, 20); ctx.quadraticCurveTo(9.4 + sway * .5, 15.4, 10.6, 11.2); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = rgba(p.dark, .6); ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(8.4, 12); ctx.quadraticCurveTo(7.6, 15.6, 7 + sway, 18.4); ctx.moveTo(9.4, 12); ctx.quadraticCurveTo(8.6, 15, 7.8 + sway, 17.6); ctx.stroke();
+  ctx.strokeStyle = rgba(GLINT, .45); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(-.8, -2); ctx.bezierCurveTo(3, -2.8, 7, -1, 11.6, 3.6); ctx.stroke(); ctx.lineCap = "butt";
 };
 
 export const drawMountainGoat = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {

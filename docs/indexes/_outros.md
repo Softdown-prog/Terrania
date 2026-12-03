@@ -228,6 +228,7 @@
 - [`docs/adr/0156-cabeca-do-urso-das-cavernas.md`](../../docs/adr/0156-cabeca-do-urso-das-cavernas.md)
 - [`docs/adr/0157-cabeca-do-grifo-sombrio.md`](../../docs/adr/0157-cabeca-do-grifo-sombrio.md)
 - [`docs/adr/0158-cabeca-do-alce-imperial.md`](../../docs/adr/0158-cabeca-do-alce-imperial.md)
+- [`docs/adr/0159-cabeca-da-cabra-da-montanha.md`](../../docs/adr/0159-cabeca-da-cabra-da-montanha.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
