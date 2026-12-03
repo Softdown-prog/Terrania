@@ -1,0 +1,38 @@
+name: Diagnóstico isolado do trailer FPS
+on:
+  push:
+    branches:
+      - diagnostics/trailer-capture-fps-20261203
+    paths:
+      - scripts/diagnose-trailer-fps.mjs
+      - .github/workflows/trailer-fps-diagnostic.yml
+jobs:
+  gravar-e-medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Subir o Terrania localmente sem tocar na produção
+        run: |
+          npm run dev > /tmp/terrania-dev.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:5173/jogar > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/terrania-dev.log
+          exit 1
+      - name: Medir jogabilidade sem e com captura do navegador
+        run: node --experimental-strip-types scripts/diagnose-trailer-fps.mjs http://127.0.0.1:5173/jogar
+      - name: Guardar relatório e gravação para análise
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-diagnostico-fps
+          path: artifacts/trailer-fps/
+          if-no-files-found: warn
+          retention-days: 7
