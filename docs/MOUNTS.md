@@ -25,13 +25,12 @@ ou para cima a montaria aparece de frente ou de costas, com as patas levantando
 uma de cada vez e o herói com as duas pernas pendentes
 ([ADR 0144](adr/0144-montaria-de-frente-e-de-costas.md)); por enquanto só o
 Cavalo de Batalha, Leão do Fogo, Alce Imperial, Unicórnio de Prata, Cabra da Montanha,
-Urso das Cavernas, Grifo Sombrio, Lagarto das Areias e Besouro de Carga ([ADR 0145](adr/0145-leao-do-fogo-de-frente-e-de-costas.md),
+Urso das Cavernas, Grifo Sombrio, Lagarto das Areias, Besouro de Carga e Hipocampo das Marés ([ADR 0145](adr/0145-leao-do-fogo-de-frente-e-de-costas.md),
 [ADR 0146](adr/0146-alce-e-unicornio-de-frente-e-de-costas.md),
 [ADR 0147](adr/0147-cabra-e-urso-de-frente-e-de-costas.md),
 [ADR 0148](adr/0148-grifo-sombrio-de-frente-e-de-costas.md),
 [ADR 0149](adr/0149-lagarto-das-areias-de-frente-e-de-costas.md),
-[ADR 0163](adr/0163-besouro-de-carga-de-frente-e-de-costas.md); o besouro anda em tripés, três patas no ar e três no chão) têm essas vistas, o
-Hipocampo das Marés segue de lado.
+[ADR 0163](adr/0163-besouro-de-carga-de-frente-e-de-costas.md), [ADR 0164](adr/0164-hipocampo-das-mares-de-frente-e-de-costas.md); o besouro anda em tripés, três patas no ar e três no chão, e o hipocampo, sem pernas, bate as duas nadadeiras peitorais em oposição): as dez montarias têm essas vistas; faltam só as diagonais.
 
 | Montaria | Tier | Nível | HP | Energia | Velocidade | Ataque | Habilidade planejada |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { MOUNT_IDS, type MountId } from "../../src/actors/MountCatalog.ts";
 import { stepRide, type MountRide } from "../../src/render/creatures/shared/anatomy/gait.ts";
 import { axialLifts } from "../../src/render/creatures/shared/anatomy/axial.ts";
+import { drawHippocampusFront, drawHippocampusRear } from "../../src/render/creatures/mounts/tidalHippocampusAxial.ts";
 import { drawBeetleFront, drawBeetleRear } from "../../src/render/creatures/mounts/cargoBeetleAxial.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
@@ -39,8 +40,8 @@ const hands = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "el
 const reset = () => { resetRideMemory(); resetSmoothing(); };
 const walk = (faceX: number, faceY: number) => ({ faceX, faceY, walkTime: 1, vx: faceX * 70, vy: faceY * 70 });
 
-const WITH_VIEWS = ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"];
-test("o Cavalo, o Leão, o Alce, o Unicórnio, a Cabra, o Urso, o Grifo, o Lagarto e o Besouro têm as vistas de frente e de costas; as outras ainda não", () => {
+const WITH_VIEWS = ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "tidal-hippocampus", "warhorse"];
+test("o Cavalo, o Leão, o Alce, o Unicórnio, a Cabra, o Urso, o Grifo, o Lagarto, o Besouro e o Hipocampo têm as vistas de frente e de costas: as dez", () => {
   assert.deepEqual(Object.keys(AXIAL_MOUNTS).sort(), WITH_VIEWS);
   for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), WITH_VIEWS.includes(id), id);
 });
@@ -54,6 +55,7 @@ test("cada montaria tem o par certo de desenhos: de frente com o de frente, de c
   assert.equal(AXIAL_MOUNTS["dark-griffin"]!.front, drawGriffinFront); assert.equal(AXIAL_MOUNTS["dark-griffin"]!.rear, drawGriffinRear);
   assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.front, drawBasiliskFront); assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.rear, drawBasiliskRear);
   assert.equal(AXIAL_MOUNTS["cargo-beetle"]!.front, drawBeetleFront); assert.equal(AXIAL_MOUNTS["cargo-beetle"]!.rear, drawBeetleRear);
+  assert.equal(AXIAL_MOUNTS["tidal-hippocampus"]!.front, drawHippocampusFront); assert.equal(AXIAL_MOUNTS["tidal-hippocampus"]!.rear, drawHippocampusRear);
   assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.front, drawUnicornFront); assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.rear, drawUnicornRear);
 });
 
@@ -119,8 +121,8 @@ test("as pernas só levantam: lados opostos em oposição, nada quando parado, n
 });
 
 const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<keyof typeof AXIAL_MOUNTS>;
-/** As de quatro patas (e o lagarto): uma perna de cada lado levanta por vez. O besouro anda em tripés e tem os testes dele em `cargo-beetle-axial.test.ts`. */
-const LEG_IDS = AXIAL_IDS.filter(id => id !== "cargo-beetle");
+/** As de quatro patas (e o lagarto): uma perna de cada lado levanta por vez. O besouro anda em tripés (`cargo-beetle-axial.test.ts`) e o hipocampo não tem pernas, bate as nadadeiras (`tidal-hippocampus-axial.test.ts`). */
+const LEG_IDS = AXIAL_IDS.filter(id => id !== "cargo-beetle" && id !== "tidal-hippocampus");
 
 test("cada montaria com as vistas desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
   for (const id of AXIAL_IDS) {
@@ -154,8 +156,14 @@ test("a vista não depende do lado em que ele olhava antes", () => {
   }
 });
 
-test("montaria sem vista própria ignora o pedido e continua de lado", () => {
-  assert.equal(sig(ride({ view: "front" }), "tidal-hippocampus"), sig(ride(), "tidal-hippocampus"));
+test("montaria sem vista própria ignora o pedido e continua de lado (o registro das dez está completo, então tira-se uma da lista só durante o teste)", () => {
+  const registry = AXIAL_MOUNTS as Record<string, unknown>, saved = registry["tidal-hippocampus"];
+  try {
+    delete registry["tidal-hippocampus"];
+    assert.equal(mountHasAxialView("tidal-hippocampus"), false);
+    assert.equal(sig(ride({ view: "front" }), "tidal-hippocampus", 777), sig(ride(), "tidal-hippocampus", 777));
+  } finally { registry["tidal-hippocampus"] = saved; }
+  assert.equal(mountHasAxialView("tidal-hippocampus"), true);
 });
 
 test("o cavaleiro de frente ou de costas fica com as duas pernas, uma de cada lado, e as mãos no meio", () => {

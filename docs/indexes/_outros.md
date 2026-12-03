@@ -233,6 +233,7 @@
 - [`docs/adr/0161-cabeca-do-hipocampo-das-mares.md`](../../docs/adr/0161-cabeca-do-hipocampo-das-mares.md)
 - [`docs/adr/0162-arreio-do-cavalo-de-batalha.md`](../../docs/adr/0162-arreio-do-cavalo-de-batalha.md)
 - [`docs/adr/0163-besouro-de-carga-de-frente-e-de-costas.md`](../../docs/adr/0163-besouro-de-carga-de-frente-e-de-costas.md)
+- [`docs/adr/0164-hipocampo-das-mares-de-frente-e-de-costas.md`](../../docs/adr/0164-hipocampo-das-mares-de-frente-e-de-costas.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

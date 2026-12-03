@@ -36,6 +36,7 @@ import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "../../src/render/creatures/mounts/darkGriffinAxial.ts";
+import { drawHippocampusFront, drawHippocampusRear } from "../../src/render/creatures/mounts/tidalHippocampusAxial.ts";
 import { drawBeetleFront, drawBeetleRear } from "../../src/render/creatures/mounts/cargoBeetleAxial.ts";
 import { drawBasiliskFront, drawBasiliskRear } from "../../src/render/creatures/mounts/sandBasiliskAxial.ts";
 import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
@@ -492,6 +493,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawBeetleFront(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Besouro de Carga visto de costas",tier:"creature",fn:"drawBeetleRear",
     draw:c=>drawBeetleRear(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Hipocampo das Marés visto de frente",tier:"creature",fn:"drawHippocampusFront",
+    draw:c=>drawHippocampusFront(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Hipocampo das Marés visto de costas",tier:"creature",fn:"drawHippocampusRear",
+    draw:c=>drawHippocampusRear(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
   {id:"montaria: Alce Imperial visto de frente",tier:"creature",fn:"drawElkFront",
     draw:c=>drawElkFront(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Alce Imperial visto de costas",tier:"creature",fn:"drawElkRear",
