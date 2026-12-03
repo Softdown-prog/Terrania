@@ -15,7 +15,8 @@ fichas completas e silhuetas Canvas específicas, registradas como criatura no
 contrato de arte; não se lê a sprite sheet como textura. O desenho foi refeito
 com pernas articuladas, tronco com silhueta e sela comum
 ([ADR 0091](adr/0091-kit-de-anatomia-das-montarias.md)); a sela tem manta recortada com galão,
-aba de couro, arção e patilha, estribo e cilha ([ADR 0150](adr/0150-sela-redesenhada.md)); o herói senta na sela
+aba de couro, arção e patilha, estribo e cilha ([ADR 0150](adr/0150-sela-redesenhada.md)), e as pernas são
+uma peça só, sem riscar o tronco, com cascos e patas de dedos e garras ([ADR 0151](adr/0151-pernas-numa-peca-so.md)); o herói senta na sela
 a uma altura própria de cada montaria. Montado, a montaria olha para onde o
 herói olha, anda só quando ele anda e o lombo sobe e desce; o herói senta, leva a
 rédea e acompanha ([ADR 0092](adr/0092-heroi-montado.md)). Andando para baixo
