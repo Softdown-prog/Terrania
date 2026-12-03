@@ -8,7 +8,7 @@
 3. **Patas** do kit comum (`axial.ts`), como nas outras: só levantam, uma de cada lado, nada quando parado. O teste de qual perna levanta ganhou uma segunda parte que confere as **patas da frente** (as de perto), que o teste anterior não via: de frente, a diagonal se alterna (o que um lado apoia numa fase é o que o outro apoia na fase oposta).
 
 ## Fora desta fatia
-As quatro montarias sem as vistas (Grifo Sombrio, Lagarto das Areias, Besouro de Carga, Hipocampo das Marés), que têm corpos bem diferentes (asas, seis patas, cauda de peixe), e as diagonais.
+As montarias sem as vistas (o Grifo veio no [ADR 0148](0148-grifo-sombrio-de-frente-e-de-costas.md); restam Lagarto das Areias, Besouro de Carga, Hipocampo das Marés), que têm corpos bem diferentes (asas, seis patas, cauda de peixe), e as diagonais.
 
 ## Verificação
 `tests/mounts/axial.test.ts` (19 testes): registro e pares frente/costas, desenho próprio por montaria, o lado da pata que levanta (de costas, de frente atrás e agora de frente na frente). Os quatro desenhistas novos estão em `tests/helpers/artAssets.ts`, pisos intactos. Teste de mutação (troca frente↔costas no registro, troca do lado das patas de trás e da frente, passada zerada): **todos pegos**; o da pata da frente só foi pego depois de acrescentar a segunda parte do teste, e vale agora para as seis montarias.
