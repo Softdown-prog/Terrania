@@ -8,7 +8,7 @@
 3. **Patas** do kit comum (`axial.ts`): só levantam, uma de cada lado, nada quando parado. Há agora um teste que confere **qual lado levanta primeiro**, em todas as montarias com as vistas.
 
 ## Fora desta fatia
-As seis montarias sem as vistas (Cabra da Montanha, Urso das Cavernas, Grifo Sombrio, Lagarto das Areias, Besouro de Carga, Hipocampo das Marés) e as diagonais.
+As montarias sem as vistas (a Cabra e o Urso vieram no [ADR 0147](0147-cabra-e-urso-de-frente-e-de-costas.md); restam Grifo Sombrio, Lagarto das Areias, Besouro de Carga, Hipocampo das Marés) e as diagonais.
 
 ## Verificação
 `tests/mounts/axial.test.ts` (18 testes, os de desenho agora por montaria): registro e pares frente/costas certos, opções do corpo de cavalo, unicórnio, e o lado da pata que levanta. Os seis desenhistas novos (`drawElkFront/Rear`, `drawUnicornFront/Rear`, `equineFront/Rear`) estão em `tests/helpers/artAssets.ts`, pisos intactos. Teste de mutação nas opções do cavalo, no registro, no unicórnio e na pata do alce: **todas pegas** (uma troca equivalente foi removida do código; uma real, a pata do alce, ganhou o teste do lado).

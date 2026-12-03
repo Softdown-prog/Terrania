@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (382)
+## Todos os arquivos deste módulo (384)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -112,6 +112,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/axialMounts.ts`](../../src/render/creatures/mounts/axialMounts.ts)
 - [`src/render/creatures/mounts/cargoBeetle.ts`](../../src/render/creatures/mounts/cargoBeetle.ts)
 - [`src/render/creatures/mounts/cavernBear.ts`](../../src/render/creatures/mounts/cavernBear.ts)
+- [`src/render/creatures/mounts/cavernBearAxial.ts`](../../src/render/creatures/mounts/cavernBearAxial.ts)
 - [`src/render/creatures/mounts/darkGriffin.ts`](../../src/render/creatures/mounts/darkGriffin.ts)
 - [`src/render/creatures/mounts/equineHead.ts`](../../src/render/creatures/mounts/equineHead.ts)
 - [`src/render/creatures/mounts/fireLion.ts`](../../src/render/creatures/mounts/fireLion.ts)
@@ -120,6 +121,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/imperialElk.ts`](../../src/render/creatures/mounts/imperialElk.ts)
 - [`src/render/creatures/mounts/imperialElkAxial.ts`](../../src/render/creatures/mounts/imperialElkAxial.ts)
 - [`src/render/creatures/mounts/mountainGoat.ts`](../../src/render/creatures/mounts/mountainGoat.ts)
+- [`src/render/creatures/mounts/mountainGoatAxial.ts`](../../src/render/creatures/mounts/mountainGoatAxial.ts)
 - [`src/render/creatures/mounts/neck.ts`](../../src/render/creatures/mounts/neck.ts)
 - [`src/render/creatures/mounts/quadrupeds.ts`](../../src/render/creatures/mounts/quadrupeds.ts)
 - [`src/render/creatures/mounts/saddle.ts`](../../src/render/creatures/mounts/saddle.ts)

@@ -21,9 +21,11 @@ rédea e acompanha ([ADR 0092](adr/0092-heroi-montado.md)). Andando para baixo
 ou para cima a montaria aparece de frente ou de costas, com as patas levantando
 uma de cada vez e o herói com as duas pernas pendentes
 ([ADR 0144](adr/0144-montaria-de-frente-e-de-costas.md)); por enquanto só o
-Cavalo de Batalha, Leão do Fogo, Alce Imperial e Unicórnio de Prata ([ADR 0145](adr/0145-leao-do-fogo-de-frente-e-de-costas.md),
-[ADR 0146](adr/0146-alce-e-unicornio-de-frente-e-de-costas.md)) têm essas vistas, as
-outras seis seguem de lado.
+Cavalo de Batalha, Leão do Fogo, Alce Imperial, Unicórnio de Prata, Cabra da Montanha e
+Urso das Cavernas ([ADR 0145](adr/0145-leao-do-fogo-de-frente-e-de-costas.md),
+[ADR 0146](adr/0146-alce-e-unicornio-de-frente-e-de-costas.md),
+[ADR 0147](adr/0147-cabra-e-urso-de-frente-e-de-costas.md)) têm essas vistas, as
+outras quatro seguem de lado.
 
 | Montaria | Tier | Nível | HP | Energia | Velocidade | Ataque | Habilidade planejada |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |

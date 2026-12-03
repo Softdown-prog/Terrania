@@ -56,7 +56,7 @@ Estado: **feito** · **em andamento** · **a fazer** · **espera o dono** (falta
 
 | Frente | Estado | O que falta | Detalhe |
 | --- | --- | --- | --- |
-| **Montarias de frente e de costas** | em andamento (0144) | **Cavalo de Batalha, Leão do Fogo, Alce Imperial e Unicórnio de Prata feitos** (0145, 0146; vistas de frente e de costas ao andar para baixo e para cima, patas que levantam uma de cada vez, herói com as duas pernas pendentes). Faltam as outras seis (Cabra, Urso, Grifo Sombrio, Lagarto, Besouro, Hipocampo) e a vista de três quartos nas diagonais, uma montaria por fatia no mesmo molde (`AXIAL_MOUNTS`) | [ADR 0144](adr/0144-montaria-de-frente-e-de-costas.md) |
+| **Montarias de frente e de costas** | em andamento (0144) | **Cavalo de Batalha, Leão do Fogo, Alce Imperial, Unicórnio de Prata, Cabra da Montanha e Urso das Cavernas feitos** (0145, 0146, 0147; vistas de frente e de costas ao andar para baixo e para cima, patas que levantam uma de cada vez, herói com as duas pernas pendentes). Faltam as outras quatro (Grifo Sombrio, Lagarto, Besouro, Hipocampo) e a vista de três quartos nas diagonais, uma montaria por fatia no mesmo molde (`AXIAL_MOUNTS`) | [ADR 0144](adr/0144-montaria-de-frente-e-de-costas.md) |
 | **Variedade** (simples, difíceis, raras, fáceis de conseguir) | a fazer | Hoje há 10 montarias; só a quest do Garrano é jogável | [MOUNTS.md](MOUNTS.md) |
 | **Quests 2 a 10** | a fazer | Cada uma exige uma peça real do mundo (barco, pesca, furtividade, ritual lunar, planado, ponto de interesse); selas e iscas; combate montado; cura do unicórnio; areia movediça e gelo; navegação oceânica | [MOUNTS.md](MOUNTS.md) |
 

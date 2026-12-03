@@ -33,6 +33,8 @@ import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
 import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
 import { WARHORSE_BODY } from "../../src/render/creatures/mounts/warhorse.ts";
 import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
+import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
 import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
 import { drawUnicornFront, drawUnicornRear } from "../../src/render/creatures/mounts/silverUnicornAxial.ts";
 import { equineFront, equineRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
@@ -467,6 +469,14 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawWarhorseFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Cavalo de Batalha visto de costas",tier:"creature",fn:"drawWarhorseRear",
     draw:c=>drawWarhorseRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Cabra da Montanha vista de frente",tier:"creature",fn:"drawGoatFront",
+    draw:c=>drawGoatFront(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Cabra da Montanha vista de costas",tier:"creature",fn:"drawGoatRear",
+    draw:c=>drawGoatRear(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Urso das Cavernas visto de frente",tier:"creature",fn:"drawBearFront",
+    draw:c=>drawBearFront(c,MOUNT_PALETTES["cavern-bear"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Urso das Cavernas visto de costas",tier:"creature",fn:"drawBearRear",
+    draw:c=>drawBearRear(c,MOUNT_PALETTES["cavern-bear"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
   {id:"montaria: Alce Imperial visto de frente",tier:"creature",fn:"drawElkFront",
     draw:c=>drawElkFront(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Alce Imperial visto de costas",tier:"creature",fn:"drawElkRear",
