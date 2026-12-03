@@ -1,0 +1,48 @@
+name: Terrania trailer capture comparison
+on:
+  push:
+    branches:
+      - diagnostics/trailer-capture-fps-20261203
+    paths:
+      - '.github/workflows/trailer-capture-comparison.yml'
+      - 'scripts/compare-trailer-capture.mjs'
+      - 'tests/browser/support/returning-player.ts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Iniciar jogo local isolado
+        run: |
+          npm run dev > /tmp/terrania-dev.log 2>&1 &
+          echo $! > /tmp/terrania-dev.pid
+          for i in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:5173/jogar > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/terrania-dev.log
+          exit 1
+      - name: Comparar renderizadores sem e com captura
+        run: node --experimental-strip-types scripts/compare-trailer-capture.mjs http://127.0.0.1:5173/jogar artifacts/trailer-capture-comparison
+      - name: Guardar medições e capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-trailer-capture-comparison
+          path: |
+            artifacts/trailer-capture-comparison/
+            /tmp/terrania-dev.log
+          if-no-files-found: warn
+          retention-days: 7
