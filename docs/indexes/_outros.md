@@ -219,6 +219,7 @@
 - [`docs/adr/0147-cabra-e-urso-de-frente-e-de-costas.md`](../../docs/adr/0147-cabra-e-urso-de-frente-e-de-costas.md)
 - [`docs/adr/0148-grifo-sombrio-de-frente-e-de-costas.md`](../../docs/adr/0148-grifo-sombrio-de-frente-e-de-costas.md)
 - [`docs/adr/0149-lagarto-das-areias-de-frente-e-de-costas.md`](../../docs/adr/0149-lagarto-das-areias-de-frente-e-de-costas.md)
+- [`docs/adr/0150-sela-redesenhada.md`](../../docs/adr/0150-sela-redesenhada.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
