@@ -1,0 +1,49 @@
+name: Capturar gameplay Terrania para trailer (sem deploy)
+on:
+  push:
+    branches:
+      - 'media/terrania-trailer-20261203'
+    paths:
+      - 'scripts/trailer/**'
+      - '.github/workflows/trailer-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gameplay-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Dependências isoladas do checkout
+        run: npm ci --no-audit --no-fund
+      - name: Chromium isolado do GitHub runner
+        run: npx playwright install --with-deps chromium
+      - name: Iniciar jogo local, sem VPS e sem produção
+        shell: bash
+        run: |
+          set -euo pipefail
+          nohup npm run dev > /tmp/terrania-trailer-dev.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:5173/jogar/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/terrania-trailer-dev.log
+          exit 1
+      - name: Capturar cenas reais via Playwright
+        run: node --experimental-strip-types scripts/trailer/capture.mjs
+      - name: Publicar gravações e diagnóstico, mesmo se uma cena falhar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-real-gameplay-footage
+          path: |
+            test-results/trailer/videos/*.webm
+            test-results/trailer/frames/*.png
+            test-results/trailer/manifest.json
+          retention-days: 7
+          if-no-files-found: warn
