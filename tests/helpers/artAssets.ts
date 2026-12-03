@@ -33,7 +33,8 @@ import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
 import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
 import { WARHORSE_BODY } from "../../src/render/creatures/mounts/warhorse.ts";
 import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
-import { drawAxialLeg } from "../../src/render/creatures/shared/anatomy/axial.ts";
+import { drawLionFront, drawLionRear } from "../../src/render/creatures/mounts/fireLionAxial.ts";
+import { axialBlob, axialMuscle, drawAxialLeg } from "../../src/render/creatures/shared/anatomy/axial.ts";
 import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
 import { renderWildBoarCreature, drawWildBoar, CREATURE_PALETTE as WILD_BOAR_PALETTE } from "../../src/render/creatures/center/boars/wildBoar.ts";
 import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
@@ -463,6 +464,14 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawWarhorseFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Cavalo de Batalha visto de costas",tier:"creature",fn:"drawWarhorseRear",
     draw:c=>drawWarhorseRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Leão do Fogo visto de frente",tier:"creature",fn:"drawLionFront",
+    draw:c=>drawLionFront(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Leão do Fogo visto de costas",tier:"creature",fn:"drawLionRear",
+    draw:c=>drawLionRear(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: volume redondo com degradê (tronco, peito, garupa)",tier:"prop",fn:"axialBlob",
+    draw:c=>{(["warhorse","fire-lion","silver-unicorn","cavern-bear"] as const).forEach((id,i)=>{c.save();c.translate(-30+i*20,-14);axialBlob(c,MOUNT_PALETTES[id],0,-14,9,8,i*.04);axialBlob(c,MOUNT_PALETTES[id],0,-26,7,5);c.restore();});}},
+  {id:"montaria: músculo da coxa vista de frente ou de costas",tier:"prop",fn:"axialMuscle",
+    draw:c=>{(["warhorse","fire-lion","silver-unicorn","cavern-bear"] as const).forEach((id,i)=>{c.save();c.translate(-30+i*20,-14);axialBlob(c,MOUNT_PALETTES[id],0,-16,10,9);axialMuscle(c,MOUNT_PALETTES[id],-4,-16,4.4,6.4);axialMuscle(c,MOUNT_PALETTES[id],4,-16,4.4,6.4);c.restore();});}},
   {id:"montaria: perna de frente ou de costas (casco)",tier:"prop",fn:"drawAxialLeg",
     draw:c=>{const spec={x:-8,hipY:-30,top:10,knee:5.4,ankle:3.2,upper:15.5,lower:15,foot:"hoof",far:false,splay:.6} as const;drawAxialLeg(c,MOUNT_PALETTES.warhorse,spec,3);drawAxialLeg(c,MOUNT_PALETTES.warhorse,{...spec,x:8,far:true},0);}},
   {id:"frame de composição regional",tier:"creature",fn:"renderRegionalFrame",

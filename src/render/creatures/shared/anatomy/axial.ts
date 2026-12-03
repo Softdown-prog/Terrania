@@ -66,3 +66,18 @@ export function drawAxialLeg(ctx: CanvasRenderingContext2D, p: KitPalette, s: Ax
     for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(footX + k * s.ankle * .6, footY - .6); ctx.lineTo(footX + k * s.ankle * .7, footY + 1.1); ctx.stroke(); }
   }
 }
+
+/** Um volume redondo com degradê vertical (claro no alto, escuro embaixo) e contorno. */
+export function axialBlob(ctx: CanvasRenderingContext2D, p: KitPalette, cx: number, cy: number, rx: number, ry: number, k = 0): void {
+  const g = ctx.createLinearGradient(0, cy - ry, 0, cy + ry);
+  g.addColorStop(0, p.light); g.addColorStop(.4, p.base); g.addColorStop(1, shade(p.dark, .1 + k));
+  ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = EDGE; ctx.lineWidth = 1.4; ctx.stroke();
+}
+/** O músculo de um lado: uma elipse mais clara com sombra no contorno de baixo. */
+export function axialMuscle(ctx: CanvasRenderingContext2D, p: KitPalette, x: number, y: number, rx: number, ry: number): void {
+  const m = ctx.createRadialGradient(x - rx * .25, y - ry * .35, 1, x, y, Math.max(rx, ry));
+  m.addColorStop(0, rgba(p.light, .7)); m.addColorStop(.7, rgba(p.base, .22)); m.addColorStop(1, rgba(p.dark, .34));
+  ctx.fillStyle = m; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = rgba(p.dark, .5); ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, Math.PI * .1, Math.PI * .9); ctx.stroke();
+}

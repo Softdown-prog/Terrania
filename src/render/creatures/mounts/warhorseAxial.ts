@@ -5,7 +5,7 @@
  */
 import type { Palette } from "./geometry.ts";
 import { EDGE, GLINT } from "./geometry.ts";
-import { axialLifts, drawAxialLeg, type AxialLegSpec } from "../shared/anatomy/axial.ts";
+import { axialBlob as blob, axialLifts, axialMuscle as muscle, drawAxialLeg, type AxialLegSpec } from "../shared/anatomy/axial.ts";
 import { GAIT_RATE } from "../shared/anatomy/quadruped.ts";
 import { mountBob, type MountGaitState } from "../shared/anatomy/gait.ts";
 import { ellipse, rgba, shade } from "../../draw.ts";
@@ -16,21 +16,6 @@ const FRONT_LEG = { hipY: -30, top: 8, knee: 4.6, ankle: 3, upper: 15, lower: 15
 
 const gaitOf = (time: number, gait?: MountGaitState): { phase: number; moving: number } => ({ phase: gait ? gait.phase : time * GAIT_RATE, moving: gait ? gait.moving : 1 });
 const leg = (base: typeof REAR_LEG | typeof FRONT_LEG, x: number, far: boolean): AxialLegSpec => ({ ...base, x, far });
-
-/** Um volume redondo com degradê vertical (claro no alto, escuro embaixo) e contorno. */
-function blob(ctx: CanvasRenderingContext2D, p: Palette, cx: number, cy: number, rx: number, ry: number, k = 0): void {
-  const g = ctx.createLinearGradient(0, cy - ry, 0, cy + ry);
-  g.addColorStop(0, p.light); g.addColorStop(.4, p.base); g.addColorStop(1, shade(p.dark, .1 + k));
-  ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-  ctx.strokeStyle = EDGE; ctx.lineWidth = 1.4; ctx.stroke();
-}
-/** O músculo de um lado: uma elipse mais clara com sombra no contorno de baixo. */
-function muscle(ctx: CanvasRenderingContext2D, p: Palette, x: number, y: number, rx: number, ry: number): void {
-  const m = ctx.createRadialGradient(x - rx * .25, y - ry * .35, 1, x, y, Math.max(rx, ry));
-  m.addColorStop(0, rgba(p.light, .7)); m.addColorStop(.7, rgba(p.base, .22)); m.addColorStop(1, rgba(p.dark, .34));
-  ctx.fillStyle = m; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = rgba(p.dark, .5); ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, Math.PI * .1, Math.PI * .9); ctx.stroke();
-}
 
 /** O cavalo de costas: andando para cima da tela. */
 export function drawWarhorseRear(ctx: CanvasRenderingContext2D, p: Palette, time: number, gait?: MountGaitState): void {

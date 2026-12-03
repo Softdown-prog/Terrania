@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { MOUNT_IDS } from "../../src/actors/MountCatalog.ts";
 import { stepRide, type MountRide } from "../../src/render/creatures/shared/anatomy/gait.ts";
 import { axialLifts } from "../../src/render/creatures/shared/anatomy/axial.ts";
+import { drawLionFront, drawLionRear } from "../../src/render/creatures/mounts/fireLionAxial.ts";
+import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
 import { AXIAL_MOUNTS } from "../../src/render/creatures/mounts/axialMounts.ts";
 import { renderMount, mountHasAxialView } from "../../src/render/mounts.ts";
 import { resetRideMemory, rideOf } from "../../src/render/hero/ride.ts";
@@ -16,7 +18,7 @@ import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
  * o cavaleiro com as duas pernas pendentes e a ligação na cena.
  */
 const ride = (over: Partial<MountRide> = {}): MountRide => ({ phase: 1, moving: 1, facing: 1, ...over });
-const sig = (r?: MountRide, id: "warhorse" | "mountain-goat" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
+const sig = (r?: MountRide, id: "warhorse" | "fire-lion" | "mountain-goat" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
 const calls = (draw: (ctx: CanvasRenderingContext2D) => void): Array<{ name: string; args: number[] }> => {
   const out: Array<{ name: string; args: number[] }> = [];
   const stub = new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => { out.push({ name, args: args.filter((a): a is number => typeof a === "number") }); return name.startsWith("create") ? { addColorStop() {} } : undefined; }, set: () => true });
@@ -29,9 +31,14 @@ const hands = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "el
 const reset = () => { resetRideMemory(); resetSmoothing(); };
 const walk = (faceX: number, faceY: number) => ({ faceX, faceY, walkTime: 1, vx: faceX * 70, vy: faceY * 70 });
 
-test("só o Cavalo de Batalha tem as vistas de frente e de costas por enquanto", () => {
-  assert.deepEqual(Object.keys(AXIAL_MOUNTS), ["warhorse"]);
-  for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), id === "warhorse", id);
+test("o Cavalo de Batalha e o Leão do Fogo têm as vistas de frente e de costas; as outras ainda não", () => {
+  assert.deepEqual(Object.keys(AXIAL_MOUNTS), ["warhorse", "fire-lion"]);
+  for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), id === "warhorse" || id === "fire-lion", id);
+});
+
+test("cada montaria tem o par certo de desenhos: de frente com o de frente, de costas com o de costas", () => {
+  assert.equal(AXIAL_MOUNTS.warhorse!.front, drawWarhorseFront); assert.equal(AXIAL_MOUNTS.warhorse!.rear, drawWarhorseRear);
+  assert.equal(AXIAL_MOUNTS["fire-lion"]!.front, drawLionFront); assert.equal(AXIAL_MOUNTS["fire-lion"]!.rear, drawLionRear);
 });
 
 test("o passo guarda a vista de frente ou de costas e descarta o resto", () => {
@@ -95,29 +102,38 @@ test("as pernas só levantam: lados opostos em oposição, nada quando parado, n
   for (let i = 0; i < 24; i++) { const [a, b] = axialLifts(i * .3, 1, 5); assert.ok(a === 0 || b === 0, "nunca as duas ao mesmo tempo"); }
 });
 
-test("o Cavalo de Batalha desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
-  const side = sig(ride()), front = sig(ride({ view: "front" })), back = sig(ride({ view: "back" }));
-  assert.notEqual(front, side); assert.notEqual(back, side); assert.notEqual(front, back);
-  assert.notEqual(sig(ride({ view: "front", phase: 0 })), sig(ride({ view: "front", phase: Math.PI / 2 })), "de frente, a passada muda o desenho");
-  assert.notEqual(sig(ride({ view: "back", phase: 0 })), sig(ride({ view: "back", phase: Math.PI / 2 })), "de costas também");
-  assert.equal(sig(ride({ view: "front", moving: 0, phase: 0 })), sig(ride({ view: "front", moving: 0, phase: 2 })), "parado, a fase não importa");
+const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<"warhorse" | "fire-lion">;
+
+test("cada montaria com as vistas desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
+  for (const id of AXIAL_IDS) {
+    const side = sig(ride(), id), front = sig(ride({ view: "front" }), id), back = sig(ride({ view: "back" }), id);
+    assert.notEqual(front, side, id); assert.notEqual(back, side, id); assert.notEqual(front, back, id);
+    assert.notEqual(sig(ride({ view: "front", phase: 0 }), id), sig(ride({ view: "front", phase: Math.PI / 2 }), id), id + ": de frente, a passada muda o desenho");
+    assert.notEqual(sig(ride({ view: "back", phase: 0 }), id), sig(ride({ view: "back", phase: Math.PI / 2 }), id), id + ": de costas também");
+    assert.equal(sig(ride({ view: "front", moving: 0, phase: 0 }), id), sig(ride({ view: "front", moving: 0, phase: 2 }), id), id + ": parado, a fase não importa");
+  }
 });
 
-test("de frente chama o desenho de frente e de costas o de costas (e só eles)", () => {
-  const horse = AXIAL_MOUNTS.warhorse!, log: string[] = [];
-  const original = { front: horse.front, rear: horse.rear };
-  (horse as { front: unknown }).front = () => { log.push("front"); };
-  (horse as { rear: unknown }).rear = () => { log.push("rear"); };
-  try {
-    sig(ride({ view: "front" }), "warhorse", 901.1); sig(ride({ view: "back" }), "warhorse", 902.2); sig(ride(), "warhorse", 903.3);
-    assert.deepEqual(log, ["front", "rear"], "de lado não chama nenhum dos dois");
-  } finally { Object.assign(horse, original); }
+test("de frente chama o desenho de frente e de costas o de costas (e só eles), em cada montaria", () => {
+  let t = 900;
+  for (const id of AXIAL_IDS) {
+    const mount = AXIAL_MOUNTS[id]!, log: string[] = [];
+    const original = { front: mount.front, rear: mount.rear };
+    (mount as { front: unknown }).front = () => { log.push("front"); };
+    (mount as { rear: unknown }).rear = () => { log.push("rear"); };
+    try {
+      sig(ride({ view: "front" }), id, t += 1.1); sig(ride({ view: "back" }), id, t += 1.1); sig(ride(), id, t += 1.1);
+      assert.deepEqual(log, ["front", "rear"], id + ": de lado não chama nenhum dos dois");
+    } finally { Object.assign(mount, original); }
+  }
 });
 
 test("a vista não depende do lado em que ele olhava antes", () => {
-  assert.equal(sig(ride({ view: "front", facing: 1 })), sig(ride({ view: "front", facing: -1 })));
-  assert.equal(sig(ride({ view: "back", facing: 1 })), sig(ride({ view: "back", facing: -1 })));
-  assert.notEqual(sig(ride({ facing: 1 })), sig(ride({ facing: -1 })), "de lado o espelho continua valendo");
+  for (const id of AXIAL_IDS) {
+    assert.equal(sig(ride({ view: "front", facing: 1 }), id), sig(ride({ view: "front", facing: -1 }), id), id);
+    assert.equal(sig(ride({ view: "back", facing: 1 }), id), sig(ride({ view: "back", facing: -1 }), id), id);
+    assert.notEqual(sig(ride({ facing: 1 }), id), sig(ride({ facing: -1 }), id), id + ": de lado o espelho continua valendo");
+  }
 });
 
 test("montaria sem vista própria ignora o pedido e continua de lado", () => {

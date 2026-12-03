@@ -214,6 +214,7 @@
 - [`docs/adr/0142-companheiro-ordem-esperar.md`](../../docs/adr/0142-companheiro-ordem-esperar.md)
 - [`docs/adr/0143-companheiro-leva-dano-e-cai.md`](../../docs/adr/0143-companheiro-leva-dano-e-cai.md)
 - [`docs/adr/0144-montaria-de-frente-e-de-costas.md`](../../docs/adr/0144-montaria-de-frente-e-de-costas.md)
+- [`docs/adr/0145-leao-do-fogo-de-frente-e-de-costas.md`](../../docs/adr/0145-leao-do-fogo-de-frente-e-de-costas.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
