@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { runCaveQa, sampleCaves } from "../src/qa/QaCaves.ts";
+import { checkFloorBoss, runCaveQa, sampleCaves } from "../src/qa/QaCaves.ts";
+import { RegionalMonster } from "../src/actors/RegionalMonster.ts";
 import { CaveRoom } from "../src/engine/rooms/CaveRoom.ts";
-import { caveFloorCount, dungeonFor } from "../src/dungeons/index.ts";
+import { caveFloorCount, dungeonFloor, dungeonFor } from "../src/dungeons/index.ts";
 import { caveReach } from "../src/world/caveReach.ts";
 import { TILE_SIZE } from "../src/world/terrain.ts";
 
@@ -68,4 +69,22 @@ test("caveReach: o chão ligado ao herói é alcançável; ilha isolada, parede 
   // a busca respeita o tamanho do andar, mesmo se a colisão deixasse pisar além dele
   const open = caveReach({ canMove: () => true }, { x: 6.5 * TILE_SIZE, y: 6.5 * TILE_SIZE });
   assert.equal(open(41.5 * TILE_SIZE, 29.5 * TILE_SIZE), true, "o canto do andar"); assert.equal(open(42.5 * TILE_SIZE, 6.5 * TILE_SIZE), false, "além da largura"); assert.equal(open(6.5 * TILE_SIZE, 30.5 * TILE_SIZE), false, "além da altura");
+});
+
+test("o id do chefe com uma espécie comum do próprio andar reprova a conferência da Masmorra das Raízes", () => {
+  const entrance = sampleCaves(SEED).get("verdant")![0]!;
+  const floorIndex = caveFloorCount(entrance);
+  const plan = dungeonFloor(entrance, floorIndex)!;
+  assert.equal(plan.boss, "elder-cave-ent");
+  const room = new CaveRoom(entrance, 100, 100, new Set(), { floorIndex });
+  const id = room.floor.id + ":boss";
+  assert.equal(checkFloorBoss(room, plan.boss, entrance.id).status, "passed");
+  const ordinary = [...room.monsters.values()].find(mob => mob instanceof RegionalMonster && plan.monsters.some(kind => kind === mob.kind));
+  assert.ok(ordinary instanceof RegionalMonster);
+  room.monsters.set(id, new RegionalMonster(id, ordinary.kind, ordinary.x, ordinary.y));
+  const wrong = checkFloorBoss(room, plan.boss, entrance.id);
+  assert.equal(wrong.status, "failed");
+  assert.ok(wrong.detail.includes("encontrado " + ordinary.kind));
+  room.monsters.delete(id);
+  assert.equal(checkFloorBoss(room, plan.boss, entrance.id).status, "failed");
 });
