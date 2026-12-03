@@ -33,6 +33,9 @@ import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
 import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
 import { WARHORSE_BODY } from "../../src/render/creatures/mounts/warhorse.ts";
 import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
+import { drawUnicornFront, drawUnicornRear } from "../../src/render/creatures/mounts/silverUnicornAxial.ts";
+import { equineFront, equineRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
 import { drawLionFront, drawLionRear } from "../../src/render/creatures/mounts/fireLionAxial.ts";
 import { axialBlob, axialMuscle, drawAxialLeg } from "../../src/render/creatures/shared/anatomy/axial.ts";
 import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
@@ -464,6 +467,18 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawWarhorseFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Cavalo de Batalha visto de costas",tier:"creature",fn:"drawWarhorseRear",
     draw:c=>drawWarhorseRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Alce Imperial visto de frente",tier:"creature",fn:"drawElkFront",
+    draw:c=>drawElkFront(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Alce Imperial visto de costas",tier:"creature",fn:"drawElkRear",
+    draw:c=>drawElkRear(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Unicórnio de Prata visto de frente",tier:"creature",fn:"drawUnicornFront",
+    draw:c=>drawUnicornFront(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Unicórnio de Prata visto de costas",tier:"creature",fn:"drawUnicornRear",
+    draw:c=>drawUnicornRear(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: corpo de cavalo de frente (com crina, escala, chifre e freio opcionais)",tier:"creature",fn:"equineFront",
+    draw:c=>equineFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"},{hair:{dark:"#d8e4ff",light:"#ffffff"},scale:.95,horn:true,bridle:false})},
+  {id:"montaria: corpo de cavalo de costas (com cauda e escala opcionais)",tier:"creature",fn:"equineRear",
+    draw:c=>equineRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"},{hair:{dark:"#d8e4ff",light:"#ffffff"},scale:.95})},
   {id:"montaria: Leão do Fogo visto de frente",tier:"creature",fn:"drawLionFront",
     draw:c=>drawLionFront(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Leão do Fogo visto de costas",tier:"creature",fn:"drawLionRear",

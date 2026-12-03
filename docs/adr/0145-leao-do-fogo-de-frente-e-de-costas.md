@@ -9,7 +9,7 @@
 4. **Kit.** `blob` e `muscle` saem do desenho do cavalo e viram `axialBlob`/`axialMuscle` em `axial.ts`, para as próximas montarias reusarem; o cavalo passa a importá-los (nada muda no desenho dele).
 
 ## Fora desta fatia
-As outras oito montarias sem as vistas (Cabra, Alce, Urso, Unicórnio, Grifo Sombrio, Lagarto, Besouro, Hipocampo) e as diagonais.
+As outras montarias sem as vistas (o Alce e o Unicórnio vieram no [ADR 0146](0146-alce-e-unicornio-de-frente-e-de-costas.md); restam Cabra, Urso, Grifo Sombrio, Lagarto, Besouro, Hipocampo) e as diagonais.
 
 ## Verificação
 `tests/mounts/axial.test.ts` passa a rodar cada teste de desenho por montaria com as vistas (figura própria de frente e de costas, passada, independência do espelho e chamada do desenho certo). Os cinco desenhistas novos estão em `tests/helpers/artAssets.ts` (contrato de arte, pisos intactos). Teste de mutação das mesmas trocas do ADR 0144, agora também no leão.

@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (380)
+## Todos os arquivos deste módulo (382)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -118,12 +118,14 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/fireLionAxial.ts`](../../src/render/creatures/mounts/fireLionAxial.ts)
 - [`src/render/creatures/mounts/geometry.ts`](../../src/render/creatures/mounts/geometry.ts)
 - [`src/render/creatures/mounts/imperialElk.ts`](../../src/render/creatures/mounts/imperialElk.ts)
+- [`src/render/creatures/mounts/imperialElkAxial.ts`](../../src/render/creatures/mounts/imperialElkAxial.ts)
 - [`src/render/creatures/mounts/mountainGoat.ts`](../../src/render/creatures/mounts/mountainGoat.ts)
 - [`src/render/creatures/mounts/neck.ts`](../../src/render/creatures/mounts/neck.ts)
 - [`src/render/creatures/mounts/quadrupeds.ts`](../../src/render/creatures/mounts/quadrupeds.ts)
 - [`src/render/creatures/mounts/saddle.ts`](../../src/render/creatures/mounts/saddle.ts)
 - [`src/render/creatures/mounts/sandBasilisk.ts`](../../src/render/creatures/mounts/sandBasilisk.ts)
 - [`src/render/creatures/mounts/silverUnicorn.ts`](../../src/render/creatures/mounts/silverUnicorn.ts)
+- [`src/render/creatures/mounts/silverUnicornAxial.ts`](../../src/render/creatures/mounts/silverUnicornAxial.ts)
 - [`src/render/creatures/mounts/tidalHippocampus.ts`](../../src/render/creatures/mounts/tidalHippocampus.ts)
 - [`src/render/creatures/mounts/warhorse.ts`](../../src/render/creatures/mounts/warhorse.ts)
 - [`src/render/creatures/mounts/warhorseAxial.ts`](../../src/render/creatures/mounts/warhorseAxial.ts)

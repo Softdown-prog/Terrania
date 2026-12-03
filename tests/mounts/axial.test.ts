@@ -4,8 +4,11 @@ import { readFileSync } from "node:fs";
 import { MOUNT_IDS } from "../../src/actors/MountCatalog.ts";
 import { stepRide, type MountRide } from "../../src/render/creatures/shared/anatomy/gait.ts";
 import { axialLifts } from "../../src/render/creatures/shared/anatomy/axial.ts";
+import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
+import { drawUnicornFront, drawUnicornRear } from "../../src/render/creatures/mounts/silverUnicornAxial.ts";
 import { drawLionFront, drawLionRear } from "../../src/render/creatures/mounts/fireLionAxial.ts";
-import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { equineFront, equineRear, drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
 import { AXIAL_MOUNTS } from "../../src/render/creatures/mounts/axialMounts.ts";
 import { renderMount, mountHasAxialView } from "../../src/render/mounts.ts";
 import { resetRideMemory, rideOf } from "../../src/render/hero/ride.ts";
@@ -18,7 +21,7 @@ import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
  * o cavaleiro com as duas pernas pendentes e a ligação na cena.
  */
 const ride = (over: Partial<MountRide> = {}): MountRide => ({ phase: 1, moving: 1, facing: 1, ...over });
-const sig = (r?: MountRide, id: "warhorse" | "fire-lion" | "mountain-goat" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
+const sig = (r?: MountRide, id: "warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
 const calls = (draw: (ctx: CanvasRenderingContext2D) => void): Array<{ name: string; args: number[] }> => {
   const out: Array<{ name: string; args: number[] }> = [];
   const stub = new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => { out.push({ name, args: args.filter((a): a is number => typeof a === "number") }); return name.startsWith("create") ? { addColorStop() {} } : undefined; }, set: () => true });
@@ -31,14 +34,17 @@ const hands = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "el
 const reset = () => { resetRideMemory(); resetSmoothing(); };
 const walk = (faceX: number, faceY: number) => ({ faceX, faceY, walkTime: 1, vx: faceX * 70, vy: faceY * 70 });
 
-test("o Cavalo de Batalha e o Leão do Fogo têm as vistas de frente e de costas; as outras ainda não", () => {
-  assert.deepEqual(Object.keys(AXIAL_MOUNTS), ["warhorse", "fire-lion"]);
-  for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), id === "warhorse" || id === "fire-lion", id);
+const WITH_VIEWS = ["fire-lion", "imperial-elk", "silver-unicorn", "warhorse"];
+test("o Cavalo, o Leão do Fogo, o Alce Imperial e o Unicórnio têm as vistas de frente e de costas; as outras ainda não", () => {
+  assert.deepEqual(Object.keys(AXIAL_MOUNTS).sort(), WITH_VIEWS);
+  for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), WITH_VIEWS.includes(id), id);
 });
 
 test("cada montaria tem o par certo de desenhos: de frente com o de frente, de costas com o de costas", () => {
   assert.equal(AXIAL_MOUNTS.warhorse!.front, drawWarhorseFront); assert.equal(AXIAL_MOUNTS.warhorse!.rear, drawWarhorseRear);
   assert.equal(AXIAL_MOUNTS["fire-lion"]!.front, drawLionFront); assert.equal(AXIAL_MOUNTS["fire-lion"]!.rear, drawLionRear);
+  assert.equal(AXIAL_MOUNTS["imperial-elk"]!.front, drawElkFront); assert.equal(AXIAL_MOUNTS["imperial-elk"]!.rear, drawElkRear);
+  assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.front, drawUnicornFront); assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.rear, drawUnicornRear);
 });
 
 test("o passo guarda a vista de frente ou de costas e descarta o resto", () => {
@@ -102,7 +108,7 @@ test("as pernas só levantam: lados opostos em oposição, nada quando parado, n
   for (let i = 0; i < 24; i++) { const [a, b] = axialLifts(i * .3, 1, 5); assert.ok(a === 0 || b === 0, "nunca as duas ao mesmo tempo"); }
 });
 
-const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<"warhorse" | "fire-lion">;
+const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<"warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn">;
 
 test("cada montaria com as vistas desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
   for (const id of AXIAL_IDS) {
@@ -162,4 +168,52 @@ test("a cena liga a vista: pergunta à montaria se tem as vistas e só desloca o
   const mounts = readFileSync("src/render/mounts.ts", "utf8");
   assert.match(mounts, /view==="side"\?stepped\.facing:view/, "a chave do cache distingue as vistas");
   assert.match(mounts, /export \{[^}]*mountHasAxialView/);
+});
+
+const painted = (draw: (ctx: CanvasRenderingContext2D) => void): string => { const rec = new Recorder(); return withFakeDocument(rec, () => { draw(rec.ctx); return rec.metrics().signature; }); };
+const gaitNow = { phase: 1, moving: 1, facing: 1 as const };
+test("o corpo de cavalo muda com as opções (crina, escala, chifre, freio) e sem opções é o do Cavalo de Batalha", () => {
+  const p = PALETTES.warhorse, silk = { dark: "#d8e4ff", light: "#ffffff" };
+  const front = (o: object) => painted(c => equineFront(c, p, 1.3, gaitNow, o)), rear = (o: object) => painted(c => equineRear(c, p, 1.3, gaitNow, o));
+  assert.equal(front({}), painted(c => drawWarhorseFront(c, p, 1.3, gaitNow)), "sem opções, de frente é o cavalo");
+  assert.equal(rear({}), painted(c => drawWarhorseRear(c, p, 1.3, gaitNow)), "sem opções, de costas é o cavalo");
+  for (const [name, o] of [["crina", { hair: silk }], ["escala", { scale: .95 }], ["chifre", { horn: true }], ["sem freio", { bridle: false }]] as const) assert.notEqual(front(o), front({}), "de frente: " + name);
+  assert.notEqual(rear({ hair: silk }), rear({}), "de costas: a cauda tem a cor da crina");
+  assert.notEqual(rear({ scale: .95 }), rear({}), "de costas: a escala vale");
+  assert.equal(rear({ horn: true }), rear({}), "de costas não há chifre para ver");
+  assert.equal(front({ bridle: true }), front({}), "o freio é o padrão");
+});
+
+test("o Unicórnio de Prata tem chifre só de frente, crina e cauda de seda, sem freio e um pouco menor que o cavalo", () => {
+  const p = PALETTES["silver-unicorn"], g = gaitNow;
+  assert.equal(painted(c => drawUnicornFront(c, p, 1.3, g)), painted(c => equineFront(c, p, 1.3, g, { hair: { dark: p.accent, light: "#ffffff" }, scale: .95, bridle: false, horn: true })));
+  assert.equal(painted(c => drawUnicornRear(c, p, 1.3, g)), painted(c => equineRear(c, p, 1.3, g, { hair: { dark: p.accent, light: "#ffffff" }, scale: .95, bridle: false })));
+  assert.notEqual(painted(c => drawUnicornFront(c, p, 1.3, g)), painted(c => equineFront(c, p, 1.3, g, {})), "não é o cavalo com outra cor");
+});
+
+/** O ponto mais baixo (maior y) dos traços que ficam do lado de fora de `|x| > edge`, num dos lados da tela. */
+const lowest = (draw: (ctx: CanvasRenderingContext2D) => void, side: -1 | 1, edge: number): number => {
+  let low = -Infinity;
+  const stub = new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => {
+    const [x, y] = args;
+    if ((name === "moveTo" || name === "lineTo" || name === "ellipse") && typeof x === "number" && typeof y === "number" && x * side > edge) low = Math.max(low, y);
+    return name.startsWith("create") ? { addColorStop() {} } : undefined;
+  }, set: () => true });
+  draw(stub as unknown as CanvasRenderingContext2D);
+  return low;
+};
+
+test("a pata que levanta é a do lado certo: de costas a da esquerda da tela primeiro, de frente a de trás da direita (e a perna não levanta quando parado)", () => {
+  const still = { phase: 0, moving: 0, facing: 1 as const }, step = { phase: 0, moving: 1, facing: 1 as const };
+  // de frente só as pernas de trás (as mais afastadas do centro) contam: o `edge` deixa de fora as da frente, que levantam no passo oposto
+  const farEdge: Record<string, number> = { warhorse: 9.6, "silver-unicorn": 9.6, "imperial-elk": 9.5, "fire-lion": 9.6 };
+  for (const id of AXIAL_IDS) {
+    const mount = AXIAL_MOUNTS[id]!, p = PALETTES[id];
+    const rear = (g: MountRide, side: -1 | 1) => lowest(c => mount.rear(c, p, 1.3, g), side, 5.5);
+    const front = (g: MountRide, side: -1 | 1) => lowest(c => mount.front(c, p, 1.3, g), side, farEdge[id]!);
+    assert.ok(rear(step, -1) < rear(step, 1) - 1, id + ": de costas, no início do passo a perna esquerda da tela está no ar");
+    assert.ok(front(step, 1) < front(step, -1) - 1, id + ": de frente, no início do passo a perna de trás da direita está no ar");
+    assert.ok(Math.abs(rear(still, -1) - rear(still, 1)) < .5, id + ": parado, as duas pernas de costas apoiam igual");
+    assert.ok(Math.abs(front(still, -1) - front(still, 1)) < .5, id + ": parado, as duas de frente apoiam igual");
+  }
 });
