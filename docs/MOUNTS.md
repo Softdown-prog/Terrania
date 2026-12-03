@@ -17,7 +17,7 @@ com pernas articuladas, tronco com silhueta e sela comum
 ([ADR 0091](adr/0091-kit-de-anatomia-das-montarias.md)); a sela tem manta recortada com galão,
 aba de couro, arção e patilha, estribo e cilha ([ADR 0150](adr/0150-sela-redesenhada.md)), e as pernas são
 uma peça só, sem riscar o tronco, com cascos e patas de dedos e garras ([ADR 0151](adr/0151-pernas-numa-peca-so.md)); a
-asa do Grifo Sombrio de lado tem penas primárias em leque, secundárias, coberteiras e álula ([ADR 0152](adr/0152-asa-do-grifo-de-lado.md)); o herói senta na sela
+asa do Grifo Sombrio de lado tem penas primárias em leque, secundárias, coberteiras e álula ([ADR 0152](adr/0152-asa-do-grifo-de-lado.md)); o Besouro de Carga tem élitros com estrias e rebites, cabeça com chifre, pinças e antena, e bolsas de couro no lugar das caixas ([ADR 0153](adr/0153-besouro-de-carga-redesenhado.md)); o herói senta na sela
 a uma altura própria de cada montaria. Montado, a montaria olha para onde o
 herói olha, anda só quando ele anda e o lombo sobe e desce; o herói senta, leva a
 rédea e acompanha ([ADR 0092](adr/0092-heroi-montado.md)). Andando para baixo

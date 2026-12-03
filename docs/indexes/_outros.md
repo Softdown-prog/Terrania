@@ -222,6 +222,7 @@
 - [`docs/adr/0150-sela-redesenhada.md`](../../docs/adr/0150-sela-redesenhada.md)
 - [`docs/adr/0151-pernas-numa-peca-so.md`](../../docs/adr/0151-pernas-numa-peca-so.md)
 - [`docs/adr/0152-asa-do-grifo-de-lado.md`](../../docs/adr/0152-asa-do-grifo-de-lado.md)
+- [`docs/adr/0153-besouro-de-carga-redesenhado.md`](../../docs/adr/0153-besouro-de-carga-redesenhado.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
