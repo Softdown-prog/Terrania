@@ -10,10 +10,11 @@ import { TILE_SIZE } from "../world/terrain.ts";
 /** As cavernas de cada tema que o bot confere (as primeiras que a varredura acha) e a varredura, em células de cavernas ao redor do centro do mundo. */
 const PER_THEME = 4;
 const SCAN = 10;
+const EXPECTED_THEMES: readonly CaveTheme[] = ["verdant", "glacial", "desert", "coastal", "basalt", "marsh"];
 export type CaveCheckStatus = "passed" | "failed";
 export interface CaveQaFinding {
   readonly id: string;
-  readonly category: "population" | "reachability" | "loot";
+  readonly category: "population" | "reachability" | "loot" | "coverage";
   readonly status: CaveCheckStatus;
   readonly detail: string;
   readonly cave: string;
@@ -78,11 +79,15 @@ export function sampleCaves(seed: number): Map<CaveTheme, CaveEntrance[]> {
  * que o herói **alcança a pé** cada criatura e as escadas, e que derrubar uma criatura deixa o saque no chão e o herói o **recolhe** (gel e moedas) com a
  * experiência. Não usa navegador, tela nem rede; só o motor real.
  */
-export function runCaveQa(seed: number = 842136): CaveQaReport {
+export function runCaveQa(seed: number = 842136, sample: typeof sampleCaves = sampleCaves): CaveQaReport {
   if (!Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError("seed precisa ser um uint32");
   const findings: CaveQaFinding[] = [];
   const record = (id: string, category: CaveQaFinding["category"], ok: boolean, detail: string, cave: string): void => { findings.push({ id, category, status: ok ? "passed" : "failed", detail, cave }); };
-  const byTheme = sampleCaves(seed);
+  const byTheme = sample(seed);
+  for (const theme of EXPECTED_THEMES) {
+    const count = byTheme.get(theme)?.length ?? 0;
+    record("theme-coverage", "coverage", count === PER_THEME, `${count}/${PER_THEME} cavernas`, theme);
+  }
   let caves = 0, floors = 0, monsters = 0;
   for (const [theme, entrances] of byTheme) for (const entrance of entrances) {
     caves++;
