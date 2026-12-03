@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (300)
+## Todos os arquivos deste módulo (301)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -227,6 +227,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/monster-regions.test.ts`](../../tests/monster-regions.test.ts)
 - [`tests/mounts/axial.test.ts`](../../tests/mounts/axial.test.ts)
 - [`tests/mounts/basilisk-head.test.ts`](../../tests/mounts/basilisk-head.test.ts)
+- [`tests/mounts/cargo-beetle-axial.test.ts`](../../tests/mounts/cargo-beetle-axial.test.ts)
 - [`tests/mounts/cargo-beetle.test.ts`](../../tests/mounts/cargo-beetle.test.ts)
 - [`tests/mounts/cavern-bear-head.test.ts`](../../tests/mounts/cavern-bear-head.test.ts)
 - [`tests/mounts/fire-lion-head.test.ts`](../../tests/mounts/fire-lion-head.test.ts)

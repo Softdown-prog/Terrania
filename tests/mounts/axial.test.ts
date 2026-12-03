@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { MOUNT_IDS } from "../../src/actors/MountCatalog.ts";
+import { MOUNT_IDS, type MountId } from "../../src/actors/MountCatalog.ts";
 import { stepRide, type MountRide } from "../../src/render/creatures/shared/anatomy/gait.ts";
 import { axialLifts } from "../../src/render/creatures/shared/anatomy/axial.ts";
+import { drawBeetleFront, drawBeetleRear } from "../../src/render/creatures/mounts/cargoBeetleAxial.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "../../src/render/creatures/mounts/darkGriffinAxial.ts";
@@ -25,7 +26,7 @@ import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
  * o cavaleiro com as duas pernas pendentes e a ligação na cena.
  */
 const ride = (over: Partial<MountRide> = {}): MountRide => ({ phase: 1, moving: 1, facing: 1, ...over });
-const sig = (r?: MountRide, id: "warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" | "cavern-bear" | "cargo-beetle" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
+const sig = (r?: MountRide, id: MountId = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
 const calls = (draw: (ctx: CanvasRenderingContext2D) => void): Array<{ name: string; args: number[] }> => {
   const out: Array<{ name: string; args: number[] }> = [];
   const stub = new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => { out.push({ name, args: args.filter((a): a is number => typeof a === "number") }); return name.startsWith("create") ? { addColorStop() {} } : undefined; }, set: () => true });
@@ -38,8 +39,8 @@ const hands = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "el
 const reset = () => { resetRideMemory(); resetSmoothing(); };
 const walk = (faceX: number, faceY: number) => ({ faceX, faceY, walkTime: 1, vx: faceX * 70, vy: faceY * 70 });
 
-const WITH_VIEWS = ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"];
-test("o Cavalo, o Leão, o Alce, o Unicórnio, a Cabra, o Urso, o Grifo e o Lagarto têm as vistas de frente e de costas; as outras ainda não", () => {
+const WITH_VIEWS = ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"];
+test("o Cavalo, o Leão, o Alce, o Unicórnio, a Cabra, o Urso, o Grifo, o Lagarto e o Besouro têm as vistas de frente e de costas; as outras ainda não", () => {
   assert.deepEqual(Object.keys(AXIAL_MOUNTS).sort(), WITH_VIEWS);
   for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), WITH_VIEWS.includes(id), id);
 });
@@ -52,6 +53,7 @@ test("cada montaria tem o par certo de desenhos: de frente com o de frente, de c
   assert.equal(AXIAL_MOUNTS["cavern-bear"]!.front, drawBearFront); assert.equal(AXIAL_MOUNTS["cavern-bear"]!.rear, drawBearRear);
   assert.equal(AXIAL_MOUNTS["dark-griffin"]!.front, drawGriffinFront); assert.equal(AXIAL_MOUNTS["dark-griffin"]!.rear, drawGriffinRear);
   assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.front, drawBasiliskFront); assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.rear, drawBasiliskRear);
+  assert.equal(AXIAL_MOUNTS["cargo-beetle"]!.front, drawBeetleFront); assert.equal(AXIAL_MOUNTS["cargo-beetle"]!.rear, drawBeetleRear);
   assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.front, drawUnicornFront); assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.rear, drawUnicornRear);
 });
 
@@ -116,7 +118,9 @@ test("as pernas só levantam: lados opostos em oposição, nada quando parado, n
   for (let i = 0; i < 24; i++) { const [a, b] = axialLifts(i * .3, 1, 5); assert.ok(a === 0 || b === 0, "nunca as duas ao mesmo tempo"); }
 });
 
-const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<"warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" | "cavern-bear" | "dark-griffin" | "sand-basilisk">;
+const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<keyof typeof AXIAL_MOUNTS>;
+/** As de quatro patas (e o lagarto): uma perna de cada lado levanta por vez. O besouro anda em tripés e tem os testes dele em `cargo-beetle-axial.test.ts`. */
+const LEG_IDS = AXIAL_IDS.filter(id => id !== "cargo-beetle");
 
 test("cada montaria com as vistas desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
   for (const id of AXIAL_IDS) {
@@ -151,7 +155,7 @@ test("a vista não depende do lado em que ele olhava antes", () => {
 });
 
 test("montaria sem vista própria ignora o pedido e continua de lado", () => {
-  assert.equal(sig(ride({ view: "front" }), "cargo-beetle"), sig(ride(), "cargo-beetle"));
+  assert.equal(sig(ride({ view: "front" }), "tidal-hippocampus"), sig(ride(), "tidal-hippocampus"));
 });
 
 test("o cavaleiro de frente ou de costas fica com as duas pernas, uma de cada lado, e as mãos no meio", () => {
@@ -215,7 +219,7 @@ test("a pata que levanta é a do lado certo: de costas a da esquerda da tela pri
   const still = { phase: 0, moving: 0, facing: 1 as const }, step = { phase: 0, moving: 1, facing: 1 as const };
   // de frente só as pernas de trás (as mais afastadas do centro) contam: o `edge` deixa de fora as da frente, que levantam no passo oposto
   const farEdge: Record<string, number> = { warhorse: 9.6, "silver-unicorn": 9.6, "imperial-elk": 9.5, "fire-lion": 9.6, "mountain-goat": 8.6, "cavern-bear": 14, "dark-griffin": 9, "sand-basilisk": 16.5 };
-  for (const id of AXIAL_IDS) {
+  for (const id of LEG_IDS) {
     const mount = AXIAL_MOUNTS[id]!, p = PALETTES[id];
     const rear = (g: MountRide, side: -1 | 1) => lowest(c => mount.rear(c, p, 1.3, g), side, 5.5);
     const front = (g: MountRide, side: -1 | 1) => lowest(c => mount.front(c, p, 1.3, g), side, farEdge[id]!);
@@ -238,7 +242,7 @@ test("de frente as quatro patas se alternam em diagonal: cada lado da tela tem u
     AXIAL_MOUNTS[id as keyof typeof AXIAL_MOUNTS]!.front(stub as unknown as CanvasRenderingContext2D, PALETTES[id as keyof typeof PALETTES], 1.3, g);
     return n;
   };
-  for (const id of AXIAL_IDS) {
+  for (const id of LEG_IDS) {
     // o espelho: o que a esquerda apoia numa fase é o que a direita apoia na fase oposta (sem isso, uma perna da frente trocada de lado passaria)
     const at = (phase: number, side: -1 | 1) => grounded(id, { phase, moving: 1, facing: 1 as const }, side);
     assert.equal(at(0, -1), at(Math.PI, 1), id + ": a perna de trás apoiada à esquerda numa fase é a da direita na outra");

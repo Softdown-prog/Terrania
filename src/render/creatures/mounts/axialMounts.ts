@@ -5,6 +5,7 @@
 import type { MountId } from "../../../actors/MountCatalog.ts";
 import type { MountGaitState } from "../shared/anatomy/gait.ts";
 import type { Palette } from "./geometry.ts";
+import { drawBeetleFront, drawBeetleRear } from "./cargoBeetleAxial.ts";
 import { drawBearFront, drawBearRear } from "./cavernBearAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "./darkGriffinAxial.ts";
 import { drawLionFront, drawLionRear } from "./fireLionAxial.ts";
@@ -26,5 +27,6 @@ export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
   "dark-griffin": { front: drawGriffinFront, rear: drawGriffinRear },
   "sand-basilisk": { front: drawBasiliskFront, rear: drawBasiliskRear },
   "silver-unicorn": { front: drawUnicornFront, rear: drawUnicornRear },
+  "cargo-beetle": { front: drawBeetleFront, rear: drawBeetleRear },
 };
 export const mountHasAxialView = (id: MountId): boolean => id in AXIAL_MOUNTS;

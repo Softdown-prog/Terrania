@@ -6,7 +6,7 @@ import type { Palette } from "./geometry.ts";
 import { drawLeg, legPose, type LegSpec } from "../shared/anatomy/limbs.ts";
 import type { MountGaitState } from "../shared/anatomy/gait.ts";
 import { ellipse, rgba, shade, TAU } from "../../draw.ts";
-const C={
+export const C={
   shell:"#8d8868", shellLight:"#d6d0a0",shellDark:"#403e36",gold:"#d4ad68",
   bronze:"#a87b48", bone:"#efe0b7", leather:"#77513c", wood:"#775c44",
   shadow:"#252c2c", glint:"#fff3d6", green:"#668473",
@@ -22,7 +22,7 @@ function legs(ctx:CanvasRenderingContext2D,time:number,far:boolean,gait?:MountGa
 }
 /** Clareia ou escurece um tom hexadecimal (a cor da bolsa vem do bronze da paleta). */
 const shadeHex=(hex:string,k:number):string=>shade(hex,k);
-const PALETTE:Palette={base:C.shell,dark:C.shellDark,light:C.shellLight,accent:C.gold,tack:C.leather};
+export const PALETTE:Palette={base:C.shell,dark:C.shellDark,light:C.shellLight,accent:C.gold,tack:C.leather};
 /** O casco (élitros) visto de lado (ADR 0153): uma cúpula brilhante com a luz no alto, estrias que seguem a curva, a sutura da junção, uma faixa de bronze rebitada na borda e o reflexo. Por baixo, o ventre escuro entre as pernas. */
 function elytra(ctx:CanvasRenderingContext2D):void{
   // ventre e abdômen, escuros, entre as pernas
