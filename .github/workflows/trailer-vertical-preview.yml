@@ -1,0 +1,46 @@
+name: Terrania trailer vertical preview
+on:
+  push:
+    branches: [diagnostics/trailer-capture-fps-20261203]
+    paths:
+      - '.github/workflows/trailer-vertical-preview.yml'
+      - 'scripts/record-terrania-trailer.mjs'
+      - 'scripts/edit-terrania-trailer.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-trailer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Conferir FFmpeg e FFprobe
+        run: ffmpeg -version && ffprobe -version
+      - name: Iniciar Terrania local isolado
+        run: |
+          npm run dev > /tmp/terrania-dev.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:5173/jogar >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/terrania-dev.log
+          exit 1
+      - name: Gravar quatro cenas reais
+        run: node --experimental-strip-types scripts/record-terrania-trailer.mjs
+      - name: Editar e validar MP4 vertical
+        run: node scripts/edit-terrania-trailer.mjs
+      - name: Guardar trailer e amostras para revisão visual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-trailer-vertical-rascunho
+          path: artifacts/terrania-trailer/
+          if-no-files-found: warn
+          retention-days: 7
