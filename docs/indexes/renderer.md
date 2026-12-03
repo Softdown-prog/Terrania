@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (389)
+## Todos os arquivos deste módulo (391)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -119,6 +119,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/equineHead.ts`](../../src/render/creatures/mounts/equineHead.ts)
 - [`src/render/creatures/mounts/fireLion.ts`](../../src/render/creatures/mounts/fireLion.ts)
 - [`src/render/creatures/mounts/fireLionAxial.ts`](../../src/render/creatures/mounts/fireLionAxial.ts)
+- [`src/render/creatures/mounts/fireLionDiagonal.ts`](../../src/render/creatures/mounts/fireLionDiagonal.ts)
 - [`src/render/creatures/mounts/geometry.ts`](../../src/render/creatures/mounts/geometry.ts)
 - [`src/render/creatures/mounts/imperialElk.ts`](../../src/render/creatures/mounts/imperialElk.ts)
 - [`src/render/creatures/mounts/imperialElkAxial.ts`](../../src/render/creatures/mounts/imperialElkAxial.ts)
@@ -148,6 +149,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/shared/anatomy/limbs.ts`](../../src/render/creatures/shared/anatomy/limbs.ts)
 - [`src/render/creatures/shared/anatomy/palette.ts`](../../src/render/creatures/shared/anatomy/palette.ts)
 - [`src/render/creatures/shared/anatomy/quadruped.ts`](../../src/render/creatures/shared/anatomy/quadruped.ts)
+- [`src/render/creatures/shared/anatomy/quarter.ts`](../../src/render/creatures/shared/anatomy/quarter.ts)
 - [`src/render/creatures/shared/anatomy/torso.ts`](../../src/render/creatures/shared/anatomy/torso.ts)
 - [`src/render/creatures/shared/creatureMotion.ts`](../../src/render/creatures/shared/creatureMotion.ts)
 - [`src/render/creatures/shared/facing.ts`](../../src/render/creatures/shared/facing.ts)

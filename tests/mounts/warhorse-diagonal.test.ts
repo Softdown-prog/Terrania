@@ -89,7 +89,8 @@ test("o tronco é o dorso inclinado mais a garupa e o peito; o lado de quem olha
     const barrel = o.filter(p => p.name === "ellipse" && near(p.nums[2]!, 19) && near(p.nums[3]!, 11.4));
     assert.equal(barrel.length, 1, "uma elipse do dorso (a sombra da barriga é outra)");
     assert.ok(barrel.every(p => near(p.ox, -1) && near(p.oy, -35 + mountBob({ phase: 1, moving: 1 }))), "centrada");
-    assert.ok(o.some(p => p.name === "rotate" && near(p.nums[0]!, tilt)), "inclinada para o lado certo");
+    const at = o.indexOf(barrel[0]!);
+    assert.ok(o[at - 3]!.name === "rotate" && near(o[at - 3]!.nums[0]!, tilt), "inclinada para o lado certo, logo antes de desenhar o dorso");
   }
   const bob = mountBob({ phase: 1, moving: 1 });
   // de frente: garupa longe (acima, à esquerda), peito perto e maior
@@ -204,14 +205,15 @@ test("a sela do cavalo fica no centro do tronco, estreitada pela perspectiva, e 
 
 test("sem passo dado o corpo não sobe, e o relógio mexe a crina, a cauda e as orelhas, nunca a posição das pernas", () => {
   for (const draw of [drawWarhorseFrontQuarter, drawWarhorseRearQuarter]) {
+    assert.ok(raised(record(draw, 1, 1, false)).some(x => x > 0), "sem passo dado, anda com o relógio");
     const still = record(draw, 1, 1, false), t = still.filter(p => p.name === "translate" && p.nums[0] === 0 && p.nums[1]! < 0 && p.nums[1]! > -1.2);
     assert.equal(t.length, 0, "sem passo, sem lombo subindo");
     assert.deepEqual(legYs(still), legYs(record(draw, 2, 0, false)), "pernas no mesmo chão");
   }
 });
 
-test("as vistas e o registro: só o Cavalo tem as diagonais e cada nome de vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView), ["warhorse"]);
+test("as vistas e o registro: o Cavalo e o Leão têm as diagonais e cada nome de vista aponta para o seu desenho", () => {
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView), ["warhorse", "fire-lion"]);
   assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.front, drawWarhorseFrontQuarter); assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.rear, drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "frontSide"), drawWarhorseFrontQuarter); assert.equal(axialPainter("warhorse", "backSide"), drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "front"), AXIAL_MOUNTS.warhorse!.front); assert.equal(axialPainter("warhorse", "back"), AXIAL_MOUNTS.warhorse!.rear);

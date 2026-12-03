@@ -33,7 +33,9 @@ import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
 import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
 import { WARHORSE_BODY } from "../../src/render/creatures/mounts/warhorse.ts";
 import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
-import { drawWarhorseFrontQuarter, drawWarhorseRearQuarter } from "../../src/render/creatures/mounts/warhorseDiagonal.ts";
+import { drawWarhorseFrontQuarter, drawWarhorseRearQuarter, WARHORSE_QUARTER } from "../../src/render/creatures/mounts/warhorseDiagonal.ts";
+import { drawLionFrontQuarter, drawLionRearQuarter } from "../../src/render/creatures/mounts/fireLionDiagonal.ts";
+import { drawQuarterBody } from "../../src/render/creatures/shared/anatomy/quarter.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "../../src/render/creatures/mounts/darkGriffinAxial.ts";
@@ -478,6 +480,12 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawWarhorseFrontQuarter(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
   {id:"montaria: Cavalo de Batalha em três quartos, de costas",tier:"creature",fn:"drawWarhorseRearQuarter",
     draw:c=>drawWarhorseRearQuarter(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Leão do Fogo em três quartos, de frente",tier:"creature",fn:"drawLionFrontQuarter",
+    draw:c=>drawLionFrontQuarter(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Leão do Fogo em três quartos, de costas",tier:"creature",fn:"drawLionRearQuarter",
+    draw:c=>drawLionRearQuarter(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: molde do quadrúpede em três quartos",tier:"prop",fn:"drawQuarterBody",
+    draw:c=>drawQuarterBody(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1},1,WARHORSE_QUARTER,{head:()=>{},tail:()=>{},saddle:()=>{}})},
   {id:"montaria: Cabra da Montanha vista de frente",tier:"creature",fn:"drawGoatFront",
     draw:c=>drawGoatFront(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
   {id:"montaria: Cabra da Montanha vista de costas",tier:"creature",fn:"drawGoatRear",

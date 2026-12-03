@@ -10,6 +10,7 @@ import { drawBeetleFront, drawBeetleRear } from "./cargoBeetleAxial.ts";
 import { drawBearFront, drawBearRear } from "./cavernBearAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "./darkGriffinAxial.ts";
 import { drawLionFront, drawLionRear } from "./fireLionAxial.ts";
+import { drawLionFrontQuarter, drawLionRearQuarter } from "./fireLionDiagonal.ts";
 import { drawElkFront, drawElkRear } from "./imperialElkAxial.ts";
 import { drawGoatFront, drawGoatRear } from "./mountainGoatAxial.ts";
 import { drawBasiliskFront, drawBasiliskRear } from "./sandBasiliskAxial.ts";
@@ -24,7 +25,7 @@ export interface AxialMount { readonly front: AxialPainter; readonly rear: Axial
 export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
   warhorse: { front: drawWarhorseFront, rear: drawWarhorseRear, quarter: { front: drawWarhorseFrontQuarter, rear: drawWarhorseRearQuarter } },
   "imperial-elk": { front: drawElkFront, rear: drawElkRear },
-  "fire-lion": { front: drawLionFront, rear: drawLionRear },
+  "fire-lion": { front: drawLionFront, rear: drawLionRear, quarter: { front: drawLionFrontQuarter, rear: drawLionRearQuarter } },
   "mountain-goat": { front: drawGoatFront, rear: drawGoatRear },
   "cavern-bear": { front: drawBearFront, rear: drawBearRear },
   "dark-griffin": { front: drawGriffinFront, rear: drawGriffinRear },
