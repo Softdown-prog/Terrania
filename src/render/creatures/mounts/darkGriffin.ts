@@ -57,14 +57,34 @@ export const drawDarkGriffinBehind = (ctx: CanvasRenderingContext2D, p: Palette,
   // pescoço de penas e cabeça de águia
   for (let i = 0; i < 11; i++) { const t = i / 10, x = 15 + t * 11, y = -33 - t * 15 + Math.sin(i) * .6;
     ctx.save(); ctx.translate(x, y); ctx.rotate(-.5); ctx.beginPath(); ctx.ellipse(0, 0, 5.4, 3.2, 0, 0, TAU); ctx.fillStyle = i % 2 ? p.light : shade(p.light, -.12); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .9; ctx.stroke(); ctx.restore(); }
-  const head = ctx.createRadialGradient(24, -52, 2, 27, -48, 12); head.addColorStop(0, "#ffffff"); head.addColorStop(.5, shade(p.light, .1)); head.addColorStop(1, p.base);
-  ctx.fillStyle = head; ctx.strokeStyle = EDGE; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.ellipse(26, -49, 9, 9, 0, 0, TAU); ctx.fill(); ctx.stroke();
-  for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? p.dark : p.accent; ctx.beginPath(); ctx.moveTo(20 + i * 2, -56); ctx.lineTo(16 + i * 2.4 - 1, -63 - (i % 2) * 2); ctx.lineTo(23 + i * 2, -56.6); ctx.closePath(); ctx.fill(); ctx.stroke(); }
-  const beak = ctx.createLinearGradient(30, -52, 44, -38); beak.addColorStop(0, "#ffe9a8"); beak.addColorStop(1, p.accent);
-  ctx.fillStyle = beak; ctx.beginPath(); ctx.moveTo(30, -53); ctx.quadraticCurveTo(40, -55, 45, -44); ctx.quadraticCurveTo(46, -41, 43.6, -39.6); ctx.quadraticCurveTo(41, -43, 36, -44); ctx.lineTo(31, -42.4); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = shade(p.dark, -.2); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(31, -45.4); ctx.quadraticCurveTo(38, -46.4, 42, -41.6); ctx.stroke(); ellipse(ctx, 35.6, -50, 1.1, .7, EDGE);
-  ellipse(ctx, 28, -52, 3.1, 2.7, EDGE); ellipse(ctx, 28, -52, 2.3, 2, "#ffcf3a"); ellipse(ctx, 28.2, -52, .9, 1.6, EDGE); ellipse(ctx, 27.4, -52.8, .6, .5, GLINT);
-  ctx.strokeStyle = EDGE; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(24.4, -55.6); ctx.quadraticCurveTo(28, -57.6, 31.4, -55); ctx.stroke();
+  // cabeça de águia de perfil: penas da crista, crânio afilado, sobrancelha pesada, bico em gancho com cera e narina, olho dourado e a gola de penas na garganta
+  const sway = Math.sin(time * 2.2) * .06;
+  for (let i = 0; i < 5; i++) put(ctx, p, 0, 21.4 + i * 1.8, -57.4 + i * .25, -2.15 - i * .2 + sway * (i + 1) * .5, 9.4 - i * .9, 3.6, i % 2 ? -.12 : .06);
+  const skull = (): void => { ctx.beginPath(); ctx.moveTo(17, -47); ctx.bezierCurveTo(16.6, -56, 23.6, -60.4, 30, -57.6); ctx.bezierCurveTo(32.6, -56.4, 33.8, -54.6, 33.8, -52.4); ctx.lineTo(33, -43.6);
+    ctx.bezierCurveTo(28, -40.2, 20.6, -40.4, 18.4, -43.4); ctx.bezierCurveTo(16.8, -44.8, 16.6, -46, 17, -47); ctx.closePath(); };
+  const head = ctx.createLinearGradient(18, -60, 32, -41); head.addColorStop(0, "#ffffff"); head.addColorStop(.5, shade(p.light, .1)); head.addColorStop(1, shade(p.light, -.04));
+  skull(); ctx.fillStyle = head; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.4; ctx.lineJoin = "round"; ctx.stroke();
+  ctx.save(); skull(); ctx.clip();
+  // mancha da orelha e fileiras de penas pequenas em escama
+  ctx.fillStyle = rgba(p.accent, .45); ctx.beginPath(); ctx.ellipse(21.6, -48, 4, 4.6, .2, 0, TAU); ctx.fill();
+  ctx.strokeStyle = rgba(p.dark, .4); ctx.lineWidth = .7;
+  for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) { const x = 19.4 + col * 3.4 + row % 2 * 1.7, y = -55 + row * 3.6 + col * .5; ctx.beginPath(); ctx.moveTo(x - 1.7, y); ctx.quadraticCurveTo(x, y + 2.4, x + 1.7, y); ctx.stroke(); }
+  ctx.restore();
+  ctx.strokeStyle = EDGE; ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(24.2, -56.2); ctx.quadraticCurveTo(29.6, -58.4, 33.6, -54.2); ctx.stroke();
+  ctx.strokeStyle = shade(p.accent, -.1); ctx.lineWidth = 1.6; ctx.stroke(); ctx.lineCap = "butt";
+  // bico de baixo (abre e fecha), bico de cima em gancho e a cera com a narina
+  const gape = (Math.sin(time * .9) + 1) * .45;
+  ctx.fillStyle = shade(p.accent, -.1); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.1;
+  ctx.beginPath(); ctx.moveTo(33.4, -46.2 + gape); ctx.bezierCurveTo(38, -46.4 + gape, 41.8, -45 + gape, 42.8, -42.8 + gape); ctx.bezierCurveTo(41.4, -41 + gape, 37.6, -41.2 + gape, 33.2, -42.2 + gape); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const beak = ctx.createLinearGradient(33, -56, 46, -42); beak.addColorStop(0, "#ffe9a8"); beak.addColorStop(1, p.accent);
+  ctx.fillStyle = beak; ctx.beginPath(); ctx.moveTo(33.4, -55.4); ctx.bezierCurveTo(38.2, -57.4, 44.4, -55.4, 46.6, -47.4); ctx.bezierCurveTo(47.2, -44.8, 46.2, -42.8, 44.4, -42.2); ctx.bezierCurveTo(43.8, -45, 40.8, -47, 35.6, -47.4); ctx.lineTo(33.4, -46.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = rgba(GLINT, .7); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(35, -55.4); ctx.bezierCurveTo(39.4, -56.2, 43.6, -53.8, 45.4, -48.6); ctx.stroke();
+  ctx.fillStyle = "#e3a93d"; ctx.beginPath(); ctx.ellipse(35.8, -53.4, 2.5, 1.2, .62, 0, TAU); ctx.fill(); ellipse(ctx, 36.4, -53.4, .8, .45, EDGE);
+  ctx.strokeStyle = shade(p.dark, -.2); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(33.6, -46.7); ctx.bezierCurveTo(38.6, -46.8, 42.2, -45.8, 43.4, -43.6); ctx.stroke();
+  // olho dourado de pupila redonda sob a sobrancelha
+  ellipse(ctx, 28.2, -52, 3.1, 2.7, EDGE); ellipse(ctx, 28.2, -52, 2.3, 2, "#ffcf3a"); ellipse(ctx, 28.5, -52, 1.1, 1.3, EDGE); ellipse(ctx, 27.4, -52.8, .6, .5, GLINT);
+  // gola: penas maiores na garganta, para trás e para baixo
+  for (let i = 0; i < 4; i++) put(ctx, p, 0, 19.8 + i * 3.2, -43.2 + i * .15, 1.95 + i * .1 + sway * .5, 7.4 - i * .4, 4.4, .1 + (i % 2) * .08);
 };
 
 export const drawDarkGriffin = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {

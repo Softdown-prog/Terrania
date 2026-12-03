@@ -21,7 +21,8 @@ function wings(time: number): { far: Feather[]; near: Feather[] } {
     set: () => true,
   });
   drawDarkGriffinBehind(ctx as unknown as CanvasRenderingContext2D, PALETTES["dark-griffin"], time);
-  return { far: out.slice(0, 27), near: out.slice(27) };
+  // as 54 primeiras penas são as das duas asas; as que vêm depois são a crista e a gola da cabeça (ADR 0157), testadas em griffin-head.test.ts
+  return { far: out.slice(0, 27), near: out.slice(27, 54) };
 }
 const layers = (w: Feather[]) => ({ secondary: w.slice(0, 6), primary: w.slice(6, 13), coverts0: w.slice(13, 19), coverts1: w.slice(19, 24), alula: w.slice(24) });
 const tip = (f: Feather): [number, number] => [f.x + Math.cos(f.ang) * f.len, f.y + Math.sin(f.ang) * f.len];

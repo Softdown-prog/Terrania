@@ -226,6 +226,7 @@
 - [`docs/adr/0154-cabeca-do-lagarto-das-areias.md`](../../docs/adr/0154-cabeca-do-lagarto-das-areias.md)
 - [`docs/adr/0155-cabeca-do-leao-de-fogo.md`](../../docs/adr/0155-cabeca-do-leao-de-fogo.md)
 - [`docs/adr/0156-cabeca-do-urso-das-cavernas.md`](../../docs/adr/0156-cabeca-do-urso-das-cavernas.md)
+- [`docs/adr/0157-cabeca-do-grifo-sombrio.md`](../../docs/adr/0157-cabeca-do-grifo-sombrio.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
