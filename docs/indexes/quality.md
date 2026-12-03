@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (292)
+## Todos os arquivos deste módulo (293)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -228,6 +228,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/mounts/axial.test.ts`](../../tests/mounts/axial.test.ts)
 - [`tests/mounts/basilisk-head.test.ts`](../../tests/mounts/basilisk-head.test.ts)
 - [`tests/mounts/cargo-beetle.test.ts`](../../tests/mounts/cargo-beetle.test.ts)
+- [`tests/mounts/fire-lion-head.test.ts`](../../tests/mounts/fire-lion-head.test.ts)
 - [`tests/mounts/griffin-wing.test.ts`](../../tests/mounts/griffin-wing.test.ts)
 - [`tests/mounts/legs.test.ts`](../../tests/mounts/legs.test.ts)
 - [`tests/mounts/mount-actions.test.ts`](../../tests/mounts/mount-actions.test.ts)
