@@ -91,6 +91,10 @@ for (const scene of scenes) {
     await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.locator('canvas#game').waitFor({ state: 'visible', timeout: 25000 });
     await page.waitForTimeout(1250);
+    // Fechar a dica de combate nativa, para não ocultar os sprites do trailer.
+    const dismissHint = page.getByRole('button', { name: 'Fechar dica' });
+    if (await dismissHint.isVisible()) await dismissHint.click();
+    await page.waitForTimeout(350);
     await page.screenshot({ path: path.join(output, 'frames', scene.id + '.png') });
     await scene.action(page);
     await page.waitForTimeout(5800);
