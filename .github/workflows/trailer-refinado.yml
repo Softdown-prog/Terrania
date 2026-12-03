@@ -1,0 +1,57 @@
+name: Terrania trailer refinado vertical
+on:
+  push:
+    branches: [marketing/trailer-refinamento-20261203]
+    paths:
+      - '.github/workflows/trailer-refinado.yml'
+      - 'scripts/refine-terrania-trailer.mjs'
+      - 'scripts/record-terrania-trailer.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-trailer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: FFmpeg temporario
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Subir Terrania local
+        run: |
+          npm run dev > /tmp/terrania-dev.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:5173/jogar > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/terrania-dev.log
+          exit 1
+      - name: Capturar gameplay real
+        run: node --experimental-strip-types scripts/record-terrania-trailer.mjs
+      - name: Renderizar trailer refinado
+        run: node scripts/refine-terrania-trailer.mjs
+      - name: Validar duracao e cenas
+        run: |
+          test -s artifacts/terrania-trailer/terrania-trailer-refinado-vertical.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 artifacts/terrania-trailer/terrania-trailer-refinado-vertical.mp4
+          test -s artifacts/terrania-trailer/refined-report.json
+      - name: Publicar rascunho sem deploy
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-trailer-refinado-vertical
+          path: |
+            artifacts/terrania-trailer/terrania-trailer-refinado-vertical.mp4
+            artifacts/terrania-trailer/refined-report.json
+            artifacts/terrania-trailer/*.png
+            /tmp/terrania-dev.log
+          if-no-files-found: warn
+          retention-days: 14
