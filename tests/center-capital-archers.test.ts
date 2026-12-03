@@ -98,13 +98,13 @@ test("trocar a flecha em uso: só de um tipo de que há flechas, em qualquer lug
 
 test("a ligação: o jogo compra e troca, o HUD guarda a lista à venda e a tela mostra o painel da Irmandade", () => {
   const game = read("src/game/Game.ts"), service = read("src/app/hud.service.ts"), page = read("src/app/game-page.html"), ui = read("src/ui/GameUi.ts");
-  assert.match(game, /this\.hud\.onArrowBuy\(arrow => this\.shop\(context => buyArrows\(context, arrow\)\)\);/);
+  assert.match(game, /this\.hud\.onArrowBuy\(\(arrow, packs\) => this\.shop\(context => buyArrows\(context, arrow, packs\)\)\);/);
   assert.match(game, /this\.hud\.onArrowEquip\(arrow => this\.shop\(context => equipArrow\(context, arrow\)\)\);/);
-  assert.match(ui, /'shrine' \| 'academy' \| 'archery'; price: number/); assert.match(ui, /onArrowBuy\(callback: \(arrow: ArrowId\) => string\): void;/); assert.match(ui, /onArrowEquip\(callback: \(arrow: ArrowId\) => string\): void;/);
-  assert.match(service, /buyArrows\(arrow: ArrowId\): void \{ this\.npcTradeFeedback\.set\(this\.arrowBuyCallback\(arrow\)\); \}/);
+  assert.match(ui, /'shrine' \| 'academy' \| 'archery'; price: number/); assert.match(ui, /onArrowBuy\(callback: \(arrow: ArrowId, packs: number\) => string\): void;/); assert.match(ui, /onArrowEquip\(callback: \(arrow: ArrowId\) => string\): void;/);
+  assert.match(service, /buyArrows\(arrow: ArrowId, packs: number\): void \{ this\.npcTradeFeedback\.set\(this\.arrowBuyCallback\(arrow, packs\)\); \}/);
   assert.match(service, /equipArrow\(arrow: ArrowId\): void \{ this\.npcTradeFeedback\.set\(this\.arrowEquipCallback\(arrow\)\); \}/);
-  assert.match(service, /const count = this\.quiver\(\)\.counts\[id\], room = MAX_ARROWS - count, pack = Math\.min\(ARROW_PACK, room\), def = ARROWS\[id\];/);
+  assert.match(service, /arrowPurchase\(id, count, this\.coins\(\), this\.arrowPacks\(\)\[id\]\)/);
   assert.match(page, /\} @else if \(offer\.item === 'archery'\) \{/);
-  assert.match(page, /\[attr\.id\]="'buy-arrows-' \+ row\.id"\s*\n\s*\[disabled\]="row\.room < 1 \|\| hud\.coins\(\) < row\.packPrice" \(click\)="hud\.buyArrows\(row\.id\)"/, "não compra com a aljava cheia nem sem moedas");
+  assert.match(page, /\[attr\.id\]="'buy-arrows-' \+ row\.id"\s*\n\s*\[disabled\]="row\.maxPacks < 1" \(click\)="hud\.buyArrows\(row\.id, row\.packs\)"/, "não compra com a aljava cheia nem sem moedas");
   assert.match(page, /\[attr\.id\]="'use-arrows-' \+ row\.id"\s*\n\s*\[disabled\]="row\.equipped \|\| row\.count < 1" \(click\)="hud\.equipArrow\(row\.id\)"/);
 });

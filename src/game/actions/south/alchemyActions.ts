@@ -6,12 +6,14 @@ import { say } from "../say.ts";
 import type { ShopContext, ShopResult } from "../shopContext.ts";
 
 /** Preparo na Casa de Venenos (ADR 0030): só com o diálogo aberto, fora de interior e ao lado de Ixtal. */
-export function craftElixir({ sim, inInterior, menuOpen }: ShopContext, id: ElixirId): ShopResult {
+export function craftElixir({ sim, inInterior, menuOpen }: ShopContext, id: ElixirId, quantity = 1): ShopResult {
   if (inInterior || !menuOpen || nearestNpc(sim.player.x, sim.player.y)?.id !== ALCHEMIST_NPC) return say("too-far-from-lab");
   if (sim.awaitingRespawn) return say("unavailable");
-  const outcome = sim.inventory.craftElixir(id);
+  const before = sim.inventory.elixirs[id];
+  const outcome = sim.inventory.craftElixir(id, quantity);
+  const crafted = sim.inventory.elixirs[id] - before;
   return outcome === "elixir-crafted"
-    ? { message: `Ixtal preparou ${elixirRecipe(id).name}.`, changed: true }
+    ? { message: `Ixtal preparou ${crafted > 1 ? crafted + " × " : ""}${elixirRecipe(id).name}.`, changed: true }
     : say(outcome);
 }
 

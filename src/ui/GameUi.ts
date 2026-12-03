@@ -89,7 +89,7 @@ export interface GameUi {
   /** Templo da Concórdia (ADR 0064): escolher onde renascer, e mostrar onde já se renasce. */
   onShrineChoose(callback: (point: RespawnPointId) => string): void;
   updateRespawnPoint(point: RespawnPointId): void;
-  onElixirCraft(callback: (id: ElixirId) => string): void;
+  onElixirCraft(callback: (id: ElixirId, quantity: number) => string): void;
   onElixirUse(callback: (id: ElixirId) => string): void;
   onMaterialSale(callback: (market: MarketId, material: string, quantity: number) => string): void;
   /** "Vender tudo": vende de uma vez tudo o que a banca compra (ADR 0138). */
@@ -100,7 +100,7 @@ export interface GameUi {
   onCrookEquip(callback: (crook: CrookId) => string): void;
   onStaffBuy(callback: (staff: StaffId) => string): void;
   /** A compra de um pacote de flechas na Irmandade dos Arqueiros e a troca da flecha em uso (ADR 0118). */
-  onArrowBuy(callback: (arrow: ArrowId) => string): void;
+  onArrowBuy(callback: (arrow: ArrowId, packs: number) => string): void;
   onArrowEquip(callback: (arrow: ArrowId) => string): void;
   onGearEquip(callback: (slot: GearSlot, item: GearId | null) => string): void;
   onRespawn(callback: () => void): void;

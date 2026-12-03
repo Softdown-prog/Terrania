@@ -32,6 +32,14 @@ export interface CaveQaReport {
 
 const tileCenter = (tile: { readonly x: number; readonly y: number }): { x: number; y: number } => ({ x: (tile.x + .5) * TILE_SIZE, y: (tile.y + .5) * TILE_SIZE });
 
+/** Confere a criatura que nasceu no lugar do chefe com a espécie prevista para este andar. */
+export function checkFloorBoss(room: CaveRoom, expected: string, cave: string): CaveQaFinding {
+  const id = room.floor.id + ":boss";
+  const actual = room.monsters.get(id)?.kind;
+  return { id: "boss", category: "population", status: actual === expected ? "passed" : "failed",
+    detail: `${id}: esperado ${expected}; encontrado ${actual ?? "ausente"}`, cave };
+}
+
 /** Os tiles de um andar que se alcança a pé a partir do herói (busca em largura sobre o chão que a colisão deixa pisar). */
 function reachableTiles(room: CaveRoom): Set<number> {
   const walkable = (tx: number, ty: number): boolean => tx >= 0 && ty >= 0 && tx < CAVE_WIDTH && ty < CAVE_HEIGHT && room.collision.canMove((tx + .5) * TILE_SIZE, (ty + .5) * TILE_SIZE);
@@ -90,7 +98,7 @@ export function runCaveQa(seed: number = 842136): CaveQaReport {
       if (plan) {
         const allowed = new Set<string>([...plan.monsters, ...(plan.boss ? [plan.boss] : [])]), stray = [...room.monsters.values()].filter(mob => !allowed.has(mob.kind));
         record("plan", "population", stray.length === 0, stray.length ? `fora da tabela do andar: ${stray.map(mob => mob.kind).sort().join(", ")}` : `só a tabela de "${plan.name}"`, label);
-        if (plan.boss) record("boss", "population", [...room.monsters.keys()].some(id => id.endsWith(":boss")), `o chefe (${plan.boss}) espera no último andar`, label);
+        if (plan.boss) findings.push(checkFloorBoss(room, plan.boss, label));
       }
       const reach = reachableTiles(room), unreachable = [...room.monsters.values()].filter(mob => !reach.has(Math.floor(mob.y / TILE_SIZE) * CAVE_WIDTH + Math.floor(mob.x / TILE_SIZE)));
       record("monsters-reachable", "reachability", unreachable.length === 0, unreachable.length ? `inalcançáveis: ${unreachable.map(mob => mob.id).join(", ")}` : "todas alcançáveis", label);

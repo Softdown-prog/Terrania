@@ -1,7 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import type { CaveMapState, CompanionHud, CompanionOffer, GameUi, HeroHudState, NearbyAction, NpcOffer, Preferences } from '../ui/GameUi.ts';
 import { MOUNTS, MOUNT_IDS, RIDING_LEVEL, STABLE_UPGRADE_PRICE, type MountId } from '../actors/MountCatalog.ts';
-import type { MountAction, MountView } from '../engine/mounts/MountStable.ts';
+import { HALTER_GEL_COST, type MountAction, type MountView } from '../engine/mounts/MountStable.ts';
 import { WEAPONS, WEAPON_IDS, weaponUnlocked, type WeaponId, type WeaponLoadout } from '../engine/character/Weapons.ts';
 import { EQUIPMENT_SLOTS, GEAR, gearDefense, gearIdsFor, gearLevel, gearSetName, gearUnlocked, type GearDefinition, type EquipmentSlot, type GearId, type GearSlot, type GearState } from '../engine/character/Equipment.ts';
 import type { BattleCreature } from '../engine/combat/ClassicBattleList.ts';
@@ -9,7 +9,7 @@ import { questGuide, questPanel, trackedEntry, type JournalEntry, type JournalPl
 import { questPanelReveal } from '../engine/quests/journal/panelReveal.ts';
 import type { ExperienceProgress } from '../engine/character/Experience.ts';
 import { bowItemIcon, crookItemIcon, foodItemIcon, gearItemIcon, slotItemIcon, staffItemIcon, weaponItemIcon, type ItemIconId } from './item-icon.component.ts';
-import { ARROWS, ARROW_IDS, ARROW_PACK, MAX_ARROWS, type ArrowId } from '../engine/character/Arrows.ts';
+import { ARROWS, ARROW_IDS, arrowPurchase, type ArrowId } from '../engine/character/Arrows.ts';
 import { BOWS, BOW_IDS, DEFAULT_BOW, bowUnlocked, type BowId } from '../engine/character/Bows.ts';
 import { CROOKS, CROOK_IDS, DEFAULT_CROOK, crookUnlocked, type CrookId } from '../engine/character/Crooks.ts';
 import { EMPTY_QUIVER, type Quiver } from '../engine/character/Quiver.ts';
@@ -26,7 +26,8 @@ import { describeGearBonus, describeGearTotals } from '../game/messages/gearBonu
 import { NO_GEAR_BONUS, gearBonus } from '../engine/character/gearBonus.ts';
 import { HERO_CLASS_HINT, HERO_CLASS_INTRO, HERO_CLASS_LOCKED, HERO_CLASS_TITLE } from '../game/messages/classIntro.ts';
 import { COIN_TIERS, coinBreakdown, describeCoins, marketFor, materialSalePrice, type MarketId } from '../engine/character/coins/index.ts';
-import { ELIXIR_RECIPES, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
+import { ELIXIR_RECIPES, craftPlan, elixirRecipe, emptyElixirCounts, type ElixirCounts, type ElixirId } from '../engine/character/south/alchemy/index.ts';
+import { clampQuantity } from '../engine/character/trade/bulkTrade.ts';
 import { planSellAll, type SellAllPlan } from '../engine/character/trade/sellAll.ts';
 import { INITIAL_TRADE_QUANTITY, foodPlanFor, foodTotalCost, potionGelCostOf, foodQuantityShown, maxFoodQuantity, maxPotionQuantity, potionPlanFor, potionQuantityShown, setFoodQuantity, setPotionQuantity, stepFoodQuantity, stepPotionQuantity, type TradeQuantityState, type TradeWallet } from './tradeQuantity.ts';
 import { FOOD_IDS, FOODS, MAX_NUTRITION, emptyFoodCounts, type FoodCounts, type FoodId, type NutritionState } from '../engine/character/Food.ts';
@@ -114,6 +115,26 @@ export class HudService implements GameUi {
   readonly journal = signal<readonly JournalEntry[]>([], { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
   readonly trackedQuestId = signal<string | null>(null);
   readonly trackedQuest = computed(() => trackedEntry(this.journal(), this.trackedQuestId()));
+  readonly warhorseJournal = computed(() => this.journal().find(entry => entry.id === 'warhorse'));
+  readonly halterGelCost = HALTER_GEL_COST;
+  readonly stableUpgradeReason = computed(() => {
+    const tier = this.mountView().stableTier;
+    if (tier === 3) return '';
+    const next = tier === 0 ? 1 : tier === 1 ? 2 : 3;
+    const level = RIDING_LEVEL[next], price = STABLE_UPGRADE_PRICE[next];
+    if ((this.progression()?.level ?? 1) < level) return `Requer nível ${level}.`;
+    const missing = price - this.coins();
+    return missing > 0 ? `Consiga mais ${this.coinText(missing)}.` : '';
+  });
+  readonly ridingTrainingReason = computed(() => {
+    const tier = this.mountView().ridingTier;
+    const required = RIDING_LEVEL[tier === 0 ? 1 : tier === 1 ? 2 : 3];
+    return (this.progression()?.level ?? 1) < required ? `Requer nível ${required}.` : '';
+  });
+  readonly warhorseStartReason = computed(() => {
+    if ((this.progression()?.level ?? 1) < MOUNTS.warhorse.level) return `Requer nível ${MOUNTS.warhorse.level}.`;
+    return this.mountView().ridingTier < 1 ? 'Treine Cavalaria I com Eron.' : '';
+  });
   readonly journalActive = computed(() => this.journal().filter(entry => entry.status === 'active'));
   readonly journalAvailable = computed(() => this.journal().filter(entry => entry.status === 'available'));
   readonly journalCompleted = computed(() => this.journal().filter(entry => entry.status === 'completed'));
@@ -195,9 +216,11 @@ export class HudService implements GameUi {
   /** Quantas flechas há de cada tipo e no total. */
   arrowCount(id: ArrowId): number { return this.quiver().counts[id]; }
   /** As flechas à venda na Irmandade (ADR 0118): o que cada tipo faz, o preço de cada flecha e do pacote, quantas há e quantas ainda cabem. */
+  private readonly arrowPacks = signal<Partial<Record<ArrowId, number>>>({});
   readonly arrowRows = computed(() => ARROW_IDS.map(id => {
-    const count = this.quiver().counts[id], room = MAX_ARROWS - count, pack = Math.min(ARROW_PACK, room), def = ARROWS[id];
-    return { id, name: def.name, bonus: def.bonusDamage, price: def.price, packSize: pack, packPrice: def.price * pack, count, room, equipped: this.quiver().equipped === id };
+    const count = this.quiver().counts[id], def = ARROWS[id];
+    const plan = arrowPurchase(id, count, this.coins(), this.arrowPacks()[id]);
+    return { id, name: def.name, bonus: def.bonusDamage, price: def.price, ...plan, count, equipped: this.quiver().equipped === id };
   }));
   readonly arrowTotal = computed(() => ARROW_IDS.reduce((sum, id) => sum + this.quiver().counts[id], 0));
   readonly wearsArmor = computed(() => HERO_CLASSES[this.heroClass()].wearsArmor);
@@ -364,7 +387,7 @@ export class HudService implements GameUi {
   private shrineChooseCallback: (point: RespawnPointId) => string = () => '';
   private bankDepositCallback: (amount: number | 'all') => string = () => '';
   private bankWithdrawCallback: (amount: number | 'all') => string = () => '';
-  private elixirCraftCallback: (id: ElixirId) => string = () => '';
+  private elixirCraftCallback: (id: ElixirId, quantity: number) => string = () => '';
   private elixirUseCallback: (id: ElixirId) => string = () => '';
   private materialSaleCallback: (market: MarketId, material: string, quantity: number) => string = () => '';
   private materialSellAllCallback: (market: MarketId) => string = () => '';
@@ -379,7 +402,7 @@ export class HudService implements GameUi {
   private bowEquipCallback: (bow: BowId) => string = () => '';
   private crookEquipCallback: (crook: CrookId) => string = () => '';
   private staffBuyCallback: (staff: StaffId) => string = () => '';
-  private arrowBuyCallback: (arrow: ArrowId) => string = () => '';
+  private arrowBuyCallback: (arrow: ArrowId, packs: number) => string = () => '';
   private arrowEquipCallback: (arrow: ArrowId) => string = () => '';
   private gearEquipCallback: (slot: GearSlot, item: GearId | null) => string = () => '';
   private respawnCallback: () => void = () => {};
@@ -427,7 +450,7 @@ export class HudService implements GameUi {
     return message;
   }
   cancelJourney(): void { this.journeyCancelCallback(); }
-  onElixirCraft(callback: (id: ElixirId) => string): void { this.elixirCraftCallback = callback; }
+  onElixirCraft(callback: (id: ElixirId, quantity: number) => string): void { this.elixirCraftCallback = callback; }
   onElixirUse(callback: (id: ElixirId) => string): void { this.elixirUseCallback = callback; }
   onFoodUse(callback: (id: FoodId) => string): void { this.foodCallback = callback; }
   onFoodTrade(callback: (id: FoodId, quantity: number) => string): void { this.foodTradeCallback = callback; }
@@ -443,7 +466,7 @@ export class HudService implements GameUi {
   onBowEquip(callback: (bow: BowId) => string): void { this.bowEquipCallback = callback; }
   onCrookEquip(callback: (crook: CrookId) => string): void { this.crookEquipCallback = callback; }
   onStaffBuy(callback: (staff: StaffId) => string): void { this.staffBuyCallback = callback; }
-  onArrowBuy(callback: (arrow: ArrowId) => string): void { this.arrowBuyCallback = callback; }
+  onArrowBuy(callback: (arrow: ArrowId, packs: number) => string): void { this.arrowBuyCallback = callback; }
   onArrowEquip(callback: (arrow: ArrowId) => string): void { this.arrowEquipCallback = callback; }
   onGearEquip(callback: (slot: GearSlot, item: GearId | null) => string): void { this.gearEquipCallback = callback; }
   onRespawn(callback: () => void): void { this.respawnCallback = callback; }
@@ -497,14 +520,27 @@ export class HudService implements GameUi {
   bankDeposit(amount: number | 'all'): void { this.npcTradeFeedback.set(this.bankDepositCallback(amount)); }
   bankWithdraw(amount: number | 'all'): void { this.npcTradeFeedback.set(this.bankWithdrawCallback(amount)); }
   updateBank(balance: number): void { this.bankBalance.set(balance); }
-  craftElixir(id: ElixirId): void { this.npcTradeFeedback.set(this.elixirCraftCallback(id)); }
+  craftElixir(id: ElixirId, quantity: number): void { this.npcTradeFeedback.set(this.elixirCraftCallback(id, quantity)); }
   drinkElixir(id: ElixirId): void { this.inventoryFeedback.set(this.elixirUseCallback(id)); }
   /** Quantos ingredientes da receita o herói já tem, para a tela da Casa de Venenos. */
   ingredientOwned(material: string): number { return this.creatureMaterials()[material] ?? 0; }
-  canCraft(id: ElixirId): boolean {
-    const recipe = elixirRecipe(id);
-    return this.coins() >= recipe.price && this.elixirs()[id] < 99 &&
-      recipe.ingredients.every(({ material, quantity }) => this.ingredientOwned(material) >= quantity);
+  private readonly elixirQuantities = signal<Partial<Record<ElixirId, number>>>({});
+  elixirPlan(id: ElixirId, requested = this.elixirQuantities()[id] ?? 1) {
+    return craftPlan(elixirRecipe(id), this.elixirs()[id], this.creatureMaterials(), this.coins(), requested);
+  }
+  setElixirQuantity(id: ElixirId, requested: number): number {
+    const { quantity } = this.elixirPlan(id, requested);
+    this.elixirQuantities.update(current => ({ ...current, [id]: quantity }));
+    return quantity;
+  }
+  private readonly materialQuantities = signal<Record<string, number>>({});
+  materialQty(name: string): number {
+    return clampQuantity(this.materialQuantities()[name] ?? 1, this.ingredientOwned(name));
+  }
+  setMaterialQty(name: string, requested: number): number {
+    const quantity = clampQuantity(requested, this.ingredientOwned(name));
+    this.materialQuantities.update(current => ({ ...current, [name]: quantity }));
+    return quantity;
   }
   /** Vende `quantity` unidades (ou tudo, com um número grande) do material à banca aberta (ADR 0026). */
   sellMaterial(market: MarketId, material: string, quantity: number): void {
@@ -576,7 +612,12 @@ export class HudService implements GameUi {
   equipBow(bow: BowId): void { this.inventoryFeedback.set(this.bowEquipCallback(bow)); }
   equipCrook(crook: CrookId): void { this.inventoryFeedback.set(this.crookEquipCallback(crook)); }
   buyStaff(staff: StaffId): void { this.npcTradeFeedback.set(this.staffBuyCallback(staff)); }
-  buyArrows(arrow: ArrowId): void { this.npcTradeFeedback.set(this.arrowBuyCallback(arrow)); }
+  setArrowPacks(id: ArrowId, requested: number): number {
+    const { packs } = arrowPurchase(id, this.quiver().counts[id], this.coins(), requested);
+    this.arrowPacks.update(current => ({ ...current, [id]: packs }));
+    return packs;
+  }
+  buyArrows(arrow: ArrowId, packs: number): void { this.npcTradeFeedback.set(this.arrowBuyCallback(arrow, packs)); }
   equipArrow(arrow: ArrowId): void { this.npcTradeFeedback.set(this.arrowEquipCallback(arrow)); }
   equipGear(id: GearId): void {
     const { slot } = GEAR[id];
@@ -653,6 +694,9 @@ export class HudService implements GameUi {
     this.npcLines = lines;
     this.npcPage = 0;
     this.npcOffer.set(offer ?? null);
+    this.materialQuantities.set({});
+    this.arrowPacks.set({});
+    this.elixirQuantities.set({});
     this.npcCompanionOffer.set(companionOffer ?? null);
     this.npcTradeFeedback.set('');
     this.sellAllPending.set(null);

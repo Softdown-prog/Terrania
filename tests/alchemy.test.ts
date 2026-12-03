@@ -28,7 +28,7 @@ test("cada receita tem o seu arquivo e usa só ingredientes que as criaturas rea
   const files = readdirSync(new URL(dir + "recipes/", import.meta.url)).map(f => f.replace(/\.ts$/, "")).sort();
   assert.deepEqual(files, ELIXIR_RECIPES.map(r => r.id).sort(), "um arquivo por receita, nomeado pelo id, na pasta recipes");
   assert.deepEqual(readdirSync(new URL(dir, import.meta.url)).filter(f => f.endsWith(".ts")).sort(),
-    ["alchemist.ts", "catalog.ts", "counts.ts", "index.ts", "recipe.ts", "results.ts"], "cada assunto no seu arquivo");
+    ["alchemist.ts", "catalog.ts", "counts.ts", "craftPlan.ts", "index.ts", "recipe.ts", "results.ts"], "cada assunto no seu arquivo");
   assert.deepEqual([...ELIXIR_IDS].sort(), ["antidote", "greater-potion"]);
   for (const recipe of ELIXIR_RECIPES) {
     assert.ok(recipe.price > 0 && Number.isSafeInteger(recipe.price) && recipe.name && recipe.description, recipe.id);
@@ -162,4 +162,17 @@ test("Ixtal oferece a alquimia no diálogo e não promete mais 'quando o laborat
   for (const outcome of ["elixir-crafted", "missing-ingredients", "insufficient-elixir-coins", "elixir-stack-full",
     "too-far-from-lab", "elixir-used", "no-elixir", "elixir-no-effect"] as const)
     assert.ok(INVENTORY_FEEDBACK[outcome].length > 5, outcome);
+});
+
+test("preparo em lote respeita o menor limite e debita só os frascos entregues", () => {
+  for (const recipe of ELIXIR_RECIPES) {
+    for (const [funded, supplied, room] of [[2, 4, 5], [4, 2, 5], [4, 4, 2]] as const) {
+      const materials = Object.fromEntries(recipe.ingredients.map(i => [i.material, i.quantity * supplied]));
+      const bag = bagFor(recipe, { materials, coins: recipe.price * funded, elixirs: { [recipe.id]: 99 - room } });
+      assert.equal(bag.craftElixir(recipe.id, 7), "elixir-crafted");
+      assert.equal(bag.elixirs[recipe.id], 99 - room + 2);
+      assert.equal(bag.coins, (funded - 2) * recipe.price);
+      for (const i of recipe.ingredients) assert.equal(bag.materials[i.material] ?? 0, (supplied - 2) * i.quantity);
+    }
+  }
 });

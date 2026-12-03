@@ -41,3 +41,5 @@
 .trade-food > .secondary-button {
   margin-top: 8px;
 }
+
+.staff-sale-row > .trade-qty { grid-column: 1 / -1; }

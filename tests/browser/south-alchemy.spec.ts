@@ -63,3 +63,29 @@ test("Casa de Venenos: Ixtal prepara a Poção Maior e o herói a bebe na bolsa 
   expect(drunk.inventory.elixirs).toBeUndefined();
   expect(errors).toEqual([]);
 });
+
+test("Ixtal prepara o lote escolhido, mostra os totais e salva os recursos restantes", async ({ page }, info) => {
+  const npc = NPCS.find(n => n.id === "south-ixtal")!;
+  await page.addInitScript(({ x, y, price }) => {
+    localStorage.setItem("terrania-origins-v1", JSON.stringify({
+      seed: 842136, x, y, hp: 100, kills: 0, defeated: [],
+      inventory: { coins: price * 4, materials: { "Polpa de Cacto Hidratante": 7, "Flor do Deserto": 4 } },
+    }));
+  }, { x: npc.x, y: npc.y + 24, price: POTION.price });
+  await page.goto("/jogar/?modo=solo");
+  const press = (button: ReturnType<typeof page.locator>) => info.project.name === "android" ? button.tap() : button.click();
+  await press(page.getByRole("button", { name: "Conversar (E)" }));
+  const row = page.locator('[data-recipe="greater-potion"]');
+  await expect(row.getByRole("spinbutton")).toHaveValue("1");
+  await press(row.getByRole("button", { name: "máx" }));
+  await expect(row.getByRole("spinbutton")).toHaveValue("3");
+  await press(row.getByRole("button", { name: "Um frasco a menos" }));
+  await expect(row.locator('[data-ingredient="Polpa de Cacto Hidratante"]')).toContainText("7/4");
+  await press(row.getByRole("button", { name: "Preparar 2 · 80 Terrania Gold" }));
+  await expect(page.locator("#npcTradeFeedback")).toContainText("2 × Poção Maior");
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("terrania-origins-v1") ?? "{}") as Save);
+  expect(saved.inventory).toMatchObject({ coins: 80, elixirs: { "greater-potion": 2, antidote: 0 },
+    materials: { "Polpa de Cacto Hidratante": 3, "Flor do Deserto": 2 } });
+  await expect(row.getByRole("spinbutton")).toHaveCount(0);
+  await expect(row.locator("#craft-greater-potion")).toContainText("Preparar 1");
+});

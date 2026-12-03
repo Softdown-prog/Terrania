@@ -109,7 +109,7 @@ export class Game {
     this.hud.onBankWithdraw(amount => this.shop(context => bankWithdraw(context, amount)));
     this.hud.onMaterialSale((market, material, quantity) => this.shop(context => sellMaterial(context, market, material, quantity)));
     this.hud.onMaterialSellAll(market => this.shop(context => sellAllMaterials(context, market)));
-    this.hud.onElixirCraft(id => this.shop(context => craftElixir(context, id)));
+    this.hud.onElixirCraft((id, quantity) => this.shop(context => craftElixir(context, id, quantity)));
     this.hud.onElixirUse(id => this.shop(context => drinkElixir(context, id)));
     this.hud.onFoodUse(id => this.shop(context => eatFood(context, id)));
     this.hud.onFoodTrade((id, quantity) => this.shop(context => buyFood(context, id, quantity)));
@@ -118,7 +118,7 @@ export class Game {
     this.hud.onBowEquip(bow => this.shop(context => equipBow(context, bow)));
     this.hud.onCrookEquip(crook => this.shop(context => equipCrook(context, crook)));
     this.hud.onStaffBuy(staff => this.shop(context => buyStaff(context, staff)));
-    this.hud.onArrowBuy(arrow => this.shop(context => buyArrows(context, arrow)));
+    this.hud.onArrowBuy((arrow, packs) => this.shop(context => buyArrows(context, arrow, packs)));
     this.hud.onArrowEquip(arrow => this.shop(context => equipArrow(context, arrow)));
     this.hud.onGearEquip((slot, item) => this.shop(context => equipGear(context, slot, item)));
     this.hud.onCompanionRecruit(() => this.shop(recruitCompanion));

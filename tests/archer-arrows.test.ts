@@ -84,3 +84,12 @@ test("as mensagens da compra e da troca existem (o tipo exige cobrir todo result
   assert.match(INVENTORY_FEEDBACK["arrows-insufficient-coins"], /junco/); assert.match(INVENTORY_FEEDBACK["arrows-insufficient-coins"], /ferro/);
   assert.match(INVENTORY_FEEDBACK["arrows-too-far"], /Irmandade dos Arqueiros/); assert.equal(MAX_ARROWS, 99);
 });
+
+test("comprar vários pacotes respeita moedas e só fraciona o último para completar a aljava", () => {
+  const bag = archer(34, q(76, 0));
+  assert.equal(bag.buyArrows("iron", { hp: 50 }, 5), "arrows-bought");
+  assert.deepEqual([bag.quiver.counts.iron, bag.coins], [10, 4]);
+  const near = archer(23, q(76, 0));
+  assert.equal(near.buyArrows("reed", { hp: 50 }, 3), "arrows-bought");
+  assert.deepEqual([near.quiver.counts.reed, near.coins], [99, 0]);
+});

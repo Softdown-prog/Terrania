@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { materialSalePrice, describeCoins } from "../../src/engine/character/coins/index.ts";
 import { NPCS } from "../../src/world/npcs.ts";
 
 /**
@@ -31,12 +32,12 @@ test("Bazar: Zinha compra o raro em moedas e não o saque comum (desktop/Android
   await talkTo(page, "south-zinha", info.project.name === "android");
   const dialog = page.getByRole("dialog", { name: "Zinha Dedos-de-Cobre" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(`[data-sell-one="${RARE}"]`)).toBeVisible();
-  await expect(dialog.locator(`[data-sell-one="${COMMON}"]`)).toHaveCount(0);
-  await press(dialog.locator(`[data-sell-one="${RARE}"]`));
+  await expect(dialog.locator(`[data-sell-material="${RARE}"]`)).toBeVisible();
+  await expect(dialog.locator(`[data-sell-material="${COMMON}"]`)).toHaveCount(0);
+  await press(dialog.locator(`[data-sell-material="${RARE}"]`));
   await expect(dialog.locator("#npcTradeFeedback")).toContainText("Vendeu 1 × Dente Dourado de Roedor por 1 Cripta Coin e 15 Terrania Gold");
   expect((await savedGame(page)).inventory).toMatchObject({ coins: 115, materials: { [RARE]: 1, [COMMON]: 4 } });
-  await press(dialog.locator(`[data-sell-one="${RARE}"]`));
+  await press(dialog.locator(`[data-sell-material="${RARE}"]`));
   await expect.poll(async () => (await savedGame(page)).inventory.coins).toBe(230);
   expect((await savedGame(page)).inventory.materials?.[RARE]).toBeUndefined();
   await expect(dialog.getByText("Você não tem nada que esta banca compre.")).toBeVisible();
@@ -48,13 +49,39 @@ test("Ossuário: o Coletor Marn compra o saque comum e não o raro (desktop/Andr
   await talkTo(page, "south-marn", info.project.name === "android");
   const dialog = page.getByRole("dialog", { name: "Coletor Marn" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(`[data-sell-one="${RARE}"]`)).toHaveCount(0);
-  await expect(dialog.locator(`[data-sell-one="${COMMON}"]`)).toBeVisible();
-  await press(dialog.locator(`[data-sell-all="${COMMON}"]`));
+  await expect(dialog.locator(`[data-sell-material="${RARE}"]`)).toHaveCount(0);
+  await expect(dialog.locator(`[data-sell-material="${COMMON}"]`)).toBeVisible();
+  await press(dialog.getByRole("button", { name: "máx", exact: true }));
+  await press(dialog.locator(`[data-sell-material="${COMMON}"]`));
   await expect(dialog.locator("#npcTradeFeedback")).toContainText("Vendeu 4 × Rabo de Rato");
   const after = (await savedGame(page)).inventory;
   expect(after.coins).toBeGreaterThan(0);
   expect(after.coins).toBeLessThan(100);
   expect(after.materials?.[COMMON]).toBeUndefined();
   expect(after.materials?.[RARE]).toBe(2);
+});
+
+test("Ossuário: escolher uma parte da pilha atualiza o total e preserva o restante", async ({ page }, info) => {
+  const android = info.project.name === "android";
+  const press = (l: ReturnType<typeof page.locator>) => android ? l.tap() : l.click();
+  await talkTo(page, "south-marn", android);
+  const row = page.locator(`[data-material="${COMMON}"]`);
+  const amount = row.getByRole("spinbutton");
+  await expect(amount).toHaveValue("1");
+  await press(row.getByRole("button", { name: "máx" }));
+  await expect(amount).toHaveValue("4");
+  await press(row.getByRole("button", { name: /a menos/ }));
+  await expect(amount).toHaveValue("3");
+  await amount.fill("1");
+  await amount.blur();
+  await press(row.getByRole("button", { name: /a mais/ }));
+  const total = 2 * materialSalePrice(COMMON)!;
+  const sale = row.getByRole("button", { name: `Vender 2 × ${COMMON} · ${describeCoins(total)}` });
+  await expect(sale).toBeVisible();
+  expect((await savedGame(page)).inventory.coins ?? 0).toBe(0);
+  await press(sale);
+  await expect.poll(async () => (await savedGame(page)).inventory).toMatchObject({
+    coins: total, materials: { [COMMON]: 2, [RARE]: 2 },
+  });
+  await expect(row.getByRole("button", { name: /a mais/ })).toBeDisabled();
 });

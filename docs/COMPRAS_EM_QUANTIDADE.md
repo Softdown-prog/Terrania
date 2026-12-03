@@ -1,6 +1,6 @@
 # Comprar, vender e trocar em quantidade
 
-**Proposta** do dono (2026-11-29). **Fatia 1 feita (ADR 0137): Lina, alimentos e gel → poção em quantidade.** **Fatia 2 feita (ADR 0138): "Vender tudo" no Bazar e no Ossuário, com o total à vista e confirmação.** Falta: o seletor de quantidade ao vender um material e as outras lojas. O resto do texto abaixo é a proposta original: este documento junta o relato, o que o código faz hoje e o que falta decidir. **Todos os números e escolhas abaixo são propostas que o dono ajusta.**
+**Proposta** do dono (2026-11-29). **Fatia 1 feita (ADR 0137): Lina, alimentos e gel → poção em quantidade.** **Fatia 2 feita (ADR 0138): "Vender tudo" no Bazar e no Ossuário, com o total à vista e confirmação.** O Bazar e o Ossuário também têm seletor por material. Orlan e Ixtal também oferecem quantidade. O resto do texto abaixo é a proposta original: este documento junta o relato, o que o código faz hoje e o que falta decidir. **Todos os números e escolhas abaixo são propostas que o dono ajusta.**
 
 ## O relato do dono
 - Na hora de **comprar**, parece que só dá para comprar **2 ou 3** maçãs ou carnes assadas por vez.
@@ -37,3 +37,15 @@ Nada além do pedido. A ordem proposta: **reproduzir o defeito**, depois **a Lin
 - **Decisão tomada:** o número do seletor começa em 1 (não no máximo), para um clique distraído não comprar 99 maçãs; o "máx" vai ao limite. Se o dono preferir começar no máximo, é uma linha.
 - **Falta:** o seletor − / número / + ao vender um material (hoje há "Vender 1" e "Vender todos"), Casa de Venenos e flechas.
 - **Fatia 2 feita (2026-11-30, ADR 0138):** "Vender tudo" no Bazar e no Ossuário: mostra "N itens por X", pede confirmação (estes materiais também são ingredientes dos elixires do Ixtal) e vende de uma vez tudo o que a banca compra.
+
+## Venda por material no Bazar e no Ossuário
+
+O seletor começa em uma unidade e vai até a quantidade desse material na bolsa. O botão mostra o total em moedas antes de vender. A confirmação de “Vender tudo” continua disponível para vender os vários materiais da banca juntos.
+
+## Flechas da Irmandade
+
+Orlan começa oferecendo um pacote. Quando há espaço e moedas para mais, o seletor escolhe quantos pacotes comprar. O botão mostra quantas flechas entram e o custo total. Cada pacote segue o ADR 0117, inclusive o último, que pode trazer só o que falta para encher a aljava.
+
+## Casa de Venenos
+
+Ao conversar com Ixtal, cada receita começa em um frasco. O máximo considera moedas, cada ingrediente e o espaço livre na pilha do elixir. A janela mostra o custo total e os ingredientes necessários para a quantidade selecionada antes de preparar.
