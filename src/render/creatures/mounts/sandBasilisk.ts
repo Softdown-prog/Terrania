@@ -10,10 +10,10 @@ import { drawTorso, torsoPath, type TorsoSpec } from "../shared/anatomy/torso.ts
 import { ellipse, rgba } from "../../draw.ts";
 
 export const SAND_BASILISK_TORSO: TorsoSpec = { front: 25, rear: -29, withers: -33, back: -31, croup: -28, bellyFront: -15, bellyRear: -16, shoulderX: 14, haunchX: -17, muscle: 8 };
-const C = {
+export const C = {
   deep: "#2c4238", base: "#83995f", lit: "#c3d7a1", gold: "#d6aa6d", copper: "#b87942", leather: "#774c36", bone: "#efe0b5", black: "#202c2b", lime: "#b6d15b", mud: "#776b50", glint: "#fff3d6",
 } as const;
-const PALETTE: Palette = { base: C.base, dark: C.deep, light: C.lit, accent: C.gold, tack: C.leather };
+export const PALETTE: Palette = { base: C.base, dark: C.deep, light: C.lit, accent: C.gold, tack: C.leather };
 
 /** Quatro pernas dobradas de réptil, em diagonais. */
 function legs(ctx: CanvasRenderingContext2D, time: number, far: boolean, gait?: MountGaitState): void {

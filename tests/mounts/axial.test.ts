@@ -7,6 +7,7 @@ import { axialLifts } from "../../src/render/creatures/shared/anatomy/axial.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "../../src/render/creatures/mounts/darkGriffinAxial.ts";
+import { drawBasiliskFront, drawBasiliskRear } from "../../src/render/creatures/mounts/sandBasiliskAxial.ts";
 import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
 import { drawUnicornFront, drawUnicornRear } from "../../src/render/creatures/mounts/silverUnicornAxial.ts";
 import { drawLionFront, drawLionRear } from "../../src/render/creatures/mounts/fireLionAxial.ts";
@@ -24,7 +25,7 @@ import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
  * o cavaleiro com as duas pernas pendentes e a ligação na cena.
  */
 const ride = (over: Partial<MountRide> = {}): MountRide => ({ phase: 1, moving: 1, facing: 1, ...over });
-const sig = (r?: MountRide, id: "warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" | "cavern-bear" | "sand-basilisk" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
+const sig = (r?: MountRide, id: "warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" | "cavern-bear" | "cargo-beetle" = "warhorse", t = 1) => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, t, r); return rec.metrics().signature; }); };
 const calls = (draw: (ctx: CanvasRenderingContext2D) => void): Array<{ name: string; args: number[] }> => {
   const out: Array<{ name: string; args: number[] }> = [];
   const stub = new Proxy({}, { get: (_t, name: string) => (...args: unknown[]) => { out.push({ name, args: args.filter((a): a is number => typeof a === "number") }); return name.startsWith("create") ? { addColorStop() {} } : undefined; }, set: () => true });
@@ -37,8 +38,8 @@ const hands = (list: ReturnType<typeof hero>) => list.filter(c => c.name === "el
 const reset = () => { resetRideMemory(); resetSmoothing(); };
 const walk = (faceX: number, faceY: number) => ({ faceX, faceY, walkTime: 1, vx: faceX * 70, vy: faceY * 70 });
 
-const WITH_VIEWS = ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"];
-test("o Cavalo, o Leão, o Alce, o Unicórnio, a Cabra, o Urso e o Grifo têm as vistas de frente e de costas; as outras ainda não", () => {
+const WITH_VIEWS = ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"];
+test("o Cavalo, o Leão, o Alce, o Unicórnio, a Cabra, o Urso, o Grifo e o Lagarto têm as vistas de frente e de costas; as outras ainda não", () => {
   assert.deepEqual(Object.keys(AXIAL_MOUNTS).sort(), WITH_VIEWS);
   for (const id of MOUNT_IDS) assert.equal(mountHasAxialView(id), WITH_VIEWS.includes(id), id);
 });
@@ -50,6 +51,7 @@ test("cada montaria tem o par certo de desenhos: de frente com o de frente, de c
   assert.equal(AXIAL_MOUNTS["mountain-goat"]!.front, drawGoatFront); assert.equal(AXIAL_MOUNTS["mountain-goat"]!.rear, drawGoatRear);
   assert.equal(AXIAL_MOUNTS["cavern-bear"]!.front, drawBearFront); assert.equal(AXIAL_MOUNTS["cavern-bear"]!.rear, drawBearRear);
   assert.equal(AXIAL_MOUNTS["dark-griffin"]!.front, drawGriffinFront); assert.equal(AXIAL_MOUNTS["dark-griffin"]!.rear, drawGriffinRear);
+  assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.front, drawBasiliskFront); assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.rear, drawBasiliskRear);
   assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.front, drawUnicornFront); assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.rear, drawUnicornRear);
 });
 
@@ -114,7 +116,7 @@ test("as pernas só levantam: lados opostos em oposição, nada quando parado, n
   for (let i = 0; i < 24; i++) { const [a, b] = axialLifts(i * .3, 1, 5); assert.ok(a === 0 || b === 0, "nunca as duas ao mesmo tempo"); }
 });
 
-const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<"warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" | "cavern-bear" | "dark-griffin">;
+const AXIAL_IDS = Object.keys(AXIAL_MOUNTS) as Array<"warhorse" | "fire-lion" | "imperial-elk" | "silver-unicorn" | "mountain-goat" | "cavern-bear" | "dark-griffin" | "sand-basilisk">;
 
 test("cada montaria com as vistas desenha uma figura própria de frente, outra de costas, e as duas andam", () => {
   for (const id of AXIAL_IDS) {
@@ -149,7 +151,7 @@ test("a vista não depende do lado em que ele olhava antes", () => {
 });
 
 test("montaria sem vista própria ignora o pedido e continua de lado", () => {
-  assert.equal(sig(ride({ view: "front" }), "sand-basilisk"), sig(ride(), "sand-basilisk"));
+  assert.equal(sig(ride({ view: "front" }), "cargo-beetle"), sig(ride(), "cargo-beetle"));
 });
 
 test("o cavaleiro de frente ou de costas fica com as duas pernas, uma de cada lado, e as mãos no meio", () => {
@@ -212,7 +214,7 @@ const lowest = (draw: (ctx: CanvasRenderingContext2D) => void, side: -1 | 1, edg
 test("a pata que levanta é a do lado certo: de costas a da esquerda da tela primeiro, de frente a de trás da direita (e a perna não levanta quando parado)", () => {
   const still = { phase: 0, moving: 0, facing: 1 as const }, step = { phase: 0, moving: 1, facing: 1 as const };
   // de frente só as pernas de trás (as mais afastadas do centro) contam: o `edge` deixa de fora as da frente, que levantam no passo oposto
-  const farEdge: Record<string, number> = { warhorse: 9.6, "silver-unicorn": 9.6, "imperial-elk": 9.5, "fire-lion": 9.6, "mountain-goat": 8.6, "cavern-bear": 14, "dark-griffin": 9 };
+  const farEdge: Record<string, number> = { warhorse: 9.6, "silver-unicorn": 9.6, "imperial-elk": 9.5, "fire-lion": 9.6, "mountain-goat": 8.6, "cavern-bear": 14, "dark-griffin": 9, "sand-basilisk": 16.5 };
   for (const id of AXIAL_IDS) {
     const mount = AXIAL_MOUNTS[id]!, p = PALETTES[id];
     const rear = (g: MountRide, side: -1 | 1) => lowest(c => mount.rear(c, p, 1.3, g), side, 5.5);

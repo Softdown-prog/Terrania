@@ -8,7 +8,7 @@
 3. **Patas** do kit comum (`axial.ts`): só levantam, uma de cada lado, nada quando parado, com os mesmos testes das outras (lado que levanta, de frente e de costas, e a diagonal das quatro patas).
 
 ## Fora desta fatia
-As três montarias sem as vistas (Lagarto das Areias, Besouro de Carga, Hipocampo das Marés), que têm corpos bem diferentes (réptil de ventre baixo, seis patas, cauda de peixe), e as diagonais.
+As montarias sem as vistas (o Lagarto veio no [ADR 0149](0149-lagarto-das-areias-de-frente-e-de-costas.md); restam Besouro de Carga e Hipocampo das Marés, de corpos bem diferentes) e as diagonais.
 
 ## Verificação
 `tests/mounts/axial.test.ts` (19 testes): registro, pares frente/costas, figura própria por montaria, lado da pata que levanta (de costas, de frente atrás e de frente na frente). Os dois desenhistas novos estão em `tests/helpers/artAssets.ts`, pisos do contrato de arte intactos. Teste de mutação (troca frente↔costas, troca do lado de cada par de patas, passada zerada): **todos pegos**. O teste da montaria "sem vistas" passou a usar o Lagarto das Areias, já que o Grifo agora tem as vistas.

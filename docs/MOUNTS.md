@@ -22,11 +22,12 @@ ou para cima a montaria aparece de frente ou de costas, com as patas levantando
 uma de cada vez e o herói com as duas pernas pendentes
 ([ADR 0144](adr/0144-montaria-de-frente-e-de-costas.md)); por enquanto só o
 Cavalo de Batalha, Leão do Fogo, Alce Imperial, Unicórnio de Prata, Cabra da Montanha,
-Urso das Cavernas e Grifo Sombrio ([ADR 0145](adr/0145-leao-do-fogo-de-frente-e-de-costas.md),
+Urso das Cavernas, Grifo Sombrio e Lagarto das Areias ([ADR 0145](adr/0145-leao-do-fogo-de-frente-e-de-costas.md),
 [ADR 0146](adr/0146-alce-e-unicornio-de-frente-e-de-costas.md),
 [ADR 0147](adr/0147-cabra-e-urso-de-frente-e-de-costas.md),
-[ADR 0148](adr/0148-grifo-sombrio-de-frente-e-de-costas.md)) têm essas vistas, as
-outras três seguem de lado.
+[ADR 0148](adr/0148-grifo-sombrio-de-frente-e-de-costas.md),
+[ADR 0149](adr/0149-lagarto-das-areias-de-frente-e-de-costas.md)) têm essas vistas, as
+outras duas seguem de lado.
 
 | Montaria | Tier | Nível | HP | Energia | Velocidade | Ataque | Habilidade planejada |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
