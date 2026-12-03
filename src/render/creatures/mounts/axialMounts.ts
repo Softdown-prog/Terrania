@@ -3,7 +3,7 @@
  * para cima nem para baixo).
  */
 import type { MountId } from "../../../actors/MountCatalog.ts";
-import type { MountGaitState } from "../shared/anatomy/gait.ts";
+import type { MountGaitState, MountView } from "../shared/anatomy/gait.ts";
 import type { Palette } from "./geometry.ts";
 import { drawHippocampusFront, drawHippocampusRear } from "./tidalHippocampusAxial.ts";
 import { drawBeetleFront, drawBeetleRear } from "./cargoBeetleAxial.ts";
@@ -15,12 +15,14 @@ import { drawGoatFront, drawGoatRear } from "./mountainGoatAxial.ts";
 import { drawBasiliskFront, drawBasiliskRear } from "./sandBasiliskAxial.ts";
 import { drawUnicornFront, drawUnicornRear } from "./silverUnicornAxial.ts";
 import { drawWarhorseFront, drawWarhorseRear } from "./warhorseAxial.ts";
+import { drawWarhorseFrontQuarter, drawWarhorseRearQuarter } from "./warhorseDiagonal.ts";
 
 export type AxialPainter = (ctx: CanvasRenderingContext2D, p: Palette, time: number, gait?: MountGaitState) => void;
-export interface AxialMount { readonly front: AxialPainter; readonly rear: AxialPainter }
+/** `quarter`: as vistas em três quartos (ADR 0165), desenhadas olhando para a direita (a cena espelha); vêm espécie por espécie. */
+export interface AxialMount { readonly front: AxialPainter; readonly rear: AxialPainter; readonly quarter?: { readonly front: AxialPainter; readonly rear: AxialPainter } }
 
 export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
-  warhorse: { front: drawWarhorseFront, rear: drawWarhorseRear },
+  warhorse: { front: drawWarhorseFront, rear: drawWarhorseRear, quarter: { front: drawWarhorseFrontQuarter, rear: drawWarhorseRearQuarter } },
   "imperial-elk": { front: drawElkFront, rear: drawElkRear },
   "fire-lion": { front: drawLionFront, rear: drawLionRear },
   "mountain-goat": { front: drawGoatFront, rear: drawGoatRear },
@@ -32,3 +34,10 @@ export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
   "tidal-hippocampus": { front: drawHippocampusFront, rear: drawHippocampusRear },
 };
 export const mountHasAxialView = (id: MountId): boolean => id in AXIAL_MOUNTS;
+/** As montarias que têm vista em três quartos (ADR 0165): até lá, nas diagonais, ficam de lado. */
+export const mountHasQuarterView = (id: MountId): boolean => AXIAL_MOUNTS[id]?.quarter !== undefined;
+/** O desenho da vista pedida, ou nada (então a montaria fica de lado). */
+export function axialPainter(id: MountId, view: MountView): AxialPainter | undefined {
+  const m = AXIAL_MOUNTS[id];
+  return view === "front" ? m?.front : view === "back" ? m?.rear : view === "frontSide" ? m?.quarter?.front : view === "backSide" ? m?.quarter?.rear : undefined;
+}

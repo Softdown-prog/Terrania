@@ -23,7 +23,7 @@ import { drawMagePendant } from "./hero/mage/gear/pendant.ts";
 import { drawMageRing } from "./hero/mage/gear/ring.ts";
 import type { LegWear } from "./hero/mage/gear/legwear.ts";
 import { riderPose } from "./hero/ride.ts";
-import { stepRide, type MountRide } from "./creatures/shared/anatomy/gait.ts";
+import { isAxialView, stepRide, type MountRide } from "./creatures/shared/anatomy/gait.ts";
 
 export type HeroVisual = Pick<
   Player,
@@ -244,7 +244,7 @@ export function renderHero(
   // --- pernas, ordenadas por profundidade -------------------------------
   // Montado, ele está sentado na sela: o quadril no assento, a coxa para a frente (para onde a montaria olha) e a canela pendurada até o estribo. Só a perna do lado da
   // tela aparece; a outra fica atrás do corpo da montaria. A pé, as pernas vêm da passada.
-  if (rd && rp && rd.view) {
+  if (rd && rp && isAxialView(rd.view)) {
     // A montaria vem de frente ou de costas (ADR 0144): as duas pernas pendem uma de cada lado do tronco do animal, os joelhos abertos e os pés nos estribos.
     for (const s of [-1, 1]) drawLeg(ctx, s * 2.6, s * 9.4, 5.4 + rp.leg * (s < 0 ? 1 : -1) * .6, 0, s, tone, 0, hasBoots, hasLegs, wear?.legwear, { hipY: -7.5, knee: [s * 8.2, -4.6] });
   } else if (rd && rp) {
@@ -385,7 +385,7 @@ export function renderHero(
   const swordSide = held.hand;
   // A mão que não segura a arma: a pé, balança com a passada; montado, fica na rédea, à frente da cintura, subindo e descendo com a montaria.
   const restHand = (s: number): readonly [number, number] => rp
-    ? [s * 4.4 * wf + (rd?.view ? 0 : (rd?.facing ?? 1) * 3.2), -15.2 + rp.hand + breath * 0.3]
+    ? [s * 4.4 * wf + (isAxialView(rd?.view) ? 0 : (rd?.facing ?? 1) * 3.2), -15.2 + rp.hand + breath * 0.3]
     : [s * 9.6 * wf + mvx * swing * -s * 4.2, -12.5 + mvy * swing * -s * 2.8 - swing * -s * 1.2 + breath * 0.3];
   // No tiro, a mão livre do Arqueiro sobe até a corda e a puxa (ADR 0116).
   const handOf = (s: number): readonly [number, number] => {

@@ -9,11 +9,13 @@ export interface MountRide {
   readonly moving: number;
   /** +1: olha para a direita; −1: para a esquerda. */
   readonly facing: 1 | -1;
-  /** Por onde o animal é visto (ADR 0144): de lado (padrão), de frente (andando para baixo da tela) ou de costas (para cima). Sem o campo, é de lado. */
+  /** Por onde o animal é visto (ADR 0144, 0165): de lado (padrão), de frente (andando para baixo da tela), de costas (para cima) ou em três quartos (nas diagonais). Sem o campo, é de lado. */
   readonly view?: MountView | undefined;
 }
-/** A vista da montaria: `side` de lado (esquerda/direita), `front` de frente, `back` de costas. */
-export type MountView = "side" | "front" | "back";
+/** A vista da montaria: `side` de lado (esquerda/direita), `front` de frente, `back` de costas, `frontSide` e `backSide` em três quartos (para baixo e para cima, de viés; olham para o lado do `facing`). */
+export type MountView = "side" | "front" | "back" | "frontSide" | "backSide";
+/** De frente ou de costas (as vistas retas, que não espelham e não têm lado). */
+export const isAxialView = (view: MountView | undefined): boolean => view === "front" || view === "back";
 export type MountGaitState = Pick<MountRide, "phase" | "moving">;
 
 /** Posições da passada por volta no quadro pronto (12: cada diagonal pisa e levanta em três quadros). */
@@ -25,7 +27,7 @@ const finite = (n: number): number => Number.isFinite(n) ? n : 0;
 export function stepRide(ride: MountRide): MountRide {
   const turns = finite(ride.phase) / TAU, steps = Math.round((turns - Math.floor(turns)) * RIDE_PHASE_STEPS) % RIDE_PHASE_STEPS;
   const base = { phase: steps / RIDE_PHASE_STEPS * TAU, moving: Math.round(Math.min(1, Math.max(0, finite(ride.moving))) * 10) / 10, facing: ride.facing < 0 ? -1 as const : 1 as const };
-  return ride.view === "front" || ride.view === "back" ? { ...base, view: ride.view } : base;
+  return ride.view === "front" || ride.view === "back" || ride.view === "frontSide" || ride.view === "backSide" ? { ...base, view: ride.view } : base;
 }
 
 /** A passada andando e, parada, a pose de repouso (a pata sem balanço nem altura). */

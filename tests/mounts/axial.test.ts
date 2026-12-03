@@ -62,6 +62,10 @@ test("cada montaria tem o par certo de desenhos: de frente com o de frente, de c
 test("o passo guarda a vista de frente ou de costas e descarta o resto", () => {
   assert.equal(stepRide(ride({ view: "front" })).view, "front");
   assert.equal(stepRide(ride({ view: "back" })).view, "back");
+  assert.equal(stepRide(ride({ view: "frontSide" })).view, "frontSide", "as diagonais (ADR 0165) também entram");
+  assert.equal(stepRide(ride({ view: "backSide" })).view, "backSide");
+  assert.equal(stepRide(ride({ view: "frontSide" })).view, "frontSide", "as diagonais (ADR 0165) também entram");
+  assert.equal(stepRide(ride({ view: "backSide" })).view, "backSide");
   assert.equal("view" in stepRide(ride({ view: "side" })), false, "de lado é o padrão e não entra na chave do cache");
   assert.equal("view" in stepRide(ride()), false);
   assert.equal("view" in stepRide(ride({ view: "diagonal" as "front" })), false, "valor estranho vira de lado");
@@ -183,10 +187,10 @@ test("o cavaleiro de frente ou de costas fica com as duas pernas, uma de cada la
 
 test("a cena liga a vista: pergunta à montaria se tem as vistas e só desloca o cavaleiro de lado", () => {
   const scene = readFileSync("src/ui/CanvasScene.ts", "utf8");
-  assert.match(scene, /rideOf\(player,\s*"player",\s*time,\s*mountHasAxialView\(mount\)\)/);
-  assert.match(scene, /mount&&ride&&!ride\.view\?mountRiderShiftX\(mount\)\*ride\.facing:0/);
+  assert.match(scene, /rideOf\(player,\s*"player",\s*time,\s*mountHasAxialView\(mount\),\s*mountHasQuarterView\(mount\)\)/);
+  assert.match(scene, /mount&&ride&&\(!ride\.view\|\|ride\.view==="side"\)\?mountRiderShiftX\(mount\)\*ride\.facing:0/);
   const mounts = readFileSync("src/render/mounts.ts", "utf8");
-  assert.match(mounts, /view==="side"\?stepped\.facing:view/, "a chave do cache distingue as vistas");
+  assert.match(mounts, /isAxialView\(view\)\?view:view==="side"\?stepped\.facing:`\$\{view\}\$\{stepped\.facing\}`/, "a chave do cache distingue as vistas");
   assert.match(mounts, /export \{[^}]*mountHasAxialView/);
 });
 

@@ -28,22 +28,38 @@ const views = new Map<string, MountView>();
  * Por onde a montaria é vista (ADR 0144): andando (ou olhando) quase reto para baixo da tela ela vem de frente; para cima, de costas; o resto, de lado. Com folga entre
  * entrar e sair da vista (o joystick passa por valores no meio): na faixa intermediária fica a vista de antes. Sem as duas vistas desenhadas (`axial` falso), sempre de lado.
  */
-function viewOf(id: string, faceX: number, faceY: number, axial: boolean): MountView {
+function viewOf(id: string, faceX: number, faceY: number, axial: boolean, quarter: boolean): MountView {
   if (!axial) return "side";
   const last = views.get(id) ?? "side";
-  const next: MountView = Math.abs(faceX) < .45 && faceY > .55 ? "front" : Math.abs(faceX) < .45 && faceY < -.55 ? "back"
+  const next: MountView = quarter ? viewWithQuarters(last, faceX, faceY) : Math.abs(faceX) < .45 && faceY > .55 ? "front" : Math.abs(faceX) < .45 && faceY < -.55 ? "back"
     : Math.abs(faceX) > .6 || Math.abs(faceY) < .4 ? "side" : last;
   views.delete(id); views.set(id, next);
   if (views.size > 32) { const first = views.keys().next().value; if (first !== undefined) views.delete(first); }
   return next;
 }
+/** O ângulo do olhar com a vertical da tela, em graus: 0 reto para baixo ou para cima, 90 reto para o lado. */
+const angleOf = (faceX: number, faceY: number): number => Math.atan2(Math.abs(faceX), Math.abs(faceY)) * 180 / Math.PI;
+/**
+ * Com as diagonais desenhadas (ADR 0165) a vista sai do ângulo do olhar: até 28° da vertical, de frente ou de costas; de 38° a 62°, em três quartos; a partir de 72°, de lado.
+ * Entre uma faixa e outra fica a vista de antes, a não ser que ela já não combine com o sentido (para baixo ou para cima): então vale a mais próxima.
+ */
+function viewWithQuarters(last: MountView, faceX: number, faceY: number): MountView {
+  const down = faceY > 0, angle = angleOf(faceX, faceY);
+  if (Math.hypot(faceX, faceY) < .3) return last;
+  const straight = down ? "front" : "back", quarter = down ? "frontSide" : "backSide";
+  if (angle < 28 && Math.abs(faceY) > .3) return straight;
+  if (angle >= 38 && angle <= 62) return quarter;
+  if (angle > 72) return "side";
+  const fits = last === "side" || last === straight || last === quarter;
+  return fits ? last : angle < 45 ? straight : quarter;
+}
 export const resetRideMemory = (): void => { facings.clear(); views.clear(); };
 
 export interface RideInput { readonly faceX: number; readonly faceY?: number | undefined; readonly walkTime: number; readonly vx?: number | undefined; readonly vy?: number | undefined }
 /** O andar da montaria sob este herói (sem degraus: `renderMount` e `renderHero` os aplicam, cada um onde precisa). */
-export function rideOf(player: RideInput, id: string, time: number | undefined, axial = false): MountRide {
+export function rideOf(player: RideInput, id: string, time: number | undefined, axial = false, quarter = false): MountRide {
   const speed = Math.hypot(finite(player.vx), finite(player.vy));
-  const view = viewOf(id, finite(player.faceX), finite(player.faceY), axial);
+  const view = viewOf(id, finite(player.faceX), finite(player.faceY), axial, quarter);
   return {
     phase: finite(player.walkTime) * RIDE_PHASE_PER_WALK,
     moving: smoothTo("ride-m:" + id, smoothstep(speed / 70), time, 12),

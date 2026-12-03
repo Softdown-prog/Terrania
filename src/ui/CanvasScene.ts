@@ -19,7 +19,7 @@ import { drawCaveEntrance, drawCaveView } from '../render/cave.ts';
 import { rideOf } from '../render/hero/ride.ts';
 import { renderRootedFeet } from '../render/rootedFeet.ts';
 import { renderHealGlow } from '../render/healGlow.ts';
-import { mountHasAxialView, mountRiderLift, mountRiderShiftX, renderMount, renderMountTracks, renderStableFence } from '../render/mounts.ts';
+import { mountHasAxialView, mountHasQuarterView, mountRiderLift, mountRiderShiftX, renderMount, renderMountTracks, renderStableFence } from '../render/mounts.ts';
 import { STABLE_MASTER, WILD_WARHORSE, WILD_HOOFPRINTS } from '../world/mountLocations.ts';
 import type { MountId } from '../actors/MountCatalog.ts';
 import { caveEntrancesInArea } from '../world/caves.ts';
@@ -169,14 +169,14 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
     actors.push({ y: companion.y, draw: () => drawCompanion(ctx, companion, left, top, time) });
   actors.push({ y: player.y, draw: () => {
     // Montado (ADR 0092): a montaria olha para onde o herói olha e anda só quando ele anda; o herói senta no centro da sela e acompanha o lombo.
-    const ride = mount ? rideOf(player, "player", time, mountHasAxialView(mount)) : undefined;
+    const ride = mount ? rideOf(player, "player", time, mountHasAxialView(mount), mountHasQuarterView(mount)) : undefined;
     // Brilho de cura (ADR 0098): a poça de luz fica no chão, por baixo da montaria e do herói; a aura vem por cima.
     const glow = player.healGlow ?? 0;
     if(glow>0)renderHealGlow(ctx,player.x-left,player.y-top,time,glow,"back");
     if(mount&&ride)renderMount(ctx,mount,player.x-left,player.y-top,time,ride);
     renderHero(ctx,
       { ...player, gear: playerGear, equippedWeapon: playerWeapon, ...playerClass, ride },
-      player.x-left+(mount&&ride&&!ride.view?mountRiderShiftX(mount)*ride.facing:0),player.y-top-(mount?mountRiderLift(mount):0),time);
+      player.x-left+(mount&&ride&&(!ride.view||ride.view==="side")?mountRiderShiftX(mount)*ride.facing:0),player.y-top-(mount?mountRiderLift(mount):0),time);
     // Enraizado (ADR 0094): as raízes prendem os pés, no chão e não sobre a montaria.
     if((player.debuffs?.root ?? 0)>0)renderRootedFeet(ctx,player.x-left,player.y-top,time,player.debuffs!.root!);
     if(glow>0)renderHealGlow(ctx,player.x-left,player.y-top,time,glow,"front",mount?mountRiderLift(mount):0);
