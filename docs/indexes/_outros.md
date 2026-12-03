@@ -231,6 +231,7 @@
 - [`docs/adr/0159-cabeca-da-cabra-da-montanha.md`](../../docs/adr/0159-cabeca-da-cabra-da-montanha.md)
 - [`docs/adr/0160-chifre-do-unicornio-de-prata.md`](../../docs/adr/0160-chifre-do-unicornio-de-prata.md)
 - [`docs/adr/0161-cabeca-do-hipocampo-das-mares.md`](../../docs/adr/0161-cabeca-do-hipocampo-das-mares.md)
+- [`docs/adr/0162-arreio-do-cavalo-de-batalha.md`](../../docs/adr/0162-arreio-do-cavalo-de-batalha.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

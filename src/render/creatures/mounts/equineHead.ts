@@ -4,7 +4,7 @@
  */
 import type { Palette } from "./geometry.ts";
 import { EDGE, GLINT } from "./geometry.ts";
-import { ellipse, rgba, shade } from "../../draw.ts";
+import { ellipse, rgba, shade, TAU } from "../../draw.ts";
 
 export interface EquineHeadOptions { readonly x: number; readonly y: number; readonly time: number; readonly scale?: number; readonly bridle?: boolean }
 
@@ -36,15 +36,31 @@ export function drawEquineHead(ctx: CanvasRenderingContext2D, p: Palette, o: Equ
   ellipse(ctx, 15.4, 11.2, 3.2, 3.3, shade(p.light, -.05));
   ellipse(ctx, 17.6, 10.2, 1.5, 1, shade(p.dark, -.4));
   ctx.strokeStyle = shade(p.dark, -.2); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(10, 15.6); ctx.quadraticCurveTo(14, 15.4, 17.5, 14.4); ctx.stroke();
+  // osso da mandíbula e asa da narina
+  ctx.lineCap = "round"; ctx.strokeStyle = rgba(p.dark, .32); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(3.2, 4.8); ctx.quadraticCurveTo(5.4, 10.4, 8.4, 12.8); ctx.stroke();
+  ctx.strokeStyle = shade(p.dark, -.3); ctx.beginPath(); ctx.moveTo(16, 9.4); ctx.quadraticCurveTo(18.4, 8.2, 19.8, 10.2); ctx.stroke(); ctx.lineCap = "butt";
   // olho com pálpebra e brilho
   const blink = Math.sin(o.time * .7) > .985;
   if (blink) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(1.4, 3.6); ctx.lineTo(5.6, 3.6); ctx.stroke(); }
   else { ellipse(ctx, 3.6, 3.6, 2.8, 2.4, EDGE); ellipse(ctx, 3.5, 3.5, 2, 1.7, p.accent); ellipse(ctx, 3.5, 3.5, .9, 1.2, EDGE); ellipse(ctx, 3, 2.8, .55, .5, GLINT);
     ctx.strokeStyle = shade(p.dark, -.3); ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(.8, 2.4); ctx.quadraticCurveTo(3.6, 1.1, 6.4, 2.6); ctx.stroke(); }
-  if (o.bridle !== false) {
-    ctx.strokeStyle = EDGE; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(-1, 0); ctx.lineTo(9, 9.5); ctx.lineTo(10, 15.6); ctx.stroke();
-    ctx.strokeStyle = p.tack; ctx.lineWidth = 1.9; ctx.stroke();
-    ellipse(ctx, 6, 5.6, 1.5, 1.5, "#d6bb82"); ellipse(ctx, 5.7, 5.2, .5, .5, GLINT);
-  }
+  if (o.bridle !== false) bridle(ctx, p);
   ctx.restore();
+}
+
+/** O arreio, que contorna o olho em vez de atravessá-lo: testeira, focinheira, barbela de cada lado do rosto com a argola do freio e fivelas douradas. */
+function bridle(ctx: CanvasRenderingContext2D, p: Palette): void {
+  const strap = (width: number, draw: () => void): void => { ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = EDGE; ctx.lineWidth = width + 1.5; draw(); ctx.strokeStyle = p.tack; ctx.lineWidth = width; draw(); };
+  // focinheira: uma volta no focinho
+  strap(1.7, () => { ctx.beginPath(); ctx.moveTo(10.6, 2.4); ctx.lineTo(12.4, 16.6); ctx.stroke(); });
+  // cabeçada: desce atrás do olho e vai até o freio, no canto da boca
+  strap(1.9, () => { ctx.beginPath(); ctx.moveTo(0, -1.6); ctx.bezierCurveTo(-2, 3, -1, 9, 5, 12.6); ctx.lineTo(9.4, 15.2); ctx.stroke(); });
+  // testeira: atravessa a testa acima do olho
+  strap(1.6, () => { ctx.beginPath(); ctx.moveTo(.2, -.6); ctx.quadraticCurveTo(3.8, -2, 8.2, .8); ctx.stroke(); });
+  // argola do freio e fivelas
+  ctx.strokeStyle = EDGE; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.arc(9.8, 15.2, 1.5, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = "#d6bb82"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(9.8, 15.2, 1.5, 0, TAU); ctx.stroke();
+  ellipse(ctx, .3, -.8, 1.3, 1.3, "#d6bb82"); ellipse(ctx, -.1, -1.2, .45, .45, GLINT);
+  ellipse(ctx, -.9, 5.6, .9, 1.3, "#d6bb82"); ellipse(ctx, -1.1, 5.1, .3, .4, GLINT);
+  ctx.lineCap = "butt";
 }
