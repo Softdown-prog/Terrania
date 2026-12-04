@@ -51,9 +51,19 @@ function wing(ctx: CanvasRenderingContext2D, p: Palette, flap: number, near: boo
 
 /** Asas atrás do tronco, no dorso, e a cabeça de águia no pescoço de penas. */
 export const drawDarkGriffinBehind = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
+  drawDarkGriffinWings(ctx, p, time);
+  drawDarkGriffinHead(ctx, p, time);
+};
+
+/** As duas asas de lado, a de longe primeiro (ADR 0171: separadas da cabeça para as diagonais, que as desenham antes do tronco). */
+export const drawDarkGriffinWings = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
   const flap = Math.sin(time * 2.8) * 3;
   wing(ctx, p, flap, false);
   wing(ctx, p, flap, true);
+};
+
+/** O pescoço de penas e a cabeça de águia de lado. */
+export const drawDarkGriffinHead = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
   // pescoço de penas e cabeça de águia
   for (let i = 0; i < 11; i++) { const t = i / 10, x = 15 + t * 11, y = -33 - t * 15 + Math.sin(i) * .6;
     ctx.save(); ctx.translate(x, y); ctx.rotate(-.5); ctx.beginPath(); ctx.ellipse(0, 0, 5.4, 3.2, 0, 0, TAU); ctx.fillStyle = i % 2 ? p.light : shade(p.light, -.12); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .9; ctx.stroke(); ctx.restore(); }

@@ -145,7 +145,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: a Cabra tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["mountain-goat"]!.quarter!.front, drawGoatFrontQuarter); assert.equal(AXIAL_MOUNTS["mountain-goat"]!.quarter!.rear, drawGoatRearQuarter);
   assert.equal(axialPainter("mountain-goat", "frontSide"), drawGoatFrontQuarter); assert.equal(axialPainter("mountain-goat", "backSide"), drawGoatRearQuarter);
 });

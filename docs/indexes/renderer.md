@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (395)
+## Todos os arquivos deste módulo (396)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -117,6 +117,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/cavernBearDiagonal.ts`](../../src/render/creatures/mounts/cavernBearDiagonal.ts)
 - [`src/render/creatures/mounts/darkGriffin.ts`](../../src/render/creatures/mounts/darkGriffin.ts)
 - [`src/render/creatures/mounts/darkGriffinAxial.ts`](../../src/render/creatures/mounts/darkGriffinAxial.ts)
+- [`src/render/creatures/mounts/darkGriffinDiagonal.ts`](../../src/render/creatures/mounts/darkGriffinDiagonal.ts)
 - [`src/render/creatures/mounts/equineHead.ts`](../../src/render/creatures/mounts/equineHead.ts)
 - [`src/render/creatures/mounts/fireLion.ts`](../../src/render/creatures/mounts/fireLion.ts)
 - [`src/render/creatures/mounts/fireLionAxial.ts`](../../src/render/creatures/mounts/fireLionAxial.ts)

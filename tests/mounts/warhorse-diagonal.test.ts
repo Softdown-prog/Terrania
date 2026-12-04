@@ -213,7 +213,7 @@ test("sem passo dado o corpo não sobe, e o relógio mexe a crina, a cauda e as 
 });
 
 test("as vistas e o registro: o Cavalo e o Leão têm as diagonais e cada nome de vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.front, drawWarhorseFrontQuarter); assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.rear, drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "frontSide"), drawWarhorseFrontQuarter); assert.equal(axialPainter("warhorse", "backSide"), drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "front"), AXIAL_MOUNTS.warhorse!.front); assert.equal(axialPainter("warhorse", "back"), AXIAL_MOUNTS.warhorse!.rear);
