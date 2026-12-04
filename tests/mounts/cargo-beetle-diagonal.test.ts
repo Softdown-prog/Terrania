@@ -266,7 +266,7 @@ test("as patas de longe vêm antes de tudo e as de perto depois do corpo; o dese
 });
 
 test("o registro: o Besouro tem as diagonais (com as outras) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "tidal-hippocampus", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["cargo-beetle"]!.quarter!.front, drawBeetleFrontQuarter); assert.equal(AXIAL_MOUNTS["cargo-beetle"]!.quarter!.rear, drawBeetleRearQuarter);
   assert.equal(axialPainter("cargo-beetle", "frontSide"), drawBeetleFrontQuarter); assert.equal(axialPainter("cargo-beetle", "backSide"), drawBeetleRearQuarter);
   assert.ok(PALETTES["cargo-beetle"]);

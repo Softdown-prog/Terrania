@@ -6,6 +6,7 @@ import type { MountId } from "../../../actors/MountCatalog.ts";
 import type { MountGaitState, MountView } from "../shared/anatomy/gait.ts";
 import type { Palette } from "./geometry.ts";
 import { drawHippocampusFront, drawHippocampusRear } from "./tidalHippocampusAxial.ts";
+import { drawHippocampusFrontQuarter, drawHippocampusRearQuarter } from "./tidalHippocampusDiagonal.ts";
 import { drawBeetleFront, drawBeetleRear } from "./cargoBeetleAxial.ts";
 import { drawBeetleFrontQuarter, drawBeetleRearQuarter } from "./cargoBeetleDiagonal.ts";
 import { drawBearFront, drawBearRear } from "./cavernBearAxial.ts";
@@ -39,7 +40,7 @@ export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
   "sand-basilisk": { front: drawBasiliskFront, rear: drawBasiliskRear, quarter: { front: drawBasiliskFrontQuarter, rear: drawBasiliskRearQuarter } },
   "silver-unicorn": { front: drawUnicornFront, rear: drawUnicornRear, quarter: { front: drawUnicornFrontQuarter, rear: drawUnicornRearQuarter } },
   "cargo-beetle": { front: drawBeetleFront, rear: drawBeetleRear, quarter: { front: drawBeetleFrontQuarter, rear: drawBeetleRearQuarter } },
-  "tidal-hippocampus": { front: drawHippocampusFront, rear: drawHippocampusRear },
+  "tidal-hippocampus": { front: drawHippocampusFront, rear: drawHippocampusRear, quarter: { front: drawHippocampusFrontQuarter, rear: drawHippocampusRearQuarter } },
 };
 export const mountHasAxialView = (id: MountId): boolean => id in AXIAL_MOUNTS;
 /** As montarias que têm vista em três quartos (ADR 0165): até lá, nas diagonais, ficam de lado. */

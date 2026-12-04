@@ -213,11 +213,11 @@ test("sem passo dado o corpo não sobe, e o relógio mexe a crina, a cauda e as 
 });
 
 test("as vistas e o registro: o Cavalo e o Leão têm as diagonais e cada nome de vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "tidal-hippocampus", "warhorse"]);
   assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.front, drawWarhorseFrontQuarter); assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.rear, drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "frontSide"), drawWarhorseFrontQuarter); assert.equal(axialPainter("warhorse", "backSide"), drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "front"), AXIAL_MOUNTS.warhorse!.front); assert.equal(axialPainter("warhorse", "back"), AXIAL_MOUNTS.warhorse!.rear);
-  assert.equal(axialPainter("warhorse", "side"), undefined); assert.equal(axialPainter("tidal-hippocampus", "frontSide"), undefined);
+  assert.equal(axialPainter("warhorse", "side"), undefined); assert.equal(axialPainter("tidal-hippocampus", "frontSide"), AXIAL_MOUNTS["tidal-hippocampus"]!.quarter!.front);
   assert.ok(isAxialView("front") && isAxialView("back") && !isAxialView("side") && !isAxialView("frontSide") && !isAxialView("backSide") && !isAxialView(undefined));
 });
 
@@ -231,9 +231,13 @@ test("renderMount: em três quartos desenha o painter certo, espelha para a esqu
   assert.notEqual(fsLeft, fs, "para a esquerda é outra imagem (espelhada)");
   assert.equal(sig(ride({ view: "frontSide" })).signature, fs, "determinismo");
   assert.notEqual(sig(ride({ view: "frontSide", phase: 4 })).signature, fs, "a passada anda");
-  // a montaria sem as diagonais continua de lado, para onde o olhar vai
-  assert.equal(sig(ride({ view: "frontSide" }), "tidal-hippocampus").signature, sig(ride(), "tidal-hippocampus").signature);
-  assert.equal(sig(ride({ view: "backSide", facing: -1 }), "tidal-hippocampus").signature, sig(ride({ facing: -1 }), "tidal-hippocampus").signature);
+  // uma montaria sem as diagonais (aqui, o Hipocampo com a entrada tirada por um instante) continua de lado, para onde o olhar vai
+  const entry = AXIAL_MOUNTS["tidal-hippocampus"]! as { quarter?: unknown }, saved = entry.quarter;
+  entry.quarter = undefined;
+  try {
+    assert.equal(sig(ride({ view: "frontSide" }), "tidal-hippocampus").signature, sig(ride(), "tidal-hippocampus").signature);
+    assert.equal(sig(ride({ view: "backSide", facing: -1 }), "tidal-hippocampus").signature, sig(ride({ facing: -1 }), "tidal-hippocampus").signature);
+  } finally { entry.quarter = saved; }
 });
 
 test("as duas diagonais cabem na caixa da luz comum e deixam o save e o restore em par", () => {

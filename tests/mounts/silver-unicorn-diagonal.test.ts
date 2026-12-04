@@ -175,7 +175,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Unicórnio tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "tidal-hippocampus", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.quarter!.front, drawUnicornFrontQuarter); assert.equal(AXIAL_MOUNTS["silver-unicorn"]!.quarter!.rear, drawUnicornRearQuarter);
   assert.equal(axialPainter("silver-unicorn", "frontSide"), drawUnicornFrontQuarter); assert.equal(axialPainter("silver-unicorn", "backSide"), drawUnicornRearQuarter);
 });

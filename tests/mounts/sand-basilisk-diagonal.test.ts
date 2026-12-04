@@ -144,7 +144,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Lagarto tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "tidal-hippocampus", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.quarter!.front, drawBasiliskFrontQuarter); assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.quarter!.rear, drawBasiliskRearQuarter);
   assert.equal(axialPainter("sand-basilisk", "frontSide"), drawBasiliskFrontQuarter); assert.equal(axialPainter("sand-basilisk", "backSide"), drawBasiliskRearQuarter);
 });

@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (398)
+## Todos os arquivos deste módulo (399)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -141,6 +141,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/silverUnicornDiagonal.ts`](../../src/render/creatures/mounts/silverUnicornDiagonal.ts)
 - [`src/render/creatures/mounts/tidalHippocampus.ts`](../../src/render/creatures/mounts/tidalHippocampus.ts)
 - [`src/render/creatures/mounts/tidalHippocampusAxial.ts`](../../src/render/creatures/mounts/tidalHippocampusAxial.ts)
+- [`src/render/creatures/mounts/tidalHippocampusDiagonal.ts`](../../src/render/creatures/mounts/tidalHippocampusDiagonal.ts)
 - [`src/render/creatures/mounts/warhorse.ts`](../../src/render/creatures/mounts/warhorse.ts)
 - [`src/render/creatures/mounts/warhorseAxial.ts`](../../src/render/creatures/mounts/warhorseAxial.ts)
 - [`src/render/creatures/mounts/warhorseDiagonal.ts`](../../src/render/creatures/mounts/warhorseDiagonal.ts)

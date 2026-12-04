@@ -42,11 +42,13 @@ import { drawBearFrontQuarter, drawBearRearQuarter } from "../../src/render/crea
 import { drawGriffinFrontQuarter, drawGriffinRearQuarter } from "../../src/render/creatures/mounts/darkGriffinDiagonal.ts";
 import { drawBasiliskFrontQuarter, drawBasiliskRearQuarter } from "../../src/render/creatures/mounts/sandBasiliskDiagonal.ts";
 import { drawBeetleFrontQuarter, drawBeetleRearQuarter } from "../../src/render/creatures/mounts/cargoBeetleDiagonal.ts";
+import { drawHippocampusFrontQuarter, drawHippocampusRearQuarter } from "../../src/render/creatures/mounts/tidalHippocampusDiagonal.ts";
 import { drawQuarterBody } from "../../src/render/creatures/shared/anatomy/quarter.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
 import { drawGriffinFront, drawGriffinRear } from "../../src/render/creatures/mounts/darkGriffinAxial.ts";
 import { drawHippocampusFront, drawHippocampusRear } from "../../src/render/creatures/mounts/tidalHippocampusAxial.ts";
+import { drawTidalHippocampusLayers } from "../../src/render/creatures/mounts/tidalHippocampus.ts";
 import { drawBeetleFront, drawBeetleRear } from "../../src/render/creatures/mounts/cargoBeetleAxial.ts";
 import { drawBasiliskFront, drawBasiliskRear } from "../../src/render/creatures/mounts/sandBasiliskAxial.ts";
 import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
@@ -523,6 +525,12 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawBeetleRearQuarter(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
   {id:"cabeça do Besouro de Carga",tier:"creature",fn:"drawCargoBeetleHead",
     draw:c=>drawCargoBeetleHead(c,2)},
+  {id:"montaria: Hipocampo das Marés em três quartos, de frente",tier:"creature",fn:"drawHippocampusFrontQuarter",
+    draw:c=>drawHippocampusFrontQuarter(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Hipocampo das Marés em três quartos, de costas",tier:"creature",fn:"drawHippocampusRearQuarter",
+    draw:c=>drawHippocampusRearQuarter(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"Hipocampo das Marés camada por camada (o desenho de lado)",tier:"creature",fn:"drawTidalHippocampusLayers",
+    draw:c=>drawTidalHippocampusLayers(c,MOUNT_PALETTES["tidal-hippocampus"],2,(_layer,paint)=>paint())},
   {id:"montaria: molde do quadrúpede em três quartos",tier:"prop",fn:"drawQuarterBody",
     draw:c=>drawQuarterBody(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1},1,WARHORSE_QUARTER,{head:()=>{},tail:()=>{},saddle:()=>{}})},
   {id:"montaria: Cabra da Montanha vista de frente",tier:"creature",fn:"drawGoatFront",

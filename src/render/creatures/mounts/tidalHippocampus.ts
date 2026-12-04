@@ -122,16 +122,27 @@ function head(ctx: CanvasRenderingContext2D, p: Palette, time: number): void {
   for (let i = 0; i < 4; i++) { ctx.strokeStyle = i % 2 ? p.dark : rgba(p.accent, .9); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(15 + i * 1.6, -36 + i * 2.2); ctx.quadraticCurveTo(18 + i * 1.6, -34 + i * 2.2, 20 + i * 1.6, -35.4 + i * 2.2); ctx.stroke(); }
 }
 
-export const drawTidalHippocampus = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
-  tail(ctx, p, time);
-  drawNeck(ctx, p, NECK);
-  body(ctx, p);
-  head(ctx, p, time);
-  drawMane(ctx, { ...p, dark: shade(p.accent, -.1) }, NECK, time, 12, 8);
-  fins(ctx, p, time);
-  drawSaddle(ctx, p, TIDAL_HIPPOCAMPUS_TORSO);
+/** As camadas do bicho, na ordem em que são pintadas: quem chama pode inclinar ou encolher cada uma antes de pintá-la (as vistas em três quartos usam isso para virar o desenho de lado). */
+export type HippocampusLayer = "tail" | "neck" | "body" | "head" | "mane" | "fins" | "saddle" | "bubbles";
+export type HippocampusAround = (layer: HippocampusLayer, paint: () => void) => void;
+
+function bubbles(ctx: CanvasRenderingContext2D, time: number): void {
   for (let i = 0; i < 10; i++) {
     const x = -29 + i * 8, y = -45 + (i % 4) * 8 + Math.sin(time * 1.5 + i) * 2;
     ctx.strokeStyle = rgba(GLINT, .2 + i % 3 * .2); ctx.lineWidth = .75; ctx.beginPath(); ctx.arc(x, y, 1 + i % 3 * .7, 0, TAU); ctx.stroke();
   }
-};
+}
+
+/** O hipocampo inteiro, camada por camada (cauda, pescoço, corpo, cabeça, crina, nadadeiras, sela, bolhas), cada uma pintada por dentro de `around`. */
+export function drawTidalHippocampusLayers(ctx: CanvasRenderingContext2D, p: Palette, time: number, around: HippocampusAround): void {
+  around("tail", () => tail(ctx, p, time));
+  around("neck", () => drawNeck(ctx, p, NECK));
+  around("body", () => body(ctx, p));
+  around("head", () => head(ctx, p, time));
+  around("mane", () => drawMane(ctx, { ...p, dark: shade(p.accent, -.1) }, NECK, time, 12, 8));
+  around("fins", () => fins(ctx, p, time));
+  around("saddle", () => drawSaddle(ctx, p, TIDAL_HIPPOCAMPUS_TORSO));
+  around("bubbles", () => bubbles(ctx, time));
+}
+
+export const drawTidalHippocampus = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => drawTidalHippocampusLayers(ctx, p, time, (_layer, paint) => paint());
