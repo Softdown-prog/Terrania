@@ -144,7 +144,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Urso tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["cavern-bear"]!.quarter!.front, drawBearFrontQuarter); assert.equal(AXIAL_MOUNTS["cavern-bear"]!.quarter!.rear, drawBearRearQuarter);
   assert.equal(axialPainter("cavern-bear", "frontSide"), drawBearFrontQuarter); assert.equal(axialPainter("cavern-bear", "backSide"), drawBearRearQuarter);
 });

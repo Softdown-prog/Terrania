@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (396)
+## Todos os arquivos deste módulo (397)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -134,6 +134,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/saddle.ts`](../../src/render/creatures/mounts/saddle.ts)
 - [`src/render/creatures/mounts/sandBasilisk.ts`](../../src/render/creatures/mounts/sandBasilisk.ts)
 - [`src/render/creatures/mounts/sandBasiliskAxial.ts`](../../src/render/creatures/mounts/sandBasiliskAxial.ts)
+- [`src/render/creatures/mounts/sandBasiliskDiagonal.ts`](../../src/render/creatures/mounts/sandBasiliskDiagonal.ts)
 - [`src/render/creatures/mounts/silverUnicorn.ts`](../../src/render/creatures/mounts/silverUnicorn.ts)
 - [`src/render/creatures/mounts/silverUnicornAxial.ts`](../../src/render/creatures/mounts/silverUnicornAxial.ts)
 - [`src/render/creatures/mounts/silverUnicornDiagonal.ts`](../../src/render/creatures/mounts/silverUnicornDiagonal.ts)

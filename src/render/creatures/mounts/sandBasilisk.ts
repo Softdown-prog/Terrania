@@ -80,7 +80,8 @@ function dewlap(ctx: CanvasRenderingContext2D, time: number): void {
   ctx.strokeStyle = rgba(C.deep, .7); ctx.lineWidth = .8;
   for (let i = 0; i < 5; i++) { const x = 17.5 + i * 3.6; ctx.beginPath(); ctx.moveTo(x, -37.4); ctx.quadraticCurveTo(x + (i - 2) * .9, -33, x + (i - 2) * .5, low - .6 - Math.abs(i - 2) * 1.5); ctx.stroke(); }
 }
-function head(ctx: CanvasRenderingContext2D, time: number): void {
+/** A cabeça de lagarto: leque da nuca, pescoço de escamas, papo, mandíbula que abre e fecha e o crânio comprido (as vistas em três quartos a reaproveitam, girada). */
+export function drawSandBasiliskHead(ctx: CanvasRenderingContext2D, time: number): void {
   ctx.save(); ctx.translate(6, 9);
   frill(ctx, time);
   // pescoço grosso de réptil, com escamas, ligando o ombro ao crânio
@@ -143,7 +144,7 @@ export function renderSandBasiliskDetail(ctx: CanvasRenderingContext2D, time: nu
   scales(ctx);
   crest(ctx, time);
   legs(ctx, time, false, gait);
-  head(ctx, time);
+  drawSandBasiliskHead(ctx, time);
   drawSaddle(ctx, PALETTE, SAND_BASILISK_TORSO);
   sandTrail(ctx, time);
 }

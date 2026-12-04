@@ -241,6 +241,7 @@
 - [`docs/adr/0169-cabra-da-montanha-em-tres-quartos.md`](../../docs/adr/0169-cabra-da-montanha-em-tres-quartos.md)
 - [`docs/adr/0170-urso-das-cavernas-em-tres-quartos.md`](../../docs/adr/0170-urso-das-cavernas-em-tres-quartos.md)
 - [`docs/adr/0171-grifo-sombrio-em-tres-quartos.md`](../../docs/adr/0171-grifo-sombrio-em-tres-quartos.md)
+- [`docs/adr/0172-lagarto-das-areias-em-tres-quartos.md`](../../docs/adr/0172-lagarto-das-areias-em-tres-quartos.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
