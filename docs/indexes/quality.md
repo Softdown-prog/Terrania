@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (330)
+## Todos os arquivos deste módulo (331)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -291,6 +291,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-brutal-walrus.test.ts`](../../tests/regions/north-brutal-walrus.test.ts)
 - [`tests/regions/north-frost-rock.test.ts`](../../tests/regions/north-frost-rock.test.ts)
 - [`tests/regions/north-frozen-lake.test.ts`](../../tests/regions/north-frozen-lake.test.ts)
+- [`tests/regions/north-leopard-seal.test.ts`](../../tests/regions/north-leopard-seal.test.ts)
 - [`tests/regions/north-pine-groves.test.ts`](../../tests/regions/north-pine-groves.test.ts)
 - [`tests/regions/north-snow-hare.test.ts`](../../tests/regions/north-snow-hare.test.ts)
 - [`tests/respawn.test.ts`](../../tests/respawn.test.ts)

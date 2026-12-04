@@ -31,7 +31,7 @@ export const CENTER_DUNGEON_KINDS = ["living-root", "elder-cave-ent"] as const;
 export const NORTH_COMMON_KINDS = ["snow-hare", "arctic-fox", "blizzard-crow"] as const;
 export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
 /** Bichos da costa dos lagos congelados (ADR 0192): o habitat é o lago, mas nascem na margem (`northShoreSpawns`), nunca pelo povoamento comum. */
-export const NORTH_COAST_KINDS = ["brutal-walrus"] as const;
+export const NORTH_COAST_KINDS = ["brutal-walrus", "leopard-seal"] as const;
 export const REGIONAL_CREATURE_KINDS = [
   "basalt-golem", "cliff-draconid", "mire-hydra", "dune-scorpion", "solar-scarab",
   "boreal-yeti", "glacial-wolf", "frost-spirit", "coral-crab", "storm-serpent",

@@ -63,6 +63,7 @@ import { renderSnowHareCreature, drawSnowHare, CREATURE_PALETTE as SNOW_HARE_PAL
 import { renderArcticFoxCreature, drawArcticFox, CREATURE_PALETTE as ARCTIC_FOX_PALETTE } from "../../src/render/creatures/north/foxes/arcticFox.ts";
 import { renderBlizzardCrowCreature, drawBlizzardCrow, CREATURE_PALETTE as BLIZZARD_CROW_PALETTE } from "../../src/render/creatures/north/crows/blizzardCrow.ts";
 import { renderBrutalWalrusCreature, drawBrutalWalrus, CREATURE_PALETTE as BRUTAL_WALRUS_PALETTE } from "../../src/render/creatures/north/walruses/brutalWalrus.ts";
+import { renderLeopardSealCreature, drawLeopardSeal, CREATURE_PALETTE as LEOPARD_SEAL_PALETTE } from "../../src/render/creatures/north/seals/leopardSeal.ts";
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
 import { renderHealGlow } from "../../src/render/healGlow.ts";
@@ -408,6 +409,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>renderBlizzardCrowCreature(c,{kind:"blizzard-crow",hp:CREATURE_CATALOG["blizzard-crow"].maxHp,id:"art-north-blizzard-crow",moving:.6,motionPhase:1.4},0,0,1)},
   {id:"norte brutal-walrus",tier:"creature",fn:"renderBrutalWalrusCreature",
     draw:c=>renderBrutalWalrusCreature(c,{kind:"brutal-walrus",hp:CREATURE_CATALOG["brutal-walrus"].maxHp,id:"art-north-brutal-walrus",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte leopard-seal",tier:"creature",fn:"renderLeopardSealCreature",
+    draw:c=>renderLeopardSealCreature(c,{kind:"leopard-seal",hp:CREATURE_CATALOG["leopard-seal"].maxHp,id:"art-north-leopard-seal",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho da Foca-Leopardo (sem moldura)",tier:"creature",fn:"drawLeopardSeal",
+    draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho da Morsa Brutal (sem moldura)",tier:"creature",fn:"drawBrutalWalrus",
     draw:c=>drawBrutalWalrus(c,BRUTAL_WALRUS_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Corvo da Nevasca (sem moldura)",tier:"creature",fn:"drawBlizzardCrow",

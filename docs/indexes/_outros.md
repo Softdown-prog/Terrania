@@ -266,6 +266,7 @@
 - [`docs/adr/0190-raposa-artica.md`](../../docs/adr/0190-raposa-artica.md)
 - [`docs/adr/0191-corvo-da-nevasca.md`](../../docs/adr/0191-corvo-da-nevasca.md)
 - [`docs/adr/0192-morsa-brutal-e-nascimento-na-margem-do-lago.md`](../../docs/adr/0192-morsa-brutal-e-nascimento-na-margem-do-lago.md)
+- [`docs/adr/0193-foca-leopardo.md`](../../docs/adr/0193-foca-leopardo.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

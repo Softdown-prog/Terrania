@@ -35,7 +35,7 @@ test("a ficha: 180 de vida, golpe de 20, 90 de experiência, habitat de lago con
   assert.deepEqual([...brutalWalrus.biomes], ["frozen-lake"]); assert.deepEqual(brutalWalrus.caveThemes, []);
   assert.equal(brutalWalrus.speed, 62); assert.equal(brutalWalrus.range, 30); assert.equal(brutalWalrus.interval, 1.35);
   assert.equal(NORTH_MONSTERS["brutal-walrus"], brutalWalrus); assert.equal(CREATURE_CATALOG["brutal-walrus"], brutalWalrus);
-  assert.deepEqual([...NORTH_COAST_KINDS], ["brutal-walrus"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("brutal-walrus"));
+  assert.ok((NORTH_COAST_KINDS as readonly string[]).includes("brutal-walrus")); assert.ok(REGIONAL_CREATURE_KINDS.includes("brutal-walrus"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("brutal-walrus"), theme);
 });
 
