@@ -5,6 +5,7 @@ import {
   chunkOf,
   getTile,
 } from "../world/terrain.ts";
+import { fruitTreeAt } from "../world/center/fruitTrees.ts";
 import { LANDMARKS } from "../world/landmarks.ts";
 import { LANDMARK_CELL_TILES, getRegionalLandmarkForCell } from "../world/regionalLandmarks.ts";
 import { RUIN_CELL_TILES, getSouthRuinForCell } from "../world/southRuins.ts";
@@ -26,6 +27,11 @@ interface ChunkVisual {
   foam: Array<{ x1: number; y1: number; x2: number; y2: number; phase: number; nx: number; ny: number; black?: true }>;
 }
 /** Quantos chunks o cache guarda (cada um é um canvas de 512 × 512 px). */
+/** Macieira (ADR 0184): o id vai junto da árvore para a tela poder desenhar as maçãs enquanto não foram colhidas. */
+function fruitId(isTree: boolean, tx: number, ty: number, seed: number): { fruitId?: string } {
+  const id = isTree ? fruitTreeAt(tx, ty, seed) : null;
+  return id ? { fruitId: id } : {};
+}
 const CACHE_CAPACITY = 24;
 /** Quantos passos de geração o `warmAhead` dá por quadro (ADR 0047). Um chunk tem uns 20 passos: pouco por quadro, vários quadros por chunk. */
 const PREFETCH_STEPS_PER_FRAME = 2;
@@ -84,6 +90,7 @@ export class WorldRenderer {
             // Pedra: variação própria, porque o `decoration` de um tile de pedra é sempre pequeno (ADR 0035).
             variant: tile.rock ? rockVariant(tx, ty, this.seed) : tile.decoration,
             ...(tile.rock ? { rockStyle: rockStyleFor(tile.biome) } : {}),
+            ...(fruitId(tile.tree, tx, ty, this.seed)),
           });
         // Decoração do deserto (ADR 0036): só visual, sem colisão, em chão livre de areia fora da cidade.
         const decor = southDecorProp(tx, ty, this.seed);

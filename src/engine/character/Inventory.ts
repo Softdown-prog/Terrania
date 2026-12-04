@@ -339,6 +339,14 @@ export class Inventory {
     this.foods[id] += plan.count;
     return { result: "food-traded", bought: plan.count, cost: plan.cost, limit: plan.limit };
   }
+  /** Há lugar para mais um alimento deste tipo na pilha? */
+  hasRoomForFood(id: FoodId): boolean { return this.foods[id] < MAX_STACK; }
+  /** Põe um alimento achado (colhido, por exemplo) na bolsa; falso se a pilha está cheia. */
+  addFood(id: FoodId): boolean {
+    if (this.foods[id] >= MAX_STACK) return false;
+    this.foods[id]++;
+    return true;
+  }
   useFood(id: FoodId, hero: Player): FoodUseResult {
     if (this.foods[id] < 1) return "no-food";
     const outcome = hero.eatFood(id);

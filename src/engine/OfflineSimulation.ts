@@ -10,6 +10,8 @@ import { Slime, slimeSpawns } from "../actors/Slime.ts";
 import { CREATURE_CATALOG } from "../actors/CreatureCatalog.ts";
 import { SeedCollision, canMoveOnSeed, freeSpotNear } from "../world/collision.ts";
 import { CHUNK_PIXELS, chunkOf } from "../world/terrain.ts";
+import { harvestFruitAt } from "./gathering/fruitHarvest.ts";
+import { isFruitId } from "../world/center/fruitTrees.ts";
 import { discoverNear, fastTravel, normalizeStations, worthSaving, type FastTravelResult, type StationId } from "./travel/fastTravel/index.ts";
 import { DEFAULT_RESPAWN_POINT, RESPAWN_POINTS, normalizeRespawnPoint, type RespawnPointId } from "./character/center/shrine/index.ts";
 import { MAP_VERSION } from "../world/mapSize.ts";
@@ -127,6 +129,9 @@ export class OfflineSimulation {
   /** Quando cada derrotado volta (segundos do relógio). Quem nunca volta não entra. */
   private readonly respawnAt = new Map<string, number>();
   private nextRespawnScan = 0;
+  /** O tile onde o herói colheu fruta pela última vez (a colheita só roda ao mudar de tile) e as maçãs ainda não avisadas na tela (ADR 0184). */
+  private fruitTile = "";
+  private applesToReport = 0;
 
   /** `startingClass`: a vocação escolhida ao criar este mundo; um save do mesmo mundo manda mais (a vocação nunca muda). */
   constructor(seed: number, saved?: OfflineSave, startingClass?: HeroClassId) {
@@ -287,6 +292,22 @@ export class OfflineSimulation {
     if (seconds === null) this.respawnAt.delete(id);
     else this.respawnAt.set(id, this.clock + seconds);
   }
+  /** A macieira já foi colhida e ainda não voltou a dar fruta (ADR 0184); serve também para desenhar as maçãs. */
+  fruitTaken(id: string): boolean { return this.defeated.has(id) && !this.due(id); }
+  /** Quantas maçãs o herói colheu desde a última chamada, para a tela avisar. */
+  drainApples(): number { const n = this.applesToReport; this.applesToReport = 0; return n; }
+  private collectFruit(): void {
+    const key = Math.floor(this.player.x / 32) + "," + Math.floor(this.player.y / 32);
+    if (key === this.fruitTile) return;
+    this.fruitTile = key;
+    this.applesToReport += harvestFruitAt({
+      seed: this.seed,
+      taken: id => this.fruitTaken(id),
+      hasRoom: () => this.inventory.hasRoomForFood("apple"),
+      addApple: () => { this.inventory.addFood("apple"); },
+      markTaken: id => { this.defeated.add(id); this.noteDefeat(id); },
+    }, this.player.x, this.player.y);
+  }
   /** Quem volta neste instante: o prazo passou. */
   private due(id: string): boolean {
     const at = this.respawnAt.get(id);
@@ -389,10 +410,15 @@ export class OfflineSimulation {
     this.mounts.update(dt,{x:dx,y:dy},Math.hypot(dx,dy)>.01);
     discoverNear(this.stations, this.player.x, this.player.y); // chegar perto de uma estação a deixa conhecida (ADR 0181)
     this.clock += dt;
+    this.collectFruit();
     // A cada 5 s, se alguém já pode voltar, o povoamento do entorno é refeito (só aí o morto reaparece).
     if (this.respawnAt.size > 0 && this.clock >= this.nextRespawnScan) {
       this.nextRespawnScan = this.clock + 5;
-      for (const id of this.respawnAt.keys()) if (this.due(id)) { this.spawnedChunk = ""; break; }
+      for (const id of [...this.respawnAt.keys()]) {
+        if (!this.due(id)) continue;
+        if (isFruitId(id)) this.release(id); // a macieira volta a dar fruta sem refazer o povoamento
+        else { this.spawnedChunk = ""; break; }
+      }
     }
     this.spawnNearby();
     const defense = this.inventory.defense;

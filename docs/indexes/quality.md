@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (321)
+## Todos os arquivos deste módulo (322)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -181,6 +181,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/file-size-budget.test.ts`](../../tests/file-size-budget.test.ts)
 - [`tests/folder-capacity.test.ts`](../../tests/folder-capacity.test.ts)
 - [`tests/food-mana.test.ts`](../../tests/food-mana.test.ts)
+- [`tests/food/fruit-trees.test.ts`](../../tests/food/fruit-trees.test.ts)
 - [`tests/game-styles.test.ts`](../../tests/game-styles.test.ts)
 - [`tests/heal-glow.test.ts`](../../tests/heal-glow.test.ts)
 - [`tests/helpers/artAssets.ts`](../../tests/helpers/artAssets.ts)

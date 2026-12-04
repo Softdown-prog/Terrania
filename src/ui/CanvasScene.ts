@@ -91,6 +91,20 @@ function drawCompanion(ctx: CanvasRenderingContext2D, companion: CompanionView, 
   }
 }
 
+/** Maçãs na copa de uma macieira que ainda não foi colhida (ADR 0184): pontinhos vermelhos com brilho, no tamanho da árvore. */
+function drawApples(ctx: CanvasRenderingContext2D, sx: number, sy: number, variant: number, faded: boolean): void {
+  const scale = 0.86 + variant * 0.24;
+  ctx.save();
+  if (faded) ctx.globalAlpha = 0.36;
+  for (const [dx, dy] of [[-19, -60], [13, -74], [3, -47], [-7, -89], [22, -52]] as const) {
+    const x = sx + dx * scale, y = sy + dy * scale;
+    ctx.fillStyle = '#9c1f1f'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e04a3f'; ctx.beginPath(); ctx.arc(x - 0.6, y - 0.6, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,230,220,0.75)'; ctx.fillRect(Math.round(x - 1.6), Math.round(y - 1.8), 1, 1);
+  }
+  ctx.restore();
+}
+
 /** Shared by the game and honest, static world previews on the website. */
 export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRenderer,
   cameraX: number, cameraY: number, width: number, height: number,
@@ -99,7 +113,9 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   drops: ReadonlyArray<LootDrop> = [], effects?: Effects,
   playerGear?: GearState, playerWeapon?: WeaponId,
   mount: MountId | null = null, wildHorse=true, stableBuilt=false,
-  tracksVisible=false, leadingHorse=false, playerClass?: HeroClassLook, companion?: CompanionView): void {
+  tracksVisible=false, leadingHorse=false, playerClass?: HeroClassLook, companion?: CompanionView,
+  /** A macieira (id) já foi colhida? Sem isto, as macieiras aparecem sempre com fruta (prévias do site). */
+  fruitTaken?: (id: string) => boolean): void {
   beginLightingFrame(); // a luz comum das criaturas e montarias gasta, no máximo, poucas iluminações novas por quadro (ADR 0090)
   ctx.fillStyle = '#506f50'; ctx.fillRect(0, 0, width, height);
   world.render(ctx, cameraX, cameraY, width, height, time, animated);
@@ -114,7 +130,10 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   for (const prop of world.objects(cameraX, cameraY, width, height)) {
     const faded = (prop.kind === 'tree' || prop.kind === 'arch') &&
       Math.abs(player.x - prop.x) < (prop.kind === 'arch' ? 22 : 32) && player.y < prop.y && player.y > prop.y - 65;
-    actors.push({ y: prop.y, draw: () => renderScenery(ctx, prop, prop.x - left, prop.y - top, time, faded) });
+    actors.push({ y: prop.y, draw: () => {
+      renderScenery(ctx, prop, prop.x - left, prop.y - top, time, faded);
+      if (prop.fruitId && !fruitTaken?.(prop.fruitId)) drawApples(ctx, prop.x - left, prop.y - top, prop.variant, faded);
+    } });
   }
   // Each visible cell is checked once; entrances are genuine surface positions.
   for (const entry of caveEntrancesInArea(
@@ -261,6 +280,8 @@ export interface SurfaceFrame {
   readonly playerClass?: HeroClassLook;
   /** O companheiro recrutado (ADR 0139), se houver. */
   readonly companion?: CompanionView | undefined;
+  /** A macieira (id) já foi colhida e ainda não deu fruta de novo (ADR 0184). */
+  readonly fruitTaken?: ((id: string) => boolean) | undefined;
 }
 
 /** Partículas flutuantes (pólen/vaga-lumes) em espaço de tela; sem estado nem alocação. */
@@ -374,11 +395,11 @@ export class CanvasScene {
   }
   render(frame: SurfaceFrame): void {
     const { world, camera, player, mobs, time, effects, destination, drops, combatTargetId,
-      playerGear, playerWeapon, mount, wildHorse, stableBuilt, tracksVisible, leadingHorse, playerClass, companion } = frame;
+      playerGear, playerWeapon, mount, wildHorse, stableBuilt, tracksVisible, leadingHorse, playerClass, companion, fruitTaken } = frame;
     const scale = camera.zoom, width = this.width / scale, height = this.height / scale;
     this.ctx.setTransform(this.dpr * scale, 0, 0, this.dpr * scale, 0, 0);
     drawWorldView(this.ctx, world, camera.renderX, camera.renderY, width, height, player, mobs, time, effects.enabled, drops, effects, playerGear, playerWeapon,
-      mount,wildHorse,stableBuilt,tracksVisible,leadingHorse,playerClass,companion);
+      mount,wildHorse,stableBuilt,tracksVisible,leadingHorse,playerClass,companion,fruitTaken);
     // Original Terrania visual: um anel dourado procedural, nunca arte copiada.
     if (combatTargetId) {
       const target = mobs.find(mob => mob.id === combatTargetId);
