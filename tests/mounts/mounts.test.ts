@@ -101,8 +101,20 @@ test("riding: carga exige direção reta, stamina limitada, recuperação e fadi
   assert.ok(s.stamina<180);
   for(let i=0;i<300;i++)s.update(1/60,{x:0,y:0},false);
   assert.ok(s.stamina<=180);
-  for(let i=0;i<1500&&s.active;i++)s.update(1/60,{x:1,y:0},true);
+  for(let i=0;i<300*60;i++)s.update(1/60,{x:1,y:0},true);
+  assert.equal(s.active,"warhorse","cinco minutos de movimento contínuo não esgotam o Cavalo de Batalha");
+  for(let i=0;i<6*60&&s.active;i++)s.update(1/60,{x:1,y:0},true);
   assert.equal(s.active,null,"montaria exausta desmonta sem velocidade infinita");
+});
+test("o fôlego maior do Cavalo de Batalha não altera o desgaste da Cabra da Montanha",()=>{
+  const s=new MountStable({
+    stableTier:1,ridingTier:1,owned:["mountain-goat"],saddled:["mountain-goat"],active:"mountain-goat",
+  });
+  for(let i=0;i<20*60;i++)s.update(1/60,{x:1,y:0},true);
+  assert.equal(s.active,"mountain-goat");
+  assert.ok(Math.abs(s.stamina-40)<0.001,"a cabra ainda gasta 9 de energia por segundo");
+  for(let i=0;i<5*60;i++)s.update(1/60,{x:1,y:0},true);
+  assert.equal(s.active,null);
 });
 test("save de montaria: IDs falsos, tiers inválidos e sela inexistente não ativam cavalgada",()=>{
   assert.deepEqual(normalizeMountSave({stableTier:999, ridingTier:3,
