@@ -33,7 +33,8 @@ const speciesFamilies = {
     "frost-spirit": "spirits",
     "tundra-mammoth": "mammoths",
     "frost-banshee": "banshees",
-    "runic-polar-bear": "bears"
+    "runic-polar-bear": "bears",
+    "snow-hare": "hares"
   },
   "south": {
     "mire-hydra": "hydras",
@@ -69,10 +70,10 @@ const speciesFamilies = {
 } as const;
 
 
-test("bestiário: 43 fichas únicas e nenhuma espécie ausente do catálogo",()=>{
+test("bestiário: 44 fichas únicas e nenhuma espécie ausente do catálogo",()=>{
   assert.deepEqual(Object.keys(CREATURE_CATALOG).sort(),["slime",...REGIONAL_CREATURE_KINDS].sort());
-  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,42);
-  assert.equal(Object.keys(CREATURE_CATALOG).length,43);
+  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,43);
+  assert.equal(Object.keys(CREATURE_CATALOG).length,44);
 });
 
 test("bestiário: uma ficha por espécie em região/categoria/nome.ts, sem duplicatas",()=>{
@@ -113,7 +114,7 @@ test("bestiário: uma ficha por espécie em região/categoria/nome.ts, sem dupli
       assert.equal(definition.region,region);
     }
   }
-  assert.equal(count,43,"43 arquivos individuais reais, nenhum monstro esquecido");
+  assert.equal(count,44,"44 arquivos individuais reais, nenhum monstro esquecido");
 });
 
 test("bestiário: API anterior aponta para as mesmas definições (sem cópias)",async()=>{

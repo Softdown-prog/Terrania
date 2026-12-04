@@ -5,6 +5,7 @@ import { frostSpirit } from "./spirits/frost-spirit.ts";
 import { tundraMammoth } from "./mammoths/tundra-mammoth.ts";
 import { frostBanshee } from "./banshees/frost-banshee.ts";
 import { runicPolarBear } from "./bears/runic-polar-bear.ts";
+import { snowHare } from "./hares/snow-hare.ts";
 
 /** Região Norte: apenas agrega fichas, sem duplicar IA e render. */
 export const NORTH_MONSTERS = {
@@ -14,4 +15,5 @@ export const NORTH_MONSTERS = {
   "tundra-mammoth": tundraMammoth,
   "frost-banshee": frostBanshee,
   "runic-polar-bear": runicPolarBear,
+  "snow-hare": snowHare,
 } as const satisfies Readonly<Record<string, CreatureDefinition>>;

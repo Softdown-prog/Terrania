@@ -27,6 +27,9 @@ export const CENTER_WILD_KINDS = ["wild-boar", "gray-wolf", "walking-mushroom"] 
 export type CenterKind = typeof CENTER_KINDS[number];
 /** As da Masmorra das Raízes (ADR 0094): a elite Raiz-Viva e o chefe Ent Ancião. Só moram nos andares da masmorra, nunca na superfície nem na Gruta comum. */
 export const CENTER_DUNGEON_KINDS = ["living-root", "elder-cave-ent"] as const;
+/** Povo comum do Norte (lote 1 do bestiário, ADR 0189): as presas e os bichos pequenos da neve, para quem chega ao Norte com pouco nível. Moram na superfície (tundra e campo de neve). */
+export const NORTH_COMMON_KINDS = ["snow-hare"] as const;
+export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
 export const REGIONAL_CREATURE_KINDS = [
   "basalt-golem", "cliff-draconid", "mire-hydra", "dune-scorpion", "solar-scarab",
   "boreal-yeti", "glacial-wolf", "frost-spirit", "coral-crab", "storm-serpent",
@@ -35,6 +38,7 @@ export const REGIONAL_CREATURE_KINDS = [
   ...SOUTH_SURFACE_KINDS,
   ...CENTER_KINDS,
   ...CENTER_DUNGEON_KINDS,
+  ...NORTH_COMMON_KINDS,
 ] as const;
 export type RegionalCreatureKind = typeof REGIONAL_CREATURE_KINDS[number];
 export type CreatureKind = "slime" | RegionalCreatureKind;

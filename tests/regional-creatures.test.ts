@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS } from "../src/actors/CreatureCatalog.ts";
-import { CENTER_DUNGEON_KINDS } from "../src/monsters/catalog.ts";
+import { CENTER_DUNGEON_KINDS, NORTH_COMMON_KINDS } from "../src/monsters/catalog.ts";
 import { regionalSurfaceSpawns, caveMonsterKinds, rollCreatureLoot, RegionalMonster } from "../src/actors/RegionalMonster.ts";
 import { CaveRoom } from "../src/engine/rooms/CaveRoom.ts";
 import type { CaveEntrance, CaveTheme } from "../src/world/caves.ts";
@@ -10,9 +10,9 @@ import { Player } from "../src/actors/Player.ts";
 
 const themes = ["basalt","marsh","desert","glacial","coastal"] as const satisfies readonly CaveTheme[];
 
-test("bestiário: 42 espécies com ficha completa e loot válido", () => {
-  assert.equal(REGIONAL_CREATURE_KINDS.length,42);
-  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,42);
+test("bestiário: 43 espécies com ficha completa e loot válido", () => {
+  assert.equal(REGIONAL_CREATURE_KINDS.length,43);
+  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,43);
   for (const kind of REGIONAL_CREATURE_KINDS) {
     const def=CREATURE_CATALOG[kind];
     assert.ok(def.name.length>8);
@@ -25,13 +25,17 @@ test("bestiário: 42 espécies com ficha completa e loot válido", () => {
     } else if (def.region==="center") {
       assert.ok(def.maxHp>=20 && def.maxHp<=120,kind);
       assert.ok(def.contactDamage>=4 && def.contactDamage<=15,kind);
+    } else if ((NORTH_COMMON_KINDS as readonly string[]).includes(kind)) {
+      // O povo comum do Norte (ADR 0189) é a porta de entrada da região: mais fraco que os primeiros bichos da segunda onda.
+      assert.ok(def.maxHp>=25 && def.maxHp<=250,kind);
+      assert.ok(def.contactDamage>=4 && def.contactDamage<=25,kind);
     } else {
       assert.ok(def.maxHp>=35 && def.maxHp<=450);
       assert.ok(def.contactDamage>=6 && def.contactDamage<=40);
     }
     assert.ok(def.experience>0);
     assert.ok(def.loot.length>=1);
-    assert.ok(def.caveThemes.length>0 || kind === "sand-beetle" || kind === "wild-boar" || kind === "gray-wolf");
+    assert.ok(def.caveThemes.length>0 || kind === "sand-beetle" || kind === "wild-boar" || kind === "gray-wolf" || (NORTH_COMMON_KINDS as readonly string[]).includes(kind));
     assert.ok(def.biomes.length>0 || dungeon, kind+": só a elite e o chefe da masmorra não andam pela superfície");
     for(const entry of def.loot) assert.ok(entry.chance>0&&entry.chance<=1);
   }

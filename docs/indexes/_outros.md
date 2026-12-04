@@ -262,6 +262,7 @@
 - [`docs/adr/0186-bosques-de-pinheiros-do-norte.md`](../../docs/adr/0186-bosques-de-pinheiros-do-norte.md)
 - [`docs/adr/0187-lago-congelado-do-norte.md`](../../docs/adr/0187-lago-congelado-do-norte.md)
 - [`docs/adr/0188-pedras-do-norte-com-neve.md`](../../docs/adr/0188-pedras-do-norte-com-neve.md)
+- [`docs/adr/0189-lebre-da-neve-primeiro-monstro-novo-do-norte.md`](../../docs/adr/0189-lebre-da-neve-primeiro-monstro-novo-do-norte.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

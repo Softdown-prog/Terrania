@@ -59,6 +59,7 @@ import { axialBlob, axialMuscle, drawAxialLeg } from "../../src/render/creatures
 import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
 import { renderWildBoarCreature, drawWildBoar, CREATURE_PALETTE as WILD_BOAR_PALETTE } from "../../src/render/creatures/center/boars/wildBoar.ts";
 import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
+import { renderSnowHareCreature, drawSnowHare, CREATURE_PALETTE as SNOW_HARE_PALETTE } from "../../src/render/creatures/north/hares/snowHare.ts";
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
 import { renderHealGlow } from "../../src/render/healGlow.ts";
@@ -396,6 +397,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawRootBeetle(c,ROOT_BEETLE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Javali Selvagem (sem moldura)",tier:"creature",fn:"drawWildBoar",
     draw:c=>drawWildBoar(c,WILD_BOAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"norte snow-hare",tier:"creature",fn:"renderSnowHareCreature",
+    draw:c=>renderSnowHareCreature(c,{kind:"snow-hare",hp:CREATURE_CATALOG["snow-hare"].maxHp,id:"art-north-snow-hare",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho da Lebre da Neve (sem moldura)",tier:"creature",fn:"drawSnowHare",
+    draw:c=>drawSnowHare(c,SNOW_HARE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Lobo Cinzento (sem moldura)",tier:"creature",fn:"drawGrayWolf",
     draw:c=>drawGrayWolf(c,GRAY_WOLF_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Cogumelo Andante (sem moldura)",tier:"creature",fn:"drawWalkingMushroom",
