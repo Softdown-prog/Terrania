@@ -14,7 +14,7 @@ export const snowGolem = {
   loot: [{ item: "Núcleo de Neve", chance: .5 }, { item: "Neve Compactada", chance: .6 }],
 } satisfies CreatureDefinition;
 
-/** Passo de pedra, sempre direto e sem desvio: o mais lento do Norte. */
+/** Passo de pedra, sempre direto e sem desvio: lento (46), mais que o yeti e o mamute, menos que a morsa. */
 export const snowGolemBehavior = { gait: "lumber", pursuit: "direct", cadence: .6, weave: 0 } satisfies SpeciesBehavior;
 
 /** Defesa do corpo de gelo compacto (a mesma regra de `Slime.defense`: tira esse tanto de cada golpe). */

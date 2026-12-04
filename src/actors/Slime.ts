@@ -103,6 +103,8 @@ export class Slime implements CreatureView {
       default: return 0;
     }
   }
+  /** Se a criatura está queimando agora (queimadura da espada de fogo ou da magia de brasa): o Troll do Gelo não se cura enquanto durar (ADR 0214). */
+  get burning(): boolean { return this.swordEffects.has("fire") || this.spellBurn !== null; }
   /** Quanto o fogo (golpe de espada ou de magia e queimadura) pesa a mais sobre a criatura: 1 é o normal; o Golem de Neve leva `FIRE_WEAKNESS` (ADR 0213). */
   get fireWeakness(): number { return this.kind === "snow-golem" ? FIRE_WEAKNESS : 1; }
   /** O dano do golpe de contato da criatura antes da defesa (o companheiro leva esse golpe, ADR 0143). */

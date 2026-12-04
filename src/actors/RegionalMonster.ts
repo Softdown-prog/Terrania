@@ -7,6 +7,7 @@ import { duneRatInfectionOnBite } from "../monsters/south/rats/dune-rat.ts";
 import { sandGoblinCornered } from "../monsters/south/goblins/sand-goblin.ts";
 import { desertOrcClubKnockback, DESERT_ORC_CLUB_PUSH_DISTANCE } from "../monsters/south/orcs/desert-orc.ts";
 import { clayTrollRegeneration } from "../monsters/south/trolls/clay-troll.ts";
+import { iceTrollRegeneration } from "../monsters/north/trolls/ice-troll.ts";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS, SOUTH_COMMON_KINDS, SOUTH_SURFACE_KINDS,
   sandBeetleBuried, type RegionalCreatureKind, type CreatureDefinition } from "./CreatureCatalog.ts";
 import { moveBody, clearPath, canWalkOnSeed, type CollisionMap } from "../world/collision.ts";
@@ -92,6 +93,11 @@ export class RegionalMonster extends Slime {
     if(this.kind==="clay-troll"){
       const regen=clayTrollRegeneration(this.hp,this.definition.maxHp,this.quietSeconds,
         Math.hypot(hero.x-this.x,hero.y-this.y),this.regenElapsed,dt);
+      this.hp=regen.hp;
+      this.regenElapsed=regen.elapsed;
+    }
+    if(this.kind==="ice-troll"){
+      const regen=iceTrollRegeneration(this.hp,this.definition.maxHp,this.quietSeconds,this.burning,this.regenElapsed,dt);
       this.hp=regen.hp;
       this.regenElapsed=regen.elapsed;
     }

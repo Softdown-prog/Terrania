@@ -3,7 +3,7 @@
 **Estado:** aceito. Primeiro monstro do lote L3 do Norte (golem de neve, troll do gelo e elemental de gelo). É também a **primeira criatura fraca a um elemento**: o fogo pesa mais sobre ele.
 
 ## Decisão
-1. **A ficha** (`src/monsters/north/golems/snow-golem.ts`): 210 de vida, golpe de 22, 110 de experiência, velocidade 46 (o mais lento do Norte), alcance 32 e um soco a cada 1,9 s. Mora na **tundra**. Saque: Núcleo de Neve (50%) e Neve Compactada (60%).
+1. **A ficha** (`src/monsters/north/golems/snow-golem.ts`): 210 de vida, golpe de 22, 110 de experiência, velocidade 46 (lento: só o mamute, o yeti e o troll do gelo são mais lentos), alcance 32 e um soco a cada 1,9 s. Mora na **tundra**. Saque: Núcleo de Neve (50%) e Neve Compactada (60%).
 2. **O jeito de andar** (`snowGolemBehavior`): passo de pedra (`lumber`), sempre direto para o herói, sem desvio nem fuga, cadência .6.
 3. **O soco empurra** o herói 30 px para trás (`SNOW_FIST_PUSH`): mais que o machado do bárbaro (22) e perto do máximo que o motor aceita (32 px por empurrão).
 4. **Corpo de gelo compacto:** defesa 10 (`SNOW_GOLEM_DEFENSE`, regra de `Slime.defense`: tira 10 de cada golpe, no mínimo 1).

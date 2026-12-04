@@ -16,6 +16,7 @@ import { snowBarbarian } from "./barbarians/snow-barbarian.ts";
 import { snowBerserker } from "./barbarians/snow-berserker.ts";
 import { snowArcher } from "./barbarians/snow-archer.ts";
 import { snowGolem } from "./golems/snow-golem.ts";
+import { iceTroll } from "./trolls/ice-troll.ts";
 
 /** Região Norte: apenas agrega fichas, sem duplicar IA e render. */
 export const NORTH_MONSTERS = {
@@ -36,4 +37,5 @@ export const NORTH_MONSTERS = {
   "snow-berserker": snowBerserker,
   "snow-archer": snowArcher,
   "snow-golem": snowGolem,
+  "ice-troll": iceTroll,
 } as const satisfies Readonly<Record<string, CreatureDefinition>>;
