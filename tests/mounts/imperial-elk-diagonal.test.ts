@@ -145,7 +145,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Alce tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["fire-lion", "imperial-elk", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["fire-lion", "imperial-elk", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["imperial-elk"]!.quarter!.front, drawElkFrontQuarter); assert.equal(AXIAL_MOUNTS["imperial-elk"]!.quarter!.rear, drawElkRearQuarter);
   assert.equal(axialPainter("imperial-elk", "frontSide"), drawElkFrontQuarter); assert.equal(axialPainter("imperial-elk", "backSide"), drawElkRearQuarter);
 });

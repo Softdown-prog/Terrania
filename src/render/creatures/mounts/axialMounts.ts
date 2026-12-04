@@ -16,6 +16,7 @@ import { drawElkFrontQuarter, drawElkRearQuarter } from "./imperialElkDiagonal.t
 import { drawGoatFront, drawGoatRear } from "./mountainGoatAxial.ts";
 import { drawBasiliskFront, drawBasiliskRear } from "./sandBasiliskAxial.ts";
 import { drawUnicornFront, drawUnicornRear } from "./silverUnicornAxial.ts";
+import { drawUnicornFrontQuarter, drawUnicornRearQuarter } from "./silverUnicornDiagonal.ts";
 import { drawWarhorseFront, drawWarhorseRear } from "./warhorseAxial.ts";
 import { drawWarhorseFrontQuarter, drawWarhorseRearQuarter } from "./warhorseDiagonal.ts";
 
@@ -31,7 +32,7 @@ export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
   "cavern-bear": { front: drawBearFront, rear: drawBearRear },
   "dark-griffin": { front: drawGriffinFront, rear: drawGriffinRear },
   "sand-basilisk": { front: drawBasiliskFront, rear: drawBasiliskRear },
-  "silver-unicorn": { front: drawUnicornFront, rear: drawUnicornRear },
+  "silver-unicorn": { front: drawUnicornFront, rear: drawUnicornRear, quarter: { front: drawUnicornFrontQuarter, rear: drawUnicornRearQuarter } },
   "cargo-beetle": { front: drawBeetleFront, rear: drawBeetleRear },
   "tidal-hippocampus": { front: drawHippocampusFront, rear: drawHippocampusRear },
 };
