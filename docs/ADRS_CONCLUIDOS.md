@@ -2,6 +2,14 @@
 
 A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somente ADRs retirados da pasta ativa após validação. O número não pode ser reutilizado; o texto original continua acessível no histórico do Git.
 
+## 0134
+
+**Velocidade de caminhada por nível.** A velocidade base da vocação é multiplicada por `1 + 0,001 × (nível − 1)`, com nível efetivo entre 1 e 100. O bônus vai de 0 a 9,9% e vale na superfície e na caverna. A escala é derivada do nível na criação, no carregamento, no renascimento e na subida de nível, sem campo adicional no save. A montaria multiplica a velocidade resultante. A exibição do bônus na ficha e mudanças na velocidade dos monstros ficam fora desta decisão.
+
+**Evidência.** Na base `fe25a773c06a90aafdf751646cf80e5302fffa91` passaram 27 unitários focados em Node 24, incluindo os [testes da caminhada](../tests/walk-speed.test.ts), e 8 percursos no navegador em desktop e Android emulado. O motor confirmou +9,9% no nível 100 e o multiplicador de 1,40× do Garrano. O pico observado no trecho curto da caverna desktop foi +8,09%. Esse valor descreve a amostra de movimento com aceleração e cadência variável. Android físico ficou fora da validação.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/fe25a773c06a90aafdf751646cf80e5302fffa91/docs/adr/0134-velocidade-por-nivel.md).
+
 ## 0135
 
 **Painel de missão do alto da tela.** O × esconde só a missão e a preferência sobrevive a recarregar. O painel reaparece pelo menu Opções, ao marcar com ★ ou quando outra missão passa a ser a acompanhada. Concluir sem outra missão não o reabre.
