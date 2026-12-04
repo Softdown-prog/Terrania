@@ -213,16 +213,16 @@ test("sem passo dado o corpo não sobe, e o relógio mexe a crina, a cauda e as 
 });
 
 test("as vistas e o registro: o Cavalo e o Leão têm as diagonais e cada nome de vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView), ["warhorse", "fire-lion"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["fire-lion", "imperial-elk", "warhorse"]);
   assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.front, drawWarhorseFrontQuarter); assert.equal(AXIAL_MOUNTS.warhorse!.quarter!.rear, drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "frontSide"), drawWarhorseFrontQuarter); assert.equal(axialPainter("warhorse", "backSide"), drawWarhorseRearQuarter);
   assert.equal(axialPainter("warhorse", "front"), AXIAL_MOUNTS.warhorse!.front); assert.equal(axialPainter("warhorse", "back"), AXIAL_MOUNTS.warhorse!.rear);
-  assert.equal(axialPainter("warhorse", "side"), undefined); assert.equal(axialPainter("imperial-elk", "frontSide"), undefined);
+  assert.equal(axialPainter("warhorse", "side"), undefined); assert.equal(axialPainter("cavern-bear", "frontSide"), undefined);
   assert.ok(isAxialView("front") && isAxialView("back") && !isAxialView("side") && !isAxialView("frontSide") && !isAxialView("backSide") && !isAxialView(undefined));
 });
 
 const ride = (over: Partial<MountRide> = {}): MountRide => ({ phase: 1, moving: 1, facing: 1, ...over });
-const sig = (r?: MountRide, id: "warhorse" | "imperial-elk" = "warhorse") => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, 1, r); return rec.metrics(); }); };
+const sig = (r?: MountRide, id: "warhorse" | "cavern-bear" = "warhorse") => { const rec = new Recorder(); return withFakeDocument(rec, () => { renderMount(rec.ctx, id, 0, 0, 1, r); return rec.metrics(); }); };
 
 test("renderMount: em três quartos desenha o painter certo, espelha para a esquerda, e guarda cada lado e vista no cache", () => {
   const side = sig(ride()).signature, fs = sig(ride({ view: "frontSide" })).signature, bs = sig(ride({ view: "backSide" })).signature;
@@ -232,8 +232,8 @@ test("renderMount: em três quartos desenha o painter certo, espelha para a esqu
   assert.equal(sig(ride({ view: "frontSide" })).signature, fs, "determinismo");
   assert.notEqual(sig(ride({ view: "frontSide", phase: 4 })).signature, fs, "a passada anda");
   // a montaria sem as diagonais continua de lado, para onde o olhar vai
-  assert.equal(sig(ride({ view: "frontSide" }), "imperial-elk").signature, sig(ride(), "imperial-elk").signature);
-  assert.equal(sig(ride({ view: "backSide", facing: -1 }), "imperial-elk").signature, sig(ride({ facing: -1 }), "imperial-elk").signature);
+  assert.equal(sig(ride({ view: "frontSide" }), "cavern-bear").signature, sig(ride(), "cavern-bear").signature);
+  assert.equal(sig(ride({ view: "backSide", facing: -1 }), "cavern-bear").signature, sig(ride({ facing: -1 }), "cavern-bear").signature);
 });
 
 test("as duas diagonais cabem na caixa da luz comum e deixam o save e o restore em par", () => {
