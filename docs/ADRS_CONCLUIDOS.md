@@ -26,6 +26,14 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/e48fdb2ffd7f2c852a56a913a3f6611c6a989658/docs/adr/0136-garrano-achavel.md).
 
+## 0137
+
+**Compras e trocas em quantidade com Lina.** O seletor começa em 1 e o máximo considera moedas ou gel e o espaço na pilha de 99. A janela exibe o custo antes da operação, sugere quantas poções cabem na troca e oferece **Trocar tudo**. O retorno informa o que foi entregue e o saldo resultante. O [registro de compras em quantidade](COMPRAS_EM_QUANTIDADE.md) mantém o contexto das outras lojas.
+
+**Evidência.** Na base `4e0592c0360acd74b6e9871aee7574b0815a0684`, passaram 35 unitários, [6 casos oficiais de Playwright](../tests/browser/bulk-trade.spec.ts) e 2 complementares, em desktop e Android emulado. A prova complementar confirmou duas compras e duas trocas em lote na mesma janela, com saldo e itens conferidos no save. A primeira tentativa esperava um campo explícito para saldo zero. A prova passou ao considerar que o save omite esse campo quando o saldo é zero. Android físico ficou fora da validação. O relato antigo de precisar fechar e reabrir a janela não foi reproduzido e sua causa segue sem comprovação.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/4e0592c0360acd74b6e9871aee7574b0815a0684/docs/adr/0137-compras-em-quantidade.md).
+
 ## 0178
 
 **Retorno visual do combate na caverna.** O alvo selecionado recebe o anel dourado aos pés. A caverna usa os mesmos efeitos da superfície para faíscas, números de dano do monstro e do herói, manchas de gel e magia. O golpe que fere o monstro solicita tremor de 0,25 e o dano recebido pelo herói solicita 0,65. Os efeitos são reiniciados ao entrar e sair.
