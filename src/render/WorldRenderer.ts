@@ -32,6 +32,8 @@ function fruitId(isTree: boolean, tx: number, ty: number, seed: number): { fruit
   const id = isTree ? fruitTreeAt(tx, ty, seed) : null;
   return id ? { fruitId: id } : {};
 }
+/** Biomas do gelo do Norte: as árvores daqui são pinheiros cobertos de neve (ADR 0201). */
+const SNOW_BIOMES: ReadonlySet<string> = new Set(["tundra", "snowfield", "frozen-lake"]);
 const CACHE_CAPACITY = 24;
 /** Quantos passos de geração o `warmAhead` dá por quadro (ADR 0047). Um chunk tem uns 20 passos: pouco por quadro, vários quadros por chunk. */
 const PREFETCH_STEPS_PER_FRAME = 2;
@@ -90,6 +92,7 @@ export class WorldRenderer {
             // Pedra: variação própria, porque o `decoration` de um tile de pedra é sempre pequeno (ADR 0035).
             variant: tile.rock ? rockVariant(tx, ty, this.seed) : tile.decoration,
             ...(tile.rock ? { rockStyle: tile.glacier ? "ice" as const : rockStyleFor(tile.biome) } : {}),
+            ...(tile.tree && SNOW_BIOMES.has(tile.biome) ? { snow: true as const } : {}),
             ...(fruitId(tile.tree, tx, ty, this.seed)),
           });
         // Decoração do deserto (ADR 0036): só visual, sem colisão, em chão livre de areia fora da cidade.

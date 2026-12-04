@@ -27,6 +27,7 @@ import { CityEarth } from "./south/city/earth.ts";
 import { southRuinsInArea } from "../world/southRuins.ts";
 import { southTowersInArea } from "../world/towers/placement.ts";
 import { caveEntrancesInArea } from "../world/caves.ts";
+import { isSnowGround, paintSnowGround } from "./north/terrain/snowGround.ts";
 
 /** Pares (sombra, luz) por tipo de solo; a mistura segue ruído contínuo. */
 const PALETTE: Record<Ground, { lo: string; hi: string }> = {
@@ -296,18 +297,17 @@ function drawDetails(ctx: CanvasRenderingContext2D, grid: Grid, lx: number, ly: 
     }
   });
 
-  if (tile.biome === "snowfield" || tile.biome === "tundra") {
-    ctx.fillStyle = "rgba(252,255,255,.48)";
-    for (let i = 0; i < 5; i++)
-      ctx.fillRect(x + r(300 + i) * 28 + 2, y + r(310 + i) * 28 + 2, 1.4, 1.4);
-  } else if (tile.biome === "stone-peak" || tile.biome === "volcanic") {
+  if (tile.biome === "stone-peak" || tile.biome === "volcanic") {
     ctx.strokeStyle = "rgba(28,34,43,.3)";
     ctx.beginPath();
     ctx.moveTo(x + 3, y + 27); ctx.lineTo(x + 15, y + 7);
     ctx.lineTo(x + 20, y + 17); ctx.lineTo(x + 29, y + 4); ctx.stroke();
   }
 
-  if (tile.ground === "grass" || tile.ground === "forest") {
+  if (isSnowGround(tile.biome, tile.ground)) {
+    // Neve e tundra (ADR 0201): detalhe próprio, sem grama verde, flor nem onda de areia.
+    paintSnowGround(ctx, x, y, r, tile.biome === "tundra");
+  } else if (tile.ground === "grass" || tile.ground === "forest") {
     const forest = tile.ground === "forest";
     const dark = forest ? "#2f4f3e" : "#3d6a45", mid = forest ? "#4a6f48" : "#5e8d4d", lite = forest ? "#86a468" : "#a9c97a";
     for (let i = 0; i < 6; i++) {

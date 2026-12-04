@@ -91,3 +91,11 @@ test("a cena pinta o estilo do Norte com o pintor do Norte e um sprite próprio"
   assert.match(source, /style === "frost" \? drawFrostRock\(c, b\)/);
   assert.match(source, /`rock-\$\{style\}-\$\{b\}`/);
 });
+
+test("a pedra tem a mesma contagem de peças nos seis formatos (facetas, estratos, neve em tufos, geada) e assinaturas fixadas (ADR 0201)", () => {
+  for (const v of [0, 1, 2, 3, 4, 5]) {
+    const m = new Recorder(); drawFrostRock(m.ctx, v); const x = m.metrics();
+    assert.deepEqual([x.paintOps, x.fills, x.strokes, x.gradients, x.curves, x.colors], [34, 22, 12, 3, 24, 30], "formato " + v);
+  }
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(v => signature(c => drawFrostRock(c, v))), ["1dd23a26", "4ef7d69b", "b6712dd2", "974e4ffa", "c4fa11fc", "bec05759"]);
+});

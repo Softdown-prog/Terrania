@@ -180,6 +180,8 @@ import { drawMossRock } from "../../src/render/rocks/mossRock.ts";
 import { drawSandstoneRock } from "../../src/render/south/rocks/sandstoneRock.ts";
 import { drawFrostRock } from "../../src/render/north/rocks/frostRock.ts";
 import { drawIceBlock } from "../../src/render/north/rocks/iceBlock.ts";
+import { drawWinterPine, drawWinterTrunk } from "../../src/render/north/trees/winterPine.ts";
+import { paintSnowGround } from "../../src/render/north/terrain/snowGround.ts";
 import { drawWheelRut } from "../../src/render/roads/wheelRut.ts";
 import { drawRoadStones } from "../../src/render/roads/roadStones.ts";
 import { drawRoadVerge } from "../../src/render/roads/roadVerge.ts";
@@ -763,6 +765,9 @@ export const ASSETS: ArtAsset[] = [
     { id: `pedra de neve formato ${shape}`, tier: "prop", fn: "drawFrostRock", draw: c => drawFrostRock(c, shape) },
     { id: `bloco de geleira formato ${shape}`, tier: "prop", fn: "drawIceBlock", draw: c => drawIceBlock(c, shape) },
   ]),
+  // Pinheiros do Norte (ADR 0201): quatro formatos nevados e o tronco sem grama.
+  ...([0, 1, 2, 3] as const).map<ArtAsset>(shape => ({ id: `pinheiro nevado formato ${shape}`, tier: "prop", fn: "drawWinterPine", draw: c => drawWinterPine(c, shape) })),
+  { id: "tronco do pinheiro nevado", tier: "prop", fn: "drawWinterTrunk", draw: c => drawWinterTrunk(c) },
   // Decoração do deserto do Sul (ADR 0036): cada formato de cada peça é uma peça própria.
   ...([0, 1, 2, 3] as const).flatMap<ArtAsset>(shape => [
     { id: `capim seco formato ${shape}`, tier: "prop", fn: "drawDryGrass", draw: c => drawDryGrass(c, shape) },
@@ -822,6 +827,7 @@ export const NOT_AN_ASSET: Record<string, string> = {
   paintSword: "compositor genérico de uma espada; a peça final drawKnightSword já é auditada para todas as onze armas",
   paintSwordTrail: "pintor compartilhado do rastro do golpe; efeito transitório auditado em testes de regressão",
   drawKnightTrail: "rastro temporário composto com a espada e o golpe do herói; cada lâmina está registrada em ASSETS",
+  paintSnowGround: "textura de chão de um tile de neve (ondas de vento, brilhos, capim seco), não uma peça isolada; coberta em tests/regions/north-snow-art.test.ts",
   drawWorldView: "compõe a cena inteira a partir das peças registradas",
   drawWorldAtlas: "cartografia do mapa, não uma peça de arte",
   drawInterior: "composição de ambiente interno; as peças dele devem ser registradas se forem extraídas",

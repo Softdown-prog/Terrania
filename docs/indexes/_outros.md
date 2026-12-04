@@ -274,6 +274,7 @@
 - [`docs/adr/0198-banshee-da-geada-redesenhada.md`](../../docs/adr/0198-banshee-da-geada-redesenhada.md)
 - [`docs/adr/0199-espirito-da-geada-redesenhado.md`](../../docs/adr/0199-espirito-da-geada-redesenhado.md)
 - [`docs/adr/0200-geleiras-do-norte.md`](../../docs/adr/0200-geleiras-do-norte.md)
+- [`docs/adr/0201-arte-do-norte-com-mais-detalhe.md`](../../docs/adr/0201-arte-do-norte-com-mais-detalhe.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

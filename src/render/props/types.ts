@@ -22,6 +22,8 @@ export interface Scenery {
   landmarkKind?: RegionalLandmarkKind;
   /** Só `south-ruin`: a ruína sai em duas camadas (fundo e frente) para o herói passar entre elas; `variant` é o índice 0..3. */
   ruinLayer?: Exclude<RuinLayer, "all">;
+  /** Só `tree`: a árvore está no gelo do Norte (tundra, neve, lago) e é desenhada coberta de neve (ADR 0201). */
+  snow?: true;
   /** Só `tree`: o id da macieira (ADR 0184), quando a árvore dá maçã. */
   fruitId?: string;
   x: number;

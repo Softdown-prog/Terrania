@@ -5,7 +5,7 @@ import { getTile, isWalkable } from "../../src/world/terrain.ts";
 import { getTerrainProfile } from "../../src/world/terrainProfiles.ts";
 import { GLACIER_MIN_NORTH, GLACIER_THRESHOLD, glacierNoise, isGlacier } from "../../src/world/north/glacier.ts";
 import { ROCK_VARIANTS, drawMossRock, rockStyleFor } from "../../src/render/rocks/index.ts";
-import { drawFrostRock, drawIceBlock } from "../../src/render/north/rocks/index.ts";
+import { drawFrostRock, drawIceBlock, ICE_HEIGHT, ICE_SHEET } from "../../src/render/north/rocks/index.ts";
 import { WorldRenderer } from "../../src/render/WorldRenderer.ts";
 import type { Scenery } from "../../src/render/scenery.ts";
 import { Recorder } from "../helpers/recordingContext.ts";
@@ -126,12 +126,13 @@ test("é gelo: azul profundo na sombra, azul claro na luz e branco de neve e de 
   assert.ok(snow >= 6, "neve e veios brancos: " + snow);
 });
 
-test("o bloco é mais alto que a pedra de neve: a ponta sobe a 30 unidades, dentro da folha de 36", () => {
+test("o bloco é bem mais alto que a pedra de neve: a ponta sobe a uns 40, dentro da folha (pé em 60)", () => {
   const ys = (draw: (c: CanvasRenderingContext2D) => void): number[] => { const ys: number[] = []; const r = new Recorder(); const spy = new Proxy(r.ctx, { get(t, p) { const v = (t as unknown as Record<string | symbol, unknown>)[p]; if (p === "lineTo" || p === "moveTo") return (x: number, y: number) => { ys.push(y); (v as (a: number, b: number) => void).call(t, x, y); }; return typeof v === "function" ? (v as (...x: unknown[]) => unknown).bind(t) : v; } }); draw(spy); return ys; };
   for (const v of [0, 1, 2, 3, 4, 5]) {
     const ice = Math.min(...ys(c => drawIceBlock(c, v))), rock = Math.min(...ys(c => drawFrostRock(c, v)));
-    assert.ok(ice < rock - 6, `formato ${v}: ${ice} contra ${rock}`);
-    assert.ok(ice >= -34 && ice <= -28, `formato ${v}: ponta em ${ice}`);
+    assert.ok(ice < rock - 15, `formato ${v}: ${ice} contra ${rock}`);
+    assert.ok(ice >= -ICE_HEIGHT && ice <= -36, `formato ${v}: ponta em ${ice}`);
+    assert.ok(ICE_HEIGHT < ICE_SHEET.anchorY, "cabe na folha");
   }
 });
 
@@ -162,24 +163,26 @@ test("a cena pinta o estilo gelo com o pintor do Norte e o terreno liga a geleir
   assert.match(renderer, /tile\.glacier \? "ice" as const : rockStyleFor\(tile\.biome\)/);
 });
 
-test("o desenho do bloco tem todas as peças: sombra, faces, veios, neve, brilho e bolhas (contagem exata)", () => {
+test("o desenho do bloco tem todas as peças: cristais de trás, o principal e os da frente, sombra, avental, gelo pendurado, neve e faíscas (contagem exata)", () => {
+  /** [paintOps, fills, strokes, gradientes, moveTo, lineTo]: 4 cristais nos formatos 0 e 3, 5 nos demais. */
+  const expected: Record<number, number[]> = { 0: [86, 63, 23, 8, 61, 132], 3: [86, 63, 23, 8, 61, 132], 1: [102, 74, 28, 10, 74, 162], 2: [102, 74, 28, 10, 74, 162], 4: [102, 74, 28, 10, 74, 162], 5: [102, 74, 28, 10, 74, 162] };
   for (const v of [0, 1, 2, 3, 4, 5]) {
     const r = new Recorder(); const n = { moveTo: 0, lineTo: 0 };
     const spy = new Proxy(r.ctx, { get(t, p) { const f = (t as unknown as Record<string | symbol, unknown>)[p]; if (p === "moveTo" || p === "lineTo") return (...a: number[]) => { n[p]++; (f as (...x: number[]) => void).apply(t, a); }; return typeof f === "function" ? (f as (...x: unknown[]) => unknown).bind(t) : f; } });
     drawIceBlock(spy, v);
     const m = r.metrics();
-    assert.deepEqual([m.paintOps, m.fills, m.strokes, m.gradients], [17, 13, 4, 2], "formato " + v);
-    assert.deepEqual(n, { moveTo: 9, lineTo: 28 }, "traços do contorno, das faces, dos veios e do brilho: formato " + v);
-    assert.ok(m.width > 40, "a sombra alarga o desenho: " + m.width);
+    assert.deepEqual([m.paintOps, m.fills, m.strokes, m.gradients, n.moveTo, n.lineTo], expected[v], "formato " + v);
+    assert.ok(m.width > 60 && m.width < 66, "o avental de gelo alarga o desenho: " + m.width);
+    assert.ok(m.colors >= 25, "paleta rica: " + m.colors);
   }
 });
 
-test("o formato muda de verdade com a variação: a ponta pende para um lado nos pares e para o outro nos ímpares, e sobe a alturas diferentes", () => {
+test("o formato muda de verdade com a variação: a ponta mais alta pende para um lado nos pares e para o outro nos ímpares, e sobe a alturas diferentes", () => {
   const tips = [0, 1, 2, 3, 4, 5].map(v => {
-    const pts: Array<[number, number]> = []; const r = new Recorder();
-    const spy = new Proxy(r.ctx, { get(t, p) { const f = (t as unknown as Record<string | symbol, unknown>)[p]; if (p === "moveTo" || p === "lineTo") return (x: number, y: number) => { if (pts.length < 7) pts.push([x, y]); (f as (a: number, b: number) => void).call(t, x, y); }; return typeof f === "function" ? (f as (...x: unknown[]) => unknown).bind(t) : f; } });
+    let tip: [number, number] = [0, 0]; const r = new Recorder();
+    const spy = new Proxy(r.ctx, { get(t, p) { const f = (t as unknown as Record<string | symbol, unknown>)[p]; if (p === "moveTo" || p === "lineTo") return (x: number, y: number) => { if (y < tip[1]) tip = [x, y]; (f as (a: number, b: number) => void).call(t, x, y); }; return typeof f === "function" ? (f as (...x: unknown[]) => unknown).bind(t) : f; } });
     drawIceBlock(spy, v);
-    return pts.reduce((a, p) => p[1] < a[1] ? p : a);
+    return tip;
   });
   const mean = (xs: number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
   assert.ok(mean([1, 3, 5].map(i => tips[i]![0])) > mean([0, 2, 4].map(i => tips[i]![0])) + 3, "os ímpares pendem para a direita");
@@ -202,4 +205,8 @@ test("na borda do Norte (peso 0,42 a 0,6) a neve fica livre mesmo onde o ruído 
     if (t.biome === "snowfield" && t.ground === "sand" && w > 0.42 && w <= GLACIER_MIN_NORTH && isGlacier(tx, ty, SEED)) { candidates++; assert.equal(t.glacier, undefined, `${tx},${ty}`); }
   }
   assert.ok(candidates >= 5, "candidatos na borda: " + candidates);
+});
+
+test("as assinaturas do bloco de gelo estão fixadas: qualquer mudança de forma, posição ou cor pede revisão do desenho (ADR 0201)", () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(v => signature(c => drawIceBlock(c, v))), ["e3ee060", "d99ad0f0", "bcb6f7e8", "7be6a414", "b2b07d1e", "ead797a2"]);
 });

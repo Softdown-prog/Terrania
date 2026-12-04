@@ -3,7 +3,8 @@ import { paintTrunk } from "./sceneryTrunk.ts";
 import { landmarkArtVariant, paintRegionalLandmark } from "./regionalLandmarkArt.ts";
 import { ellipse, mix, rgba, softShadow, TAU } from "./draw.ts";
 import { drawMossRock } from "./rocks/index.ts";
-import { drawFrostRock, drawIceBlock } from "./north/rocks/index.ts";
+import { drawFrostRock, drawIceBlock, ICE_SHEET } from "./north/rocks/index.ts";
+import { drawWinterPine, drawWinterTrunk, WINTER_PINE_VARIANTS } from "./north/trees/index.ts";
 import { drawSandstoneRock } from "./south/rocks/index.ts";
 import { blit, clearSpriteCache, sprite } from "./props/spriteCache.ts";
 import { regionPainterFor } from "./props/registry.ts";
@@ -303,8 +304,10 @@ export function renderScenery(
     const wind = Math.sin(time * 1.15 + prop.x * 0.013) * 0.6 + Math.sin(time * 2.7 + prop.y * 0.021) * 0.4;
     const k = wind * 0.03 + 0.008;
     ctx.scale(scale * flip, scale);
-    const trunk = sprite("trunk" + (pine ? "p" : "b"), 50, 46, 25, 40, (c) => paintTrunk(c, pine));
-    const crown = sprite("crown" + b, 120, 140, 60, 108, (c) => pine ? paintPine(c, b) : paintBroadleaf(c, b));
+    // No gelo do Norte o pinheiro é o nevado, em quatro variações pela posição (ADR 0201).
+    const winter = pine && prop.snow === true, wb = bucket((prop.variant - 0.9) / 0.1, WINTER_PINE_VARIANTS);
+    const trunk = winter ? sprite("trunk-winter", 50, 46, 25, 40, drawWinterTrunk) : sprite("trunk" + (pine ? "p" : "b"), 50, 46, 25, 40, (c) => paintTrunk(c, pine));
+    const crown = winter ? sprite("crown-winter" + wb, 120, 140, 60, 108, (c) => drawWinterPine(c, wb)) : sprite("crown" + b, 120, 140, 60, 108, (c) => pine ? paintPine(c, b) : paintBroadleaf(c, b));
     if (trunk && crown) {
       ctx.save(); ctx.transform(1, 0, k * 0.35, 1, 0, 0); blit(trunk, ctx); ctx.restore();
       ctx.save();
@@ -313,7 +316,7 @@ export function renderScenery(
       blit(crown, ctx);
       ctx.restore();
     } else {
-      const c2 = ctx; paintTrunk(c2, pine); if (pine) paintPine(c2, b); else paintBroadleaf(c2, b);
+      const c2 = ctx; if (winter) { drawWinterTrunk(c2); drawWinterPine(c2, wb); } else { paintTrunk(c2, pine); if (pine) paintPine(c2, b); else paintBroadleaf(c2, b); }
     }
   } else if (prop.kind === "house") {
     const v = Math.abs(Math.floor(prop.variant)) % 3;
@@ -334,7 +337,8 @@ export function renderScenery(
   } else if (prop.kind === "rock") {
     const b = bucket(prop.variant, 6), style = prop.rockStyle ?? "moss";
     const paint = (c: CanvasRenderingContext2D): void => style === "sandstone" ? drawSandstoneRock(c, b) : style === "frost" ? drawFrostRock(c, b) : style === "ice" ? drawIceBlock(c, b) : drawMossRock(c, b);
-    const s = sprite(style === "moss" ? "rock" + b : `rock-${style}-${b}`, 64, 44, 32, 36, paint);
+    const sheet = style === "ice" ? ICE_SHEET : { width: 64, height: 44, anchorX: 32, anchorY: 36 };
+    const s = sprite(style === "moss" ? "rock" + b : `rock-${style}-${b}`, sheet.width, sheet.height, sheet.anchorX, sheet.anchorY, paint);
     const sc = 0.82 + ((prop.variant * 37) % 1) * 0.5;
     ctx.scale(sc * flip, sc);
     if (s) blit(s, ctx); else paint(ctx);
