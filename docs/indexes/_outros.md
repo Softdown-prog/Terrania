@@ -53,6 +53,7 @@
 - [`docs/PASSAGEM_DE_BASTAO.md`](../../docs/PASSAGEM_DE_BASTAO.md)
 - [`docs/PENDENCIAS.md`](../../docs/PENDENCIAS.md)
 - [`docs/PHASER_4_LAB.md`](../../docs/PHASER_4_LAB.md)
+- [`docs/PLANO_DAS_REGIOES.md`](../../docs/PLANO_DAS_REGIOES.md)
 - [`docs/POCO_NEGRO.md`](../../docs/POCO_NEGRO.md)
 - [`docs/POSTGRES-OPERACAO.md`](../../docs/POSTGRES-OPERACAO.md)
 - [`docs/QA_ANDROID.md`](../../docs/QA_ANDROID.md)
