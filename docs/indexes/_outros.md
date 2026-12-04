@@ -27,6 +27,7 @@
 - [`docs/COMPANHEIROS.md`](../../docs/COMPANHEIROS.md)
 - [`docs/COMPRAS_EM_QUANTIDADE.md`](../../docs/COMPRAS_EM_QUANTIDADE.md)
 - [`docs/CONTRATO_ARTE_PROCEDURAL.md`](../../docs/CONTRATO_ARTE_PROCEDURAL.md)
+- [`docs/DECISOES_TOMADAS.md`](../../docs/DECISOES_TOMADAS.md)
 - [`docs/DEPLOY-VPS.md`](../../docs/DEPLOY-VPS.md)
 - [`docs/DEPLOY_CLOUDFLARE.md`](../../docs/DEPLOY_CLOUDFLARE.md)
 - [`docs/DRUIDA.md`](../../docs/DRUIDA.md)
