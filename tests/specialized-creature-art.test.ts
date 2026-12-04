@@ -8,7 +8,7 @@ import { drawWolf } from "../src/render/creatures/north/wolves/glacialWolf.ts";
 import { drawScorpion } from "../src/render/creatures/south/scorpions/duneScorpion.ts";
 import { drawCrab } from "../src/render/creatures/east/crabs/coralCrab.ts";
 import { drawSerpent } from "../src/render/creatures/east/serpents/stormSerpent.ts";
-import { bear } from "../src/render/creatures/north/bears/runicPolarBear.ts";
+import { drawRunicPolarBear, CREATURE_PALETTE as RUNIC_BEAR_PALETTE } from "../src/render/creatures/north/bears/runicPolarBear.ts";
 import { salamander } from "../src/render/creatures/west/salamanders/magmaSalamander.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -252,7 +252,7 @@ test("seis anatomias especializadas animam passada e conjuração reais, com sa�
     {kind:"dune-scorpion",draw:(c,p,m,a)=>drawScorpion(c,regional,1.3,p,m,a)},
     {kind:"coral-crab",draw:(c,p,m,a)=>drawCrab(c,regional,1.3,p,m,a)},
     {kind:"storm-serpent",draw:(c,p,m,a)=>drawSerpent(c,regional,1.3,p,m,a)},
-    {kind:"runic-polar-bear",draw:(c,p,m,a)=>bear(c,bulky,1.3,p,m,a)},
+    {kind:"runic-polar-bear",draw:(c,p,m,a)=>drawRunicPolarBear(c,RUNIC_BEAR_PALETTE,1.3,{seed:.3,phase:p,moving:m,bite:a,wound:0})},
     {kind:"magma-salamander",draw:(c,p,m,a)=>salamander(c,bulky,1.3,p,m,a)},
   ];
   const signatures=new Set<string>();

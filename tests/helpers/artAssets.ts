@@ -15,7 +15,7 @@ import { renderPoisonScoutToadCreature } from "../../src/render/creatures/south/
 import { renderCarrionSandwormCreature } from "../../src/render/creatures/south/worms/carrionSandworm.ts";
 import { renderTundraMammothCreature, drawTundraMammoth, CREATURE_PALETTE as TUNDRA_MAMMOTH_PALETTE } from "../../src/render/creatures/north/mammoths/tundraMammoth.ts";
 import { renderFrostBansheeCreature } from "../../src/render/creatures/north/banshees/frostBanshee.ts";
-import { renderRunicPolarBearCreature } from "../../src/render/creatures/north/bears/runicPolarBear.ts";
+import { renderRunicPolarBearCreature, drawRunicPolarBear, CREATURE_PALETTE as RUNIC_POLAR_BEAR_PALETTE } from "../../src/render/creatures/north/bears/runicPolarBear.ts";
 import { renderAbyssalOctopusCreature } from "../../src/render/creatures/east/octopuses/abyssalOctopus.ts";
 import { renderTideHunterTritonCreature } from "../../src/render/creatures/east/tritons/tideHunterTriton.ts";
 import { renderMossSlimeCreature, drawMossSlime, CREATURE_PALETTE as MOSS_SLIME_PALETTE } from "../../src/render/creatures/center/slimes/mossSlime.ts";
@@ -413,6 +413,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>renderLeopardSealCreature(c,{kind:"leopard-seal",hp:CREATURE_CATALOG["leopard-seal"].maxHp,id:"art-north-leopard-seal",moving:.6,motionPhase:1.4},0,0,1)},
   {id:"desenho da Foca-Leopardo (sem moldura)",tier:"creature",fn:"drawLeopardSeal",
     draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Urso Polar Rúnico (sem moldura)",tier:"creature",fn:"drawRunicPolarBear",
+    draw:c=>drawRunicPolarBear(c,RUNIC_POLAR_BEAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Yeti Boreal (sem moldura)",tier:"creature",fn:"drawBorealYeti",
     draw:c=>drawBorealYeti(c,BOREAL_YETI_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Mamute Blindado (sem moldura)",tier:"creature",fn:"drawTundraMammoth",
