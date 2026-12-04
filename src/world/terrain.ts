@@ -15,6 +15,7 @@ export const CHUNK_PIXELS = TILE_SIZE * CHUNK_TILES;
  */
 export const PINE_GROVE_NOISE = 0.56;
 export const PINE_GROVE_DETAIL = 0.9;
+export const SNOW_GROVE_DETAIL = 0.94;
 export type Ground = 'grass' | 'forest' | 'path' | 'sand' | 'water';
 export interface Tile { ground: Ground; biome: Biome; tree: boolean; rock: boolean; decoration: number; }
 /** Lagos negros dos Ermos do Sul: manchas de água escura, só longe do centro (ADR 0017).
@@ -79,7 +80,8 @@ export function getTile(tx: number, ty: number, seed: number): Tile {
   const cleared = nearCapital(tx, ty);
   if (cleared && (ground === 'water' || ground === 'forest' || ground === 'sand')) ground = 'grass';
   const tree = !cleared && ((ground === 'forest' && detail > 0.80) ||
-    (biome === 'tundra' && ground === 'grass' && detail > (forest > PINE_GROVE_NOISE ? PINE_GROVE_DETAIL : 0.987)));
+    (biome === 'tundra' && ground === 'grass' && detail > (forest > PINE_GROVE_NOISE ? PINE_GROVE_DETAIL : 0.987)) ||
+    (biome === 'snowfield' && ground === 'sand' && forest > PINE_GROVE_NOISE && detail > SNOW_GROVE_DETAIL));
   const rock = !cleared && ground !== 'water' && ground !== 'path' && !center &&
     detail < (p.weights.west > 0.4 ? 0.09 : 0.022);
   return { ground, biome: ground === 'path' ? 'trail' :
