@@ -143,7 +143,7 @@ test("a ligação: entrar, trocar de andar e sair levam o companheiro junto; a s
   const game = read("src/game/Game.ts"), room = read("src/engine/rooms/CaveRoom.ts"), scene = read("src/ui/CanvasScene.ts"), mode = read("src/game/modes/caveMode.ts");
   assert.match(game, /this\.cave\.player\.syncAdventureStateFrom\(this\.sim\.player\);\s*\n\s*this\.bringCompanion\(this\.cave\);/);
   assert.match(game, /this\.cave=next;\s*\n\s*this\.bringCompanion\(next\);/);
-  assert.match(game, /this\.cave=null;\s*\n\s*this\.sim\.regroupCompanion\(\);/);
+  assert.match(game, /this\.cave=null;(\s*\n\s*(\/\/[^\n]*|const [^\n]*|this\.parkedMount=null;))*\s*\n\s*this\.sim\.regroupCompanion\(\);/);
   assert.match(game, /private bringCompanion\(cave: CaveRoom\): void \{\s*\n\s*if \(this\.sim\.companion\) cave\.joinCompanion\(this\.sim\.companion, \(\) => levelForExperience\(this\.sim\.experience\)\);/);
   assert.match(room, /this\.companion\?\.update\(dt,\{hero:this\.player,level:this\.heroLevel\(\),monsters:this\.monsters,collision:this\.collision,\s*\n\s*preferredTargetId:typeof targetId==="string" \? targetId : null,safeZone:false\},\s*\n\s*mob=>\{const monster=this\.monsters\.get\(mob\.id\);if\(monster\)this\.defeat\(mob\.id,monster,defense\);\}\);/);
   assert.match(room, /this\.gathering\.update\(this\.player,this\.floorIndex,this\.canGather\);\s*\n\s*\/\/ O companheiro/, "o companheiro anda antes do golpe do herói (os caminhos do arco e do cajado terminam o quadro com return)");

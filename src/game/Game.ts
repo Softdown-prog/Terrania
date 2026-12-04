@@ -21,7 +21,7 @@ import { TILE_SIZE } from "../world/terrain.ts";
 import { JOURNEY_ARRIVAL, nearestWalkable } from "../engine/movement/Journey.ts";
 import { driveJourney, type JourneyEvent } from "./journeyDriver.ts";
 import { JOURNEY_MESSAGES } from "./messages/journeyMessages.ts";
-import type { MountAction } from "../engine/mounts/MountStable.ts";
+import type { MountAction, ParkedMount } from "../engine/mounts/MountStable.ts";
 import { runMountAction } from "../engine/mounts/MountActions.ts";
 import { buyArrows, buyFood, buyStaff, buySword, eatFood, equipArrow, equipBow, equipCrook, equipGear, equipStaff, equipWeapon, restAtInn, sellAllMaterials, sellMaterial, tradeGelForPotion, usePotion,
   type ShopContext, type ShopResult } from "./actions/shopActions.ts";
@@ -68,6 +68,8 @@ export class Game {
   private world = new WorldRenderer(842136);
   private interior: InteriorRoom | null = null;
   private cave: CaveRoom | null = null;
+  /** A montaria que espera na entrada enquanto o herói está na caverna (ADR 0179). */
+  private parkedMount: ParkedMount | null = null;
   constructor(private readonly scene: CanvasScene, private readonly hud: GameUi) {
     this.host = this.createHost();
     const saved = loadLocalSave(),
@@ -360,12 +362,13 @@ export class Game {
     this.effects.reset();
     this.hud.setCombatTarget(null);
     this.hud.setBattleCreatures([],null);
-    this.sim.mounts.dismount();
+    // A montaria não entra na caverna: o herói desce e ela espera na entrada; ao sair, ele sobe de novo (ADR 0179).
+    this.parkedMount=this.sim.mounts.park();
     this.sim.expireDefeats(); // quem já podia voltar volta antes de a masmorra ser povoada (ADR 0029)
     this.cave=new CaveRoom(entrance,this.sim.player.hp,this.sim.player.maxHp,this.sim.defeated);
     this.cave.player.syncAdventureStateFrom(this.sim.player);
     this.bringCompanion(this.cave);
-    this.hud.setTravelNotice((entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
+    this.hud.setTravelNotice((this.parkedMount ? "Você desmontou: sua montaria espera aqui fora. " : "")+(entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
       ? ". Andar 1 de "+this.cave.floorCount+": "+this.cave.floorName+"."
       : ". O mapa agora acompanha o primeiro andar da caverna."));
   }
@@ -391,11 +394,15 @@ export class Game {
     this.save();
   }
   private leaveCave():void {
+    const alive=!this.cave||this.cave.player.hp>0;
     if(this.cave) {
       collectDrops(this.cave.drops,this.cave.player,this.sim.inventory,true); // nem sair da caverna
       this.sim.player.syncAdventureStateFrom(this.cave.player);
     }
     this.cave=null;
+    // A montaria que esperava na entrada volta a ser montada (só se o herói saiu vivo).
+    const remounted=this.parkedMount!==null&&alive&&this.sim.mounts.unpark(this.parkedMount);
+    this.parkedMount=null;
     this.sim.regroupCompanion(); // o companheiro volta à superfície junto do herói (ADR 0141)
     this.travel.stopAll();
     this.travel.autoFollow=false;
@@ -405,7 +412,7 @@ export class Game {
     this.input.clear();
     this.timers.accumulator=0;
     this.camera.snap(this.sim.player.x,this.sim.player.y);
-    this.hud.setTravelNotice("Você retornou à superfície pela mesma entrada.");
+    this.hud.setTravelNotice("Você retornou à superfície pela mesma entrada."+(remounted ? " Sua montaria esperava: você montou de novo." : ""));
     this.save();
     this.updateHud();
   }

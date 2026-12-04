@@ -29,6 +29,8 @@ export interface MountSave {
   readonly stamina?: number;
   readonly quest?: MountQuestSave;
 }
+/** A montaria estacionada na entrada de uma caverna. */
+export interface ParkedMount { readonly id: MountId; readonly energy: number }
 export interface MountView {
   readonly stableTier: Tier;
   readonly ridingTier: Tier;
@@ -192,6 +194,22 @@ export class MountStable {
     this.mounted=id;this.energy=def.stamina;
     this.straightTime=0;this.chargeTime=0;this.prevDirection="";
     return "mounted";
+  }
+  /** A montaria que espera fora de onde ela não entra (caverna, torre): quem era e com quanta energia (ADR 0179). */
+  park(): ParkedMount | null {
+    if(!this.mounted)return null;
+    const parked={id:this.mounted,energy:this.energy};
+    this.dismount();
+    return parked;
+  }
+  /** Sobe de novo na montaria que esperava, com a energia de antes, onde quer que o herói esteja. Só se ela ainda é dele, tem sela e não há outra montada. */
+  unpark(parked:ParkedMount): boolean {
+    if(this.mounted||!this.ownedSet.has(parked.id)||!this.saddles.has(parked.id))return false;
+    const def=MOUNTS[parked.id];
+    this.mounted=parked.id;
+    this.energy=Math.min(def.stamina,Math.max(1,Number.isFinite(parked.energy)?parked.energy:def.stamina));
+    this.straightTime=0;this.chargeTime=0;this.prevDirection="";
+    return true;
   }
   dismount(): MountActionResult {
     if(!this.mounted)return "unavailable";
