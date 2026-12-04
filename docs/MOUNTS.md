@@ -39,7 +39,7 @@ A duração depende da capacidade de cada espécie na tabela abaixo. Paradas,
 recuperam 12 de energia por segundo; se o fôlego zerar, o herói desmonta.
 O ajuste não muda velocidade, habilidades ou como obter cada montaria.
 
-**Cavernas e torres (ADR 0179):** a montaria não entra. Ao entrar, o herói desce e ela espera na entrada; ao sair vivo, ele monta de novo, com a mesma energia, sem precisar voltar ao estábulo.
+**Cavernas e torres ([ADR 0179 concluído](ADRS_CONCLUIDOS.md#0179)):** a montaria não entra. Ao entrar, o herói desce e ela espera na entrada, inclusive quando ele troca de andar. Ao sair vivo, o herói monta de novo com a mesma energia. Se for derrotado, renasce a pé, mas conserva a montaria e a sela; para voltar a montar, precisa de um estábulo. A espera não é salva ao fechar o jogo.
 
 | Montaria | Tier | Nível | HP | Energia | Velocidade | Ataque | Habilidade planejada |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
