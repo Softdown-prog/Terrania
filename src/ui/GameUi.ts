@@ -3,6 +3,7 @@ import type { BattleCreature } from '../engine/combat/ClassicBattleList.ts';
 import type { ExperienceProgress } from '../engine/character/Experience.ts';
 import type { ElixirCounts, ElixirId } from '../engine/character/south/alchemy/index.ts';
 import type { MarketId } from '../engine/character/coins/index.ts';
+import type { StationId } from '../engine/travel/fastTravel/index.ts';
 import type { RespawnPointId } from '../engine/character/center/shrine/index.ts';
 import type { HeroClassId, ManaMeter } from '../engine/character/classes/index.ts';
 import type { StaffId } from '../engine/character/Staves.ts';
@@ -55,7 +56,7 @@ export interface CaveMapState {
   readonly tileX: number;
   readonly tileY: number;
 }
-export type NpcOffer = { item: 'potion' | 'sword' | 'stable' | 'rest' | 'bazaar' | 'ossuary' | 'desert-stable' | 'alchemy' | 'bank' | 'shrine' | 'academy' | 'archery'; price: number };
+export type NpcOffer = { item: 'potion' | 'sword' | 'stable' | 'rest' | 'bazaar' | 'ossuary' | 'desert-stable' | 'alchemy' | 'bank' | 'shrine' | 'academy' | 'archery' | 'travel'; price: number; station?: StationId };
 
 /** O companheiro recrutado, como a tela o mostra (ADR 0140). */
 export interface CompanionHud { readonly heroClass: string; readonly className: string; readonly weapon: string; /** "follow" ou "wait" (ADR 0142). */ readonly order: "follow" | "wait"; /** Vida atual (inteira) e máxima, e se ele caiu (ADR 0143). */ readonly hp: number; readonly maxHp: number; readonly down: boolean }
@@ -88,6 +89,9 @@ export interface GameUi {
   promptHeroClass(onChoose: (heroClass: HeroClassId) => void): void;
   /** Templo da Concórdia (ADR 0064): escolher onde renascer, e mostrar onde já se renasce. */
   onShrineChoose(callback: (point: RespawnPointId) => string): void;
+  /** A viagem rápida com o condutor da cidade (ADR 0183). */
+  onTravel(callback: (to: StationId) => string): void;
+  updateStations(known: readonly StationId[]): void;
   updateRespawnPoint(point: RespawnPointId): void;
   onElixirCraft(callback: (id: ElixirId, quantity: number) => string): void;
   onElixirUse(callback: (id: ElixirId) => string): void;

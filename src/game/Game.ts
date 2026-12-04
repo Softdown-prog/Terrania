@@ -36,6 +36,7 @@ import { mountQuestAction, npcCompanionOffer, npcOffer, questStepId } from "./in
 import { dismissCompanion, recruitCompanion } from "./actions/companionActions.ts";
 import { heroClassSheet } from "../engine/character/classes/index.ts";
 import { bankDeposit, bankOnTalk, bankWithdraw } from "./actions/center/bankActions.ts";
+import { rideWithConductor } from "./actions/travelActions.ts";
 import { chooseRespawnPoint } from "./actions/center/shrineActions.ts";
 import { isHeroClassPlayable, manaMeter, type HeroClassId } from "../engine/character/classes/index.ts";
 import { CASTERS } from "../engine/character/Casters.ts";
@@ -108,6 +109,11 @@ export class Game {
     this.hud.onSwordPurchase(() => this.shop(buySword));
     this.hud.onInnRest(() => this.shop(restAtInn));
     this.hud.onShrineChoose(point => this.shop(context => chooseRespawnPoint(context, point)));
+    this.hud.onTravel(to => {
+      const { x, y } = this.sim.player, message = this.shop(context => rideWithConductor(context, to));
+      if (this.sim.player.x !== x || this.sim.player.y !== y) { this.travel.stopMotion(); this.hud.setJourney(null); } // chegou: a rota e a caminhada antigas não valem mais
+      return message;
+    });
     this.hud.onBankDeposit(amount => this.shop(context => bankDeposit(context, amount)));
     this.hud.onBankWithdraw(amount => this.shop(context => bankWithdraw(context, amount)));
     this.hud.onMaterialSale((market, material, quantity) => this.shop(context => sellMaterial(context, market, material, quantity)));
@@ -174,6 +180,7 @@ export class Game {
     this.hud.updateInventory(inventory.gel, inventory.potion, inventory.food, inventory.materials, inventory.coins, inventory.elixirs);
     this.hud.updateBank(this.sim.bank.balance);
     this.hud.updateRespawnPoint(this.sim.respawnPoint);
+    this.hud.updateStations([...this.sim.stations]);
     this.hud.updateLoadout(inventory.loadout);
     this.hud.updateStaves(inventory.staves);
     this.hud.updateQuiver(inventory.quiver);

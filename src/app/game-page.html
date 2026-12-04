@@ -931,6 +931,16 @@
               <button type="button" class="secondary-button" id="shrine-village"
                 [disabled]="hud.respawnPoint() === 'village'" (click)="hud.chooseRespawnPoint('village')">Renascer na Vila da Travessia</button>
             </section>
+          } @else if (offer.item === 'travel') {
+            <section class="mount-stable-panel" aria-label="Viagem rápida">
+              <p id="travelPurse" class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }}. Só se viaja para lugares que o senhor já conhece.</p>
+              @for (destination of hud.travelOptions(offer.station ?? 'village'); track destination.id) {
+                <button type="button" class="secondary-button" [attr.id]="'travel-' + destination.id"
+                  [disabled]="!destination.known || hud.coins() < destination.fare" (click)="hud.travelTo(destination.id)">
+                  {{ destination.known ? 'Viajar para ' + destination.name + ' por ' + hud.coinText(destination.fare) : destination.name + ' (ainda não conhecido)' }}
+                </button>
+              }
+            </section>
           } @else if (offer.item === 'sword') {
             <p class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }} · {{ hud.weapons.forge.damage }} de dano · {{ hud.weapons.forge.interval }} s entre golpes · {{ hud.weapons.forge.windup * 1000 }} ms até o impacto</p>
             <button [disabled]="hud.loadout()?.forged" (click)="hud.buySword()" class="secondary-button" type="button">{{ hud.loadout()?.forged ? "Espada já adquirida" : "Comprar " + hud.weapons.forge.name + " por " + hud.coinText(offer.price) }}</button>

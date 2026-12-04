@@ -18,6 +18,7 @@ import type { StaffLoadout } from '../engine/character/StaffLoadout.ts';
 import { southRareLootByName } from '../monsters/rareLoot.ts';
 import { SOUTH_MOUNT_SALES } from '../engine/mounts/southMountSales.ts';
 import { BANK_STEPS } from '../engine/character/center/bank/index.ts';
+import { DEFAULT_STATION, destinationsFrom, type StationId } from '../engine/travel/fastTravel/index.ts';
 import { DEFAULT_RESPAWN_POINT, RESPAWN_POINTS, type RespawnPointId } from '../engine/character/center/shrine/index.ts';
 import { HERO_CLASSES, HERO_CLASS_IDS, isHeroClassPlayable, sameManaMeter, type HeroClassId, type ManaMeter } from '../engine/character/classes/index.ts';
 import { describeStaffEffect } from '../game/messages/staffEffects.ts';
@@ -158,6 +159,8 @@ export class HudService implements GameUi {
   /** Onde o herói renasce (ADR 0064): a Vila ou o Templo da capital. */
   readonly respawnPoint = signal<RespawnPointId>(DEFAULT_RESPAWN_POINT);
   readonly respawnPoints = RESPAWN_POINTS;
+  /** As estações da viagem rápida que o herói conhece (ADR 0183). */
+  readonly knownStations = signal<readonly StationId[]>([DEFAULT_STATION]);
   readonly creatureMaterials = signal<Readonly<Record<string,number>>>({}, {
     equal: (a,b) => a===b || (Object.keys(a).length===Object.keys(b).length &&
       Object.entries(a).every(([key,quantity])=>b[key]===quantity)),
@@ -385,6 +388,7 @@ export class HudService implements GameUi {
   private innRestCallback: () => string = () => '';
   private heroClassCallback: (heroClass: HeroClassId) => void = () => {};
   private shrineChooseCallback: (point: RespawnPointId) => string = () => '';
+  private travelCallback: (to: StationId) => string = () => '';
   private bankDepositCallback: (amount: number | 'all') => string = () => '';
   private bankWithdrawCallback: (amount: number | 'all') => string = () => '';
   private elixirCraftCallback: (id: ElixirId, quantity: number) => string = () => '';
@@ -457,6 +461,7 @@ export class HudService implements GameUi {
   onSwordPurchase(callback: () => string): void { this.swordPurchaseCallback = callback; }
   onInnRest(callback: () => string): void { this.innRestCallback = callback; }
   onShrineChoose(callback: (point: RespawnPointId) => string): void { this.shrineChooseCallback = callback; }
+  onTravel(callback: (to: StationId) => string): void { this.travelCallback = callback; }
   onBankDeposit(callback: (amount: number | 'all') => string): void { this.bankDepositCallback = callback; }
   onBankWithdraw(callback: (amount: number | 'all') => string): void { this.bankWithdrawCallback = callback; }
   onMaterialSale(callback: (market: MarketId, material: string, quantity: number) => string): void { this.materialSaleCallback = callback; }
@@ -517,6 +522,10 @@ export class HudService implements GameUi {
   }
   chooseRespawnPoint(point: RespawnPointId): void { this.npcTradeFeedback.set(this.shrineChooseCallback(point)); }
   updateRespawnPoint(point: RespawnPointId): void { this.respawnPoint.set(point); }
+  updateStations(known: readonly StationId[]): void { this.knownStations.set(known); }
+  /** Os destinos do condutor desta estação, com preço e se o herói já conhece o lugar (a lista da tela de viagem). */
+  travelOptions(station: StationId) { return destinationsFrom(station, new Set(this.knownStations())); }
+  travelTo(to: StationId): void { this.npcTradeFeedback.set(this.travelCallback(to)); }
   bankDeposit(amount: number | 'all'): void { this.npcTradeFeedback.set(this.bankDepositCallback(amount)); }
   bankWithdraw(amount: number | 'all'): void { this.npcTradeFeedback.set(this.bankWithdrawCallback(amount)); }
   updateBank(balance: number): void { this.bankBalance.set(balance); }

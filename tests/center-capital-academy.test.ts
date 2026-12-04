@@ -101,7 +101,7 @@ test("a ligação: o jogo compra, o HUD guarda a lista à venda e a tela mostra 
   const game = read("src/game/Game.ts"), service = read("src/app/hud.service.ts"), page = read("src/app/game-page.html"), ui = read("src/ui/GameUi.ts");
   assert.match(game, /this\.hud\.onStaffBuy\(staff => this\.shop\(context => buyStaff\(context, staff\)\)\);/);
   assert.match(game, /const offer = npcOffer\(npc\.id, this\.sim\.heroClass\);/);
-  assert.match(ui, /'bank' \| 'shrine' \| 'academy' \| 'archery'; price: number/); assert.match(ui, /onStaffBuy\(callback: \(staff: StaffId\) => string\): void;/);
+  assert.match(ui, /'bank' \| 'shrine' \| 'academy' \| 'archery' \| 'travel'; price: number/); assert.match(ui, /onStaffBuy\(callback: \(staff: StaffId\) => string\): void;/);
   assert.match(service, /buyStaff\(staff: StaffId\): void \{ this\.npcTradeFeedback\.set\(this\.staffBuyCallback\(staff\)\); \}/);
   assert.match(service, /return STAFF_IDS\.flatMap\(id => \{ const price = STAVES\[id\]\.price; return price === undefined \? \[\] : \[\{ id, def: STAVES\[id\], price, owned: bought\.includes\(id\) \}\]; \}\);/, "só os que têm preço");
   assert.match(page, /\} @else if \(offer\.item === 'academy'\) \{/);
