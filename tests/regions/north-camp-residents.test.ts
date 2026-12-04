@@ -122,5 +122,5 @@ test("no jogo de verdade: chegar perto do acampamento faz os três moradores apa
 
 test("a pasta da fatia fica em src/actors e só importa mundo e monstros", () => {
   const src = readFileSync(new URL("../../src/actors/northCampSpawns.ts", import.meta.url), "utf8");
-  for (const line of src.split("\n").filter(l => l.startsWith("import "))) assert.match(line, /from "\.\/|from "\.\.\/world\//, line);
+  for (const line of src.split("\n").filter(l => l.startsWith("import "))) assert.match(line, /from "\.\/|from "\.\.\/(world|monsters)\//, line);
 });
