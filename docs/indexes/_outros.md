@@ -207,7 +207,6 @@
 - [`docs/adr/0131-druida-d3a-troca-de-bordao-e-lote-1.md`](../../docs/adr/0131-druida-d3a-troca-de-bordao-e-lote-1.md)
 - [`docs/adr/0132-travadinhas-iluminacao-espalhada.md`](../../docs/adr/0132-travadinhas-iluminacao-espalhada.md)
 - [`docs/adr/0133-companheiro-c1a-motor.md`](../../docs/adr/0133-companheiro-c1a-motor.md)
-- [`docs/adr/0137-compras-em-quantidade.md`](../../docs/adr/0137-compras-em-quantidade.md)
 - [`docs/adr/0138-vender-tudo.md`](../../docs/adr/0138-vender-tudo.md)
 - [`docs/adr/0139-companheiro-desenhado.md`](../../docs/adr/0139-companheiro-desenhado.md)
 - [`docs/adr/0140-recrutar-companheiro.md`](../../docs/adr/0140-recrutar-companheiro.md)
