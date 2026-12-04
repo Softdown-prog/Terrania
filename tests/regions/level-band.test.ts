@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEEP_START_TILES, EXTREME_START_TILES, LEVEL_BANDS, distanceFromVillage, levelBandAt, suggestedLevelAt } from "../src/world/levelBand.ts";
-import { MAP_EDGE_TILES, REGION_BLEND_END_TILES, REGION_BLEND_START_TILES, SOUTH_CITY_DISTANCE_TILES } from "../src/world/mapSize.ts";
+import { DEEP_START_TILES, EXTREME_START_TILES, LEVEL_BANDS, distanceFromVillage, levelBandAt, suggestedLevelAt } from "../../src/world/levelBand.ts";
+import { MAP_EDGE_TILES, REGION_BLEND_END_TILES, REGION_BLEND_START_TILES, SOUTH_CITY_DISTANCE_TILES } from "../../src/world/mapSize.ts";
 
 /** A escada de dificuldade por distância (ADR 0185). */
 test("a tabela: cinco faixas coladas, de 0 à borda, níveis de 1 a 100 sem buraco", () => {

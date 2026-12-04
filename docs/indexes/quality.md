@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (323)
+## Todos os arquivos deste módulo (324)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -211,7 +211,6 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/knight-swords.test.ts`](../../tests/knight-swords.test.ts)
 - [`tests/landmarks.test.ts`](../../tests/landmarks.test.ts)
 - [`tests/layering.test.ts`](../../tests/layering.test.ts)
-- [`tests/level-band.test.ts`](../../tests/level-band.test.ts)
 - [`tests/lighting.test.ts`](../../tests/lighting.test.ts)
 - [`tests/mage-cast.test.ts`](../../tests/mage-cast.test.ts)
 - [`tests/mage-combat.test.ts`](../../tests/mage-combat.test.ts)
@@ -286,6 +285,8 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regional-landmark-art.test.ts`](../../tests/regional-landmark-art.test.ts)
 - [`tests/regional-wave2.test.ts`](../../tests/regional-wave2.test.ts)
 - [`tests/regions.test.ts`](../../tests/regions.test.ts)
+- [`tests/regions/level-band.test.ts`](../../tests/regions/level-band.test.ts)
+- [`tests/regions/north-pine-groves.test.ts`](../../tests/regions/north-pine-groves.test.ts)
 - [`tests/respawn.test.ts`](../../tests/respawn.test.ts)
 - [`tests/rider-motion.test.ts`](../../tests/rider-motion.test.ts)
 - [`tests/roads.test.ts`](../../tests/roads.test.ts)
