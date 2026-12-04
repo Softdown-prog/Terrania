@@ -27,7 +27,6 @@ import { TILE_SIZE } from '../world/terrain.ts';
 import type { CaveRoom } from '../engine/rooms/CaveRoom.ts';
 import { ROOM_WIDTH, ROOM_HEIGHT, type InteriorRoom } from '../engine/rooms/InteriorRoom.ts';
 import type { Effects } from '../render/Effects.ts';
-import type { SpellBolts } from '../render/spells/SpellBolts.ts';
 import type { Camera } from '../render/Camera.ts';
 import type { Point } from '../engine/movement/TapNavigator.ts';
 import { screenToWorld, screenToInterior } from '../input/tap.ts';
@@ -329,7 +328,7 @@ export class CanvasScene {
       {x:room.player.x,y:room.player.y},zoom);
   }
   renderCave(room:CaveRoom,zoom:number,time:number,destination:Point|null=null,
-    gear?:GearState,weapon?:WeaponId,playerClass?:HeroClassLook,spells?:SpellBolts,companion?:CompanionView):void {
+    gear?:GearState,weapon?:WeaponId,playerClass?:HeroClassLook,effects?:Effects,companion?:CompanionView,combatTargetId?:string|null):void {
     const scale=Math.max(1,zoom),width=this.width/scale,height=this.height/scale;
     const left=room.player.x-width/2,top=room.player.y-height/2;
     this.ctx.setTransform(this.dpr*scale,0,0,this.dpr*scale,0,0);
@@ -349,7 +348,12 @@ export class CanvasScene {
     if(companion&&Math.abs(companion.x-room.player.x)<=width/2+40&&Math.abs(companion.y-room.player.y)<=height/2+70)
       loot.push({y:companion.y,render:()=>drawCompanion(this.ctx,companion,left,top,time)});
     drawCaveView(this.ctx,room,left,top,width,height,time,gear,weapon,playerClass,loot);
-    spells?.render(this.ctx,left,top);
+    // O alvo escolhido ganha o anel dourado também dentro da caverna (ADR 0178).
+    const target=combatTargetId?room.monsters.get(combatTargetId):undefined;
+    if(target)drawCombatTarget(this.ctx,target.x-left,target.y-top,time);
+    // As manchas, as faíscas do golpe, os números de dano e a magia: o mesmo que na superfície (ADR 0178).
+    effects?.renderGround(this.ctx,left,top);
+    effects?.render(this.ctx,left,top);
     if(destination)drawTarget(this.ctx,{x:destination.x-left,y:destination.y-top},time);
     this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
   }

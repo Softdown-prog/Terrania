@@ -248,6 +248,7 @@
 - [`docs/adr/0175-ronda-dos-monstros.md`](../../docs/adr/0175-ronda-dos-monstros.md)
 - [`docs/adr/0176-criaturas-de-frente-inclinam-ao-andar.md`](../../docs/adr/0176-criaturas-de-frente-inclinam-ao-andar.md)
 - [`docs/adr/0177-slime-so-no-centro.md`](../../docs/adr/0177-slime-so-no-centro.md)
+- [`docs/adr/0178-caverna-com-o-mesmo-retorno-da-superficie.md`](../../docs/adr/0178-caverna-com-o-mesmo-retorno-da-superficie.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

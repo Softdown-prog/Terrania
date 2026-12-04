@@ -148,5 +148,5 @@ test("a ligação: entrar, trocar de andar e sair levam o companheiro junto; a s
   assert.match(room, /this\.companion\?\.update\(dt,\{hero:this\.player,level:this\.heroLevel\(\),monsters:this\.monsters,collision:this\.collision,\s*\n\s*preferredTargetId:typeof targetId==="string" \? targetId : null,safeZone:false\},\s*\n\s*mob=>\{const monster=this\.monsters\.get\(mob\.id\);if\(monster\)this\.defeat\(mob\.id,monster,defense\);\}\);/);
   assert.match(room, /this\.gathering\.update\(this\.player,this\.floorIndex,this\.canGather\);\s*\n\s*\/\/ O companheiro/, "o companheiro anda antes do golpe do herói (os caminhos do arco e do cajado terminam o quadro com return)");
   assert.match(scene, /if\(companion&&Math\.abs\(companion\.x-room\.player\.x\)<=width\/2\+40&&Math\.abs\(companion\.y-room\.player\.y\)<=height\/2\+70\)\s*\n\s*loot\.push\(\{y:companion\.y,render:\(\)=>drawCompanion\(this\.ctx,companion,left,top,time\)\}\);/);
-  assert.match(mode, /host\.sim\.companion && !host\.sim\.companion\.down \? companionView\(host\.sim\.companion\) : undefined\);/);
+  assert.match(mode, /host\.sim\.companion && !host\.sim\.companion\.down \? companionView\(host\.sim\.companion\) : undefined,\s*\n\s*host\.travel\.combat\.targetId\);/);
 });
