@@ -10,6 +10,22 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/f801746ffeb3e300eea3b758c3dc702a477741ee/docs/adr/0135-fechar-o-painel-de-missao.md).
 
+## 0136
+
+**Guia do Garrano do Eron.** As marcas de cascos ficam a três tiles a oeste do estábulo e o Garrano a seis, ambos dentro da vila. Os textos usam essas posições. Na superfície, o painel informa direção e distância a partir do herói para a etapa com lugar fixo (marcas, Garrano ou Eron). O Atlas mostra a legenda e o ponto laranja quando o destino cabe na vista. Essa orientação também serve às outras missões com lugar fixo. A seta desenhada no próprio mundo segue como ideia a decidir.
+
+**Evidência.** Na base `e48fdb2ffd7f2c852a56a913a3f6611c6a989658`, passaram [5 unitários](../tests/warhorse-guide.test.ts) em Node 24 e [4 casos oficiais de Playwright](../tests/browser/warhorse-guide.spec.ts), dois em desktop e dois em Android emulado. Os casos de navegador confirmaram o painel nas duas etapas e o Atlas na etapa das marcas. A prova complementar confirmou a legenda e os pixels laranja do marcador do Garrano em Arredores nos dois perfis. Em Mundo inteiro a prova não encontrou pixels da cor exata, limitação compatível com a sobreposição do destino e do herói nessa escala.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/e48fdb2ffd7f2c852a56a913a3f6611c6a989658/docs/adr/0136-garrano-achavel.md).
+
+## 0178
+
+**Retorno visual do combate na caverna.** O alvo selecionado recebe o anel dourado aos pés. A caverna usa os mesmos efeitos da superfície para faíscas, números de dano do monstro e do herói, manchas de gel e magia. O golpe que fere o monstro solicita tremor de 0,25 e o dano recebido pelo herói solicita 0,65. Os efeitos são reiniciados ao entrar e sair.
+
+**Evidência.** Na base `bbf90f56426f52f12fb7eef62beb5392a5b42c5b`, os [seis testes unitários](../tests/monsters/cave-feedback.test.ts) passaram em Node 24. No desktop e no Android emulado, a seleção pela lista de batalha mostrou o anel no slime e o combate desenhou partículas e os números −8 no alvo e −9 no herói. A instrumentação confirmou as chamadas de tremor com as duas forças. A intensidade visual do tremor ficou sem medição pixel a pixel. O Android passou na repetição isolada após um `ECONNRESET` local no carregamento de um bundle.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/bbf90f56426f52f12fb7eef62beb5392a5b42c5b/docs/adr/0178-caverna-com-o-mesmo-retorno-da-superficie.md).
+
 ## 0179
 
 **A montaria espera na entrada de cavernas e torres.** Ao entrar, o herói desmonta; sair vivo devolve a montaria e a energia anterior, mesmo após trocar de andar. Em caso de derrota, o herói renasce a pé, mas continua dono da montaria e da sela. A espera não é salva ao fechar o jogo, não se desenha uma montaria estacionada e a regra não se estende a casas ou lojas.
@@ -17,3 +33,11 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 **Evidência:** revalidado em `9d5bfb3` no Node 24: [6 testes unitários](../tests/mounts/mount-park.test.ts) e 6 cenários Playwright de verificação (3 desktop, 3 Android emulado), sem repetição. O navegador confirmou a cavalgada retomada após descer e subir um andar, a saída viva de uma torre e o renascimento a pé após derrota dentro da caverna.
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/9d5bfb3869ee23bbc3d69df315ab2289baa6ca03/docs/adr/0179-montaria-espera-na-entrada-da-caverna.md).
+
+## 0180
+
+**Aviso dos pontos de coleta nas cavernas.** Ao entrar ou trocar para um andar com pontos, o jogo explica que basta chegar perto dos cogumelos e raízes para colher, que os materiais podem ser vendidos e que brotam novamente. A chegada à gruta de treinamento, que não tem pontos, omite o aviso de coleta.
+
+**Evidência.** Validação em `477b005a3ffd3f711ed02dc36c28ed244f686b46` com Node 24. Os [12 testes unitários](../tests/cave-gathering.test.ts) passaram e confirmaram coleta por proximidade, espaço na bolsa, persistência sem duplicação e renovação após cinco minutos de jogo, longe do herói. Os 4 testes direcionados de Playwright passaram (2 desktop, 2 Android emulado). Em ambos os perfis, o aviso apareceu na entrada da Masmorra das Raízes e na descida ao segundo andar, e ficou ausente na entrada da gruta de treinamento.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/477b005a3ffd3f711ed02dc36c28ed244f686b46/docs/adr/0180-aviso-dos-pontos-de-coleta-da-caverna.md).
