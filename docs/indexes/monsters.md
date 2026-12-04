@@ -15,7 +15,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/east/index.ts`](../../src/monsters/east/index.ts)
 - [`src/monsters/west/index.ts`](../../src/monsters/west/index.ts)
 
-## Todos os arquivos deste módulo (67)
+## Todos os arquivos deste módulo (68)
 
 - [`src/monsters/README.md`](../../src/monsters/README.md)
 - [`src/monsters/behavior.ts`](../../src/monsters/behavior.ts)
@@ -41,6 +41,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/east/tritons/tide-hunter-triton.ts`](../../src/monsters/east/tritons/tide-hunter-triton.ts)
 - [`src/monsters/north/banshees/frost-banshee.ts`](../../src/monsters/north/banshees/frost-banshee.ts)
 - [`src/monsters/north/barbarians/snow-barbarian.ts`](../../src/monsters/north/barbarians/snow-barbarian.ts)
+- [`src/monsters/north/barbarians/snow-berserker.ts`](../../src/monsters/north/barbarians/snow-berserker.ts)
 - [`src/monsters/north/bears/runic-polar-bear.ts`](../../src/monsters/north/bears/runic-polar-bear.ts)
 - [`src/monsters/north/crows/blizzard-crow.ts`](../../src/monsters/north/crows/blizzard-crow.ts)
 - [`src/monsters/north/eskimos/eskimo-hunter.ts`](../../src/monsters/north/eskimos/eskimo-hunter.ts)

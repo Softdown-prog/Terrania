@@ -30,7 +30,7 @@ test("a ficha: 95 de vida, golpe de 22, 110 de experiência, totem de frio a 6 t
   assert.equal(eskimoShaman.status, "freeze"); assert.equal(eskimoShaman.statusSeconds, 1.1);
   assert.deepEqual([...eskimoShaman.biomes], ["snowfield"]); assert.deepEqual(eskimoShaman.caveThemes, []);
   assert.equal(NORTH_MONSTERS["eskimo-shaman"], eskimoShaman); assert.equal(CREATURE_CATALOG["eskimo-shaman"], eskimoShaman);
-  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("eskimo-shaman"));
+  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("eskimo-shaman"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("eskimo-shaman"), theme);
 });
 

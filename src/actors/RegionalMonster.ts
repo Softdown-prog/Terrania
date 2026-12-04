@@ -18,6 +18,7 @@ import { hash2 } from "../world/random.ts";
 import { detourStep, newDetour, noteProgress, type DetourState } from "../monsters/detour.ts";
 import { totemClock, totemHeal } from "../monsters/north/eskimos/eskimo-shaman.ts";
 import { AXE_PUSH, snowBarbarianCharge } from "../monsters/north/barbarians/snow-barbarian.ts";
+import { berserkDefense, berserkRaging, RAGE_DAMAGE, RAGE_SPEED } from "../monsters/north/barbarians/snow-berserker.ts";
 import type { Player } from "./Player.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
 
@@ -65,7 +66,7 @@ export class RegionalMonster extends Slime {
   get casting(): number { return Math.min(1, this.windup / .42); }
   /** Armadura só contra golpes físicos; DOT elemental continua independente. */
   override get defense(): number {
-    return super.defense + (this.kind === "sand-beetle" && sandBeetleBuried(this.hp) ? 2 : 0) + (this.kind === "root-beetle" ? ROOT_BEETLE_SHELL : 0);
+    return super.defense + (this.kind === "sand-beetle" && sandBeetleBuried(this.hp) ? 2 : 0) + (this.kind === "root-beetle" ? ROOT_BEETLE_SHELL : 0) + (this.kind === "snow-berserker" ? berserkDefense(this.hp, this.definition.maxHp) : 0);
   }
   override takeHit(sourceX: number, sourceY: number, damage = 1): void {
     super.takeHit(sourceX,sourceY,damage);
@@ -131,7 +132,7 @@ export class RegionalMonster extends Slime {
     } else if (d < 245 && d > (keepRange ? 70 : 22) &&
         this.hurtTime <= 0 && d > .001) {
       const vultureRage=ability.special==="carrion-dive" && hero.hp < hero.maxHp*.5 ? 1.45 : 1;
-      const charge = ability.special === "ice-axe" ? snowBarbarianCharge(d) : 1;
+      const charge = ability.special === "ice-axe" ? snowBarbarianCharge(d) : ability.special === "berserk" && berserkRaging(this.hp, ability.maxHp) ? RAGE_SPEED : 1;
       const speed = ability.speed * this.swordSpeedMultiplier * speedBoost * vultureRage * charge * (1 + .18 * this.enraged);
       const step=pursuitStep(this.kind,this.phase,dx,dy,d);
       const dir=detourStep(this.detour,step,dt),px=this.x,py=this.y;
@@ -189,7 +190,7 @@ export class RegionalMonster extends Slime {
   }
   private strike(hero: Player, world: CollisionMap, defense: number, ranged: boolean): void {
     const d = this.definition;
-    const base = d.contactDamage;
+    const base = d.special === "berserk" && berserkRaging(this.hp, d.maxHp) ? Math.round(d.contactDamage * RAGE_DAMAGE) : d.contactDamage;
     // Rajadas especiais têm alcance, mas nunca atravessam rocha sólida.
     const power = (ranged ? Math.max(1, Math.round(base * .75)) : base) +
       (!ranged && d.special==="sun-spear" ? 2 : 0);

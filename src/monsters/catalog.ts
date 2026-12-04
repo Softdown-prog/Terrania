@@ -33,7 +33,7 @@ export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
 /** Bichos da costa dos lagos congelados (ADR 0192): o habitat é o lago, mas nascem na margem (`northShoreSpawns`), nunca pelo povoamento comum. */
 export const NORTH_COAST_KINDS = ["brutal-walrus", "leopard-seal"] as const;
 /** Os povos do Norte (lote 2, ADR 0204): esquimós e bárbaros. Moram na superfície; os acampamentos virão depois. */
-export const NORTH_FOLK_KINDS = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian"] as const;
+export const NORTH_FOLK_KINDS = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker"] as const;
 export const REGIONAL_CREATURE_KINDS = [
   "basalt-golem", "cliff-draconid", "mire-hydra", "dune-scorpion", "solar-scarab",
   "boreal-yeti", "glacial-wolf", "frost-spirit", "coral-crab", "storm-serpent",

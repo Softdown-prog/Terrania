@@ -28,7 +28,7 @@ test("a ficha: 110 de vida, golpe de 20, 80 de experiência, lança de osso a 6 
   assert.equal(eskimoHunter.range, 192, "seis tiles de 32"); assert.equal(eskimoHunter.speed, 66); assert.equal(eskimoHunter.interval, 1.7);
   assert.equal(eskimoHunter.status, null); assert.deepEqual([...eskimoHunter.biomes], ["snowfield"]); assert.deepEqual(eskimoHunter.caveThemes, []);
   assert.equal(NORTH_MONSTERS["eskimo-hunter"], eskimoHunter); assert.equal(CREATURE_CATALOG["eskimo-hunter"], eskimoHunter);
-  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("eskimo-hunter"));
+  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("eskimo-hunter"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("eskimo-hunter"), theme);
 });
 

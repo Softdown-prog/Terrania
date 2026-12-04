@@ -135,6 +135,9 @@
 | Machado de Gelo | Bárbaro da Neve | 45% | 3 (Ossuário) | só vender |
 | Pele de Foca | Bárbaro da Neve | 35% | 1 (Ossuário) | só vender |
 | Carne Gorda | Bárbaro da Neve | 30% | 1 (Ossuário) | só vender |
+| Colar de Dentes | Bárbaro Berserker | 40% | 2 (Ossuário) | só vender |
+| Pele de Foca | Bárbaro Berserker | 30% | 1 (Ossuário) | só vender |
+| Carne Gorda | Bárbaro Berserker | 25% | 1 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |
