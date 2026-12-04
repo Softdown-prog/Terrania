@@ -107,3 +107,18 @@ Hoje **só a do Cavalo de Batalha é jogável**; as outras nove têm roteiro em 
 4. **Oeste**: a cidade dos gigantes "Pico-Alto" e as três torres, de acordo?
 5. A regra de que **o item da missão de montaria também pode ser comprado** (mais caro) para a missão nunca travar, de acordo?
 6. Por qual região começar depois da escada de dificuldade: **Norte** (a que sugiro) ou outra?
+
+## 10. A visão do dono para cada bioma (2026-12-04)
+
+O dono descreveu o que imagina em cada região; vale como regra de arte e de criaturas.
+
+- **Centro (humanos):** a região **preservada** pelos humanos, por isso cheia de floresta (o ser humano precisa dela). É a região das macieiras (ADR 0184).
+- **Oeste (rochoso):** está certo, mas **falta variedade**: hoje há **um só tipo de pedra** e elas ficam **muito perto umas das outras**. Fazer: vários tipos de pedra (granito, xisto, basalto, pedra clara, pedra com musgo e com minério), espaçadas com variação (aglomerados e clareiras), para um bioma rochoso de verdade.
+- **Norte (gelado):** os polos do mundo: **Alasca, Polo Norte, Sibéria**. Florestas de **pinheiros**, geleiras, lagos congelados, neve.
+- **Leste (caribenho):** **Caribe, Jamaica, Haiti, Havaí**: ilhas tropicais, praias, palmeiras, **piratas** e monstros do mar.
+- **Sul (deserto):** criaturas de **fogo e calor** (escorpiões, demônios, goblins, orcs, trolls, hostis). A história: elas **queimaram e devastaram a floresta** e sobrou o deserto; mesmo numa floresta, transformariam tudo em deserto.
+- **Pântano (região menor):** bioma **úmido**: musgo, lodo, plantas densas, alagados; criaturas de lugar molhado. Fica na diagonal sudeste, perto do Sul.
+- **Extremos:** abrigam as criaturas **mais tenebrosas**, que ainda precisam ser criadas.
+- **Montarias:** quanto **mais rara** a montaria, **mais tarefas** a missão tem (ir longe, falar com NPCs em vários lugares, trazer saque). A escada das dez missões vai de 2 a 7 etapas, as mais raras com mais cidades e regiões no caminho.
+- **Aparência dos monstros:** melhorar a arte deles, região por região, no mesmo cuidado que as criaturas do Centro.
+
