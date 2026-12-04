@@ -107,7 +107,7 @@ export class RegionalMonster extends Slime {
     const keepRange=ability.range > 32 && (ability.nature === "magical" ||
       ability.special === "ink" || ability.special === "tidal-lightning" ||
       ability.special === "spore-cloud" || ability.special === "lava-burst" ||
-      ability.special === "sling" || frightened);
+      ability.special === "sling" || ability.special === "bone-spear" || frightened);
     const beforeX=this.x,beforeY=this.y;
     if(frightened && d>0.001 && d<(retreating ? 170 : 70) && this.hurtTime<=0) {
       // Fuga da espécie, sem ultrapassar colisão nem ignorar a física.

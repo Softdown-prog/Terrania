@@ -24,10 +24,10 @@ const profiles=[
 ] as const;
 const collision={canMove:()=>true,speedAt:()=>1};
 
-test("terceiro lote: 10 espécies comuns e 47 regionais (31 + as 11 do Centro + lebre, raposa, corvo, morsa e foca do Norte) com o novo besouro, fichas consistentes",()=>{
+test("terceiro lote: 10 espécies comuns e 48 regionais (31 + as 11 do Centro + lebre, raposa, corvo, morsa, foca e esquimó do Norte) com o novo besouro, fichas consistentes",()=>{
   assert.equal(SOUTH_COMMON_KINDS.length,10);
-  assert.equal(REGIONAL_CREATURE_KINDS.length,47);
-  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,47);
+  assert.equal(REGIONAL_CREATURE_KINDS.length,48);
+  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,48);
   for(const [kind,hp,attack,n,percentages] of profiles) {
     const def=CREATURE_CATALOG[kind];
     assert.equal(def.maxHp,hp,kind);

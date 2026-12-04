@@ -10,6 +10,7 @@ import { arcticFox } from "./foxes/arctic-fox.ts";
 import { blizzardCrow } from "./crows/blizzard-crow.ts";
 import { brutalWalrus } from "./walruses/brutal-walrus.ts";
 import { leopardSeal } from "./seals/leopard-seal.ts";
+import { eskimoHunter } from "./eskimos/eskimo-hunter.ts";
 
 /** Região Norte: apenas agrega fichas, sem duplicar IA e render. */
 export const NORTH_MONSTERS = {
@@ -24,4 +25,5 @@ export const NORTH_MONSTERS = {
   "blizzard-crow": blizzardCrow,
   "brutal-walrus": brutalWalrus,
   "leopard-seal": leopardSeal,
+  "eskimo-hunter": eskimoHunter,
 } as const satisfies Readonly<Record<string, CreatureDefinition>>;

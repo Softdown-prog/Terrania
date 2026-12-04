@@ -126,6 +126,9 @@
 | Gordura de Morsa | Morsa Brutal | 70% | 1 (Ossuário) | só vender |
 | Pele Manchada | Foca-Leopardo | 60% | 2 (Ossuário) | só vender |
 | Dente de Foca | Foca-Leopardo | 25% | 3 (Ossuário) | só vender |
+| Lança de Osso | Esquimó Caçador | 55% | 2 (Ossuário) | só vender |
+| Pele de Foca | Esquimó Caçador | 40% | 1 (Ossuário) | só vender |
+| Anzol de Osso | Esquimó Caçador | 12% | 3 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |
