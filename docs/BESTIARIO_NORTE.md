@@ -20,7 +20,7 @@
 | 13 | Bárbaro da Neve | médio | 170 | 24 | 100 | machado, investida | acampamentos | Machado de gelo |
 | 14 | Bárbaro Berserker | médio | 150 | 28 | 115 | enlouquece com vida baixa (mais dano, sem defesa) | acampamentos | Colar de dentes |
 | 15 | Arqueiro Bárbaro | médio | 105 | 24 | 95 | arco (7 tiles) com flecha de gelo (lento) | acampamentos | Flecha de gelo |
-| 16 | Corvo da Nevasca *(existe, ADR 0191; o bando fica para depois)* | comum | 35 | 8 | 16 | voa e mergulha direto; foge com 30 % da vida ou menos | tundra e campo de neve | Pena Negra, Olho de Corvo |
+| 16 | Corvo da Nevasca *(existe, ADR 0191; o bando, ADR 0203)* | comum | 35 | 8 | 16 | voa e mergulha direto; foge com 30 % da vida ou menos | tundra e campo de neve | Pena Negra, Olho de Corvo |
 | 17 | Golem de Neve | médio | 210 | 22 | 110 | soco pesado; fraco a fogo | tundra | Núcleo de neve |
 | 18 | Troll do Gelo | médio | 200 | 27 | 125 | regenera no frio, cacete | cavernas, montanhas | Dente gelado |
 | 19 | Elemental de Gelo | elite | 330 | 33 | 270 | estilhaços de área, imune a congelamento | cavernas | Cristal elemental |
