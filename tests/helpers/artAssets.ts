@@ -14,7 +14,7 @@ import { renderRottenMarshEntCreature } from "../../src/render/creatures/south/e
 import { renderPoisonScoutToadCreature } from "../../src/render/creatures/south/toads/poisonScoutToad.ts";
 import { renderCarrionSandwormCreature } from "../../src/render/creatures/south/worms/carrionSandworm.ts";
 import { renderTundraMammothCreature, drawTundraMammoth, CREATURE_PALETTE as TUNDRA_MAMMOTH_PALETTE } from "../../src/render/creatures/north/mammoths/tundraMammoth.ts";
-import { renderFrostBansheeCreature } from "../../src/render/creatures/north/banshees/frostBanshee.ts";
+import { renderFrostBansheeCreature, drawFrostBanshee, CREATURE_PALETTE as FROST_BANSHEE_PALETTE } from "../../src/render/creatures/north/banshees/frostBanshee.ts";
 import { renderRunicPolarBearCreature, drawRunicPolarBear, CREATURE_PALETTE as RUNIC_POLAR_BEAR_PALETTE } from "../../src/render/creatures/north/bears/runicPolarBear.ts";
 import { renderAbyssalOctopusCreature } from "../../src/render/creatures/east/octopuses/abyssalOctopus.ts";
 import { renderTideHunterTritonCreature } from "../../src/render/creatures/east/tritons/tideHunterTriton.ts";
@@ -416,6 +416,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawRunicPolarBear(c,RUNIC_POLAR_BEAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Lobo Glacial (sem moldura)",tier:"creature",fn:"drawGlacialWolf",
     draw:c=>drawGlacialWolf(c,GLACIAL_WOLF_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho da Banshee da Geada (sem moldura)",tier:"creature",fn:"drawFrostBanshee",
+    draw:c=>drawFrostBanshee(c,FROST_BANSHEE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Yeti Boreal (sem moldura)",tier:"creature",fn:"drawBorealYeti",
     draw:c=>drawBorealYeti(c,BOREAL_YETI_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Mamute Blindado (sem moldura)",tier:"creature",fn:"drawTundraMammoth",

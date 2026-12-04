@@ -9,7 +9,7 @@
 | 2 | Urso Polar Rúnico *(existe; desenho refeito, ADR 0196)* | elite | 340 | 34 | 260 | congela | gelo | Garra rúnica |
 | 3 | Yeti Boreal *(existe; desenho refeito de perfil, ADR 0194)* | elite | 380 | 36 | 280 | bola de neve, congela | montanhas | Pelo de yeti |
 | 4 | Mamute Blindado da Tundra *(existe; desenho refeito, ADR 0195)* | elite | 450 | 40 | 340 | pisão que atordoa | tundra | Presa de mamute |
-| 5 | Banshee Gélida *(existe)* | médio | 200 | 27 | 150 | grito, deixa lento | cavernas | Essência gélida |
+| 5 | Banshee da Geada *(existe; desenho refeito, ADR 0198)* | médio | 155 | 37 | 185 | gelo espectral, deixa lento | neve, lago congelado, cavernas | Ectoplasma Congelado |
 | 6 | Espírito do Gelo *(existe)* | médio | 190 | 26 | 140 | lança gelo, atrasa os golpes | cavernas | Fragmento espectral |
 | 7 | Lebre da Neve *(existe, ADR 0189)* | comum | 30 | 5 | 12 | foge aos saltos (com 60 % da vida ou menos) | tundra e campo de neve | Pelo Branco, Carne de Lebre |
 | 8 | Raposa Ártica *(existe, ADR 0190)* | comum | 45 | 9 | 20 | morde pelos lados e foge com 35 % da vida ou menos | tundra e campo de neve | Pele de Raposa, Cauda Felpuda |

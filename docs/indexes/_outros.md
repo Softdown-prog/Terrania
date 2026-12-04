@@ -271,6 +271,7 @@
 - [`docs/adr/0195-mamute-blindado-redesenhado.md`](../../docs/adr/0195-mamute-blindado-redesenhado.md)
 - [`docs/adr/0196-urso-polar-runico-redesenhado.md`](../../docs/adr/0196-urso-polar-runico-redesenhado.md)
 - [`docs/adr/0197-lobo-glacial-redesenhado.md`](../../docs/adr/0197-lobo-glacial-redesenhado.md)
+- [`docs/adr/0198-banshee-da-geada-redesenhada.md`](../../docs/adr/0198-banshee-da-geada-redesenhada.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
