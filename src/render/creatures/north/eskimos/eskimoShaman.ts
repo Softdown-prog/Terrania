@@ -27,7 +27,7 @@ function line(ctx: CanvasRenderingContext2D, pts: ReadonlyArray<readonly [number
 }
 
 /** As botas de pele aparecem sob a barra do manto e se alternam com a passada. */
-function boots(ctx: CanvasRenderingContext2D, c: Palette, m: CreatureMotion): void {
+function boots(ctx: CanvasRenderingContext2D, m: CreatureMotion): void {
   const s = stride(m);
   for (const side of [-1, 1]) {
     const lift = Math.max(0, s * side) * 2.8, x = side * 6;
@@ -147,7 +147,7 @@ function wounds(ctx: CanvasRenderingContext2D, wound: number): void {
 export function drawEskimoShaman(ctx: CanvasRenderingContext2D, c: Palette, time: number, m: CreatureMotion): void {
   const rock = Math.sin(m.phase) * .9 * m.moving;
   ctx.save(); ctx.translate(rock * .5, 0);
-  boots(ctx, c, m);
+  boots(ctx, m);
   robe(ctx, c, m, time);
   const { hand } = arms(ctx, c, m, time);
   head(ctx, c, m, time);
