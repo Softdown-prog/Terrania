@@ -3,6 +3,7 @@ import { hash2 } from "../world/random.ts";
 import { CHUNK_TILES, TILE_SIZE } from "../world/terrain.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
 import { getRegionDifficulty } from "../world/regionDifficulty.ts";
+import { getWorldRegion } from "../world/regions.ts";
 import type { Player } from "./Player.ts";
 import { CREATURE_CATALOG, type CreatureKind, type CreatureView } from "./CreatureCatalog.ts";
 
@@ -161,7 +162,8 @@ export function slimeSpawns(cx: number, cy: number, seed: number): Slime[] {
     const ty =
       cy * CHUNK_TILES +
       Math.floor(hash2(cx, cy * 4 + index, seed + 97) * CHUNK_TILES);
-    if (Math.hypot(tx, ty) < 9 || protectedSurfaceTile(tx, ty) || !worldTileWalkable(tx, ty, seed)) continue;
+    // O slime é bicho do Centro (ADR 0177): as outras regiões têm a fauna delas.
+    if (Math.hypot(tx, ty) < 9 || protectedSurfaceTile(tx, ty) || getWorldRegion(tx, ty) !== "center" || !worldTileWalkable(tx, ty, seed)) continue;
     result.push(
       new Slime(
         cx + "," + cy + "," + index,
