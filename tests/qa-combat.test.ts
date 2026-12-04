@@ -23,3 +23,19 @@ test("cenário rejeita seeds inválidas e não usa conta ou rede", () => {
     assert.throws(() => runCombatQa(seed), RangeError);
   }
 });
+
+test("o perfil opcional começa no nível 100 com oito peças vestidas e mantém o treino padrão isolado", () => {
+  const standard = runCombatQa();
+  const report = runCombatQa(842136, "knight-100");
+  assert.deepEqual(report.startingKnight, {
+    heroClass: "knight", level: 100, defense: 4, gear: {
+      head: "trail-helm", chest: "quilted-vest", shield: "willow-shield", legs: "travel-trousers",
+      feet: "trail-boots", ring: "copper-ring", neck: "river-pendant", backpack: "canvas-pack",
+    },
+  });
+  assert.equal(report.status, "passed");
+  assert.equal(report.kills, 5);
+  assert.deepEqual(runCombatQa(842136, "knight-100"), report);
+  assert.equal(standard.startingKnight, undefined);
+  assert.deepEqual(runCombatQa(), standard);
+});

@@ -88,3 +88,20 @@ test("o id do chefe com uma espécie comum do próprio andar reprova a conferên
   room.monsters.delete(id);
   assert.equal(checkFloorBoss(room, plan.boss, entrance.id).status, "failed");
 });
+
+test("o cenário de cavernas reprova um tema ausente e outro com amostra parcial", () => {
+  const report = runCaveQa(SEED, seed => {
+    const sample = sampleCaves(seed);
+    sample.delete("marsh");
+    sample.set("coastal", sample.get("coastal")!.slice(0, 3));
+    return sample;
+  });
+  assert.equal(report.status, "failed");
+  const coverage = report.findings.filter(item => item.id === "theme-coverage");
+  assert.equal(coverage.length, 6);
+  assert.deepEqual(coverage.filter(item => item.status === "failed").map(item => [item.cave, item.detail]).sort(), [
+    ["coastal", "3/4 cavernas"], ["marsh", "0/4 cavernas"],
+  ]);
+  assert.equal(report.caves, 19);
+  assert.equal(report.totals.failed, 2);
+});

@@ -18,7 +18,7 @@ O relatório JSON v7 possui **seis** cenários independentes (a patrulha da `Roo
   distância realmente caminhada, passos bloqueados, falhas de rota, mortes,
   HP antes/depois, resultados e tentativas de coleta.
 
-- **caves** (`src/qa/QaCaves.ts`, ADR 0086): as cavernas de **cada um dos seis temas** (Centro, Norte, Sul, Leste, Oeste e Pântano; quatro de cada, achadas varrendo as oito direções), em **todos os andares**: nascem povoadas; o herói **alcança a pé** cada criatura e as escadas (busca em largura sobre a colisão, independente da do jogo); e derrubar uma criatura deixa o saque no chão, o herói o recolhe e ganha a experiência. Nos andares com chefe, compara a espécie no ID do chefe com a tabela canônica e registra a esperada e a encontrada. Já achou as cavernas do Centro vazias e um monstro numa ilha isolada de uma caverna do Pântano.
+- **caves** (`src/qa/QaCaves.ts`, ADR 0086): as cavernas de **cada um dos seis temas** (Centro, Norte, Sul, Leste, Oeste e Pântano; quatro de cada, achadas varrendo as oito direções), em **todos os andares**: nascem povoadas; o herói **alcança a pé** cada criatura e as escadas (busca em largura sobre a colisão, independente da do jogo); e derrubar uma criatura deixa o saque no chão, o herói o recolhe e ganha a experiência. Nos andares com chefe, compara a espécie no ID do chefe com a tabela canônica e registra a esperada e a encontrada. O relatório registra a contagem de entradas por tema em `theme-coverage`, inclusive zero. Uma amostra incompleta reprova o cenário e o CLI com `--strict` em qualquer seed; os andares encontrados continuam sendo conferidos. Já achou as cavernas do Centro vazias e um monstro numa ilha isolada de uma caverna do Pântano.
 - **mage** (`src/qa/QaMage.ts`, ADR 0086): o Mago em todo o conteúdo dele: nasce com mana cheia e vestido; a magia derruba um slime com experiência e saque; **cada um dos onze cajados** gasta a mana pela regra do intervalo; **cada uma das 14 peças de roupa** só se veste no nível dela e só o Mago veste; os números de bônus são inteiros de 0 a 100 e a soma respeita o teto; comer devolve mana; o save guarda classe, mana e roupas.
 
 A expedição usa orçamento global de ticks e limite de replanejamentos.
@@ -30,3 +30,11 @@ artefato JSON para análise. O cenário é reproduzível com a mesma seed.
 Não confundir esse QA de gameplay com Playwright ou teste de servidor.
 **Não testa** classes, personagens persistidos em banco, renderização Phaser, Angular nem mobile físico, e não autoriza declarações de teste em produção.
 Nenhum código é executado automaticamente na VPS.
+
+## Cavaleiro de nível 100 no combate controlado
+
+    npm run --silent qa:bot -- --profile=knight-100 --strict
+
+A opção acrescenta o cenário `knight100` aos seis habituais. Cada execução cria um Cavaleiro em memória com a experiência do nível 100, vida cheia e equipamento vestido antes do primeiro passo. O relatório registra classe, nível, defesa e peças iniciais em `knight100.startingKnight`. O treino usa os cinco encontros e as verificações habituais; a arma inicial é a mesma.
+
+O perfil escolhe a maior defesa por espaço entre as peças que o catálogo libera para o Cavaleiro no nível 100. Em empate, vale a primeira na ordem do catálogo. Hoje são elmo de trilha, peitoral acolchoado, escudo de salgueiro, calça de viagem, botas de trilha, anel de cobre, pingente do rio e mochila de lona. Somam 4 de defesa. A munição fica vazia.
