@@ -436,6 +436,7 @@ export class OfflineSimulation {
       }
       if (distance < CHUNK_PIXELS * 2) {
         slime.update(dt, this.player, this.collision, defense);
+        if (slime instanceof RegionalMonster) slime.totemTick(dt, this.slimes.values());
         if (slime.hp <= 0) {
           this.registerDefeat(id,slime,defense);
           changed=true;

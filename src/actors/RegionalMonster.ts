@@ -16,6 +16,7 @@ import { caveThemeAt, type CaveTheme } from "../world/caves.ts";
 import { CHUNK_TILES, TILE_SIZE, getTile } from "../world/terrain.ts";
 import { hash2 } from "../world/random.ts";
 import { detourStep, newDetour, noteProgress, type DetourState } from "../monsters/detour.ts";
+import { totemClock, totemHeal } from "../monsters/north/eskimos/eskimo-shaman.ts";
 import type { Player } from "./Player.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
 
@@ -37,6 +38,7 @@ export class RegionalMonster extends Slime {
   private quietSeconds = 0;
   private regenElapsed = 0;
   private readonly strikeSeed: number;
+  private totemElapsed = 0;
   /** Desvio de obstáculo na perseguição (ADR 0205). */
   private readonly detour: DetourState;
   /** O ponto onde nasceu: a ronda gira em volta dele e a criatura volta para ele depois de uma perseguição. */
@@ -51,6 +53,13 @@ export class RegionalMonster extends Slime {
     this.definition = CREATURE_CATALOG[kind];
     this.strikeSeed = [...id].reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261);
     this.detour = newDetour(this.strikeSeed);
+  }
+  /** O totem do Xamã (ADR 0206): a cada pulso cura os aliados feridos por perto; devolve os ids curados. Só vale para quem tem `frost-totem`. */
+  totemTick(dt: number, others: Iterable<Slime>): string[] {
+    if (this.definition.special !== "frost-totem" || this.hp <= 0 || !Number.isFinite(dt) || dt <= 0) return [];
+    const clock = totemClock(this.totemElapsed, dt);
+    this.totemElapsed = clock.elapsed;
+    return clock.pulse ? totemHeal(this, others, p => CREATURE_CATALOG[(p as Slime).kind].maxHp) : [];
   }
   get casting(): number { return Math.min(1, this.windup / .42); }
   /** Armadura só contra golpes físicos; DOT elemental continua independente. */

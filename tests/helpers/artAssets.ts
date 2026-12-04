@@ -64,6 +64,7 @@ import { renderArcticFoxCreature, drawArcticFox, CREATURE_PALETTE as ARCTIC_FOX_
 import { renderBlizzardCrowCreature, drawBlizzardCrow, CREATURE_PALETTE as BLIZZARD_CROW_PALETTE } from "../../src/render/creatures/north/crows/blizzardCrow.ts";
 import { renderBrutalWalrusCreature, drawBrutalWalrus, CREATURE_PALETTE as BRUTAL_WALRUS_PALETTE } from "../../src/render/creatures/north/walruses/brutalWalrus.ts";
 import { renderEskimoHunterCreature, drawEskimoHunter, CREATURE_PALETTE as ESKIMO_HUNTER_PALETTE } from "../../src/render/creatures/north/eskimos/eskimoHunter.ts";
+import { renderEskimoShamanCreature, drawEskimoShaman, CREATURE_PALETTE as ESKIMO_SHAMAN_PALETTE } from "../../src/render/creatures/north/eskimos/eskimoShaman.ts";
 import { renderLeopardSealCreature, drawLeopardSeal, CREATURE_PALETTE as LEOPARD_SEAL_PALETTE } from "../../src/render/creatures/north/seals/leopardSeal.ts";
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
@@ -418,6 +419,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>renderEskimoHunterCreature(c,{kind:"eskimo-hunter",hp:CREATURE_CATALOG["eskimo-hunter"].maxHp,id:"art-north-eskimo-hunter",moving:.6,motionPhase:1.4},0,0,1)},
   {id:"desenho do Esquimó Caçador (sem moldura)",tier:"creature",fn:"drawEskimoHunter",
     draw:c=>drawEskimoHunter(c,ESKIMO_HUNTER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"norte eskimo-shaman",tier:"creature",fn:"renderEskimoShamanCreature",
+    draw:c=>renderEskimoShamanCreature(c,{kind:"eskimo-shaman",hp:CREATURE_CATALOG["eskimo-shaman"].maxHp,id:"art-north-eskimo-shaman",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Esquimó Xamã (sem moldura)",tier:"creature",fn:"drawEskimoShaman",
+    draw:c=>drawEskimoShaman(c,ESKIMO_SHAMAN_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho da Foca-Leopardo (sem moldura)",tier:"creature",fn:"drawLeopardSeal",
     draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Urso Polar Rúnico (sem moldura)",tier:"creature",fn:"drawRunicPolarBear",
