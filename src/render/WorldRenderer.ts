@@ -89,7 +89,7 @@ export class WorldRenderer {
             y: ty * TILE_SIZE + 23,
             // Pedra: variação própria, porque o `decoration` de um tile de pedra é sempre pequeno (ADR 0035).
             variant: tile.rock ? rockVariant(tx, ty, this.seed) : tile.decoration,
-            ...(tile.rock ? { rockStyle: rockStyleFor(tile.biome) } : {}),
+            ...(tile.rock ? { rockStyle: tile.glacier ? "ice" as const : rockStyleFor(tile.biome) } : {}),
             ...(fruitId(tile.tree, tx, ty, this.seed)),
           });
         // Decoração do deserto (ADR 0036): só visual, sem colisão, em chão livre de areia fora da cidade.

@@ -38,7 +38,7 @@ function colorsOf(draw: (c: CanvasRenderingContext2D) => void): Array<[number, n
 test("a pedra do Norte mora na pasta do Norte, com o seu índice", () => {
   assert.equal(existsSync(new URL("../../src/render/north/rocks/frostRock.ts", import.meta.url)), true);
   const files = readdirSync(new URL("../../src/render/north/rocks/", import.meta.url)).map(f => f.replace(/\.ts$/, "")).sort();
-  assert.deepEqual(files, ["frostRock", "index"]);
+  assert.deepEqual(files, ["frostRock", "iceBlock", "index"]);
 });
 
 test("seis formatos diferentes, estáveis, equilibrados e sem nenhum verde (nem musgo)", () => {
@@ -78,7 +78,8 @@ test("o renderizador põe o estilo do Norte nas pedras da neve e da tundra, e o 
   let frost = 0;
   for (let cy = -440; cy < -436; cy++) for (let cx = -194; cx < -186; cx++) for (const p of propsOf(cx, cy)) {
     const tx = Math.floor((p.x - 16) / 32), ty = Math.floor((p.y - 23) / 32);
-    assert.equal(p.rockStyle, rockStyleFor(getTile(tx, ty, SEED).biome));
+    const tile = getTile(tx, ty, SEED);
+    assert.equal(p.rockStyle, tile.glacier ? "ice" : rockStyleFor(tile.biome));
     assert.equal(p.variant, rockVariant(tx, ty, SEED));
     if (p.rockStyle === "frost") frost++;
   }
