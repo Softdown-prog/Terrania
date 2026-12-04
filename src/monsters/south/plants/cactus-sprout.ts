@@ -11,4 +11,4 @@ export const cactusSprout = {
 } satisfies CreatureDefinition;
 
 /** Comportamento de cactus-sprout: ritmo, perseguição e distância de recuo. */
-export const cactusSproutBehavior = { gait: "hop", pursuit: "direct", cadence: 0.84, weave: 0.07 } satisfies SpeciesBehavior;
+export const cactusSproutBehavior = { gait: "hop", pursuit: "direct", cadence: 0.84, weave: 0.07, roam: 0 } satisfies SpeciesBehavior;

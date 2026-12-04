@@ -55,6 +55,8 @@ export interface SpeciesBehavior {
   readonly weave: number;
   /** Vida relativa que dispara recuo; ausente = combate até a morte. */
   readonly retreatAt?: number;
+  /** Até onde a ronda se afasta de casa, em pixels (0 = fica parada); ausente = o padrão do jeito de andar (`PATROL_RADIUS`). */
+  readonly roam?: number;
 }
 
 /** Registro único de imports das estratégias que pertencem a cada arquivo de espécie. */

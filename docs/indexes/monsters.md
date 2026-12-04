@@ -15,7 +15,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/east/index.ts`](../../src/monsters/east/index.ts)
 - [`src/monsters/west/index.ts`](../../src/monsters/west/index.ts)
 
-## Todos os arquivos deste módulo (57)
+## Todos os arquivos deste módulo (58)
 
 - [`src/monsters/README.md`](../../src/monsters/README.md)
 - [`src/monsters/behavior.ts`](../../src/monsters/behavior.ts)
@@ -45,6 +45,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/north/spirits/frost-spirit.ts`](../../src/monsters/north/spirits/frost-spirit.ts)
 - [`src/monsters/north/wolves/glacial-wolf.ts`](../../src/monsters/north/wolves/glacial-wolf.ts)
 - [`src/monsters/north/yetis/boreal-yeti.ts`](../../src/monsters/north/yetis/boreal-yeti.ts)
+- [`src/monsters/patrol.ts`](../../src/monsters/patrol.ts)
 - [`src/monsters/rareLoot.ts`](../../src/monsters/rareLoot.ts)
 - [`src/monsters/sites/south/index.ts`](../../src/monsters/sites/south/index.ts)
 - [`src/monsters/sites/south/lake-dwellers.ts`](../../src/monsters/sites/south/lake-dwellers.ts)
