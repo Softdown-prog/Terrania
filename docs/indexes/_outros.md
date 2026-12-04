@@ -36,6 +36,7 @@
 - [`docs/GO_ENGINE_PHASE2.md`](../../docs/GO_ENGINE_PHASE2.md)
 - [`docs/GO_ENGINE_VPS_ACTIONS.md`](../../docs/GO_ENGINE_VPS_ACTIONS.md)
 - [`docs/GO_SCALE_1000.md`](../../docs/GO_SCALE_1000.md)
+- [`docs/ITENS_DE_SAQUE.md`](../../docs/ITENS_DE_SAQUE.md)
 - [`docs/LOJAS_POR_VOCACAO.md`](../../docs/LOJAS_POR_VOCACAO.md)
 - [`docs/MACRO_REGIONS.md`](../../docs/MACRO_REGIONS.md)
 - [`docs/MAGIAS.md`](../../docs/MAGIAS.md)
