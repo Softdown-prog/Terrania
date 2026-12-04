@@ -106,16 +106,42 @@ test("riding: carga exige direção reta, stamina limitada, recuperação e fadi
   for(let i=0;i<6*60&&s.active;i++)s.update(1/60,{x:1,y:0},true);
   assert.equal(s.active,null,"montaria exausta desmonta sem velocidade infinita");
 });
-test("o fôlego maior do Cavalo de Batalha não altera o desgaste da Cabra da Montanha",()=>{
-  const s=new MountStable({
-    stableTier:1,ridingTier:1,owned:["mountain-goat"],saddled:["mountain-goat"],active:"mountain-goat",
+const expectedRideSeconds = {
+  "mountain-goat": 373,
+  "imperial-elk": 441,
+  "fire-lion": 542,
+  "sand-basilisk": 339,
+  "cavern-bear": 305,
+  "silver-unicorn": 763,
+  "dark-griffin": 576,
+  "cargo-beetle": 508,
+  "tidal-hippocampus": 475,
+} satisfies Record<Exclude<(typeof MOUNT_IDS)[number], "warhorse">, number>;
+
+for (const id of MOUNT_IDS) {
+  if (id === "warhorse") continue;
+  test(`fôlego de ${id}: pelo menos cinco minutos, com limite e recuperação`, () => {
+    const { tier, stamina, speedBonus } = MOUNTS[id];
+    const save = { stableTier: tier, ridingTier: tier, owned: [id], saddled: [id], active: id };
+    const s = new MountStable(save);
+    const step = 1 / 60;
+    for (let i = 0; i < 300 * 60; i++) s.update(step, { x: 1, y: 0 }, true);
+    assert.equal(s.active, id, "cinco minutos de movimento não esgotam a montaria");
+    assert.equal(s.speedMultiplier(), 1 + speedBonus, "a velocidade não muda");
+    let frames = 300 * 60;
+    const expected = expectedRideSeconds[id];
+    while (frames < (expected + 1) * 60 && s.active) {
+      s.update(step, { x: 1, y: 0 }, true);
+      frames++;
+    }
+    assert.equal(s.active, null, "o fôlego ainda tem limite");
+    assert.equal(Math.round(frames / 60), expected, "cada espécie mantém sua autonomia relativa");
+
+    const resting = new MountStable({ ...save, stamina: stamina - 20 });
+    for (let i = 0; i < 60; i++) resting.update(step, { x: 0, y: 0 }, false);
+    assert.ok(Math.abs(resting.stamina - (stamina - 8)) < 0.001, "repouso ainda recupera 12 por segundo");
   });
-  for(let i=0;i<20*60;i++)s.update(1/60,{x:1,y:0},true);
-  assert.equal(s.active,"mountain-goat");
-  assert.ok(Math.abs(s.stamina-40)<0.001,"a cabra ainda gasta 9 de energia por segundo");
-  for(let i=0;i<5*60;i++)s.update(1/60,{x:1,y:0},true);
-  assert.equal(s.active,null);
-});
+}
 test("save de montaria: IDs falsos, tiers inválidos e sela inexistente não ativam cavalgada",()=>{
   assert.deepEqual(normalizeMountSave({stableTier:999, ridingTier:3,
     owned:["warhorse","bad-id","warhorse"],saddled:[],active:"warhorse",stamina:9999}),

@@ -32,7 +32,12 @@ Urso das Cavernas, Grifo Sombrio, Lagarto das Areias, Besouro de Carga e Hipocam
 [ADR 0149](adr/0149-lagarto-das-areias-de-frente-e-de-costas.md),
 [ADR 0163](adr/0163-besouro-de-carga-de-frente-e-de-costas.md), [ADR 0164](adr/0164-hipocampo-das-mares-de-frente-e-de-costas.md); o besouro anda em tripés, três patas no ar e três no chão, e o hipocampo, sem pernas, bate as duas nadadeiras peitorais em oposição): as dez montarias têm essas vistas. **Diagonais (três quartos):** o Cavalo de Batalha, o Leão do Fogo, o Alce Imperial, o Unicórnio de Prata, a Cabra da Montanha, o Urso das Cavernas, o Grifo Sombrio, o Lagarto das Areias, o Besouro de Carga e o Hipocampo das Marés já têm ([ADR 0165](adr/0165-cavalo-de-batalha-em-tres-quartos.md), [ADR 0166](adr/0166-leao-do-fogo-em-tres-quartos.md), [ADR 0167](adr/0167-alce-imperial-em-tres-quartos.md), [ADR 0168](adr/0168-unicornio-de-prata-em-tres-quartos.md), [ADR 0169](adr/0169-cabra-da-montanha-em-tres-quartos.md), [ADR 0170](adr/0170-urso-das-cavernas-em-tres-quartos.md), [ADR 0171](adr/0171-grifo-sombrio-em-tres-quartos.md), [ADR 0172](adr/0172-lagarto-das-areias-em-tres-quartos.md), [ADR 0173](adr/0173-besouro-de-carga-em-tres-quartos.md), [ADR 0174](adr/0174-hipocampo-das-mares-em-tres-quartos.md); o molde `quarter.ts` serve a todas as de quatro patas): andando na diagonal a vista sai do ângulo do olhar e o cavalo é desenhado de viés (quatro pernas num chão inclinado, cabeça virada); **todas as dez montarias têm diagonais**. O que ainda falta é refinamento: a cabeça é a de lado girada (não uma cabeça em três quartos de verdade, e de costas ainda aparece o rosto de perfil) e o cavaleiro usa a pose de lado.
 
-**Fôlego do Cavalo de Batalha:** com 180 de energia, cavalga cerca de 5 minutos e 5 segundos sem parar. Recupera fôlego quando para e desmonta se zerar. A velocidade, a recuperação e o gasto das outras montarias não mudam.
+**Fôlego em movimento:** todas gastam 0,59 de energia por segundo. Com o
+fôlego cheio, o Cavalo de Batalha continua com cerca de 5 min 5 s; o Urso
+das Cavernas também chega a 5 min 5 s, e o Unicórnio de Prata a 12 min 43 s.
+A duração depende da capacidade de cada espécie na tabela abaixo. Paradas,
+recuperam 12 de energia por segundo; se o fôlego zerar, o herói desmonta.
+O ajuste não muda velocidade, habilidades ou como obter cada montaria.
 
 **Cavernas e torres (ADR 0179):** a montaria não entra. Ao entrar, o herói desce e ela espera na entrada; ao sair vivo, ele monta de novo, com a mesma energia, sem precisar voltar ao estábulo.
 
