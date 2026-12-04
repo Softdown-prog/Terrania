@@ -20,7 +20,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
 
-## Todos os arquivos deste módulo (201)
+## Todos os arquivos deste módulo (206)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -223,3 +223,8 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/rooms/CaveRoom.ts`](../../src/engine/rooms/CaveRoom.ts)
 - [`src/engine/rooms/InteriorRoom.ts`](../../src/engine/rooms/InteriorRoom.ts)
 - [`src/engine/rooms/caveStairs.ts`](../../src/engine/rooms/caveStairs.ts)
+- [`src/engine/travel/fastTravel/discovery.ts`](../../src/engine/travel/fastTravel/discovery.ts)
+- [`src/engine/travel/fastTravel/fare.ts`](../../src/engine/travel/fastTravel/fare.ts)
+- [`src/engine/travel/fastTravel/index.ts`](../../src/engine/travel/fastTravel/index.ts)
+- [`src/engine/travel/fastTravel/stations.ts`](../../src/engine/travel/fastTravel/stations.ts)
+- [`src/engine/travel/fastTravel/travel.ts`](../../src/engine/travel/fastTravel/travel.ts)

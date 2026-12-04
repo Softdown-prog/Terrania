@@ -10,6 +10,7 @@ import { Slime, slimeSpawns } from "../actors/Slime.ts";
 import { CREATURE_CATALOG } from "../actors/CreatureCatalog.ts";
 import { SeedCollision, canMoveOnSeed, freeSpotNear } from "../world/collision.ts";
 import { CHUNK_PIXELS, chunkOf } from "../world/terrain.ts";
+import { discoverNear, fastTravel, normalizeStations, worthSaving, type FastTravelResult, type StationId } from "./travel/fastTravel/index.ts";
 import { DEFAULT_RESPAWN_POINT, RESPAWN_POINTS, normalizeRespawnPoint, type RespawnPointId } from "./character/center/shrine/index.ts";
 import { MAP_VERSION } from "../world/mapSize.ts";
 import { faceTarget } from "./combat/combat.ts";
@@ -66,6 +67,8 @@ export interface OfflineSave {
   bank?: BankState;
   /** Onde o herói renasce (ADR 0064); ausente = a Vila da Travessia. */
   respawnPoint?: RespawnPointId;
+  /** Estações da viagem rápida que o herói conhece (ADR 0181); ausente = só a Vila. */
+  stations?: StationId[];
   /** Vocação do herói (ADR 0065); ausente = Cavaleiro. */
   heroClass?: HeroClassId;
   /** Mana atual do Mago; ausente = cheia (ou nenhuma, para o Cavaleiro). */
@@ -105,6 +108,8 @@ export class OfflineSimulation {
   readonly bank: Bank;
   /** Onde o herói renasce depois de cair: a Vila, ou o Templo da capital se o consagrou (ADR 0064). */
   respawnPoint: RespawnPointId = DEFAULT_RESPAWN_POINT;
+  /** As estações de viagem rápida que o herói já conhece (ADR 0181): a Vila, e as que ele visitou a pé ou alcançou de condutor. */
+  readonly stations = new Set<StationId>(normalizeStations(undefined));
   /** A vocação deste herói: escolhida ao criar o mundo, nunca muda (ADR 0065). */
   readonly heroClass: HeroClassId;
   private manaPoints = 0;
@@ -172,7 +177,7 @@ export class OfflineSimulation {
     }
     // O banco depende do relógio já carregado: os juros devidos contam do instante gravado, nunca de um futuro.
     this.bank = new Bank(saved?.seed === seed ? saved.bank : undefined, this.clock);
-    if (saved?.seed === seed) this.respawnPoint = normalizeRespawnPoint(saved.respawnPoint);
+    if (saved?.seed === seed) { this.respawnPoint = normalizeRespawnPoint(saved.respawnPoint); for (const id of normalizeStations(saved.stations)) this.stations.add(id); }
     // Um mundo novo começa de vida cheia no máximo da vocação (o do Mago é 80% do Cavaleiro).
     if (!(saved && saved.seed === seed)) { this.player.maxHp = maxHpForExperience(this.experience, this.heroClass); this.player.hp = this.player.maxHp; }
     // Sem mana no save (mundo novo ou save antigo), o Mago começa de mana cheia.
@@ -192,6 +197,12 @@ export class OfflineSimulation {
     return "recruited";
   }
   /** O herói voltou à superfície: o companheiro chega junto dele, no ponto livre mais perto (ADR 0141). */
+  /** Leva o herói de uma estação a outra pelo condutor (ADR 0181): paga o trecho, aparece no destino, e o companheiro vem junto. */
+  rideTo(from: StationId, to: StationId): FastTravelResult {
+    const result = fastTravel({ player: this.player, inventory: this.inventory, stations: this.stations }, from, to);
+    if (result === "traveled") { this.spawnedChunk = ""; this.regroupCompanion(); }
+    return result;
+  }
   regroupCompanion(): void { this.companion?.joinHero(this.player, this.collision); }
   /** Alterna a ordem do companheiro entre seguir e esperar (ADR 0142); devolve a nova ordem, ou `null` sem companheiro. */
   toggleCompanionOrder(): CompanionOrder | null {
@@ -376,6 +387,7 @@ export class OfflineSimulation {
     else this.player.update(dt, typeof direction === "function" ? direction() : direction, collision);
     const dx=this.player.x-beforeX,dy=this.player.y-beforeY;
     this.mounts.update(dt,{x:dx,y:dy},Math.hypot(dx,dy)>.01);
+    discoverNear(this.stations, this.player.x, this.player.y); // chegar perto de uma estação a deixa conhecida (ADR 0181)
     this.clock += dt;
     // A cada 5 s, se alguém já pode voltar, o povoamento do entorno é refeito (só aí o morto reaparece).
     if (this.respawnAt.size > 0 && this.clock >= this.nextRespawnScan) {
@@ -464,6 +476,7 @@ export class OfflineSimulation {
       ...(rootsQuestStarted(this.roots.view) ? { rootsQuest: this.roots.snapshot() } : {}),
       ...(this.bank.used ? { bank: this.bank.snapshot() } : {}),
       ...(this.respawnPoint !== DEFAULT_RESPAWN_POINT ? { respawnPoint: this.respawnPoint } : {}),
+      ...(worthSaving(normalizeStations([...this.stations])) ? { stations: normalizeStations([...this.stations]) } : {}),
       ...(this.companion ? { companion: { heroClass: this.companion.heroClass } } : {}),
       ...(this.heroClass !== DEFAULT_HERO_CLASS ? { heroClass: this.heroClass, mana: Math.round(this.manaPoints * 100) / 100 } : {}),
       ...(hasNutrition(this.player.nutrition) ? { nutrition: this.player.nutrition } : {}),

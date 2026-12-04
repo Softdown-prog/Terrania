@@ -2,6 +2,8 @@
 
 **Proposta** do dono (2026-11-29). **Nada disto está feito ainda:** este documento junta o pedido, o que já existe e o que falta decidir. **Todos os números e escolhas abaixo são propostas que o dono ajusta.**
 
+> **Atualização (2026-12-04):** o motor da **viagem rápida entre cidades** já existe ([ADR 0181](adr/0181-viagem-rapida-motor-das-estacoes.md)): estações na Vila, em Concórdia e no Poço Negro, preço de 500 a 600 moedas pela distância, baldeação pela Vila, só para estação já visitada a pé. Faltam os condutores (NPCs) e a tela (V2). O resto deste texto continua sendo a proposta dos transportes por região.
+
 ## O pedido
 Uma forma de o jogador **viajar mais fácil** pelo mundo, com um meio de transporte **por região**:
 - **Região central:** carroça.
