@@ -9,6 +9,7 @@ export { STABLE_MASTER,WILD_WARHORSE,WILD_HOOFPRINTS,MOUNT_INTERACT_DISTANCE } f
 
 export const HALTER_GEL_COST = 3;
 export const RIDE_STAMINA_DRAIN = 9;
+const WARHORSE_STAMINA_DRAIN = 0.59; // 180 de fôlego: pouco mais de cinco minutos em movimento.
 export const RIDE_STAMINA_RECOVERY = 12;
 type Tier = 0 | RidingTier;
 export type MountAction = "build" | "upgrade" | "train" | "start-warhorse" |
@@ -228,7 +229,8 @@ export class MountStable {
     if(!this.mounted||!Number.isFinite(dt)||dt<=0)return;
     const step=Math.min(.1,dt),max=MOUNTS[this.mounted].stamina;
     if(moving){
-      this.energy=Math.max(0,this.energy-RIDE_STAMINA_DRAIN*step);
+      const drain=this.mounted==="warhorse"?WARHORSE_STAMINA_DRAIN:RIDE_STAMINA_DRAIN;
+      this.energy=Math.max(0,this.energy-drain*step);
       const key=(Math.abs(dir.x)>Math.abs(dir.y)*1.7?"x"+Math.sign(dir.x):
         Math.abs(dir.y)>Math.abs(dir.x)*1.7?"y"+Math.sign(dir.y):"diagonal");
       if(this.mounted==="warhorse"&&key!=="diagonal"&&key===this.prevDirection)
