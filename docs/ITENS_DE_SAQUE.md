@@ -141,6 +141,8 @@
 | Flecha de Gelo | Arqueiro Bárbaro | 60% | 2 (Ossuário) | só vender |
 | Pele de Foca | Arqueiro Bárbaro | 35% | 1 (Ossuário) | só vender |
 | Corda de Tendão | Arqueiro Bárbaro | 15% | 3 (Ossuário) | só vender |
+| Núcleo de Neve | Golem de Neve | 50% | 1 (Ossuário) | só vender |
+| Neve Compactada | Golem de Neve | 60% | 1 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

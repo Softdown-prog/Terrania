@@ -29,7 +29,7 @@ export const BEAM_HALF_WIDTH = 16;
 export function spellHitDamage(staff: CasterId, target: Slime, link = 0, bonusPercent = 0): number {
   const effect = CASTERS[staff].effect, base = Math.round(CASTERS[staff].damage * (1 + bonusPercent / 100));
   const raw = effect?.kind === "chain" && link > 0 ? Math.round(base * effect.percent / 100) : base;
-  return Math.max(1, raw - target.defense);
+  return Math.max(1, (CASTERS[staff].element === "fire" ? Math.round(raw * target.fireWeakness) : raw) - target.defense);
 }
 
 /** O vizinho vivo mais perto de `from` (até `radius` pixels, sem parede no meio) que ainda não foi atingido; empate decidido pelo id. */

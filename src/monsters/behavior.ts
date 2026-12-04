@@ -30,6 +30,7 @@ import { eskimoShamanBehavior } from "./north/eskimos/eskimo-shaman.ts";
 import { snowBarbarianBehavior } from "./north/barbarians/snow-barbarian.ts";
 import { snowBerserkerBehavior } from "./north/barbarians/snow-berserker.ts";
 import { snowArcherBehavior } from "./north/barbarians/snow-archer.ts";
+import { snowGolemBehavior } from "./north/golems/snow-golem.ts";
 import { sandBeetleBehavior } from "./south/beetles/sand-beetle.ts";
 import { solarScarabBehavior } from "./south/beetles/solar-scarab.ts";
 import { mirageImpBehavior } from "./south/demons/mirage-imp.ts";
@@ -123,6 +124,7 @@ export const SPECIES_BEHAVIORS: Readonly<Record<RegionalCreatureKind, SpeciesBeh
   "snow-barbarian": snowBarbarianBehavior,
   "snow-berserker": snowBerserkerBehavior,
   "snow-archer": snowArcherBehavior,
+  "snow-golem": snowGolemBehavior,
 });
 
 /** A direção e o ritmo mudam conforme a espécie, sem contornar colisões. */

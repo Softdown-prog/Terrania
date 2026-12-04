@@ -6,6 +6,7 @@ import { getRegionDifficulty } from "../world/regionDifficulty.ts";
 import { getWorldRegion } from "../world/regions.ts";
 import type { Player } from "./Player.ts";
 import { CREATURE_CATALOG, type CreatureKind, type CreatureView } from "./CreatureCatalog.ts";
+import { FIRE_WEAKNESS, SNOW_GOLEM_DEFENSE } from "../monsters/north/golems/snow-golem.ts";
 
 /** O dano ao longo do tempo de uma magia de cajado: `damage` por segundo e por acúmulo, `seconds` que faltam e a fração de segundo já contada. */
 interface SpellDot { stacks: number; damage: number; seconds: number; elapsed: number }
@@ -60,12 +61,12 @@ export class Slime implements CreatureView {
     this.swordEffects.set(kind,{seconds,damage,elapsed:existing?.elapsed??0});
   }
   /** Um passo do dano ao longo do tempo das magias: um tique por segundo (o último não se perde por erro de arredondamento); `false` quando acabou. */
-  private tickSpellDot(dot:SpellDot,dt:number):boolean {
+  private tickSpellDot(dot:SpellDot,dt:number,multiplier=1):boolean {
     dot.elapsed+=Math.min(dt,dot.seconds);
     dot.seconds=Math.max(0,dot.seconds-dt);
     while(dot.elapsed>=1-1e-9 && this.hp>0){
       dot.elapsed-=1;
-      this.hp=Math.max(0,this.hp-dot.damage*dot.stacks);
+      this.hp=Math.max(0,this.hp-dot.damage*dot.stacks*multiplier);
       this.hurtTime=Math.max(this.hurtTime,.16);
     }
     return dot.seconds>0;
@@ -77,7 +78,7 @@ export class Slime implements CreatureView {
       this.spellSlow.seconds-=dt;
       if(this.spellSlow.seconds<=0)this.spellSlow=null;
     }
-    if(this.spellBurn && !this.tickSpellDot(this.spellBurn,dt))this.spellBurn=null;
+    if(this.spellBurn && !this.tickSpellDot(this.spellBurn,dt,this.fireWeakness))this.spellBurn=null;
     if(this.spellPoison && !this.tickSpellDot(this.spellPoison,dt))this.spellPoison=null;
     for(const [kind,fx] of this.swordEffects){
       const active=Math.min(dt,fx.seconds);
@@ -85,7 +86,7 @@ export class Slime implements CreatureView {
       fx.elapsed+=active;
       while(fx.elapsed>=1 && this.hp>0){
         fx.elapsed-=1;
-        this.hp=Math.max(0,this.hp-fx.damage);
+        this.hp=Math.max(0,this.hp-fx.damage*(kind==="fire"?this.fireWeakness:1));
         if(fx.damage>0)this.hurtTime=Math.max(this.hurtTime,.16);
       }
       if(fx.seconds<=0)this.swordEffects.delete(kind);
@@ -98,9 +99,12 @@ export class Slime implements CreatureView {
       case "coral-crab": return 12;
       case "tundra-mammoth": return 18;
       case "clay-troll": return 8;
+      case "snow-golem": return SNOW_GOLEM_DEFENSE;
       default: return 0;
     }
   }
+  /** Quanto o fogo (golpe de espada ou de magia e queimadura) pesa a mais sobre a criatura: 1 é o normal; o Golem de Neve leva `FIRE_WEAKNESS` (ADR 0213). */
+  get fireWeakness(): number { return this.kind === "snow-golem" ? FIRE_WEAKNESS : 1; }
   /** O dano do golpe de contato da criatura antes da defesa (o companheiro leva esse golpe, ADR 0143). */
   get contactPower(): number { return CREATURE_CATALOG[this.kind].contactDamage; }
   readonly id: string;

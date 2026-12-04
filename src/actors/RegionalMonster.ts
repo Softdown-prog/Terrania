@@ -18,6 +18,7 @@ import { hash2 } from "../world/random.ts";
 import { detourStep, newDetour, noteProgress, type DetourState } from "../monsters/detour.ts";
 import { totemClock, totemHeal } from "../monsters/north/eskimos/eskimo-shaman.ts";
 import { AXE_PUSH, snowBarbarianCharge } from "../monsters/north/barbarians/snow-barbarian.ts";
+import { SNOW_FIST_PUSH } from "../monsters/north/golems/snow-golem.ts";
 import { berserkDefense, berserkRaging, RAGE_DAMAGE, RAGE_SPEED } from "../monsters/north/barbarians/snow-berserker.ts";
 import type { Player } from "./Player.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
@@ -208,6 +209,7 @@ export class RegionalMonster extends Slime {
     if (d.special === "web") hero.applyStatus("slow",2.5);
     if (d.special === "gust") hero.pushFrom(this.x,this.y,32,world);
     if (d.special === "ice-axe") hero.pushFrom(this.x,this.y,AXE_PUSH,world);
+    if (d.special === "snow-fist") hero.pushFrom(this.x,this.y,SNOW_FIST_PUSH,world);
     // O pisão do Ent Ancião atordoa quem está perto; as raízes (de perto ou de longe) já vêm do status da ficha.
     if (d.special === "root-quake" && Math.hypot(hero.x-this.x,hero.y-this.y)<54)
       hero.applyStatus("stun",.6);

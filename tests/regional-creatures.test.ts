@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS } from "../src/actors/CreatureCatalog.ts";
-import { CENTER_DUNGEON_KINDS, NORTH_COAST_KINDS, NORTH_COMMON_KINDS, NORTH_FOLK_KINDS } from "../src/monsters/catalog.ts";
+import { CENTER_DUNGEON_KINDS, NORTH_COAST_KINDS, NORTH_BRUTE_KINDS, NORTH_COMMON_KINDS, NORTH_FOLK_KINDS } from "../src/monsters/catalog.ts";
 import { regionalSurfaceSpawns, caveMonsterKinds, rollCreatureLoot, RegionalMonster } from "../src/actors/RegionalMonster.ts";
 import { CaveRoom } from "../src/engine/rooms/CaveRoom.ts";
 import type { CaveEntrance, CaveTheme } from "../src/world/caves.ts";
@@ -10,9 +10,9 @@ import { Player } from "../src/actors/Player.ts";
 
 const themes = ["basalt","marsh","desert","glacial","coastal"] as const satisfies readonly CaveTheme[];
 
-test("bestiário: 52 espécies com ficha completa e loot válido", () => {
-  assert.equal(REGIONAL_CREATURE_KINDS.length,52);
-  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,52);
+test("bestiário: 53 espécies com ficha completa e loot válido", () => {
+  assert.equal(REGIONAL_CREATURE_KINDS.length,53);
+  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,53);
   for (const kind of REGIONAL_CREATURE_KINDS) {
     const def=CREATURE_CATALOG[kind];
     assert.ok(def.name.length>8);
@@ -35,7 +35,7 @@ test("bestiário: 52 espécies com ficha completa e loot válido", () => {
     }
     assert.ok(def.experience>0);
     assert.ok(def.loot.length>=1);
-    assert.ok(def.caveThemes.length>0 || kind === "sand-beetle" || kind === "wild-boar" || kind === "gray-wolf" || (NORTH_COMMON_KINDS as readonly string[]).includes(kind) || (NORTH_COAST_KINDS as readonly string[]).includes(kind) || (NORTH_FOLK_KINDS as readonly string[]).includes(kind));
+    assert.ok(def.caveThemes.length>0 || kind === "sand-beetle" || kind === "wild-boar" || kind === "gray-wolf" || (NORTH_COMMON_KINDS as readonly string[]).includes(kind) || (NORTH_COAST_KINDS as readonly string[]).includes(kind) || (NORTH_FOLK_KINDS as readonly string[]).includes(kind) || (NORTH_BRUTE_KINDS as readonly string[]).includes(kind));
     assert.ok(def.biomes.length>0 || dungeon, kind+": só a elite e o chefe da masmorra não andam pela superfície");
     for(const entry of def.loot) assert.ok(entry.chance>0&&entry.chance<=1);
   }

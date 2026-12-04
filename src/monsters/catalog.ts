@@ -34,6 +34,8 @@ export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
 export const NORTH_COAST_KINDS = ["brutal-walrus", "leopard-seal"] as const;
 /** Os povos do Norte (lote 2, ADR 0204): esquimós e bárbaros. Moram na superfície; os acampamentos virão depois. */
 export const NORTH_FOLK_KINDS = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer"] as const;
+/** Os brutamontes do gelo (lote 3, ADR 0213): lentos, de corpo duro. Moram na superfície; o troll e o elemental entram nos próximos. */
+export const NORTH_BRUTE_KINDS = ["snow-golem"] as const;
 export const REGIONAL_CREATURE_KINDS = [
   "basalt-golem", "cliff-draconid", "mire-hydra", "dune-scorpion", "solar-scarab",
   "boreal-yeti", "glacial-wolf", "frost-spirit", "coral-crab", "storm-serpent",
@@ -45,6 +47,7 @@ export const REGIONAL_CREATURE_KINDS = [
   ...NORTH_COMMON_KINDS,
   ...NORTH_COAST_KINDS,
   ...NORTH_FOLK_KINDS,
+  ...NORTH_BRUTE_KINDS,
 ] as const;
 export type RegionalCreatureKind = typeof REGIONAL_CREATURE_KINDS[number];
 export type CreatureKind = "slime" | RegionalCreatureKind;
