@@ -52,9 +52,10 @@ test("cada assunto das pedras está no seu arquivo", () => {
   assert.equal(ROCK_VARIANTS, 6);
 });
 
-test("o estilo vem do bioma: arenito nos desertos e musgo em todo o resto", () => {
+test("o estilo vem do bioma: arenito nos desertos, rocha com neve no Norte e musgo em todo o resto", () => {
   for (const biome of Object.keys(BIOME_NAMES) as Biome[])
-    assert.equal(rockStyleFor(biome), biome === "dunes" || biome === "ruins" ? "sandstone" : "moss", biome);
+    assert.equal(rockStyleFor(biome), biome === "dunes" || biome === "ruins" ? "sandstone" :
+      biome === "tundra" || biome === "snowfield" || biome === "frozen-lake" ? "frost" : "moss", biome);
 });
 
 /** Tiles de pedra perto do deserto, onde a pedra existe de verdade. */

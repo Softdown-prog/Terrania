@@ -3,6 +3,7 @@ import { paintTrunk } from "./sceneryTrunk.ts";
 import { landmarkArtVariant, paintRegionalLandmark } from "./regionalLandmarkArt.ts";
 import { ellipse, mix, rgba, softShadow, TAU } from "./draw.ts";
 import { drawMossRock } from "./rocks/index.ts";
+import { drawFrostRock } from "./north/rocks/index.ts";
 import { drawSandstoneRock } from "./south/rocks/index.ts";
 import { blit, clearSpriteCache, sprite } from "./props/spriteCache.ts";
 import { regionPainterFor } from "./props/registry.ts";
@@ -332,7 +333,7 @@ export function renderScenery(
     }
   } else if (prop.kind === "rock") {
     const b = bucket(prop.variant, 6), style = prop.rockStyle ?? "moss";
-    const paint = (c: CanvasRenderingContext2D): void => style === "sandstone" ? drawSandstoneRock(c, b) : drawMossRock(c, b);
+    const paint = (c: CanvasRenderingContext2D): void => style === "sandstone" ? drawSandstoneRock(c, b) : style === "frost" ? drawFrostRock(c, b) : drawMossRock(c, b);
     const s = sprite(style === "moss" ? "rock" + b : `rock-${style}-${b}`, 64, 44, 32, 36, paint);
     const sc = 0.82 + ((prop.variant * 37) % 1) * 0.5;
     ctx.scale(sc * flip, sc);

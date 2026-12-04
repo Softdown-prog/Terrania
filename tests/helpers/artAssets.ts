@@ -174,6 +174,7 @@ import { drawCaveHerb } from "../../src/render/caveHerbArt.ts";
 import { drawBones, drawCrackedEarth, drawDesertCactus, drawDesertShrub, drawDryGrass } from "../../src/render/south/decor/index.ts";
 import { drawMossRock } from "../../src/render/rocks/mossRock.ts";
 import { drawSandstoneRock } from "../../src/render/south/rocks/sandstoneRock.ts";
+import { drawFrostRock } from "../../src/render/north/rocks/frostRock.ts";
 import { drawWheelRut } from "../../src/render/roads/wheelRut.ts";
 import { drawRoadStones } from "../../src/render/roads/roadStones.ts";
 import { drawRoadVerge } from "../../src/render/roads/roadVerge.ts";
@@ -721,6 +722,7 @@ export const ASSETS: ArtAsset[] = [
   ...([0, 1, 2, 3, 4, 5] as const).flatMap<ArtAsset>(shape => [
     { id: `pedra de musgo formato ${shape}`, tier: "prop", fn: "drawMossRock", draw: c => drawMossRock(c, shape) },
     { id: `pedra de arenito formato ${shape}`, tier: "prop", fn: "drawSandstoneRock", draw: c => drawSandstoneRock(c, shape) },
+    { id: `pedra de neve formato ${shape}`, tier: "prop", fn: "drawFrostRock", draw: c => drawFrostRock(c, shape) },
   ]),
   // Decoração do deserto do Sul (ADR 0036): cada formato de cada peça é uma peça própria.
   ...([0, 1, 2, 3] as const).flatMap<ArtAsset>(shape => [
