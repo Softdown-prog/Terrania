@@ -17,3 +17,11 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 **Evidência:** revalidado em `9d5bfb3` no Node 24: [6 testes unitários](../tests/mounts/mount-park.test.ts) e 6 cenários Playwright de verificação (3 desktop, 3 Android emulado), sem repetição. O navegador confirmou a cavalgada retomada após descer e subir um andar, a saída viva de uma torre e o renascimento a pé após derrota dentro da caverna.
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/9d5bfb3869ee23bbc3d69df315ab2289baa6ca03/docs/adr/0179-montaria-espera-na-entrada-da-caverna.md).
+
+## 0180
+
+**Aviso dos pontos de coleta nas cavernas.** Ao entrar ou trocar para um andar com pontos, o jogo explica que basta chegar perto dos cogumelos e raízes para colher, que os materiais podem ser vendidos e que brotam novamente. A chegada à gruta de treinamento, que não tem pontos, omite o aviso de coleta.
+
+**Evidência.** Validação em `477b005a3ffd3f711ed02dc36c28ed244f686b46` com Node 24. Os [12 testes unitários](../tests/cave-gathering.test.ts) passaram e confirmaram coleta por proximidade, espaço na bolsa, persistência sem duplicação e renovação após cinco minutos de jogo, longe do herói. Os 4 testes direcionados de Playwright passaram (2 desktop, 2 Android emulado). Em ambos os perfis, o aviso apareceu na entrada da Masmorra das Raízes e na descida ao segundo andar, e ficou ausente na entrada da gruta de treinamento.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/477b005a3ffd3f711ed02dc36c28ed244f686b46/docs/adr/0180-aviso-dos-pontos-de-coleta-da-caverna.md).
