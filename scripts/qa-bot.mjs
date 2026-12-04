@@ -17,6 +17,9 @@ try {
   const args = {};
   if (seed !== undefined) args.seed = seed;
   if (maxTicks !== undefined) args.maxTicks = maxTicks;
+  const profiles = process.argv.slice(2).filter(arg => arg === "--profile" || arg.startsWith("--profile="));
+  if (profiles.length && (profiles.length !== 1 || profiles[0] !== "--profile=knight-100"))
+    throw new Error("Perfil de QA inválido: use --profile=knight-100");
   const exploration = runQaBot(args);
   const combat = runCombatQa(exploration.seed);
   const natural = runNaturalQa(exploration.seed);
@@ -24,6 +27,8 @@ try {
   const caves = runCaveQa(exploration.seed);
   const mage = runMageQa(exploration.seed);
   const scenarios = [exploration, combat, natural, expedition, caves, mage];
+  const knight100 = profiles.length ? runCombatQa(exploration.seed, "knight-100") : undefined;
+  if (knight100) scenarios.push(knight100);
   const status = scenarios.every(item => item.status === "passed")
     ? "passed" : scenarios.some(item => item.status === "failed")
       ? "failed" : "incomplete";
@@ -38,6 +43,7 @@ try {
     expedition,
     caves,
     mage,
+    ...(knight100 ? { knight100 } : {}),
   };
   process.stdout.write(JSON.stringify(report, null, 2) + "\n");
   if (process.argv.includes("--strict") && status !== "passed")

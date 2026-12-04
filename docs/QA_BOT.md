@@ -30,3 +30,11 @@ artefato JSON para análise. O cenário é reproduzível com a mesma seed.
 Não confundir esse QA de gameplay com Playwright ou teste de servidor.
 **Não testa** classes, personagens persistidos em banco, renderização Phaser, Angular nem mobile físico, e não autoriza declarações de teste em produção.
 Nenhum código é executado automaticamente na VPS.
+
+## Cavaleiro de nível 100 no combate controlado
+
+    npm run --silent qa:bot -- --profile=knight-100 --strict
+
+A opção acrescenta o cenário `knight100` aos seis habituais. Cada execução cria um Cavaleiro em memória com a experiência do nível 100, vida cheia e equipamento vestido antes do primeiro passo. O relatório registra classe, nível, defesa e peças iniciais em `knight100.startingKnight`. O treino usa os cinco encontros e as verificações habituais; a arma inicial é a mesma.
+
+O perfil escolhe a maior defesa por espaço entre as peças que o catálogo libera para o Cavaleiro no nível 100. Em empate, vale a primeira na ordem do catálogo. Hoje são elmo de trilha, peitoral acolchoado, escudo de salgueiro, calça de viagem, botas de trilha, anel de cobre, pingente do rio e mochila de lona. Somam 4 de defesa. A munição fica vazia.

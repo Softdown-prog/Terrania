@@ -15,12 +15,13 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (281)
+## Todos os arquivos deste módulo (282)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
 - [`src/qa/QaCombat.ts`](../../src/qa/QaCombat.ts)
 - [`src/qa/QaExpedition.ts`](../../src/qa/QaExpedition.ts)
+- [`src/qa/QaKnight100.ts`](../../src/qa/QaKnight100.ts)
 - [`src/qa/QaMage.ts`](../../src/qa/QaMage.ts)
 - [`src/qa/QaNatural.ts`](../../src/qa/QaNatural.ts)
 - [`tests/README.md`](../../tests/README.md)

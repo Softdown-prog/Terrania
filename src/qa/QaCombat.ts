@@ -1,3 +1,6 @@
+import { createQaKnight100 } from "./QaKnight100.ts";
+import { levelForExperience } from "../engine/character/Experience.ts";
+import type { GearState } from "../engine/character/Equipment.ts";
 import { OfflineSimulation } from "../engine/OfflineSimulation.ts";
 import { Slime } from "../actors/Slime.ts";
 import { canStrike } from "../engine/combat/combat.ts";
@@ -22,6 +25,7 @@ export interface CombatQaFinding {
   readonly position: Point;
 }
 export interface CombatQaReport {
+  readonly startingKnight?: { readonly heroClass: OfflineSimulation["heroClass"]; readonly level: number; readonly defense: number; readonly gear: GearState };
   readonly environment: "controlled-offline-encounters";
   readonly seed: number;
   readonly status: "passed" | "failed" | "incomplete";
@@ -49,11 +53,13 @@ export interface CombatQaReport {
  * do jogo. Somente monstros de treino são injetados em locais caminháveis.
  * Este cenário NÃO atesta spawns naturais, IA de batalha ou multiplayer.
  */
-export function runCombatQa(seed: number = 842136): CombatQaReport {
+export function runCombatQa(seed: number = 842136, profile?: "knight-100"): CombatQaReport {
   if (!Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff)
     throw new RangeError("seed precisa ser um uint32");
 
-  const sim = new OfflineSimulation(seed);
+  const sim = profile ? createQaKnight100(seed) : new OfflineSimulation(seed);
+  const startingKnight = profile ? { heroClass: sim.heroClass, level: levelForExperience(sim.experience),
+    defense: sim.inventory.defense, gear: sim.inventory.gear } : undefined;
   const checks: CombatQaFinding[] = [];
   let ticks = 0;
   let potionsAwarded = 0;
@@ -178,14 +184,17 @@ export function runCombatQa(seed: number = 842136): CombatQaReport {
     restored.inventory.potion === sim.inventory.potion &&
     restored.inventory.questRewardClaimed === sim.inventory.questRewardClaimed &&
     saved.defeated.length === restored.defeated.size;
+  const restoredDetail = profile ? "Derrotas, gel, poções e recompensa restaurados" :
+    "XP ainda ausente; derrotas, gel, poções e recompensa restaurados";
   record("save-restore", "persistence", consistent ? "passed" : "failed",
-    consistent ? "XP ainda ausente; derrotas, gel, poções e recompensa restaurados" :
+    consistent ? restoredDetail :
       "Estado de combate/inventário divergente após serialização");
 
   const passed = checks.filter(c => c.status === "passed").length;
   const failed = checks.filter(c => c.status === "failed").length;
   const skipped = checks.filter(c => c.status === "skipped").length;
   return {
+    ...(startingKnight ? { startingKnight } : {}),
     environment: "controlled-offline-encounters", seed,
     status: failed ? "failed" : skipped ? "incomplete" : "passed",
     ticks, kills: sim.kills, gelCollected: sim.inventory.gel,
