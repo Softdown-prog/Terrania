@@ -6,6 +6,7 @@ import { capitalGround, nearCapital } from './center/capital/index.ts';
 import { classifyBiome, type Biome } from './biomes.ts';
 import { getTerrainProfile } from './terrainProfiles.ts';
 import { GLACIER_MIN_NORTH, isGlacier } from './north/glacier.ts';
+import { isNorthLake } from './north/lakes.ts';
 export const TILE_SIZE = 32;
 export const CHUNK_TILES = 16;
 export const CHUNK_PIXELS = TILE_SIZE * CHUNK_TILES;
@@ -65,7 +66,7 @@ export function getTile(tx: number, ty: number, seed: number): Tile {
   } else if (p.coast > 0.42 && terrain + p.coast * 0.32 > 0.82) ground = 'water';
   else if (p.coast > 0.27 || biome === 'beach' || biome === 'island') ground = 'sand';
   else if (p.weights.north > 0.4 && p.temperature < 0.27) {
-    ground = !center && terrain < 0.22 ? 'water' :
+    ground = !center && (terrain < 0.22 || isNorthLake(tx, ty, seed, p.weights.north)) ? 'water' :
       p.humidity > 0.48 || p.altitude > 0.45 ? 'sand' : 'grass';
   } else if (isBlackLake(tx, ty, seed, p.weights.south)) {
     ground = 'water';
