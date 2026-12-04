@@ -10,7 +10,6 @@ import {
 import { canMoveOnSeed } from "../../src/world/collision.ts";
 import { capitalPoint } from "../../src/world/center/capital/index.ts";
 import { southPoint } from "../../src/world/southCity.ts";
-import { VILLAGE_RESPAWN } from "../../src/world/village.ts";
 import { loadLocalSave, saveLocal } from "../../src/storage/localSave.ts";
 
 /** A viagem rápida entre cidades (ADR 0181): estações, preço por distância (500 a 600), estações conhecidas no save e a viagem de uma estação a outra. */
@@ -33,7 +32,7 @@ test("as estações: três cidades, ligações nos dois sentidos, no máximo tr�
     for (const other of station.links) assert.equal(STATIONS[other].links.includes(id), true, `${id} ↔ ${other}`);
     assert.equal(canMoveOnSeed(station.at.x, station.at.y, SEED), true, `${id}: o herói anda onde chega`);
   }
-  assert.deepEqual([STATIONS.village.at.x, STATIONS.village.at.y], [VILLAGE_RESPAWN.x, VILLAGE_RESPAWN.y]);
+  assert.deepEqual({ ...STATIONS.village.at }, { x: 624, y: 64 }, "perto do mercado, longe do quadro de avisos");
   assert.deepEqual({ ...STATIONS.capital.at }, { ...capitalPoint(-4, -1) }, "ao lado da praça, na rua"); assert.deepEqual({ ...STATIONS["south-city"].at }, { ...southPoint(0, 4) }, "perto do poço, na praça");
   assert.deepEqual([...STATIONS.village.links], ["capital", "south-city"]);
   assert.deepEqual([...STATIONS.capital.links], ["village"]); assert.deepEqual([...STATIONS["south-city"].links], ["village"]);

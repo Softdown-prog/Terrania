@@ -42,6 +42,6 @@ test("bot se aproxima de placas sólidas sem tentar atravessar o centro", () => 
   }
   assert.equal(report.status, "passed", "a rota inicial deve ser totalmente concluída");
   assert.equal(report.totals.failed, 0);
-  assert.equal(report.totals.npcInteractions, 16, "a vila ampliada inclui quatro novos interiores e duas placas");
+  assert.equal(report.totals.npcInteractions, 17, "a vila ampliada inclui quatro novos interiores, duas placas e o carroceiro da viagem rápida");
   assert.equal(report.totals.interiorsVisited, 7);
 });
