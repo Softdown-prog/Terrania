@@ -13,6 +13,7 @@ import { nearestNpc, npcDialogue } from "../world/npcs.ts";
 import { QUEST_REWARD_POTIONS } from "../engine/character/Inventory.ts";
 import { InteriorRoom, hasInterior } from "../engine/rooms/InteriorRoom.ts";
 import { CaveRoom } from "../engine/rooms/CaveRoom.ts";
+import { gatherHint } from "../engine/rooms/CaveGathering.ts";
 import { nearbyStairsMove, roomAfterMove } from "../engine/rooms/caveStairs.ts";
 import type { CaveEntrance } from "../world/caves.ts";
 import { dungeonEntranceNear } from "../world/entrances.ts";
@@ -370,7 +371,7 @@ export class Game {
     this.bringCompanion(this.cave);
     this.hud.setTravelNotice((this.parkedMount ? "Você desmontou: sua montaria espera aqui fora. " : "")+(entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
       ? ". Andar 1 de "+this.cave.floorCount+": "+this.cave.floorName+"."
-      : ". O mapa agora acompanha o primeiro andar da caverna."));
+      : ". O mapa agora acompanha o primeiro andar da caverna.")+gatherHint(this.cave));
   }
   /** O companheiro recrutado acompanha o herói ao andar da caverna (ADR 0141): chega junto dele e luta lá com a arma do nível atual. */
   private bringCompanion(cave: CaveRoom): void {
@@ -390,7 +391,7 @@ export class Game {
     this.cave=next;
     this.bringCompanion(next);
     this.hud.setTravelNotice((move==="descend"?"Você desceu":"Você subiu")+" para o andar "+next.floorIndex+
-      " de "+next.floorCount+": "+next.floorName+".");
+      " de "+next.floorCount+": "+next.floorName+"."+gatherHint(next));
     this.save();
   }
   private leaveCave():void {

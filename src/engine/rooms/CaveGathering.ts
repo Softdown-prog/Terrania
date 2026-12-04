@@ -12,6 +12,12 @@ export const GATHER_RESPAWN_DISTANCE = 140;
 export const GATHER_PER_FLOOR = 3;
 export const GATHER_MIN_SPACING = 120;
 
+/** O aviso na chegada ao andar que tem pontos de coleta (ADR 0180): explica o que são os tufos brilhantes e que o material vale dinheiro. */
+export const GATHER_HINT = "Há cogumelos e raízes brilhando no chão: chegue perto para colher. São materiais que dá para vender, e brotam de novo depois de um tempo.";
+
+/** O trecho a juntar ao aviso de chegada: vazio se o andar não tem pontos de coleta. */
+export const gatherHint = (room: { readonly gathering: { readonly hasPoints: boolean } }): string => room.gathering.hasPoints ? " " + GATHER_HINT : "";
+
 export type GatherKind = "spores" | "sap";
 export interface GatherNode { readonly x: number; readonly y: number; readonly kind: GatherKind }
 type Spot = { readonly x: number; readonly y: number };
@@ -33,6 +39,8 @@ export class CaveGathering {
   private readonly spots = new Map<string, GatherNode>();
   private readonly taken: Array<{ readonly id: string; readonly item: string }> = [];
 
+  /** Se o andar tem algum ponto de coleta (colhido ou não): é quando o aviso da chegada faz sentido. */
+  get hasPoints(): boolean { return this.spots.size > 0; }
   place(id: string, node: GatherNode): void {
     this.spots.set(id, node);
     this.standing.set(id, node);

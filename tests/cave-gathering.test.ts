@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { OfflineSimulation } from "../src/engine/OfflineSimulation.ts";
 import { CaveRoom } from "../src/engine/rooms/CaveRoom.ts";
 import { applyCaveGathering } from "../src/engine/rooms/CaveRewards.ts";
-import { CaveGathering, GATHER_DISTANCE, GATHER_MIN_SPACING, GATHER_PER_FLOOR, GATHER_RESPAWN_DISTANCE, GATHER_RESPAWN_SECONDS, gatherItem, gatherKindOf, isGatherId } from "../src/engine/rooms/CaveGathering.ts";
+import { CaveGathering, GATHER_DISTANCE, GATHER_MIN_SPACING, GATHER_PER_FLOOR, GATHER_RESPAWN_DISTANCE, GATHER_RESPAWN_SECONDS, gatherHint, GATHER_HINT, gatherItem, gatherKindOf, isGatherId } from "../src/engine/rooms/CaveGathering.ts";
 import { respawnSecondsForId } from "../src/engine/combat/respawn.ts";
 import { Inventory } from "../src/engine/character/Inventory.ts";
 import { materialSalePrice } from "../src/engine/character/coins/market.ts";
@@ -157,4 +157,17 @@ test("a tela desenha os pontos de coleta na fila de profundidade, o jogo avisa o
   assert.match(scene, /loot\.push\(\{y:node\.y,render:\(\)=>drawCaveHerb\(this\.ctx,node\.kind,node\.x-left,node\.y-top,time\)\}\)/);
   assert.match(mode, /cave\.canGather = item => host\.sim\.inventory\.canAddMaterial\(item\)/);
   assert.match(mode, /Você colheu: \$\{gathered\.join\(", "\)\}\./);
+});
+
+test("o aviso da chegada (ADR 0180): andar com pontos de coleta explica o que são; andar sem pontos não diz nada; e o jogo o usa ao entrar e ao trocar de andar", () => {
+  const withPoints = new CaveRoom(verdant()[0]!, 100, 100, new Set(), { floorIndex: 1 });
+  assert.equal(gatherHint(withPoints), " " + GATHER_HINT);
+  assert.match(GATHER_HINT, /cogumelos e raízes/); assert.match(GATHER_HINT, /colher/); assert.match(GATHER_HINT, /vender/); assert.match(GATHER_HINT, /brotam de novo/);
+  const gatheredOut = new CaveRoom(verdant()[0]!, 100, 100, new Set([...withPoints.gathering.standing.keys()]), { floorIndex: 1 });
+  assert.equal(gatheredOut.gathering.standing.size, 0); assert.equal(gatherHint(gatheredOut), " " + GATHER_HINT, "colhido ou não, o andar continua tendo pontos");
+  const other = [...sampleCaves(SEED)].find(([theme]) => theme !== "verdant")![1][0]!;
+  assert.equal(gatherHint(new CaveRoom(other, 100, 100, new Set(), { floorIndex: 1 })), "");
+  assert.equal(new CaveGathering().hasPoints, false);
+  const game = readFileSync("src/game/Game.ts", "utf8");
+  assert.equal(game.match(/gatherHint\((this\.cave|next)\)/g)?.length, 2);
 });
