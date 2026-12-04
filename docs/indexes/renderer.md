@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (393)
+## Todos os arquivos deste módulo (394)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -126,6 +126,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/imperialElkDiagonal.ts`](../../src/render/creatures/mounts/imperialElkDiagonal.ts)
 - [`src/render/creatures/mounts/mountainGoat.ts`](../../src/render/creatures/mounts/mountainGoat.ts)
 - [`src/render/creatures/mounts/mountainGoatAxial.ts`](../../src/render/creatures/mounts/mountainGoatAxial.ts)
+- [`src/render/creatures/mounts/mountainGoatDiagonal.ts`](../../src/render/creatures/mounts/mountainGoatDiagonal.ts)
 - [`src/render/creatures/mounts/neck.ts`](../../src/render/creatures/mounts/neck.ts)
 - [`src/render/creatures/mounts/quadrupeds.ts`](../../src/render/creatures/mounts/quadrupeds.ts)
 - [`src/render/creatures/mounts/saddle.ts`](../../src/render/creatures/mounts/saddle.ts)

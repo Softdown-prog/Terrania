@@ -37,6 +37,7 @@ import { drawWarhorseFrontQuarter, drawWarhorseRearQuarter, WARHORSE_QUARTER } f
 import { drawLionFrontQuarter, drawLionRearQuarter } from "../../src/render/creatures/mounts/fireLionDiagonal.ts";
 import { drawElkFrontQuarter, drawElkRearQuarter } from "../../src/render/creatures/mounts/imperialElkDiagonal.ts";
 import { drawUnicornFrontQuarter, drawUnicornRearQuarter } from "../../src/render/creatures/mounts/silverUnicornDiagonal.ts";
+import { drawGoatFrontQuarter, drawGoatRearQuarter } from "../../src/render/creatures/mounts/mountainGoatDiagonal.ts";
 import { drawQuarterBody } from "../../src/render/creatures/shared/anatomy/quarter.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
@@ -494,6 +495,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawUnicornFrontQuarter(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
   {id:"montaria: Unicórnio de Prata em três quartos, de costas",tier:"creature",fn:"drawUnicornRearQuarter",
     draw:c=>drawUnicornRearQuarter(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Cabra da Montanha em três quartos, de frente",tier:"creature",fn:"drawGoatFrontQuarter",
+    draw:c=>drawGoatFrontQuarter(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Cabra da Montanha em três quartos, de costas",tier:"creature",fn:"drawGoatRearQuarter",
+    draw:c=>drawGoatRearQuarter(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
   {id:"montaria: molde do quadrúpede em três quartos",tier:"prop",fn:"drawQuarterBody",
     draw:c=>drawQuarterBody(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1},1,WARHORSE_QUARTER,{head:()=>{},tail:()=>{},saddle:()=>{}})},
   {id:"montaria: Cabra da Montanha vista de frente",tier:"creature",fn:"drawGoatFront",

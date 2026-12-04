@@ -238,6 +238,7 @@
 - [`docs/adr/0166-leao-do-fogo-em-tres-quartos.md`](../../docs/adr/0166-leao-do-fogo-em-tres-quartos.md)
 - [`docs/adr/0167-alce-imperial-em-tres-quartos.md`](../../docs/adr/0167-alce-imperial-em-tres-quartos.md)
 - [`docs/adr/0168-unicornio-de-prata-em-tres-quartos.md`](../../docs/adr/0168-unicornio-de-prata-em-tres-quartos.md)
+- [`docs/adr/0169-cabra-da-montanha-em-tres-quartos.md`](../../docs/adr/0169-cabra-da-montanha-em-tres-quartos.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
