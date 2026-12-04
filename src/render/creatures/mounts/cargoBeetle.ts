@@ -60,7 +60,7 @@ function elytra(ctx:CanvasRenderingContext2D):void{
   for(let i=0;i<7;i++){const t=.04+i/6*.92,u=1-t,x=u*u*-29+2*u*t*-8+t*t*24,y=u*u*-24+2*u*t*-12+t*t*-20;ellipse(ctx,x,y,.95,.95,C.gold);ellipse(ctx,x-.3,y-.3,.3,.3,C.glint);}
 }
 /** A cabeça (ADR 0153): o escudo do tórax que desce do casco, a cabeça baixa com um chifre curvo de ponta bifurcada, o olho composto, as mandíbulas em pinça e as antenas com clava. */
-function head(ctx:CanvasRenderingContext2D,time:number):void{
+export function drawCargoBeetleHead(ctx:CanvasRenderingContext2D,time:number):void{
   // escudo do tórax (pronoto)
   const shield=ctx.createLinearGradient(20,-50,34,-20);
   shield.addColorStop(0,C.shellLight);shield.addColorStop(.5,C.shell);shield.addColorStop(1,C.shellDark);
@@ -68,6 +68,8 @@ function head(ctx:CanvasRenderingContext2D,time:number):void{
   ctx.beginPath();ctx.moveTo(21,-48);ctx.bezierCurveTo(30,-47,36,-39,36,-30);ctx.bezierCurveTo(36,-24,31,-20,24,-20);ctx.bezierCurveTo(20,-28,19,-40,21,-48);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.strokeStyle=rgba(C.glint,.4);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(24,-45);ctx.quadraticCurveTo(31,-42,33,-34);ctx.stroke();
   ctx.strokeStyle=rgba(C.shadow,.55);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(26,-43);ctx.quadraticCurveTo(24,-33,27,-23);ctx.stroke();
+  // as covinhas do escudo do tórax, onde a luz some
+  for(const [x,y] of [[29,-41],[31.6,-36],[29.8,-30.6],[27.4,-26]] as const){ctx.strokeStyle=rgba(C.shadow,.5);ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(x,y,1.1,.8,.5,0,TAU);ctx.stroke();}
   // chifre curvo, bifurcado na ponta
   ctx.lineCap="round";ctx.strokeStyle=C.shadow;ctx.lineWidth=6.4;ctx.beginPath();ctx.moveTo(33,-35);ctx.bezierCurveTo(37,-40,43,-44,48,-45);ctx.stroke();
   ctx.strokeStyle=C.shellDark;ctx.lineWidth=4.2;ctx.stroke();ctx.strokeStyle=C.shell;ctx.lineWidth=2.4;ctx.stroke();ctx.strokeStyle=rgba(C.glint,.5);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(34,-37);ctx.bezierCurveTo(38,-42,43,-45.4,47.4,-46.2);ctx.stroke();
@@ -81,10 +83,16 @@ function head(ctx:CanvasRenderingContext2D,time:number):void{
   // olho composto, escuro e brilhante
   ellipse(ctx,38,-32,4.6,3.6,C.shadow);ellipse(ctx,38.4,-32.3,3.4,2.6,C.green);ellipse(ctx,37.4,-33.4,1.5,1,C.glint);
   ctx.strokeStyle=rgba(C.shadow,.45);ctx.lineWidth=.5;for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(35.4+i*1.4,-34.4);ctx.lineTo(36+i*1.6,-30.2);ctx.stroke();}
+  // a sobrancelha dura sobre o olho e o brilho da bochecha
+  ctx.strokeStyle=C.shadow;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(34,-36);ctx.quadraticCurveTo(38.5,-38.6,42.6,-35);ctx.stroke();
+  ctx.strokeStyle=rgba(C.glint,.4);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(33,-35);ctx.quadraticCurveTo(36,-37.6,40,-36);ctx.stroke();
   // mandíbulas em pinça
   ctx.lineCap="round";for(const d of [0,1]){ctx.strokeStyle=C.shadow;ctx.lineWidth=3.8-d;ctx.beginPath();ctx.moveTo(41,-25+d*2.4);ctx.quadraticCurveTo(48,-26.6+d*3,48.6,-20.6+d*1.4);ctx.stroke();ctx.strokeStyle=d?C.shellDark:C.bone;ctx.lineWidth=2-d*.6;ctx.stroke();}ctx.lineCap="butt";
   // antena com clava de três lâminas
   const sway=Math.sin(time*1.8)*.8;
+  // a antena de longe, atrás da cabeça: mais fina e escura, com a clava fechada
+  ctx.lineCap="round";ctx.strokeStyle=C.shadow;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(40,-35);ctx.quadraticCurveTo(44,-41+sway*.6,47,-40.6+sway*.6);ctx.stroke();ctx.strokeStyle=C.bronze;ctx.lineWidth=.9;ctx.stroke();ctx.lineCap="butt";
+  for(let i=0;i<3;i++){ctx.save();ctx.translate(47,-40.6+sway*.6);ctx.rotate(-1+i*.5);ctx.beginPath();ctx.ellipse(2.4,0,2.6,1,0,0,TAU);ctx.fillStyle=C.shellDark;ctx.fill();ctx.strokeStyle=C.shadow;ctx.lineWidth=.6;ctx.stroke();ctx.restore();}
   ctx.strokeStyle=C.shadow;ctx.lineWidth=2.2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(41,-34.4);ctx.quadraticCurveTo(46,-38+sway,50,-36.4+sway);ctx.stroke();ctx.strokeStyle=C.gold;ctx.lineWidth=1.1;ctx.stroke();ctx.lineCap="butt";
   for(let i=0;i<3;i++){ctx.save();ctx.translate(50,-36.4+sway);ctx.rotate(-.7+i*.55);ctx.beginPath();ctx.ellipse(2.8,0,3.2,1.2,0,0,TAU);ctx.fillStyle=i%2?C.gold:C.bronze;ctx.fill();ctx.strokeStyle=C.shadow;ctx.lineWidth=.7;ctx.stroke();ctx.restore();}
 }
@@ -161,5 +169,5 @@ function dust(ctx:CanvasRenderingContext2D,time:number):void{
   }
 }
 export function renderCargoBeetleDetail(ctx:CanvasRenderingContext2D,time:number,gait?:MountGaitState):void{
-  legs(ctx,time,true,gait);elytra(ctx);legs(ctx,time,false,gait);head(ctx,time);harness(ctx);load(ctx,time);dust(ctx,time);
+  legs(ctx,time,true,gait);elytra(ctx);legs(ctx,time,false,gait);drawCargoBeetleHead(ctx,time);harness(ctx);load(ctx,time);dust(ctx,time);
 }

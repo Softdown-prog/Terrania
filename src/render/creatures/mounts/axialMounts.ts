@@ -7,6 +7,7 @@ import type { MountGaitState, MountView } from "../shared/anatomy/gait.ts";
 import type { Palette } from "./geometry.ts";
 import { drawHippocampusFront, drawHippocampusRear } from "./tidalHippocampusAxial.ts";
 import { drawBeetleFront, drawBeetleRear } from "./cargoBeetleAxial.ts";
+import { drawBeetleFrontQuarter, drawBeetleRearQuarter } from "./cargoBeetleDiagonal.ts";
 import { drawBearFront, drawBearRear } from "./cavernBearAxial.ts";
 import { drawBearFrontQuarter, drawBearRearQuarter } from "./cavernBearDiagonal.ts";
 import { drawGriffinFront, drawGriffinRear } from "./darkGriffinAxial.ts";
@@ -37,7 +38,7 @@ export const AXIAL_MOUNTS: Readonly<Partial<Record<MountId, AxialMount>>> = {
   "dark-griffin": { front: drawGriffinFront, rear: drawGriffinRear, quarter: { front: drawGriffinFrontQuarter, rear: drawGriffinRearQuarter } },
   "sand-basilisk": { front: drawBasiliskFront, rear: drawBasiliskRear, quarter: { front: drawBasiliskFrontQuarter, rear: drawBasiliskRearQuarter } },
   "silver-unicorn": { front: drawUnicornFront, rear: drawUnicornRear, quarter: { front: drawUnicornFrontQuarter, rear: drawUnicornRearQuarter } },
-  "cargo-beetle": { front: drawBeetleFront, rear: drawBeetleRear },
+  "cargo-beetle": { front: drawBeetleFront, rear: drawBeetleRear, quarter: { front: drawBeetleFrontQuarter, rear: drawBeetleRearQuarter } },
   "tidal-hippocampus": { front: drawHippocampusFront, rear: drawHippocampusRear },
 };
 export const mountHasAxialView = (id: MountId): boolean => id in AXIAL_MOUNTS;

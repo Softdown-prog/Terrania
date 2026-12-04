@@ -41,6 +41,7 @@ import { drawGoatFrontQuarter, drawGoatRearQuarter } from "../../src/render/crea
 import { drawBearFrontQuarter, drawBearRearQuarter } from "../../src/render/creatures/mounts/cavernBearDiagonal.ts";
 import { drawGriffinFrontQuarter, drawGriffinRearQuarter } from "../../src/render/creatures/mounts/darkGriffinDiagonal.ts";
 import { drawBasiliskFrontQuarter, drawBasiliskRearQuarter } from "../../src/render/creatures/mounts/sandBasiliskDiagonal.ts";
+import { drawBeetleFrontQuarter, drawBeetleRearQuarter } from "../../src/render/creatures/mounts/cargoBeetleDiagonal.ts";
 import { drawQuarterBody } from "../../src/render/creatures/shared/anatomy/quarter.ts";
 import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
 import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
@@ -85,7 +86,7 @@ import { renderDuneRatDetail } from "../../src/render/creatures/south/rats/duneR
 import { renderSandGoblinDetail } from "../../src/render/creatures/south/goblins/sandGoblin.ts";
 import { renderDesertOrcDetail } from "../../src/render/creatures/south/orcs/desertOrc.ts";
 import { drawSandBasiliskHead, renderSandBasiliskDetail } from "../../src/render/creatures/mounts/sandBasilisk.ts";
-import { renderCargoBeetleDetail } from "../../src/render/creatures/mounts/cargoBeetle.ts";
+import { drawCargoBeetleHead, renderCargoBeetleDetail } from "../../src/render/creatures/mounts/cargoBeetle.ts";
 import { renderSandBeetle } from "../../src/render/creatures/south/beetles/sandBeetle.ts";
 import { drawKnightSword } from "../../src/render/swords.ts";
 import { WEAPON_IDS } from "../../src/engine/character/Weapons.ts";
@@ -516,6 +517,12 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawBasiliskRearQuarter(c,MOUNT_PALETTES["sand-basilisk"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
   {id:"cabeça do Lagarto das Areias",tier:"creature",fn:"drawSandBasiliskHead",
     draw:c=>drawSandBasiliskHead(c,2)},
+  {id:"montaria: Besouro de Carga em três quartos, de frente",tier:"creature",fn:"drawBeetleFrontQuarter",
+    draw:c=>drawBeetleFrontQuarter(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Besouro de Carga em três quartos, de costas",tier:"creature",fn:"drawBeetleRearQuarter",
+    draw:c=>drawBeetleRearQuarter(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"cabeça do Besouro de Carga",tier:"creature",fn:"drawCargoBeetleHead",
+    draw:c=>drawCargoBeetleHead(c,2)},
   {id:"montaria: molde do quadrúpede em três quartos",tier:"prop",fn:"drawQuarterBody",
     draw:c=>drawQuarterBody(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1},1,WARHORSE_QUARTER,{head:()=>{},tail:()=>{},saddle:()=>{}})},
   {id:"montaria: Cabra da Montanha vista de frente",tier:"creature",fn:"drawGoatFront",

@@ -11,8 +11,8 @@ import { rgba, shade } from "../../src/render/draw.ts";
 import { Recorder, withFakeDocument } from "../helpers/recordingContext.ts";
 
 /**
- * O Lagarto das Areias em três quartos (ADR 0172): o molde comum (`quarter.ts`) com as medidas do lagarto (tronco comprido e baixo, pernas curtas e abertas de garra), o pescoço com a cabeça e a crista do
- * desenho de lado (girados e encurtados em volta da base do pescoço), o cauda grossa do desenho de lado e a sela do lagarto estreitada.
+ * O Lagarto das Areias em três quartos (ADR 0172): o molde comum (`quarter.ts`) com as medidas do lagarto (tronco comprido e baixo, pernas curtas e abertas de garra), o pescoço com a cabeça do desenho de lado
+ * (girados e encurtados em volta da base do pescoço), a crista de nove espinhos, a cauda grossa de seis anéis e a sela do lagarto estreitada.
  */
 const stops: Array<[number, string]> = [];
 interface Op { name: string; nums: number[]; oy: number; ox: number; fill: string; stroke: string; width: number }
@@ -144,7 +144,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Lagarto tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.quarter!.front, drawBasiliskFrontQuarter); assert.equal(AXIAL_MOUNTS["sand-basilisk"]!.quarter!.rear, drawBasiliskRearQuarter);
   assert.equal(axialPainter("sand-basilisk", "frontSide"), drawBasiliskFrontQuarter); assert.equal(axialPainter("sand-basilisk", "backSide"), drawBasiliskRearQuarter);
 });

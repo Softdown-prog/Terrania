@@ -144,7 +144,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Grifo tem as diagonais (com o Cavalo e o Leão) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cargo-beetle", "cavern-bear", "dark-griffin", "fire-lion", "imperial-elk", "mountain-goat", "sand-basilisk", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["dark-griffin"]!.quarter!.front, drawGriffinFrontQuarter); assert.equal(AXIAL_MOUNTS["dark-griffin"]!.quarter!.rear, drawGriffinRearQuarter);
   assert.equal(axialPainter("dark-griffin", "frontSide"), drawGriffinFrontQuarter); assert.equal(axialPainter("dark-griffin", "backSide"), drawGriffinRearQuarter);
 });
