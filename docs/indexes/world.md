@@ -19,7 +19,7 @@ Mundo procedural determinístico regionalizado, biomas, dificuldade, tiles, coli
 - [`src/world/mountLocations.ts`](../../src/world/mountLocations.ts)
 - [`src/world/mountQuests.ts`](../../src/world/mountQuests.ts)
 
-## Todos os arquivos deste módulo (68)
+## Todos os arquivos deste módulo (69)
 
 - [`src/world/README.md`](../../src/world/README.md)
 - [`src/world/aelaQuest.ts`](../../src/world/aelaQuest.ts)
@@ -58,6 +58,7 @@ Mundo procedural determinístico regionalizado, biomas, dificuldade, tiles, coli
 - [`src/world/mountLocations.ts`](../../src/world/mountLocations.ts)
 - [`src/world/mountQuests.ts`](../../src/world/mountQuests.ts)
 - [`src/world/nearestRootsDungeon.ts`](../../src/world/nearestRootsDungeon.ts)
+- [`src/world/north/camps.ts`](../../src/world/north/camps.ts)
 - [`src/world/north/glacier.ts`](../../src/world/north/glacier.ts)
 - [`src/world/north/lakes.ts`](../../src/world/north/lakes.ts)
 - [`src/world/npcs.ts`](../../src/world/npcs.ts)

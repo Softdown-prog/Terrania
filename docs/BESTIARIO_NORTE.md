@@ -39,7 +39,7 @@
 
 ## Os lotes (proposta)
 1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189), a raposa (ADR 0190) o corvo (ADR 0191) e a morsa (ADR 0192) e a foca-leopardo (ADR 0193); o lote L1 está completo.
-2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo. **Feito:** o Esquimó Caçador (ADR 0204) o Esquimó Xamã (ADR 0206) o Bárbaro da Neve (ADR 0207) o Bárbaro Berserker (ADR 0208) e o Arqueiro Bárbaro (ADR 0210), **com o que o lote L2 está completo**; faltam só os acampamentos de gelo.
+2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo. **Feito:** o Esquimó Caçador (ADR 0204) o Esquimó Xamã (ADR 0206) o Bárbaro da Neve (ADR 0207) o Bárbaro Berserker (ADR 0208) e o Arqueiro Bárbaro (ADR 0210), **com o que os cinco do lote L2 estão feitos**; os acampamentos de gelo foram começados (ADR 0211: o lugar, a colisão e a arte; faltam os moradores).
 3. **L3:** golem de neve, troll do gelo, elemental (17 a 19).
 4. **L4:** fantasma, espectro e o cavaleiro congelado (20 a 22), com as ruínas.
 5. **L5:** gigante e dragão jovem (23, 24).

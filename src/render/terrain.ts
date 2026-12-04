@@ -24,6 +24,7 @@ import { blackLakeLayerCanvas } from "./south/terrain/blackLake/index.ts";
 import { frozenLakeLayerCanvas } from "./north/terrain/frozenLake/index.ts";
 import { CITY_EARTH_LOOK, DUNES_LOOK, HARDPAN_LOOK, duneReliefCanvas } from "./south/terrain/dunes/index.ts";
 import { CityEarth } from "./south/city/earth.ts";
+import { northCampsInArea } from "../world/north/camps.ts";
 import { southRuinsInArea } from "../world/southRuins.ts";
 import { southTowersInArea } from "../world/towers/placement.ts";
 import { caveEntrancesInArea } from "../world/caves.ts";
@@ -641,6 +642,8 @@ export function drawWorldAtlas(
       mark(cave.tileX,cave.tileY,"#a3f1ce",5);
     for (const ruin of southRuinsInArea(startX,startY,endX,endY,seed))
       mark(ruin.tileX,ruin.tileY,"#d98c5f",4);
+    for (const camp of northCampsInArea(startX,startY,endX,endY,seed))
+      mark(camp.tileX,camp.tileY,"#8fd3f0",4);
     for (const tower of southTowersInArea(startX,startY,endX,endY,seed))
       mark(tower.tileX,tower.tileY,"#b985ff",5);
   }
