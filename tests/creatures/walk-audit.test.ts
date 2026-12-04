@@ -4,6 +4,7 @@ import { Player } from "../../src/actors/Player.ts";
 import { RegionalMonster, regionalSurfaceSpawns } from "../../src/actors/RegionalMonster.ts";
 import { northShoreSpawns } from "../../src/actors/northSpawns.ts";
 import { northFlockSpawns } from "../../src/actors/northFlockSpawns.ts";
+import { northCampSpawns } from "../../src/actors/northCampSpawns.ts";
 import { REGIONAL_CREATURE_KINDS, type RegionalCreatureKind } from "../../src/monsters/catalog.ts";
 import { OfflineSimulation, type OfflineSave } from "../../src/engine/OfflineSimulation.ts";
 import { MAX_EXPERIENCE } from "../../src/engine/character/Experience.ts";
@@ -85,7 +86,7 @@ const SAMPLE_KINDS: readonly RegionalCreatureKind[] = ["eskimo-hunter", "eskimo-
 function realSpawns(): Map<string, RegionalMonster[]> {
   const found = new Map<string, RegionalMonster[]>();
   for (let cx = -330; cx <= 330; cx += 3) for (let cy = -330; cy <= -150; cy += 3)
-    for (const mob of [...regionalSurfaceSpawns(cx, cy, SEED), ...northShoreSpawns(cx, cy, SEED), ...northFlockSpawns(cx, cy, SEED)]) {
+    for (const mob of [...regionalSurfaceSpawns(cx, cy, SEED), ...northShoreSpawns(cx, cy, SEED), ...northFlockSpawns(cx, cy, SEED), ...northCampSpawns(cx, cy, SEED)]) {
       if (!SAMPLE_KINDS.includes(mob.kind)) continue;
       const list = found.get(mob.kind) ?? []; list.push(mob); found.set(mob.kind, list);
     }
@@ -111,6 +112,26 @@ test("no mundo de verdade (com árvores, pedras, geleiras e lagos), as criaturas
     assert.ok(tried >= 5, `${kind}: só ${tried} nasceram perto do herói`);
     assert.equal(stuck, 0, `${kind}: ${stuck} de ${tried} ficaram sem se mexer no mundo de verdade`);
   }
+});
+
+test("os moradores dos acampamentos de gelo (cercados de tendas e estacas) também saem do lugar quando o herói chega", () => {
+  const folk: RegionalMonster[] = [];
+  for (let cx = -330; cx <= 330; cx += 1) for (let cy = -330; cy <= -150; cy += 1) folk.push(...northCampSpawns(cx, cy, SEED));
+  assert.ok(folk.length >= 500, `poucos moradores de acampamento (${folk.length})`);
+  let tried = 0, stuck = 0;
+  for (const spawned of folk.filter((_, i) => i % 15 === 0)) {
+    const heroAt = ([[170, 0], [-170, 0], [0, 170], [0, -170]] as const).find(([ox, oy]) => canWalkOnSeed(spawned.x + ox, spawned.y + oy, SEED));
+    if (!heroAt) continue;
+    const sim = new OfflineSimulation(SEED, saveAt(spawned.x + heroAt[0], spawned.y + heroAt[1]));
+    sim.update(TICK, STILL, false, null);
+    const mob = sim.slimes.get(spawned.id); if (!mob) continue;
+    tried++;
+    const x0 = mob.x, y0 = mob.y;
+    for (let i = 0; i < 60 * 6; i++) sim.update(TICK, STILL, false, null);
+    if (Math.hypot(mob.x - x0, mob.y - y0) < 12) stuck++;
+  }
+  assert.ok(tried >= 30, `só ${tried} moradores foram testados`);
+  assert.equal(stuck, 0, `${stuck} de ${tried} moradores de acampamento ficaram sem se mexer`);
 });
 
 /** O primeiro nascimento da espécie com chão livre 64 px à direita (o motor tira o herói de cima de árvore, pedra ou lago; aí o teste mediria outro lugar). */
@@ -143,6 +164,29 @@ test("o respawn é regular: o derrotado só volta depois do prazo e com o herói
     for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
     assert.equal(sim.defeated.has(spawned.id), false, `${kind}: com o herói longe e o prazo vencido, devia voltar`);
   }
+});
+
+test("o respawn de quem mora no acampamento: só volta depois do prazo, com o herói longe, e no mesmo lugar", () => {
+  const folk: RegionalMonster[] = [];
+  for (let cx = -330; cx <= 330 && folk.length < 40; cx++) for (let cy = -330; cy <= -150; cy++) folk.push(...northCampSpawns(cx, cy, SEED));
+  const spawned = folk.find(mob => { const probe = new OfflineSimulation(SEED, saveAt(mob.x + 64, mob.y)); return probe.player.x === mob.x + 64 && probe.player.y === mob.y; })!;
+  assert.ok(spawned, "nenhum morador com chão livre ao lado");
+  const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 64, spawned.y));
+  sim.update(TICK, STILL, false, null);
+  assert.ok(sim.slimes.has(spawned.id), "nasceu perto do herói");
+  sim.slimes.delete(spawned.id); sim.defeated.add(spawned.id); sim.noteDefeat(spawned.id, spawned.kind);
+  const seconds = respawnSecondsForId(spawned.id, spawned.kind)!;
+  spendTime(sim, seconds - 5);
+  sim.player.x = spawned.x + 900; sim.player.y = spawned.y;
+  for (let i = 0; i < 120; i++) sim.update(TICK, STILL, false, null);
+  assert.equal(sim.defeated.has(spawned.id), true, "voltou antes do prazo");
+  spendTime(sim, 10);
+  for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
+  assert.equal(sim.defeated.has(spawned.id), false, "com o prazo vencido e o herói longe, devia voltar");
+  sim.player.x = spawned.x + 70; sim.player.y = spawned.y;
+  for (let i = 0; i < 5; i++) sim.update(TICK, STILL, false, null);
+  const back = sim.slimes.get(spawned.id);
+  assert.ok(back && Math.hypot(back.homeX - spawned.x, back.homeY - spawned.y) < 1, "voltou ao mundo no lugar de nascimento");
 });
 
 test("ao voltar, a criatura reaparece no mesmo lugar e com a vida cheia", () => {

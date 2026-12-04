@@ -280,6 +280,7 @@
 - [`docs/adr/0209-orcamento-de-download-sobe-com-o-bestiario-do-norte.md`](../../docs/adr/0209-orcamento-de-download-sobe-com-o-bestiario-do-norte.md)
 - [`docs/adr/0210-arqueiro-barbaro.md`](../../docs/adr/0210-arqueiro-barbaro.md)
 - [`docs/adr/0211-acampamentos-de-gelo-do-norte.md`](../../docs/adr/0211-acampamentos-de-gelo-do-norte.md)
+- [`docs/adr/0212-moradores-dos-acampamentos-de-gelo.md`](../../docs/adr/0212-moradores-dos-acampamentos-de-gelo.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

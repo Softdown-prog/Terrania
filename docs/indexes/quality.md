@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (351)
+## Todos os arquivos deste módulo (352)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -294,6 +294,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-blizzard-crow.test.ts`](../../tests/regions/north-blizzard-crow.test.ts)
 - [`tests/regions/north-boreal-yeti.test.ts`](../../tests/regions/north-boreal-yeti.test.ts)
 - [`tests/regions/north-brutal-walrus.test.ts`](../../tests/regions/north-brutal-walrus.test.ts)
+- [`tests/regions/north-camp-residents.test.ts`](../../tests/regions/north-camp-residents.test.ts)
 - [`tests/regions/north-camps.test.ts`](../../tests/regions/north-camps.test.ts)
 - [`tests/regions/north-crow-flock.test.ts`](../../tests/regions/north-crow-flock.test.ts)
 - [`tests/regions/north-eskimo-hunter.test.ts`](../../tests/regions/north-eskimo-hunter.test.ts)
