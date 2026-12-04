@@ -3,7 +3,7 @@ import { renderCliffDraconidCreature } from "../../src/render/creatures/west/dra
 import { renderMireHydraCreature } from "../../src/render/creatures/south/hydras/mireHydra.ts";
 import { renderDuneScorpionCreature } from "../../src/render/creatures/south/scorpions/duneScorpion.ts";
 import { renderSolarScarabCreature } from "../../src/render/creatures/south/beetles/solarScarab.ts";
-import { renderBorealYetiCreature } from "../../src/render/creatures/north/yetis/borealYeti.ts";
+import { renderBorealYetiCreature, drawBorealYeti, CREATURE_PALETTE as BOREAL_YETI_PALETTE } from "../../src/render/creatures/north/yetis/borealYeti.ts";
 import { renderGlacialWolfCreature } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
 import { renderFrostSpiritCreature } from "../../src/render/creatures/north/spirits/frostSpirit.ts";
 import { renderCoralCrabCreature } from "../../src/render/creatures/east/crabs/coralCrab.ts";
@@ -413,6 +413,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>renderLeopardSealCreature(c,{kind:"leopard-seal",hp:CREATURE_CATALOG["leopard-seal"].maxHp,id:"art-north-leopard-seal",moving:.6,motionPhase:1.4},0,0,1)},
   {id:"desenho da Foca-Leopardo (sem moldura)",tier:"creature",fn:"drawLeopardSeal",
     draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Yeti Boreal (sem moldura)",tier:"creature",fn:"drawBorealYeti",
+    draw:c=>drawBorealYeti(c,BOREAL_YETI_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho da Morsa Brutal (sem moldura)",tier:"creature",fn:"drawBrutalWalrus",
     draw:c=>drawBrutalWalrus(c,BRUTAL_WALRUS_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Corvo da Nevasca (sem moldura)",tier:"creature",fn:"drawBlizzardCrow",
