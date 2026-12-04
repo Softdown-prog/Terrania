@@ -23,7 +23,7 @@
 | 16 | Corvo da Nevasca *(existe, ADR 0191; o bando, ADR 0203)* | comum | 35 | 8 | 16 | voa e mergulha direto; foge com 30 % da vida ou menos | tundra e campo de neve | Pena Negra, Olho de Corvo |
 | 17 | Golem de Neve *(existe, ADR 0213)* | médio | 210 | 22 | 110 | soco pesado que empurra 30 px; lento (46); defesa 10; leva 1,5 vez o dano de fogo (golpe e queimadura) | tundra | Núcleo de Neve, Neve Compactada |
 | 18 | Troll do Gelo *(existe, ADR 0214)* | médio | 200 | 27 | 125 | cacete que atordoa 0,5 s; regenera 3 de vida por segundo depois de 3 s sem apanhar, e o fogo (queimadura) estanca a cura | campo de neve e cavernas de gelo | Dente Gelado, Pele Gelada de Troll, Cacete de Gelo |
-| 19 | Elemental de Gelo | elite | 330 | 33 | 270 | estilhaços de área, imune a congelamento | cavernas | Cristal elemental |
+| 19 | Elemental de Gelo *(existe, ADR 0215; só nas cavernas de gelo)* | elite | 330 | 33 | 270 | flutua e atira estilhaços (150 px, 25 de dano, deixa o herói lento por 2,5 s) mantendo 70 px de distância; ao morrer se estilhaça (22 de dano a quem está a menos de 80 px); imune a congelamento (magia de gelo e golpe de gelo não o deixam lento) | cavernas de gelo | Cristal Elemental, Estilhaço Eterno |
 | 20 | Fantasma da Montanha | médio | 150 | 24 | 135 | atravessa pedras baixas, drena (lentidão), some e reaparece | montanhas | Névoa engarrafada |
 | 21 | Espectro do Nevoeiro | elite | 280 | 32 | 260 | nuvem que cega, grito | vales cobertos de névoa | Essência de nevoeiro |
 | 22 | Cavaleiro Congelado | elite | 400 | 35 | 300 | espada e escudo, imune a lentidão | ruínas geladas | Elmo congelado |
@@ -40,7 +40,7 @@
 ## Os lotes (proposta)
 1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189), a raposa (ADR 0190) o corvo (ADR 0191) e a morsa (ADR 0192) e a foca-leopardo (ADR 0193); o lote L1 está completo.
 2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo. **Feito:** o Esquimó Caçador (ADR 0204) o Esquimó Xamã (ADR 0206) o Bárbaro da Neve (ADR 0207) o Bárbaro Berserker (ADR 0208) e o Arqueiro Bárbaro (ADR 0210), **com o que os cinco do lote L2 estão feitos**; os acampamentos de gelo estão feitos em duas fatias (ADR 0211: o lugar, a colisão e a arte; ADR 0212: os moradores, três por acampamento; falta só o acampamento seguro de viajante).
-3. **L3:** golem de neve, troll do gelo, elemental (17 a 19). **Feito:** o Golem de Neve (ADR 0213) e o Troll do Gelo (ADR 0214); falta o Elemental de Gelo.
+3. **L3:** golem de neve, troll do gelo, elemental (17 a 19). **Feito:** o Golem de Neve (ADR 0213), o Troll do Gelo (ADR 0214) e o Elemental de Gelo (ADR 0215), **com o que os três do lote L3 estão feitos**.
 4. **L4:** fantasma, espectro e o cavaleiro congelado (20 a 22), com as ruínas.
 5. **L5:** gigante e dragão jovem (23, 24).
 6. **L6:** a masmorra do Norte (3 andares), o gigante ancião e o Dragão Boreal.

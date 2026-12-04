@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (435)
+## Todos os arquivos deste módulo (436)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -151,6 +151,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/north/barbarians/snowBerserker.ts`](../../src/render/creatures/north/barbarians/snowBerserker.ts)
 - [`src/render/creatures/north/bears/runicPolarBear.ts`](../../src/render/creatures/north/bears/runicPolarBear.ts)
 - [`src/render/creatures/north/crows/blizzardCrow.ts`](../../src/render/creatures/north/crows/blizzardCrow.ts)
+- [`src/render/creatures/north/elementals/iceElemental.ts`](../../src/render/creatures/north/elementals/iceElemental.ts)
 - [`src/render/creatures/north/eskimos/eskimoHunter.ts`](../../src/render/creatures/north/eskimos/eskimoHunter.ts)
 - [`src/render/creatures/north/eskimos/eskimoShaman.ts`](../../src/render/creatures/north/eskimos/eskimoShaman.ts)
 - [`src/render/creatures/north/foxes/arcticFox.ts`](../../src/render/creatures/north/foxes/arcticFox.ts)

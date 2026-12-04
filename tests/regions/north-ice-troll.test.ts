@@ -32,7 +32,7 @@ test("a ficha: 200 de vida, cacete de 27 que atordoa 0,5 s, 125 de experiência,
   assert.equal(iceTroll.status, "stun"); assert.equal(iceTroll.statusSeconds, .5);
   assert.deepEqual([...iceTroll.biomes], ["snowfield"]); assert.deepEqual([...iceTroll.caveThemes], ["glacial"]);
   assert.equal(NORTH_MONSTERS["ice-troll"], iceTroll); assert.equal(CREATURE_CATALOG["ice-troll"], iceTroll);
-  assert.deepEqual([...NORTH_BRUTE_KINDS], ["snow-golem", "ice-troll"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("ice-troll"));
+  assert.deepEqual([...NORTH_BRUTE_KINDS], ["snow-golem", "ice-troll", "ice-elemental"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("ice-troll"));
   assert.ok(caveMonsterKinds("glacial").includes("ice-troll")); assert.ok(!caveMonsterKinds("basalt").includes("ice-troll"));
   assert.ok(iceTroll.speed > CREATURE_CATALOG["boreal-yeti"].speed && iceTroll.speed < CREATURE_CATALOG["snow-golem"].speed, "entre o yeti (34) e o golem (46)");
 });

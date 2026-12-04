@@ -30,7 +30,7 @@ export class Slime implements CreatureView {
     return Math.min(this.swordEffects.has("ice") ? .8 : 1, this.spellSlow?.factor ?? 1);
   }
   applySpellSlow(factor: number, seconds: number): void {
-    if (this.hp <= 0 || !Number.isFinite(factor) || factor <= 0 || factor >= 1 || !Number.isFinite(seconds) || seconds <= 0 || seconds > 10) return;
+    if (this.hp <= 0 || this.freezeImmune || !Number.isFinite(factor) || factor <= 0 || factor >= 1 || !Number.isFinite(seconds) || seconds <= 0 || seconds > 10) return;
     this.spellSlow = { factor: Math.min(factor, this.spellSlow?.factor ?? 1), seconds: Math.max(seconds, this.spellSlow?.seconds ?? 0) };
   }
   /** Quanto falta da lentidão da magia, em segundos (0 se não há). */
@@ -55,7 +55,7 @@ export class Slime implements CreatureView {
   get spellPoisonStacks(): number { return this.spellPoison?.stacks ?? 0; }
   applySwordStatus(kind:"bleed" | "fire" | "poison" | "ice",
     seconds:number, damage=0):void {
-    if(this.hp<=0 || !Number.isFinite(seconds) || seconds<=0 || seconds>10 ||
+    if(this.hp<=0 || (kind==="ice" && this.freezeImmune) || !Number.isFinite(seconds) || seconds<=0 || seconds>10 ||
       !Number.isFinite(damage) || damage<0 || damage>20)return;
     const existing=this.swordEffects.get(kind);
     this.swordEffects.set(kind,{seconds,damage,elapsed:existing?.elapsed??0});
@@ -103,6 +103,8 @@ export class Slime implements CreatureView {
       default: return 0;
     }
   }
+  /** Imune a congelamento (ADR 0215): a lentidão das magias de cajado e a do golpe da espada de gelo não pegam no Elemental de Gelo. */
+  get freezeImmune(): boolean { return this.kind === "ice-elemental"; }
   /** Se a criatura está queimando agora (queimadura da espada de fogo ou da magia de brasa): o Troll do Gelo não se cura enquanto durar (ADR 0214). */
   get burning(): boolean { return this.swordEffects.has("fire") || this.spellBurn !== null; }
   /** Quanto o fogo (golpe de espada ou de magia e queimadura) pesa a mais sobre a criatura: 1 é o normal; o Golem de Neve leva `FIRE_WEAKNESS` (ADR 0213). */

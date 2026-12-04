@@ -8,6 +8,7 @@ import { sandGoblinCornered } from "../monsters/south/goblins/sand-goblin.ts";
 import { desertOrcClubKnockback, DESERT_ORC_CLUB_PUSH_DISTANCE } from "../monsters/south/orcs/desert-orc.ts";
 import { clayTrollRegeneration } from "../monsters/south/trolls/clay-troll.ts";
 import { iceTrollRegeneration } from "../monsters/north/trolls/ice-troll.ts";
+import { ICE_SHATTER_DAMAGE, ICE_SHATTER_RADIUS } from "../monsters/north/elementals/ice-elemental.ts";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS, SOUTH_COMMON_KINDS, SOUTH_SURFACE_KINDS,
   sandBeetleBuried, type RegionalCreatureKind, type CreatureDefinition } from "./CreatureCatalog.ts";
 import { moveBody, clearPath, canWalkOnSeed, type CollisionMap } from "../world/collision.ts";
@@ -225,13 +226,18 @@ export class RegionalMonster extends Slime {
     if (d.special === "ink") hero.applyStatus("blind",4);
     if (d.special === "lava-burst") hero.applyStatus("burn",4);
   }
-  /** O Escaravelho explode uma única vez ao morrer. */
+  /** O Escaravelho explode e o Elemental de Gelo se estilhaça, uma única vez, ao morrer. */
   deathBurst(hero: Player, world: CollisionMap, defense = 0, protectVillage = true): void {
     if (protectVillage && protectedSurfaceTile(Math.floor(hero.x/TILE_SIZE),Math.floor(hero.y/TILE_SIZE)))return;
     if (this.definition.special === "solar-burst" &&
         Math.hypot(hero.x - this.x, hero.y - this.y) < 72 &&
         clearPath(this, hero, world))
       hero.takeDamage(Math.max(1, 24 - defense), this.x, this.y);
+    // O elemental se estilhaça ao morrer (ADR 0215): quem está perto leva os cacos, sem parede no meio.
+    if (this.definition.special === "shard-burst" &&
+        Math.hypot(hero.x - this.x, hero.y - this.y) < ICE_SHATTER_RADIUS &&
+        clearPath(this, hero, world))
+      hero.takeDamage(Math.max(1, ICE_SHATTER_DAMAGE - defense), this.x, this.y);
   }
   get iceSpeedBoost(): boolean { return this.frozenFloor; }
 }

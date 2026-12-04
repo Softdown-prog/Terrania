@@ -34,7 +34,7 @@ test("a ficha: 210 de vida, soco de 22, 110 de experiência, lento, só na tundr
   assert.equal(snowGolem.status, null); assert.equal(snowGolem.statusSeconds, 0); assert.deepEqual([...snowGolem.biomes], ["tundra"]); assert.deepEqual(snowGolem.caveThemes, []);
   assert.ok(snowGolem.speed < CREATURE_CATALOG["brutal-walrus"].speed, "mais lento que a morsa");
   assert.equal(NORTH_MONSTERS["snow-golem"], snowGolem); assert.equal(CREATURE_CATALOG["snow-golem"], snowGolem);
-  assert.deepEqual([...NORTH_BRUTE_KINDS], ["snow-golem", "ice-troll"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-golem"));
+  assert.deepEqual([...NORTH_BRUTE_KINDS], ["snow-golem", "ice-troll", "ice-elemental"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-golem"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("snow-golem"), theme);
 });
 
