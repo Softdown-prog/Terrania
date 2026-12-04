@@ -278,6 +278,7 @@
 - [`docs/adr/0206-esquimo-xama.md`](../../docs/adr/0206-esquimo-xama.md)
 - [`docs/adr/0207-barbaro-da-neve.md`](../../docs/adr/0207-barbaro-da-neve.md)
 - [`docs/adr/0208-barbaro-berserker.md`](../../docs/adr/0208-barbaro-berserker.md)
+- [`docs/adr/0209-orcamento-de-download-sobe-com-o-bestiario-do-norte.md`](../../docs/adr/0209-orcamento-de-download-sobe-com-o-bestiario-do-norte.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

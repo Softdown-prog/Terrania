@@ -46,11 +46,11 @@ test("os limites aceitam um orçamento próprio", () => {
 test("o orçamento tem a folga combinada sobre o medido e o maior pedaço cabe no total", () => {
   assert.ok(BUDGET.totalRawKB > BUDGET.largestChunkRawKB, "o total é maior que o maior pedaço");
   assert.ok(BUDGET.totalGzipKB < BUDGET.totalRawKB / 2.5, "comprimido bem menor que o bruto");
-  // Medido em 2026-11-28 (ADR 0126, quando o limite subiu): 2.501 KB brutos, 725 KB comprimidos, maior pedaço 1.472 KB. (Em 2026-11-12, ADR 0046: 2.079, 605 e 1.383.)
+  // Medido em 2026-11-28 (ADR 0126, quando o limite subiu): 2.501 KB brutos, 725 KB comprimidos, maior pedaço 1.472 KB. Em 2026-12-04 (ADR 0209): 2.764, 791 e 1.517, ainda dentro da folga sobre estes números. (Em 2026-11-12, ADR 0046: 2.079, 605 e 1.383.)
   assert.ok(BUDGET.totalRawKB / 2501 < 1.35 && BUDGET.totalRawKB / 2501 > 1.05, "folga de 5 % a 35 % no total bruto");
   assert.ok(BUDGET.totalGzipKB / 725 < 1.35 && BUDGET.totalGzipKB / 725 > 1.05, "folga de 5 % a 35 % no comprimido");
   assert.ok(BUDGET.largestChunkRawKB / 1472 < 1.35 && BUDGET.largestChunkRawKB / 1472 > 1.05, "folga de 5 % a 35 % no maior pedaço");
-  assert.deepEqual(BUDGET, { totalRawKB: 2750, totalGzipKB: 800, largestChunkRawKB: 1700 }, "os limites combinados (ADR 0126)");
+  assert.deepEqual(BUDGET, { totalRawKB: 3000, totalGzipKB: 850, largestChunkRawKB: 1700 }, "os limites combinados (ADR 0209, que subiu o de 0126)");
 });
 
 test("a medição lê só os .js da raiz da pasta e comprime de verdade", () => {

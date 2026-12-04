@@ -12,8 +12,10 @@ const KB = 1024;
  * decidir se o peso novo vale a pena (ou se precisa carregar sob demanda) e, se valer, subir o limite com o motivo no ADR.
  * Subiu em 2026-11-28 (ADR 0126): com as três vocações e o conteúdo delas o total chegou a 2.501 KB bruto (725 KB comprimido, maior pedaço 1.472 KB);
  * o bruto passou a 2.750 KB e o comprimido a 800 KB (cerca de 10 % de folga); o maior pedaço continua em 1.700 KB.
+ * Subiu em 2026-12-04 (ADR 0209): com o bestiário do Norte o total chegou a 2.764 KB bruto (791 KB comprimido, maior pedaço 1.517 KB);
+ * o bruto passou a 3.000 KB e o comprimido a 850 KB; o maior pedaço continua em 1.700 KB.
  */
-export const BUDGET = { totalRawKB: 2750, totalGzipKB: 800, largestChunkRawKB: 1700 };
+export const BUDGET = { totalRawKB: 3000, totalGzipKB: 850, largestChunkRawKB: 1700 };
 
 /** Avalia os arquivos medidos contra o orçamento; devolve uma linha por limite. */
 export function evaluateBudget(files, budget = BUDGET) {
