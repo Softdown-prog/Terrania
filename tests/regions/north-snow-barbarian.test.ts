@@ -28,7 +28,7 @@ test("a ficha: 170 de vida, golpe de 24, 100 de experiência, machado de gelo co
   assert.equal(snowBarbarian.range, 30); assert.equal(snowBarbarian.speed, 70); assert.equal(snowBarbarian.interval, 1.3);
   assert.equal(snowBarbarian.status, null); assert.deepEqual([...snowBarbarian.biomes], ["snowfield"]); assert.deepEqual(snowBarbarian.caveThemes, []);
   assert.equal(NORTH_MONSTERS["snow-barbarian"], snowBarbarian); assert.equal(CREATURE_CATALOG["snow-barbarian"], snowBarbarian);
-  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-barbarian"));
+  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-barbarian"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("snow-barbarian"), theme);
 });
 

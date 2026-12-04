@@ -12,6 +12,7 @@ import { renderEskimoHunterCreature } from "./creatures/north/eskimos/eskimoHunt
 import { renderEskimoShamanCreature } from "./creatures/north/eskimos/eskimoShaman.ts";
 import { renderSnowBarbarianCreature } from "./creatures/north/barbarians/snowBarbarian.ts";
 import { renderSnowBerserkerCreature } from "./creatures/north/barbarians/snowBerserker.ts";
+import { renderSnowArcherCreature } from "./creatures/north/barbarians/snowArcher.ts";
 import { renderBlizzardCrowCreature } from "./creatures/north/crows/blizzardCrow.ts";
 import { renderBrutalWalrusCreature } from "./creatures/north/walruses/brutalWalrus.ts";
 import { renderLeopardSealCreature } from "./creatures/north/seals/leopardSeal.ts";
@@ -116,6 +117,7 @@ const CREATURE_RENDERERS:Readonly<Record<RegionalCreatureKind,CreatureRenderer>>
   "eskimo-shaman":renderEskimoShamanCreature,
   "snow-barbarian":renderSnowBarbarianCreature,
   "snow-berserker":renderSnowBerserkerCreature,
+  "snow-archer":renderSnowArcherCreature,
   "brutal-walrus":renderBrutalWalrusCreature,
   "leopard-seal":renderLeopardSealCreature,
 };

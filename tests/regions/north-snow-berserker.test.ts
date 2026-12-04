@@ -28,7 +28,7 @@ test("a ficha: 150 de vida, golpe de 28, 115 de experiência, corpo a corpo, só
   assert.equal(snowBerserker.range, 30); assert.equal(snowBerserker.speed, 74); assert.equal(snowBerserker.interval, 1.2);
   assert.equal(snowBerserker.status, null); assert.deepEqual([...snowBerserker.biomes], ["snowfield"]); assert.deepEqual(snowBerserker.caveThemes, []);
   assert.equal(NORTH_MONSTERS["snow-berserker"], snowBerserker); assert.equal(CREATURE_CATALOG["snow-berserker"], snowBerserker);
-  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-berserker"));
+  assert.deepEqual([...NORTH_FOLK_KINDS], ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-berserker"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("snow-berserker"), theme);
 });
 

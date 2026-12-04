@@ -65,6 +65,7 @@ import { renderBlizzardCrowCreature, drawBlizzardCrow, CREATURE_PALETTE as BLIZZ
 import { renderBrutalWalrusCreature, drawBrutalWalrus, CREATURE_PALETTE as BRUTAL_WALRUS_PALETTE } from "../../src/render/creatures/north/walruses/brutalWalrus.ts";
 import { renderEskimoHunterCreature, drawEskimoHunter, CREATURE_PALETTE as ESKIMO_HUNTER_PALETTE } from "../../src/render/creatures/north/eskimos/eskimoHunter.ts";
 import { renderSnowBerserkerCreature, drawSnowBerserker, CREATURE_PALETTE as SNOW_BERSERKER_PALETTE } from "../../src/render/creatures/north/barbarians/snowBerserker.ts";
+import { renderSnowArcherCreature, drawSnowArcher, CREATURE_PALETTE as SNOW_ARCHER_PALETTE } from "../../src/render/creatures/north/barbarians/snowArcher.ts";
 import { renderSnowBarbarianCreature, drawSnowBarbarian, CREATURE_PALETTE as SNOW_BARBARIAN_PALETTE } from "../../src/render/creatures/north/barbarians/snowBarbarian.ts";
 import { renderEskimoShamanCreature, drawEskimoShaman, CREATURE_PALETTE as ESKIMO_SHAMAN_PALETTE } from "../../src/render/creatures/north/eskimos/eskimoShaman.ts";
 import { renderLeopardSealCreature, drawLeopardSeal, CREATURE_PALETTE as LEOPARD_SEAL_PALETTE } from "../../src/render/creatures/north/seals/leopardSeal.ts";
@@ -433,6 +434,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>renderSnowBerserkerCreature(c,{kind:"snow-berserker",hp:CREATURE_CATALOG["snow-berserker"].maxHp,id:"art-north-snow-berserker",moving:.6,motionPhase:1.4},0,0,1)},
   {id:"desenho do Bárbaro Berserker (sem moldura)",tier:"creature",fn:"drawSnowBerserker",
     draw:c=>drawSnowBerserker(c,SNOW_BERSERKER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte snow-archer",tier:"creature",fn:"renderSnowArcherCreature",
+    draw:c=>renderSnowArcherCreature(c,{kind:"snow-archer",hp:CREATURE_CATALOG["snow-archer"].maxHp,id:"art-north-snow-archer",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Arqueiro Bárbaro (sem moldura)",tier:"creature",fn:"drawSnowArcher",
+    draw:c=>drawSnowArcher(c,SNOW_ARCHER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
   {id:"desenho da Foca-Leopardo (sem moldura)",tier:"creature",fn:"drawLeopardSeal",
     draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Urso Polar Rúnico (sem moldura)",tier:"creature",fn:"drawRunicPolarBear",
