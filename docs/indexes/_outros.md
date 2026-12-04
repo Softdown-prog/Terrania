@@ -10,7 +10,6 @@
 - [`.node-version`](../../.node-version)
 - [`AGENTS.md`](../../AGENTS.md)
 - [`README.md`](../../README.md)
-- [`_dbg.mts`](../../_dbg.mts)
 - [`angular.json`](../../angular.json)
 - [`architecture/modules.json`](../../architecture/modules.json)
 - [`docs/ADRS_CONCLUIDOS.md`](../../docs/ADRS_CONCLUIDOS.md)
