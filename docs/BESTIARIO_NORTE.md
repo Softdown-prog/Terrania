@@ -20,7 +20,7 @@
 | 13 | Bárbaro da Neve | médio | 170 | 24 | 100 | machado, investida | acampamentos | Machado de gelo |
 | 14 | Bárbaro Berserker | médio | 150 | 28 | 115 | enlouquece com vida baixa (mais dano, sem defesa) | acampamentos | Colar de dentes |
 | 15 | Arqueiro Bárbaro | médio | 105 | 24 | 95 | arco (7 tiles) com flecha de gelo (lento) | acampamentos | Flecha de gelo |
-| 16 | Corvo da Nevasca | comum | 35 | 8 | 16 | mergulha, em bando | todo o norte | Pena negra |
+| 16 | Corvo da Nevasca *(existe, ADR 0191; o bando fica para depois)* | comum | 35 | 8 | 16 | voa e mergulha direto; foge com 30 % da vida ou menos | tundra e campo de neve | Pena Negra, Olho de Corvo |
 | 17 | Golem de Neve | médio | 210 | 22 | 110 | soco pesado; fraco a fogo | tundra | Núcleo de neve |
 | 18 | Troll do Gelo | médio | 200 | 27 | 125 | regenera no frio, cacete | cavernas, montanhas | Dente gelado |
 | 19 | Elemental de Gelo | elite | 330 | 33 | 270 | estilhaços de área, imune a congelamento | cavernas | Cristal elemental |
@@ -38,7 +38,7 @@
 - **Gigantes e dragões** no alto das montanhas; **a masmorra de vários andares do Norte** (tema `glacial`) termina no Dragão Boreal.
 
 ## Os lotes (proposta)
-1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189) e a raposa (ADR 0190); faltam corvo, morsa e foca.
+1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189), a raposa (ADR 0190) e o corvo (ADR 0191); faltam morsa e foca.
 2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo.
 3. **L3:** golem de neve, troll do gelo, elemental (17 a 19).
 4. **L4:** fantasma, espectro e o cavaleiro congelado (20 a 22), com as ruínas.

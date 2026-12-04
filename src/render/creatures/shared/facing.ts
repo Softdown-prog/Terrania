@@ -8,7 +8,7 @@ import { visualKey, type VisualState } from "../../lighting/visualKey.ts";
 export const NATURAL_FACING = {
   "giant-rat": -1, "root-spider": -1, "root-beetle": -1, "vine-snake": -1, "wild-boar": -1, "gray-wolf": -1, "living-root": -1, "elder-cave-ent": -1,
   "dune-rat": -1, "horned-viper": -1, "carrion-vulture": -1, "storm-serpent": -1, "magma-salamander": -1,
-  "snow-hare": -1, "arctic-fox": -1, "glacial-wolf": 1, "summit-griffin": 1, "tundra-mammoth": 1, "runic-polar-bear": 1,
+  "snow-hare": -1, "arctic-fox": -1, "blizzard-crow": -1, "glacial-wolf": 1, "summit-griffin": 1, "tundra-mammoth": 1, "runic-polar-bear": 1,
 } as const satisfies Partial<Record<RegionalCreatureKind, -1 | 1>>;
 
 export interface FacingState extends VisualState { readonly facing?: number }

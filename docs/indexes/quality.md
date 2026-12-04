@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (328)
+## Todos os arquivos deste módulo (329)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -287,6 +287,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions.test.ts`](../../tests/regions.test.ts)
 - [`tests/regions/level-band.test.ts`](../../tests/regions/level-band.test.ts)
 - [`tests/regions/north-arctic-fox.test.ts`](../../tests/regions/north-arctic-fox.test.ts)
+- [`tests/regions/north-blizzard-crow.test.ts`](../../tests/regions/north-blizzard-crow.test.ts)
 - [`tests/regions/north-frost-rock.test.ts`](../../tests/regions/north-frost-rock.test.ts)
 - [`tests/regions/north-frozen-lake.test.ts`](../../tests/regions/north-frozen-lake.test.ts)
 - [`tests/regions/north-pine-groves.test.ts`](../../tests/regions/north-pine-groves.test.ts)
