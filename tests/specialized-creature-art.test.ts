@@ -1,4 +1,4 @@
-import { drawSpirit } from "../src/render/creatures/north/spirits/frostSpirit.ts";
+import { drawFrostSpirit, CREATURE_PALETTE as FROST_SPIRIT_PALETTE } from "../src/render/creatures/north/spirits/frostSpirit.ts";
 import { triton } from "../src/render/creatures/east/tritons/tideHunterTriton.ts";
 import { octopus } from "../src/render/creatures/east/octopuses/abyssalOctopus.ts";
 import { drawBasaltGolem } from "../src/render/creatures/west/golems/basaltGolem.ts";
@@ -341,7 +341,7 @@ test("espírito, tritão e polvo desenham movimento e conjuração na própria e
   const abyss={base:"#7a58ae",dark:"#354668",light:"#bb78c9",accent:"#4adbc8",eyes:"#ffe987"};
   type Draw=(ctx:CanvasRenderingContext2D,t:number,phase:number,moving:number,casting:number)=>void;
   const species:ReadonlyArray<{kind:string,draw:Draw}>=[
-    {kind:"frost-spirit",draw:(ctx,t,p,m,c)=>drawSpirit(ctx,cold,t,p,m,c)},
+    {kind:"frost-spirit",draw:(ctx,t,p,m,c)=>drawFrostSpirit(ctx,FROST_SPIRIT_PALETTE,t,{seed:.3,phase:p,moving:m,bite:c,wound:0})},
     {kind:"tide-hunter-triton",draw:(ctx,t,p,m,c)=>triton(ctx,tide,t,p,m,c)},
     {kind:"abyssal-octopus",draw:(ctx,t,p,m,c)=>octopus(ctx,abyss,t,p,m,c)},
   ];

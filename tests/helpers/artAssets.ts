@@ -5,7 +5,7 @@ import { renderDuneScorpionCreature } from "../../src/render/creatures/south/sco
 import { renderSolarScarabCreature } from "../../src/render/creatures/south/beetles/solarScarab.ts";
 import { renderBorealYetiCreature, drawBorealYeti, CREATURE_PALETTE as BOREAL_YETI_PALETTE } from "../../src/render/creatures/north/yetis/borealYeti.ts";
 import { renderGlacialWolfCreature, drawGlacialWolf, CREATURE_PALETTE as GLACIAL_WOLF_PALETTE } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
-import { renderFrostSpiritCreature } from "../../src/render/creatures/north/spirits/frostSpirit.ts";
+import { renderFrostSpiritCreature, drawFrostSpirit, CREATURE_PALETTE as FROST_SPIRIT_PALETTE } from "../../src/render/creatures/north/spirits/frostSpirit.ts";
 import { renderCoralCrabCreature } from "../../src/render/creatures/east/crabs/coralCrab.ts";
 import { renderStormSerpentCreature } from "../../src/render/creatures/east/serpents/stormSerpent.ts";
 import { renderSummitGriffinCreature } from "../../src/render/creatures/west/griffins/summitGriffin.ts";
@@ -418,6 +418,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawGlacialWolf(c,GLACIAL_WOLF_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho da Banshee da Geada (sem moldura)",tier:"creature",fn:"drawFrostBanshee",
     draw:c=>drawFrostBanshee(c,FROST_BANSHEE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Espírito da Geada (sem moldura)",tier:"creature",fn:"drawFrostSpirit",
+    draw:c=>drawFrostSpirit(c,FROST_SPIRIT_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Yeti Boreal (sem moldura)",tier:"creature",fn:"drawBorealYeti",
     draw:c=>drawBorealYeti(c,BOREAL_YETI_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Mamute Blindado (sem moldura)",tier:"creature",fn:"drawTundraMammoth",
