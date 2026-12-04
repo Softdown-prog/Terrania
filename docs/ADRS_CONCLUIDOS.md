@@ -10,6 +10,14 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/f801746ffeb3e300eea3b758c3dc702a477741ee/docs/adr/0135-fechar-o-painel-de-missao.md).
 
+## 0136
+
+**Guia do Garrano do Eron.** As marcas de cascos ficam a três tiles a oeste do estábulo e o Garrano a seis, ambos dentro da vila. Os textos usam essas posições. Na superfície, o painel informa direção e distância a partir do herói para a etapa com lugar fixo (marcas, Garrano ou Eron). O Atlas mostra a legenda e o ponto laranja quando o destino cabe na vista. Essa orientação também serve às outras missões com lugar fixo. A seta desenhada no próprio mundo segue como ideia a decidir.
+
+**Evidência.** Na base `e48fdb2ffd7f2c852a56a913a3f6611c6a989658`, passaram [5 unitários](../tests/warhorse-guide.test.ts) em Node 24 e [4 casos oficiais de Playwright](../tests/browser/warhorse-guide.spec.ts), dois em desktop e dois em Android emulado. Os casos de navegador confirmaram o painel nas duas etapas e o Atlas na etapa das marcas. A prova complementar confirmou a legenda e os pixels laranja do marcador do Garrano em Arredores nos dois perfis. Em Mundo inteiro a prova não encontrou pixels da cor exata, limitação compatível com a sobreposição do destino e do herói nessa escala.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/e48fdb2ffd7f2c852a56a913a3f6611c6a989658/docs/adr/0136-garrano-achavel.md).
+
 ## 0178
 
 **Retorno visual do combate na caverna.** O alvo selecionado recebe o anel dourado aos pés. A caverna usa os mesmos efeitos da superfície para faíscas, números de dano do monstro e do herói, manchas de gel e magia. O golpe que fere o monstro solicita tremor de 0,25 e o dano recebido pelo herói solicita 0,65. Os efeitos são reiniciados ao entrar e sair.

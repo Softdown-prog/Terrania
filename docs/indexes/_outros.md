@@ -208,7 +208,6 @@
 - [`docs/adr/0132-travadinhas-iluminacao-espalhada.md`](../../docs/adr/0132-travadinhas-iluminacao-espalhada.md)
 - [`docs/adr/0133-companheiro-c1a-motor.md`](../../docs/adr/0133-companheiro-c1a-motor.md)
 - [`docs/adr/0134-velocidade-por-nivel.md`](../../docs/adr/0134-velocidade-por-nivel.md)
-- [`docs/adr/0136-garrano-achavel.md`](../../docs/adr/0136-garrano-achavel.md)
 - [`docs/adr/0137-compras-em-quantidade.md`](../../docs/adr/0137-compras-em-quantidade.md)
 - [`docs/adr/0138-vender-tudo.md`](../../docs/adr/0138-vender-tudo.md)
 - [`docs/adr/0139-companheiro-desenhado.md`](../../docs/adr/0139-companheiro-desenhado.md)
