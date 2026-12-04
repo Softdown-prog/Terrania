@@ -10,9 +10,9 @@ import { Player } from "../src/actors/Player.ts";
 
 const themes = ["basalt","marsh","desert","glacial","coastal"] as const satisfies readonly CaveTheme[];
 
-test("bestiário: 49 espécies com ficha completa e loot válido", () => {
-  assert.equal(REGIONAL_CREATURE_KINDS.length,49);
-  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,49);
+test("bestiário: 50 espécies com ficha completa e loot válido", () => {
+  assert.equal(REGIONAL_CREATURE_KINDS.length,50);
+  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,50);
   for (const kind of REGIONAL_CREATURE_KINDS) {
     const def=CREATURE_CATALOG[kind];
     assert.ok(def.name.length>8);

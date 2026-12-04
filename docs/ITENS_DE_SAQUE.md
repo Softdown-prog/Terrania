@@ -132,6 +132,9 @@
 | Totem de Osso | Esquimó Xamã | 50% | 2 (Ossuário) | só vender |
 | Pele de Foca | Esquimó Xamã | 30% | 1 (Ossuário) | só vender |
 | Cristal de Geada | Esquimó Xamã | 10% | 3 (Ossuário) | só vender |
+| Machado de Gelo | Bárbaro da Neve | 45% | 3 (Ossuário) | só vender |
+| Pele de Foca | Bárbaro da Neve | 35% | 1 (Ossuário) | só vender |
+| Carne Gorda | Bárbaro da Neve | 30% | 1 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

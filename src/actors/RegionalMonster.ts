@@ -17,6 +17,7 @@ import { CHUNK_TILES, TILE_SIZE, getTile } from "../world/terrain.ts";
 import { hash2 } from "../world/random.ts";
 import { detourStep, newDetour, noteProgress, type DetourState } from "../monsters/detour.ts";
 import { totemClock, totemHeal } from "../monsters/north/eskimos/eskimo-shaman.ts";
+import { AXE_PUSH, snowBarbarianCharge } from "../monsters/north/barbarians/snow-barbarian.ts";
 import type { Player } from "./Player.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
 
@@ -130,7 +131,8 @@ export class RegionalMonster extends Slime {
     } else if (d < 245 && d > (keepRange ? 70 : 22) &&
         this.hurtTime <= 0 && d > .001) {
       const vultureRage=ability.special==="carrion-dive" && hero.hp < hero.maxHp*.5 ? 1.45 : 1;
-      const speed = ability.speed * this.swordSpeedMultiplier * speedBoost * vultureRage * (1 + .18 * this.enraged);
+      const charge = ability.special === "ice-axe" ? snowBarbarianCharge(d) : 1;
+      const speed = ability.speed * this.swordSpeedMultiplier * speedBoost * vultureRage * charge * (1 + .18 * this.enraged);
       const step=pursuitStep(this.kind,this.phase,dx,dy,d);
       const dir=detourStep(this.detour,step,dt),px=this.x,py=this.y;
       moveBody(this,dir.x*speed*step.pace*dt,dir.y*speed*step.pace*dt,monsterWorld);
@@ -204,6 +206,7 @@ export class RegionalMonster extends Slime {
     // A teia da Aranha das Raízes prende os pés por um instante, além do veneno fraco da mordida.
     if (d.special === "web") hero.applyStatus("slow",2.5);
     if (d.special === "gust") hero.pushFrom(this.x,this.y,32,world);
+    if (d.special === "ice-axe") hero.pushFrom(this.x,this.y,AXE_PUSH,world);
     // O pisão do Ent Ancião atordoa quem está perto; as raízes (de perto ou de longe) já vêm do status da ficha.
     if (d.special === "root-quake" && Math.hypot(hero.x-this.x,hero.y-this.y)<54)
       hero.applyStatus("stun",.6);

@@ -27,6 +27,7 @@ import { brutalWalrusBehavior } from "./north/walruses/brutal-walrus.ts";
 import { leopardSealBehavior } from "./north/seals/leopard-seal.ts";
 import { eskimoHunterBehavior } from "./north/eskimos/eskimo-hunter.ts";
 import { eskimoShamanBehavior } from "./north/eskimos/eskimo-shaman.ts";
+import { snowBarbarianBehavior } from "./north/barbarians/snow-barbarian.ts";
 import { sandBeetleBehavior } from "./south/beetles/sand-beetle.ts";
 import { solarScarabBehavior } from "./south/beetles/solar-scarab.ts";
 import { mirageImpBehavior } from "./south/demons/mirage-imp.ts";
@@ -117,6 +118,7 @@ export const SPECIES_BEHAVIORS: Readonly<Record<RegionalCreatureKind, SpeciesBeh
   "leopard-seal": leopardSealBehavior,
   "eskimo-hunter": eskimoHunterBehavior,
   "eskimo-shaman": eskimoShamanBehavior,
+  "snow-barbarian": snowBarbarianBehavior,
 });
 
 /** A direção e o ritmo mudam conforme a espécie, sem contornar colisões. */

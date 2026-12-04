@@ -17,7 +17,7 @@
 | 10 | Foca-Leopardo *(existe, ADR 0193)* | médio | 130 | 22 | 85 | investe em linha reta, veloz; volta para a água com 25 % da vida ou menos; nasce na margem do lago congelado | costa gelada | Pele Manchada, Dente de Foca |
 | 11 | Esquimó Caçador *(existe, ADR 0204; só na neve profunda, ainda sem acampamentos)* | médio | 110 | 20 | 80 | lança curta (6 tiles) | vilas e acampamentos de gelo | Lança de osso |
 | 12 | Esquimó Xamã *(existe, ADR 0206; só na neve profunda, ainda sem acampamentos)* | médio | 95 | 22 | 110 | chama o frio do totem (6 tiles, congela o herói por 1,1 s); o totem cura 24 de vida dos aliados a 5 tiles, a cada 4 s | acampamentos | Totem de Osso, Pele de Foca, Cristal de Geada |
-| 13 | Bárbaro da Neve | médio | 170 | 24 | 100 | machado, investida | acampamentos | Machado de gelo |
+| 13 | Bárbaro da Neve *(existe, ADR 0207; só na neve profunda, ainda sem acampamentos)* | médio | 170 | 24 | 100 | machado de gelo: investida 30 % mais veloz acima de 70 px e empurrão de 22 px; nunca foge | acampamentos | Machado de Gelo, Pele de Foca, Carne Gorda |
 | 14 | Bárbaro Berserker | médio | 150 | 28 | 115 | enlouquece com vida baixa (mais dano, sem defesa) | acampamentos | Colar de dentes |
 | 15 | Arqueiro Bárbaro | médio | 105 | 24 | 95 | arco (7 tiles) com flecha de gelo (lento) | acampamentos | Flecha de gelo |
 | 16 | Corvo da Nevasca *(existe, ADR 0191; o bando, ADR 0203)* | comum | 35 | 8 | 16 | voa e mergulha direto; foge com 30 % da vida ou menos | tundra e campo de neve | Pena Negra, Olho de Corvo |
@@ -39,7 +39,7 @@
 
 ## Os lotes (proposta)
 1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189), a raposa (ADR 0190) o corvo (ADR 0191) e a morsa (ADR 0192) e a foca-leopardo (ADR 0193); o lote L1 está completo.
-2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo. **Feito:** o Esquimó Caçador (ADR 0204) e o Esquimó Xamã (ADR 0206).
+2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo. **Feito:** o Esquimó Caçador (ADR 0204) o Esquimó Xamã (ADR 0206) e o Bárbaro da Neve (ADR 0207).
 3. **L3:** golem de neve, troll do gelo, elemental (17 a 19).
 4. **L4:** fantasma, espectro e o cavaleiro congelado (20 a 22), com as ruínas.
 5. **L5:** gigante e dragão jovem (23, 24).
