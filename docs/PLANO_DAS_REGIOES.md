@@ -1,6 +1,6 @@
 # Plano das regiões: Leste, Oeste, Norte, extremos e a dificuldade por profundidade
 
-**Proposta** (4 de dezembro de 2026), escrita a partir do pedido do dono. **Nada daqui está feito.** Todos os nomes, níveis e números são **propostas que o dono ajusta**; ao ajustar, só mudam estas linhas. O que já existe está dito em cada parte. Os bestiários de cada região continuam nos documentos próprios ([Leste](BESTIARIO_LESTE.md), [Oeste](BESTIARIO_OESTE.md), [Norte](BESTIARIO_NORTE.md)); este texto cuida do **resto do ecossistema**: cidades, masmorras, missões, montarias e a escada de dificuldade.
+**Proposta** (4 de dezembro de 2026), escrita a partir do pedido do dono. **Quase nada daqui está feito** (a conta da escada de dificuldade já existe, ADR 0185). Todos os nomes, níveis e números são **propostas que o dono ajusta**; ao ajustar, só mudam estas linhas. O que já existe está dito em cada parte. Os bestiários de cada região continuam nos documentos próprios ([Leste](BESTIARIO_LESTE.md), [Oeste](BESTIARIO_OESTE.md), [Norte](BESTIARIO_NORTE.md)); este texto cuida do **resto do ecossistema**: cidades, masmorras, missões, montarias e a escada de dificuldade.
 
 ## 1. A regra que organiza tudo: quanto mais longe do centro, mais perigoso
 
@@ -14,7 +14,7 @@ O mapa já tem a medida pronta: a distância até a Vila da Travessia, em tiles 
 | 9.000 a 12.500 | o interior profundo | 70 a 90 | chefes e grupos fortes |
 | 12.500 até a borda (15.625) | os **extremos** | 90 a 100 | o mais perigoso do jogo |
 
-Dentro de cada região, **a cidade fica na faixa de 40 a 70**, em lugar seguro (a lei da cidade protege), e os monstros ficam mais fortes a cada passo para fora dela. O Poço Negro (a 7.756 tiles) já segue isso. **Implementação proposta:** uma função pura `levelBandAt(x, y)` que devolve a faixa; cada ficha de monstro ganha um nível sugerido; o mapa e o diário mostram "perigo: baixo, médio, alto, extremo". Sem número mágico solto: a faixa vem da tabela acima.
+Dentro de cada região, **a cidade fica na faixa de 40 a 70**, em lugar seguro (a lei da cidade protege), e os monstros ficam mais fortes a cada passo para fora dela. O Poço Negro (a 7.756 tiles) já segue isso. **Implementação proposta:** uma função pura `levelBandAt(x, y)` que devolve a faixa; cada ficha de monstro ganha um nível sugerido; o mapa e o diário mostram "perigo: baixo, médio, alto, extremo". Sem número mágico solto: a faixa vem da tabela acima. **Feito (ADR 0185):** a conta (`src/world/levelBand.ts`: `levelBandAt` e `suggestedLevelAt`, cinco rótulos de perigo); faltam as fichas de monstro e o mapa usarem o nível sugerido.
 
 ## 2. Os cantos e o Extremo Sul
 
