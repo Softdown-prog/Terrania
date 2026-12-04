@@ -10,6 +10,14 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/f801746ffeb3e300eea3b758c3dc702a477741ee/docs/adr/0135-fechar-o-painel-de-missao.md).
 
+## 0178
+
+**Retorno visual do combate na caverna.** O alvo selecionado recebe o anel dourado aos pés. A caverna usa os mesmos efeitos da superfície para faíscas, números de dano do monstro e do herói, manchas de gel e magia. O golpe que fere o monstro solicita tremor de 0,25 e o dano recebido pelo herói solicita 0,65. Os efeitos são reiniciados ao entrar e sair.
+
+**Evidência.** Na base `bbf90f56426f52f12fb7eef62beb5392a5b42c5b`, os [seis testes unitários](../tests/monsters/cave-feedback.test.ts) passaram em Node 24. No desktop e no Android emulado, a seleção pela lista de batalha mostrou o anel no slime e o combate desenhou partículas e os números −8 no alvo e −9 no herói. A instrumentação confirmou as chamadas de tremor com as duas forças. A intensidade visual do tremor ficou sem medição pixel a pixel. O Android passou na repetição isolada após um `ECONNRESET` local no carregamento de um bundle.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/bbf90f56426f52f12fb7eef62beb5392a5b42c5b/docs/adr/0178-caverna-com-o-mesmo-retorno-da-superficie.md).
+
 ## 0179
 
 **A montaria espera na entrada de cavernas e torres.** Ao entrar, o herói desmonta; sair vivo devolve a montaria e a energia anterior, mesmo após trocar de andar. Em caso de derrota, o herói renasce a pé, mas continua dono da montaria e da sela. A espera não é salva ao fechar o jogo, não se desenha uma montaria estacionada e a regra não se estende a casas ou lojas.

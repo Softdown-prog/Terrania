@@ -250,7 +250,6 @@
 - [`docs/adr/0175-ronda-dos-monstros.md`](../../docs/adr/0175-ronda-dos-monstros.md)
 - [`docs/adr/0176-criaturas-de-frente-inclinam-ao-andar.md`](../../docs/adr/0176-criaturas-de-frente-inclinam-ao-andar.md)
 - [`docs/adr/0177-slime-so-no-centro.md`](../../docs/adr/0177-slime-so-no-centro.md)
-- [`docs/adr/0178-caverna-com-o-mesmo-retorno-da-superficie.md`](../../docs/adr/0178-caverna-com-o-mesmo-retorno-da-superficie.md)
 - [`docs/adr/0181-viagem-rapida-motor-das-estacoes.md`](../../docs/adr/0181-viagem-rapida-motor-das-estacoes.md)
 - [`docs/adr/0182-condutores-da-viagem-rapida.md`](../../docs/adr/0182-condutores-da-viagem-rapida.md)
 - [`docs/adr/0183-viagem-rapida-conversa-e-tela.md`](../../docs/adr/0183-viagem-rapida-conversa-e-tela.md)
