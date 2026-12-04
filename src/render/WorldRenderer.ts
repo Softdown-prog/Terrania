@@ -95,7 +95,8 @@ export class WorldRenderer {
         // Decoração do deserto (ADR 0036): só visual, sem colisão, em chão livre de areia fora da cidade.
         const decor = southDecorProp(tx, ty, this.seed);
         if (decor) props.push(decor);
-        if (tile.ground === "water") {
+        // Gelo não ondula nem faz espuma: o lago congelado é só a camada de gelo do chunk (ADR 0187).
+        if (tile.ground === "water" && tile.biome !== "frozen-lake") {
           const black = tile.biome === "black-lake";
           water.push({
             x: tx * TILE_SIZE + 8,

@@ -260,6 +260,7 @@
 - [`docs/adr/0184-macieiras-da-floresta-do-centro.md`](../../docs/adr/0184-macieiras-da-floresta-do-centro.md)
 - [`docs/adr/0185-escada-de-dificuldade-por-distancia.md`](../../docs/adr/0185-escada-de-dificuldade-por-distancia.md)
 - [`docs/adr/0186-bosques-de-pinheiros-do-norte.md`](../../docs/adr/0186-bosques-de-pinheiros-do-norte.md)
+- [`docs/adr/0187-lago-congelado-do-norte.md`](../../docs/adr/0187-lago-congelado-do-norte.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

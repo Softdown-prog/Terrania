@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (399)
+## Todos os arquivos deste módulo (404)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -254,6 +254,11 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/lighting/visualKey.ts`](../../src/render/lighting/visualKey.ts)
 - [`src/render/monsterMotion.ts`](../../src/render/monsterMotion.ts)
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
+- [`src/render/north/terrain/frozenLake/coverage.ts`](../../src/render/north/terrain/frozenLake/coverage.ts)
+- [`src/render/north/terrain/frozenLake/index.ts`](../../src/render/north/terrain/frozenLake/index.ts)
+- [`src/render/north/terrain/frozenLake/layer.ts`](../../src/render/north/terrain/frozenLake/layer.ts)
+- [`src/render/north/terrain/frozenLake/palette.ts`](../../src/render/north/terrain/frozenLake/palette.ts)
+- [`src/render/north/terrain/frozenLake/shade.ts`](../../src/render/north/terrain/frozenLake/shade.ts)
 - [`src/render/npcs.ts`](../../src/render/npcs.ts)
 - [`src/render/props/registry.ts`](../../src/render/props/registry.ts)
 - [`src/render/props/spriteCache.ts`](../../src/render/props/spriteCache.ts)
