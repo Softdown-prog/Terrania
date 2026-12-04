@@ -142,7 +142,7 @@ test("sem passo dado o corpo não sobe, e as patas ficam no mesmo chão qualquer
 });
 
 test("o registro: o Leão tem as diagonais (com o Cavalo) e cada vista aponta para o seu desenho", () => {
-  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
+  assert.deepEqual(MOUNT_IDS.filter(mountHasQuarterView).sort(), ["cavern-bear", "fire-lion", "imperial-elk", "mountain-goat", "silver-unicorn", "warhorse"]);
   assert.equal(AXIAL_MOUNTS["fire-lion"]!.quarter!.front, drawLionFrontQuarter); assert.equal(AXIAL_MOUNTS["fire-lion"]!.quarter!.rear, drawLionRearQuarter);
   assert.equal(axialPainter("fire-lion", "frontSide"), drawLionFrontQuarter); assert.equal(axialPainter("fire-lion", "backSide"), drawLionRearQuarter);
 });

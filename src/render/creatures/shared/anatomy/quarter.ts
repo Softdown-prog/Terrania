@@ -34,7 +34,7 @@ export interface QuarterSpec {
 export interface QuarterParts<P extends KitPalette> {
   readonly head: (ctx: CanvasRenderingContext2D, p: P, time: number, s: 1 | -1) => void;
   readonly tail: (ctx: CanvasRenderingContext2D, p: P, time: number, s: 1 | -1) => void;
-  readonly saddle: (ctx: CanvasRenderingContext2D, p: P) => void;
+  readonly saddle: (ctx: CanvasRenderingContext2D, p: P, s: 1 | -1) => void;
 }
 
 function leg<P extends KitPalette>(ctx: CanvasRenderingContext2D, p: P, base: QuarterLeg, s: 1 | -1, u: number, v: number, lift: number): void {
@@ -76,7 +76,7 @@ export function drawQuarterBody<P extends KitPalette>(ctx: CanvasRenderingContex
   if (s < 0) parts.head(ctx, p, time, s);
   body(ctx, p, spec, s);
   if (s > 0) parts.head(ctx, p, time, s);
-  parts.saddle(ctx, p);
+  parts.saddle(ctx, p, s);
   ctx.restore();
   leg(ctx, p, rearLeg, s, -reach, spread, lifts[1]);
   leg(ctx, p, frontLeg, s, reach, spread, lifts[0]);
