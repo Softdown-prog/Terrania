@@ -15,6 +15,7 @@ import { getBiomeAt } from "../world/biomes.ts";
 import { caveThemeAt, type CaveTheme } from "../world/caves.ts";
 import { CHUNK_TILES, TILE_SIZE, getTile } from "../world/terrain.ts";
 import { hash2 } from "../world/random.ts";
+import { detourStep, newDetour, noteProgress, type DetourState } from "../monsters/detour.ts";
 import type { Player } from "./Player.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
 
@@ -36,6 +37,8 @@ export class RegionalMonster extends Slime {
   private quietSeconds = 0;
   private regenElapsed = 0;
   private readonly strikeSeed: number;
+  /** Desvio de obstáculo na perseguição (ADR 0205). */
+  private readonly detour: DetourState;
   /** O ponto onde nasceu: a ronda gira em volta dele e a criatura volta para ele depois de uma perseguição. */
   readonly homeX: number;
   readonly homeY: number;
@@ -47,6 +50,7 @@ export class RegionalMonster extends Slime {
     this.homeY = y;
     this.definition = CREATURE_CATALOG[kind];
     this.strikeSeed = [...id].reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261);
+    this.detour = newDetour(this.strikeSeed);
   }
   get casting(): number { return Math.min(1, this.windup / .42); }
   /** Armadura só contra golpes físicos; DOT elemental continua independente. */
@@ -119,7 +123,9 @@ export class RegionalMonster extends Slime {
       const vultureRage=ability.special==="carrion-dive" && hero.hp < hero.maxHp*.5 ? 1.45 : 1;
       const speed = ability.speed * this.swordSpeedMultiplier * speedBoost * vultureRage * (1 + .18 * this.enraged);
       const step=pursuitStep(this.kind,this.phase,dx,dy,d);
-      moveBody(this,step.x*speed*step.pace*dt,step.y*speed*step.pace*dt,monsterWorld);
+      const dir=detourStep(this.detour,step,dt),px=this.x,py=this.y;
+      moveBody(this,dir.x*speed*step.pace*dt,dir.y*speed*step.pace*dt,monsterWorld);
+      noteProgress(this.detour,((this.x-px)*dx+(this.y-py)*dy)/d,speed*step.pace*dt,dt);
     } else if (d >= 245 && this.hurtTime <= 0 && this.windup <= 0) {
       // Sem ver o herói, ronda em volta de casa (ADR 0175) em vez de ficar parada.
       const walk=patrolStep(this.strikeSeed,this.phase,this.homeX-this.x,this.homeY-this.y,SPECIES_BEHAVIORS[this.kind]);

@@ -278,6 +278,7 @@
 - [`docs/adr/0202-mais-lagos-congelados-no-norte.md`](../../docs/adr/0202-mais-lagos-congelados-no-norte.md)
 - [`docs/adr/0203-bando-de-corvos-do-norte.md`](../../docs/adr/0203-bando-de-corvos-do-norte.md)
 - [`docs/adr/0204-esquimo-cacador.md`](../../docs/adr/0204-esquimo-cacador.md)
+- [`docs/adr/0205-auditoria-do-caminhar-e-desvio-de-obstaculo.md`](../../docs/adr/0205-auditoria-do-caminhar-e-desvio-de-obstaculo.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

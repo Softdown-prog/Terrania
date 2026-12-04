@@ -15,7 +15,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/east/index.ts`](../../src/monsters/east/index.ts)
 - [`src/monsters/west/index.ts`](../../src/monsters/west/index.ts)
 
-## Todos os arquivos deste módulo (64)
+## Todos os arquivos deste módulo (65)
 
 - [`src/monsters/README.md`](../../src/monsters/README.md)
 - [`src/monsters/behavior.ts`](../../src/monsters/behavior.ts)
@@ -33,6 +33,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/center/snakes/vine-snake.ts`](../../src/monsters/center/snakes/vine-snake.ts)
 - [`src/monsters/center/spiders/root-spider.ts`](../../src/monsters/center/spiders/root-spider.ts)
 - [`src/monsters/center/wolves/gray-wolf.ts`](../../src/monsters/center/wolves/gray-wolf.ts)
+- [`src/monsters/detour.ts`](../../src/monsters/detour.ts)
 - [`src/monsters/east/crabs/coral-crab.ts`](../../src/monsters/east/crabs/coral-crab.ts)
 - [`src/monsters/east/index.ts`](../../src/monsters/east/index.ts)
 - [`src/monsters/east/octopuses/abyssal-octopus.ts`](../../src/monsters/east/octopuses/abyssal-octopus.ts)

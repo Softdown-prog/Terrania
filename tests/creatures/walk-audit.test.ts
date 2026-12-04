@@ -1,0 +1,154 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { Player } from "../../src/actors/Player.ts";
+import { RegionalMonster, regionalSurfaceSpawns } from "../../src/actors/RegionalMonster.ts";
+import { northShoreSpawns } from "../../src/actors/northSpawns.ts";
+import { northFlockSpawns } from "../../src/actors/northFlockSpawns.ts";
+import { REGIONAL_CREATURE_KINDS, type RegionalCreatureKind } from "../../src/monsters/catalog.ts";
+import { OfflineSimulation, type OfflineSave } from "../../src/engine/OfflineSimulation.ts";
+import { MAX_EXPERIENCE } from "../../src/engine/character/Experience.ts";
+import { canWalkOnSeed } from "../../src/world/collision.ts";
+import { respawnSecondsForId } from "../../src/engine/combat/respawn.ts";
+
+/**
+ * Auditoria do caminhar (pedido do dono): **toda** criatura nova passa por aqui sem precisar de teste próprio. O dono já viu a regressão três vezes: criaturas que andam de
+ * lado, que não se movimentam no começo e respawn irregular. Esta lista de espécies vem do catálogo: uma espécie nova entra sozinha, e só fica parada na ronda se for
+ * acrescentada de propósito à lista fechada `STATIONARY_ON_PATROL`.
+ */
+const SEED = 842136;
+const TICK = 1 / 60;
+const STILL = { x: 0, y: 0 };
+const OPEN = { canMove: () => true, speedAt: () => 1 };
+/** Quem de propósito não faz ronda: o verme da areia (sai da toca só para atacar) e as de `roam: 0` (planta, raiz, raiz-viva e o Ent Ancião). */
+const STATIONARY_ON_PATROL: readonly RegionalCreatureKind[] = ["carrion-sandworm", "cactus-sprout", "living-root", "elder-cave-ent"];
+
+function chase(kind: RegionalCreatureKind, heroX: number, heroY = 0, seconds = 5): { monster: RegionalMonster; wrongFacing: number; hero: Player } {
+  const hero = new Player(); hero.x = heroX; hero.y = heroY;
+  const monster = new RegionalMonster("audit:" + kind, kind, 0, 0);
+  let wrongFacing = 0;
+  for (let i = 0; i < seconds * 20; i++) {
+    const before = monster.x, beforeY = monster.y;
+    monster.update(1 / 20, hero, OPEN, 0, false);
+    const sx = monster.x - before, sy = monster.y - beforeY;
+    // vale a regra do jogo: só vira quando o passo é mais de lado que de frente (ao menos 40 %)
+    if (Math.abs(sx) > .05 && Math.abs(sx) >= Math.abs(sy) * .4 && monster.facing !== (sx < 0 ? -1 : 1)) wrongFacing++;
+  }
+  return { monster, wrongFacing, hero };
+}
+
+test("toda espécie anda na direção do herói quando ele está perto, dos dois lados, e olha para onde anda", () => {
+  for (const kind of REGIONAL_CREATURE_KINDS) for (const side of [1, -1]) {
+    const { monster, wrongFacing } = chase(kind, side * 150, 30);
+    assert.ok(Math.hypot(monster.x, monster.y) > 20, `${kind}: não saiu do lugar com o herói a ${side * 150}`);
+    assert.ok(monster.x * side > 10, `${kind}: andou para o lado errado`);
+    assert.equal(wrongFacing, 0, `${kind}: andou de lado (olhando para o lado contrário ao do passo)`);
+    assert.equal(monster.facing, side, `${kind}: parou de costas para o herói`);
+  }
+});
+
+test("toda espécie faz ronda quando o herói está longe, exceto a lista fechada das paradas de propósito", () => {
+  assert.deepEqual([...STATIONARY_ON_PATROL].sort(), ["cactus-sprout", "carrion-sandworm", "elder-cave-ent", "living-root"]);
+  for (const kind of REGIONAL_CREATURE_KINDS) {
+    const hero = new Player(); hero.x = -600; hero.y = 0;
+    const monster = new RegionalMonster("patrol:" + kind, kind, 0, 0);
+    let farthest = 0, wrongFacing = 0;
+    for (let i = 0; i < 60 * 20; i++) {
+      const bx = monster.x, by = monster.y;
+      monster.update(1 / 20, hero, OPEN, 0, false);
+      farthest = Math.max(farthest, Math.hypot(monster.x, monster.y));
+      const sx = monster.x - bx, sy = monster.y - by;
+      if (Math.abs(sx) > .05 && Math.abs(sx) >= Math.abs(sy) * .4 && monster.facing !== (sx < 0 ? -1 : 1)) wrongFacing++;
+    }
+    if (STATIONARY_ON_PATROL.includes(kind)) assert.equal(farthest, 0, `${kind}: devia ficar parada`);
+    else assert.ok(farthest > 10, `${kind}: ficou parada a ronda inteira (um minuto)`);
+    assert.equal(wrongFacing, 0, `${kind}: andou de lado na ronda`);
+  }
+});
+
+test("um obstáculo entre a criatura e o herói não a deixa empacada: toda espécie que persegue dá a volta", () => {
+  const wall = { canMove: (x: number, y: number) => !(x > 60 && x < 92 && Math.abs(y) < 26), speedAt: () => 1 };
+  for (const kind of REGIONAL_CREATURE_KINDS) {
+    const hero = new Player(); hero.x = 200; hero.y = 0;
+    const monster = new RegionalMonster("wall:" + kind, kind, 0, 0);
+    let reachedAround = false;
+    for (let i = 0; i < 12 * 20 && !reachedAround; i++) {
+      monster.update(1 / 20, hero, wall, 0, false);
+      if (monster.x >= 92 || Math.abs(monster.y) >= 26) reachedAround = true;
+    }
+    assert.ok(reachedAround, `${kind}: ficou presa atrás da pedra (x ${monster.x.toFixed(0)}, y ${monster.y.toFixed(0)})`);
+  }
+});
+
+const saveAt = (x: number, y: number, over: Partial<OfflineSave> = {}): OfflineSave => ({ seed: SEED, x, y, hp: 100_000, kills: 0, defeated: [],
+  experience: MAX_EXPERIENCE, inventory: { gel: 0, potion: 0, questRewardClaimed: false }, ...over });
+const SAMPLE_KINDS: readonly RegionalCreatureKind[] = ["eskimo-hunter", "blizzard-crow", "snow-hare", "arctic-fox", "brutal-walrus", "leopard-seal", "boreal-yeti", "glacial-wolf", "tundra-mammoth", "runic-polar-bear", "frost-spirit", "frost-banshee"];
+function realSpawns(): Map<string, RegionalMonster[]> {
+  const found = new Map<string, RegionalMonster[]>();
+  for (let cx = -330; cx <= 330; cx += 3) for (let cy = -330; cy <= -150; cy += 3)
+    for (const mob of [...regionalSurfaceSpawns(cx, cy, SEED), ...northShoreSpawns(cx, cy, SEED), ...northFlockSpawns(cx, cy, SEED)]) {
+      if (!SAMPLE_KINDS.includes(mob.kind)) continue;
+      const list = found.get(mob.kind) ?? []; list.push(mob); found.set(mob.kind, list);
+    }
+  return found;
+}
+const spawns = realSpawns();
+
+test("no mundo de verdade (com árvores, pedras, geleiras e lagos), as criaturas do Norte saem do lugar quando o herói chega", () => {
+  for (const kind of SAMPLE_KINDS) {
+    const list = spawns.get(kind) ?? []; assert.ok(list.length >= 8, `${kind}: poucos nascimentos na amostra (${list.length})`);
+    let tried = 0, stuck = 0;
+    for (const spawned of list.filter((_, i) => i % Math.floor(list.length / 8) === 0).slice(0, 8)) {
+      const heroAt = ([[170, 0], [-170, 0], [0, 170], [0, -170]] as const).find(([ox, oy]) => canWalkOnSeed(spawned.x + ox, spawned.y + oy, SEED));
+      if (!heroAt) continue;
+      const sim = new OfflineSimulation(SEED, saveAt(spawned.x + heroAt[0], spawned.y + heroAt[1]));
+      sim.update(TICK, STILL, false, null);
+      const mob = sim.slimes.get(spawned.id); if (!mob) continue;
+      tried++;
+      const x0 = mob.x, y0 = mob.y;
+      for (let i = 0; i < 60 * 6; i++) sim.update(TICK, STILL, false, null);
+      if (Math.hypot(mob.x - x0, mob.y - y0) < 12) stuck++;
+    }
+    assert.ok(tried >= 5, `${kind}: só ${tried} nasceram perto do herói`);
+    assert.equal(stuck, 0, `${kind}: ${stuck} de ${tried} ficaram sem se mexer no mundo de verdade`);
+  }
+});
+
+const spendTime = (sim: OfflineSimulation, seconds: number): void => { for (let i = 0; i < seconds * 10; i++) sim.advanceClock(.1); };
+
+test("o respawn é regular: o derrotado só volta depois do prazo e com o herói longe, em todo tipo de nascimento do Norte", () => {
+  for (const kind of ["eskimo-hunter", "blizzard-crow", "brutal-walrus"] as const) {
+    const spawned = (spawns.get(kind) ?? [])[0]!;
+    const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 64, spawned.y));
+    sim.update(TICK, STILL, false, null);
+    assert.ok(sim.slimes.has(spawned.id), `${kind}: nasceu perto do herói`);
+    sim.slimes.delete(spawned.id); sim.defeated.add(spawned.id); sim.noteDefeat(spawned.id, kind);
+    const seconds = respawnSecondsForId(spawned.id, kind)!;
+    assert.ok(seconds >= 60 && seconds <= 600, `${kind}: prazo ${seconds}`);
+    spendTime(sim, seconds - 5);
+    for (let i = 0; i < 400; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), true, `${kind}: voltou antes do prazo`);
+    spendTime(sim, 10);
+    for (let i = 0; i < 400; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), true, `${kind}: voltou na cara do herói`);
+    sim.player.x = spawned.x + 900; sim.player.y = spawned.y;
+    for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), false, `${kind}: com o herói longe e o prazo vencido, devia voltar`);
+  }
+});
+
+test("ao voltar, a criatura reaparece no mesmo lugar e com a vida cheia", () => {
+  const spawned = (spawns.get("eskimo-hunter") ?? [])[0]!;
+  const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 64, spawned.y));
+  sim.update(TICK, STILL, false, null);
+  const first = sim.slimes.get(spawned.id)!; first.hp = 5;
+  sim.slimes.delete(spawned.id); sim.defeated.add(spawned.id); sim.noteDefeat(spawned.id, "eskimo-hunter");
+  spendTime(sim, respawnSecondsForId(spawned.id, "eskimo-hunter")! + 5);
+  sim.player.x = spawned.x + 900; sim.player.y = spawned.y;
+  for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
+  sim.player.x = spawned.x + 70; sim.player.y = spawned.y;
+  for (let i = 0; i < 5; i++) sim.update(TICK, STILL, false, null);
+  const back = sim.slimes.get(spawned.id);
+  assert.ok(back, "voltou ao mundo ao se aproximar");
+  assert.equal(back!.hp, 110, "vida cheia");
+  assert.ok(Math.hypot(back!.homeX - spawned.x, back!.homeY - spawned.y) < 1, "no lugar de nascimento");
+});

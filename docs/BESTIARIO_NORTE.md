@@ -44,4 +44,4 @@
 4. **L4:** fantasma, espectro e o cavaleiro congelado (20 a 22), com as ruínas.
 5. **L5:** gigante e dragão jovem (23, 24).
 6. **L6:** a masmorra do Norte (3 andares), o gigante ancião e o Dragão Boreal.
-Cada lote: ficha, painter, arte no contrato, saque, testes, e o bot de QA ganha as criaturas.
+Cada lote: ficha, painter, arte no contrato, saque, testes, e o bot de QA ganha as criaturas. **Sempre**: conferir o caminhar da criatura nova (anda para o herói, olha para onde anda, faz ronda, não empaca em obstáculo, respawn regular): a auditoria `tests/creatures/walk-audit.test.ts` cobre toda espécie do catálogo (ADR 0205); se o lote mexer em nascimento, conferir também no mundo de verdade.
