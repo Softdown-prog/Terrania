@@ -8,7 +8,7 @@
 | 1 | Lobo de Cristal Glacial *(existe)* | médio | 140 | 25 | 110 | mordida rápida | tundra, caverna | Presa de cristal |
 | 2 | Urso Polar Rúnico *(existe)* | elite | 340 | 34 | 260 | congela | gelo | Garra rúnica |
 | 3 | Yeti Boreal *(existe; desenho refeito de perfil, ADR 0194)* | elite | 380 | 36 | 280 | bola de neve, congela | montanhas | Pelo de yeti |
-| 4 | Mamute Blindado da Tundra *(existe)* | elite | 450 | 40 | 340 | pisão que atordoa | tundra | Presa de mamute |
+| 4 | Mamute Blindado da Tundra *(existe; desenho refeito, ADR 0195)* | elite | 450 | 40 | 340 | pisão que atordoa | tundra | Presa de mamute |
 | 5 | Banshee Gélida *(existe)* | médio | 200 | 27 | 150 | grito, deixa lento | cavernas | Essência gélida |
 | 6 | Espírito do Gelo *(existe)* | médio | 190 | 26 | 140 | lança gelo, atrasa os golpes | cavernas | Fragmento espectral |
 | 7 | Lebre da Neve *(existe, ADR 0189)* | comum | 30 | 5 | 12 | foge aos saltos (com 60 % da vida ou menos) | tundra e campo de neve | Pelo Branco, Carne de Lebre |
