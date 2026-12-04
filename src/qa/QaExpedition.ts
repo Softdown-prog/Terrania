@@ -3,6 +3,7 @@ import { canStrike } from "../engine/combat/combat.ts";
 import { PICKUP_DISTANCE } from "../engine/character/loot.ts";
 import { TapNavigator, clearPath, findWalkingPath, type Point } from "../engine/movement/TapNavigator.ts";
 import { TILE_SIZE, chunkOf } from "../world/terrain.ts";
+import { MAX_SEARCH_SEGMENTS, scoutSurfaceSegment } from "./QaSurfaceSearch.ts";
 
 const DT = 1 / 60;
 const STILL: Point = { x: 0, y: 0 };
@@ -103,6 +104,7 @@ export function runExpeditionQa(options: ExpeditionQaOptions = {}): ExpeditionQa
   let failedRoutes = 0;
   let collected = 0;
   let completed = 0;
+  let segments = 0;
   let currentMonster: string | null = null;
 
   const at = (): Point => coords(sim.player);
@@ -126,7 +128,11 @@ export function runExpeditionQa(options: ExpeditionQaOptions = {}): ExpeditionQa
     walkedUnits += travelled;
     if (Math.hypot(input.x, input.y) > 0.2 && travelled < 0.02) blockedSteps++;
     const died = sim.respawn();
-    if (died) deaths++;
+    if (died) {
+      deaths++;
+      unreachable.clear();
+      segments = 0;
+    }
     mark();
     return died;
   };
@@ -159,6 +165,14 @@ export function runExpeditionQa(options: ExpeditionQaOptions = {}): ExpeditionQa
       failedRoutes++;
     }
     if (!candidateId || !approach) {
+      if (segments < MAX_SEARCH_SEGMENTS && ticks < maxTicks) {
+        segments++;
+        const beforeDeaths = deaths;
+        const moved = scoutSurfaceSegment(sim, 600, unreachable, step, maxTicks - ticks);
+        if (deaths > beforeDeaths)
+          record("navigation", "failed", "Jogador morreu durante a busca por slime natural");
+        if (moved) continue;
+      }
       record("navigation", "failed", "Sem próximo slime natural com rota A* caminhável");
       break;
     }

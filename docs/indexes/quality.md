@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (322)
+## Todos os arquivos deste módulo (324)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -24,6 +24,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`src/qa/QaKnight100.ts`](../../src/qa/QaKnight100.ts)
 - [`src/qa/QaMage.ts`](../../src/qa/QaMage.ts)
 - [`src/qa/QaNatural.ts`](../../src/qa/QaNatural.ts)
+- [`src/qa/QaSurfaceSearch.ts`](../../src/qa/QaSurfaceSearch.ts)
 - [`tests/README.md`](../../tests/README.md)
 - [`tests/alchemy.test.ts`](../../tests/alchemy.test.ts)
 - [`tests/archer-arrow-render.test.ts`](../../tests/archer-arrow-render.test.ts)
@@ -277,6 +278,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/qa-expedition.test.ts`](../../tests/qa-expedition.test.ts)
 - [`tests/qa-mage.test.ts`](../../tests/qa-mage.test.ts)
 - [`tests/qa-natural.test.ts`](../../tests/qa-natural.test.ts)
+- [`tests/qa/surface-search.test.ts`](../../tests/qa/surface-search.test.ts)
 - [`tests/quality-gates.test.ts`](../../tests/quality-gates.test.ts)
 - [`tests/quest-journal.test.ts`](../../tests/quest-journal.test.ts)
 - [`tests/quest-panel-close.test.ts`](../../tests/quest-panel-close.test.ts)
