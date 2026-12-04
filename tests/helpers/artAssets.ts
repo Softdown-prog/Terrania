@@ -4,7 +4,7 @@ import { renderMireHydraCreature } from "../../src/render/creatures/south/hydras
 import { renderDuneScorpionCreature } from "../../src/render/creatures/south/scorpions/duneScorpion.ts";
 import { renderSolarScarabCreature } from "../../src/render/creatures/south/beetles/solarScarab.ts";
 import { renderBorealYetiCreature, drawBorealYeti, CREATURE_PALETTE as BOREAL_YETI_PALETTE } from "../../src/render/creatures/north/yetis/borealYeti.ts";
-import { renderGlacialWolfCreature } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
+import { renderGlacialWolfCreature, drawGlacialWolf, CREATURE_PALETTE as GLACIAL_WOLF_PALETTE } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
 import { renderFrostSpiritCreature } from "../../src/render/creatures/north/spirits/frostSpirit.ts";
 import { renderCoralCrabCreature } from "../../src/render/creatures/east/crabs/coralCrab.ts";
 import { renderStormSerpentCreature } from "../../src/render/creatures/east/serpents/stormSerpent.ts";
@@ -86,7 +86,6 @@ import { renderCactusSproutCreature } from "../../src/render/creatures/south/pla
 import { renderRegionalFrame } from "../../src/render/creatures/shared/regionalFrame.ts";
 import { renderWave2Frame } from "../../src/render/creatures/shared/wave2Frame.ts";
 import { renderWave3Frame } from "../../src/render/creatures/shared/wave3Frame.ts";
-import { drawWolf } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
 import { griffin } from "../../src/render/creatures/west/griffins/summitGriffin.ts";
 import { rat } from "../../src/render/creatures/south/rats/duneRat.ts";
 import { renderDuneRatDetail } from "../../src/render/creatures/south/rats/duneRat.ts";
@@ -415,6 +414,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Urso Polar Rúnico (sem moldura)",tier:"creature",fn:"drawRunicPolarBear",
     draw:c=>drawRunicPolarBear(c,RUNIC_POLAR_BEAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Lobo Glacial (sem moldura)",tier:"creature",fn:"drawGlacialWolf",
+    draw:c=>drawGlacialWolf(c,GLACIAL_WOLF_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Yeti Boreal (sem moldura)",tier:"creature",fn:"drawBorealYeti",
     draw:c=>drawBorealYeti(c,BOREAL_YETI_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Mamute Blindado (sem moldura)",tier:"creature",fn:"drawTundraMammoth",
@@ -613,7 +614,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>{const spec={x:-8,hipY:-30,top:10,knee:5.4,ankle:3.2,upper:15.5,lower:15,foot:"hoof",far:false,splay:.6} as const;drawAxialLeg(c,MOUNT_PALETTES.warhorse,spec,3);drawAxialLeg(c,MOUNT_PALETTES.warhorse,{...spec,x:8,far:true},0);}},
   {id:"frame de composição regional",tier:"creature",fn:"renderRegionalFrame",
     draw:c=>renderRegionalFrame(c,{kind:"glacial-wolf",hp:CREATURE_CATALOG["glacial-wolf"].maxHp},0,0,1,
-      {base:"#368cc4",light:"#a0f0fd",dark:"#24436e",accent:"#5bccf9",eye:"#e9fcfc"},drawWolf)},
+      {base:"#368cc4",light:"#a0f0fd",dark:"#24436e",accent:"#5bccf9",eye:"#e9fcfc"},
+      (surface,colors,t)=>drawGlacialWolf(surface,{...colors,extra:"#9cc3dc"},t,{seed:.3,phase:0,moving:0,bite:0,wound:0}))},
   {id:"frame de composição segunda leva",tier:"creature",fn:"renderWave2Frame",
     draw:c=>renderWave2Frame(c,{kind:"summit-griffin",hp:CREATURE_CATALOG["summit-griffin"].maxHp},0,0,1,
       {base:"#88909e",dark:"#414957",light:"#d2d6d6",accent:"#d5a24c",eyes:"#ffc866"},griffin)},

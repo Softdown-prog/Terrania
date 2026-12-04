@@ -4,7 +4,7 @@ import { octopus } from "../src/render/creatures/east/octopuses/abyssalOctopus.t
 import { drawBasaltGolem } from "../src/render/creatures/west/golems/basaltGolem.ts";
 import { drawHydra } from "../src/render/creatures/south/hydras/mireHydra.ts";
 import { drawDraconid } from "../src/render/creatures/west/draconids/cliffDraconid.ts";
-import { drawWolf } from "../src/render/creatures/north/wolves/glacialWolf.ts";
+import { drawGlacialWolf, CREATURE_PALETTE as GLACIAL_WOLF_PALETTE } from "../src/render/creatures/north/wolves/glacialWolf.ts";
 import { drawScorpion } from "../src/render/creatures/south/scorpions/duneScorpion.ts";
 import { drawCrab } from "../src/render/creatures/east/crabs/coralCrab.ts";
 import { drawSerpent } from "../src/render/creatures/east/serpents/stormSerpent.ts";
@@ -248,7 +248,7 @@ test("seis anatomias especializadas animam passada e conjuração reais, com sa�
   const bulky={base:"#a4a9ad",dark:"#344351",light:"#edf8f7",accent:"#ff9955",eyes:"#f6d181"};
   type Detail=(ctx:CanvasRenderingContext2D,phase:number,moving:number,casting:number)=>void;
   const species:ReadonlyArray<{kind:string;draw:Detail}>=[
-    {kind:"glacial-wolf",draw:(c,p,m,a)=>drawWolf(c,regional,1.3,p,m,a)},
+    {kind:"glacial-wolf",draw:(c,p,m,a)=>drawGlacialWolf(c,GLACIAL_WOLF_PALETTE,1.3,{seed:.3,phase:p,moving:m,bite:a,wound:0})},
     {kind:"dune-scorpion",draw:(c,p,m,a)=>drawScorpion(c,regional,1.3,p,m,a)},
     {kind:"coral-crab",draw:(c,p,m,a)=>drawCrab(c,regional,1.3,p,m,a)},
     {kind:"storm-serpent",draw:(c,p,m,a)=>drawSerpent(c,regional,1.3,p,m,a)},

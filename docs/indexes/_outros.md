@@ -270,6 +270,7 @@
 - [`docs/adr/0194-yeti-boreal-redesenhado-de-perfil.md`](../../docs/adr/0194-yeti-boreal-redesenhado-de-perfil.md)
 - [`docs/adr/0195-mamute-blindado-redesenhado.md`](../../docs/adr/0195-mamute-blindado-redesenhado.md)
 - [`docs/adr/0196-urso-polar-runico-redesenhado.md`](../../docs/adr/0196-urso-polar-runico-redesenhado.md)
+- [`docs/adr/0197-lobo-glacial-redesenhado.md`](../../docs/adr/0197-lobo-glacial-redesenhado.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

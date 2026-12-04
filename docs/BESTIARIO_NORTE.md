@@ -5,7 +5,7 @@
 ## As 26 criaturas (6 que já existem + 20 novas)
 | # | Criatura | Tier | Vida | Dano | XP | Ataque e efeito | Onde | Saque |
 | ---: | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| 1 | Lobo de Cristal Glacial *(existe)* | médio | 140 | 25 | 110 | mordida rápida | tundra, caverna | Presa de cristal |
+| 1 | Lobo de Cristal Glacial *(existe; desenho refeito, ADR 0197)* | médio | 140 | 25 | 110 | mordida rápida | tundra, caverna | Presa de cristal |
 | 2 | Urso Polar Rúnico *(existe; desenho refeito, ADR 0196)* | elite | 340 | 34 | 260 | congela | gelo | Garra rúnica |
 | 3 | Yeti Boreal *(existe; desenho refeito de perfil, ADR 0194)* | elite | 380 | 36 | 280 | bola de neve, congela | montanhas | Pelo de yeti |
 | 4 | Mamute Blindado da Tundra *(existe; desenho refeito, ADR 0195)* | elite | 450 | 40 | 340 | pisão que atordoa | tundra | Presa de mamute |
