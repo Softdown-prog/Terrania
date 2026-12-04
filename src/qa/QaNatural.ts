@@ -2,6 +2,7 @@ import { OfflineSimulation } from "../engine/OfflineSimulation.ts";
 import { canStrike } from "../engine/combat/combat.ts";
 import { PICKUP_DISTANCE } from "../engine/character/loot.ts";
 import { TapNavigator, clearPath, findWalkingPath, type Point } from "../engine/movement/TapNavigator.ts";
+import { MAX_SEARCH_SEGMENTS, scoutSurfaceSegment } from "./QaSurfaceSearch.ts";
 
 const DT = 1 / 60;
 const ZERO: Point = { x: 0, y: 0 };
@@ -68,28 +69,38 @@ export function runNaturalQa(seed = 842136): NaturalReport {
   step(ZERO);
   const discovered = sim.slimes.size;
   record("discovery", discovered ? "passed" : "failed", "Spawns naturais: " + discovered);
-  const candidates = [...sim.slimes.values()]
-    .filter(m => distance(sim.player, m) < 610)
-    .sort((a, b) => distance(sim.player, a) - distance(sim.player, b) ||
-      a.id.localeCompare(b.id)).slice(0, 20);
   let firstGoal: Point | null = null;
-  for (const monster of candidates) {
-    const points = OFFSETS.map(offset => ({
-      x: monster.x + offset.x, y: monster.y + offset.y,
-    })).sort((a, b) => distance(sim.player, a) - distance(sim.player, b));
-    for (const p of points) {
-      if (!sim.collision.canMove(p.x, p.y)) continue;
-      if (findWalkingPath(sim.player, p, sim.collision)) {
-        targetMonsterId = monster.id;
-        firstGoal = p;
-        reachable++;
-        break;
+  const excluded = new Set<string>();
+  for (let segments = 0; segments <= MAX_SEARCH_SEGMENTS; segments++) {
+    const candidates = [...sim.slimes.values()]
+      .filter(m => distance(sim.player, m) < 610)
+      .sort((a, b) => distance(sim.player, a) - distance(sim.player, b) ||
+        a.id.localeCompare(b.id)).slice(0, 20);
+    for (const monster of candidates) {
+      const points = OFFSETS.map(offset => ({
+        x: monster.x + offset.x, y: monster.y + offset.y,
+      })).sort((a, b) => distance(sim.player, a) - distance(sim.player, b));
+      for (const p of points) {
+        if (!sim.collision.canMove(p.x, p.y)) continue;
+        if (findWalkingPath(sim.player, p, sim.collision)) {
+          targetMonsterId = monster.id;
+          firstGoal = p;
+          reachable++;
+          break;
+        }
       }
+      if (firstGoal) break;
     }
-    if (firstGoal) break;
+    if (firstGoal || segments === MAX_SEARCH_SEGMENTS) break;
+    if (!scoutSurfaceSegment(sim, 610, excluded, input => {
+      step(input);
+      return sim.awaitingRespawn;
+    }) || sim.awaitingRespawn) break;
   }
   if (!targetMonsterId || !firstGoal) {
-    record("navigation", "failed", "Nenhum alvo natural alcançável por A*");
+    record("navigation", "failed", sim.awaitingRespawn
+      ? "Jogador morreu durante a busca por slime natural"
+      : "Nenhum alvo natural alcançável por A*");
     record("combat", "skipped", "Não há monstro alcançável");
     record("loot", "skipped", "Não houve combate");
   } else {

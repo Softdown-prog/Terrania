@@ -22,6 +22,15 @@ O relatório JSON v7 possui **seis** cenários independentes (a patrulha da `Roo
 - **mage** (`src/qa/QaMage.ts`, ADR 0086): o Mago em todo o conteúdo dele: nasce com mana cheia e vestido; a magia derruba um slime com experiência e saque; **cada um dos onze cajados** gasta a mana pela regra do intervalo; **cada uma das 14 peças de roupa** só se veste no nível dela e só o Mago veste; os números de bônus são inteiros de 0 a 100 e a soma respeita o teto; comer devolve mana; o save guarda classe, mana e roupas.
 
 A expedição usa orçamento global de ticks e limite de replanejamentos.
+Se não encontra um alvo alcançável no raio inicial (610 px no natural, 600 px na
+expedição), o bot tenta até quatro trechos intermediários em direção aos slimes
+já gerados. Cada trecho usa o A* habitual e movimento real, por até 480 ticks,
+contados no orçamento da expedição. A busca reavalia os alvos após andar e limpa
+rotas descartadas ao renascer; uma derrota continua reprovando o modo estrito.
+
+Na seed `4294967295`, o cenário natural e a expedição alcançam os alvos, vencem
+e recolhem o gel. Na seed `0`, a expedição retoma o percurso e recolhe dois géis,
+mas registra uma derrota e continua reprovando em `--strict`.
 Um NPC hostil pode matar o bot; o relatório mostra o ocorrido e o
 respawn normal do motor (sem garantir que o combate será recuperado).
 O modo --strict reprova a Action com qualquer falha, mas preserva o
