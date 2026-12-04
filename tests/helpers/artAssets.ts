@@ -60,6 +60,7 @@ import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/ge
 import { renderWildBoarCreature, drawWildBoar, CREATURE_PALETTE as WILD_BOAR_PALETTE } from "../../src/render/creatures/center/boars/wildBoar.ts";
 import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
 import { renderSnowHareCreature, drawSnowHare, CREATURE_PALETTE as SNOW_HARE_PALETTE } from "../../src/render/creatures/north/hares/snowHare.ts";
+import { renderArcticFoxCreature, drawArcticFox, CREATURE_PALETTE as ARCTIC_FOX_PALETTE } from "../../src/render/creatures/north/foxes/arcticFox.ts";
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
 import { renderHealGlow } from "../../src/render/healGlow.ts";
@@ -399,6 +400,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawWildBoar(c,WILD_BOAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"norte snow-hare",tier:"creature",fn:"renderSnowHareCreature",
     draw:c=>renderSnowHareCreature(c,{kind:"snow-hare",hp:CREATURE_CATALOG["snow-hare"].maxHp,id:"art-north-snow-hare",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte arctic-fox",tier:"creature",fn:"renderArcticFoxCreature",
+    draw:c=>renderArcticFoxCreature(c,{kind:"arctic-fox",hp:CREATURE_CATALOG["arctic-fox"].maxHp,id:"art-north-arctic-fox",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho da Raposa Ártica (sem moldura)",tier:"creature",fn:"drawArcticFox",
+    draw:c=>drawArcticFox(c,ARCTIC_FOX_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho da Lebre da Neve (sem moldura)",tier:"creature",fn:"drawSnowHare",
     draw:c=>drawSnowHare(c,SNOW_HARE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Lobo Cinzento (sem moldura)",tier:"creature",fn:"drawGrayWolf",

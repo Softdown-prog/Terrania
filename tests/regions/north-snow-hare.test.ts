@@ -30,7 +30,7 @@ test("a ficha: 30 de vida, golpe de 5, 12 de experiência, só na neve do Norte 
   assert.deepEqual(snowHare.caveThemes, []);
   assert.equal(NORTH_MONSTERS["snow-hare"], snowHare);
   assert.equal(CREATURE_CATALOG["snow-hare"], snowHare);
-  assert.deepEqual([...NORTH_COMMON_KINDS], ["snow-hare"]);
+  assert.deepEqual([...NORTH_COMMON_KINDS], ["snow-hare", "arctic-fox"]);
   assert.ok(REGIONAL_CREATURE_KINDS.includes("snow-hare"));
   for (const theme of ["basalt", "marsh", "desert", "glacial", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("snow-hare"), theme);
 });

@@ -21,6 +21,7 @@ import { frostSpiritBehavior } from "./north/spirits/frost-spirit.ts";
 import { glacialWolfBehavior } from "./north/wolves/glacial-wolf.ts";
 import { borealYetiBehavior } from "./north/yetis/boreal-yeti.ts";
 import { snowHareBehavior } from "./north/hares/snow-hare.ts";
+import { arcticFoxBehavior } from "./north/foxes/arctic-fox.ts";
 import { sandBeetleBehavior } from "./south/beetles/sand-beetle.ts";
 import { solarScarabBehavior } from "./south/beetles/solar-scarab.ts";
 import { mirageImpBehavior } from "./south/demons/mirage-imp.ts";
@@ -105,6 +106,7 @@ export const SPECIES_BEHAVIORS: Readonly<Record<RegionalCreatureKind, SpeciesBeh
   "living-root": livingRootBehavior,
   "elder-cave-ent": elderCaveEntBehavior,
   "snow-hare": snowHareBehavior,
+  "arctic-fox": arcticFoxBehavior,
 });
 
 /** A direção e o ritmo mudam conforme a espécie, sem contornar colisões. */

@@ -12,7 +12,7 @@
 | 5 | Banshee Gélida *(existe)* | médio | 200 | 27 | 150 | grito, deixa lento | cavernas | Essência gélida |
 | 6 | Espírito do Gelo *(existe)* | médio | 190 | 26 | 140 | lança gelo, atrasa os golpes | cavernas | Fragmento espectral |
 | 7 | Lebre da Neve *(existe, ADR 0189)* | comum | 30 | 5 | 12 | foge aos saltos (com 60 % da vida ou menos) | tundra e campo de neve | Pelo Branco, Carne de Lebre |
-| 8 | Raposa Ártica | comum | 45 | 9 | 20 | mordida e fuga | planícies nevadas | Pele de raposa |
+| 8 | Raposa Ártica *(existe, ADR 0190)* | comum | 45 | 9 | 20 | morde pelos lados e foge com 35 % da vida ou menos | tundra e campo de neve | Pele de Raposa, Cauda Felpuda |
 | 9 | Morsa Brutal | médio | 180 | 20 | 90 | pancada com as presas, lenta | costa gelada | Presa de morsa |
 | 10 | Foca-Leopardo | médio | 130 | 22 | 85 | investida no gelo fino | costa gelada | Pele manchada |
 | 11 | Esquimó Caçador (hostil) | médio | 110 | 20 | 80 | lança curta (6 tiles) | vilas e acampamentos de gelo | Lança de osso |
@@ -38,7 +38,7 @@
 - **Gigantes e dragões** no alto das montanhas; **a masmorra de vários andares do Norte** (tema `glacial`) termina no Dragão Boreal.
 
 ## Os lotes (proposta)
-1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189); faltam raposa, corvo, morsa e foca.
+1. **L1:** fauna comum (lebre, raposa, corvo), morsa e foca (7 a 10, 16). **Feito:** a lebre (ADR 0189) e a raposa (ADR 0190); faltam corvo, morsa e foca.
 2. **L2:** esquimós e bárbaros (11 a 15) e os acampamentos de gelo.
 3. **L3:** golem de neve, troll do gelo, elemental (17 a 19).
 4. **L4:** fantasma, espectro e o cavaleiro congelado (20 a 22), com as ruínas.

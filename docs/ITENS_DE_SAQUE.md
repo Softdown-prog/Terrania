@@ -100,7 +100,7 @@
 | Polpa de Cacto Hidratante | Brotinho de Cacto Animado | 65% | 1 (Ossuário) | alquimia (Ixtal); missão do Lagarto das Areias (ainda não jogável) |
 | Espinho Verde | Brotinho de Cacto Animado | 55% | 1 (Ossuário) | só vender |
 
-### Norte (17 itens)
+### Norte (19 itens)
 
 | Item | Cai de | Chance | Vale (Ossuário) | Serve para |
 | --- | --- | --- | --- | --- |
@@ -118,6 +118,8 @@
 | Fragmento de Runa | Banshee da Geada | 12% | 5 (Ossuário) | só vender |
 | Pelo Branco | Lebre da Neve | 60% | 1 (Ossuário) | só vender |
 | Carne de Lebre | Lebre da Neve | 45% | 1 (Ossuário) | só vender (comida crua: ver pendência de carne crua) |
+| Pele de Raposa | Raposa Ártica | 55% | 1 (Ossuário) | só vender |
+| Cauda Felpuda | Raposa Ártica | 20% | 2 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

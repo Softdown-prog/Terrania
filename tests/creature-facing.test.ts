@@ -20,9 +20,9 @@ const calls = (kind: string, facing: number | undefined): string[] => {
 };
 const mirrors = (list: string[]) => list.filter(call => call === "scale:-1,1").length;
 
-test("a tabela do lado do desenho só tem espécies de verdade, e só de perfil (dezoito)", () => {
+test("a tabela do lado do desenho só tem espécies de verdade, e só de perfil (dezenove)", () => {
   const kinds = Object.keys(NATURAL_FACING);
-  assert.equal(kinds.length, 18);
+  assert.equal(kinds.length, 19);
   for (const kind of kinds) assert.ok((REGIONAL_CREATURE_KINDS as readonly string[]).includes(kind), kind);
   assert.deepEqual(Object.entries(NATURAL_FACING).filter(([, side]) => side === 1).map(([kind]) => kind).sort(), ["glacial-wolf", "runic-polar-bear", "summit-griffin", "tundra-mammoth"]);
   for (const kind of ["gray-wolf", "wild-boar", "giant-rat", "root-beetle", "root-spider", "vine-snake", "living-root", "elder-cave-ent"]) assert.equal(NATURAL_FACING[kind as keyof typeof NATURAL_FACING], -1, kind);

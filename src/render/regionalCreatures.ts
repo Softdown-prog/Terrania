@@ -7,6 +7,7 @@ import { renderDuneScorpionCreature } from "./creatures/south/scorpions/duneScor
 import { renderSolarScarabCreature } from "./creatures/south/beetles/solarScarab.ts";
 import { renderBorealYetiCreature } from "./creatures/north/yetis/borealYeti.ts";
 import { renderSnowHareCreature } from "./creatures/north/hares/snowHare.ts";
+import { renderArcticFoxCreature } from "./creatures/north/foxes/arcticFox.ts";
 import { renderGlacialWolfCreature } from "./creatures/north/wolves/glacialWolf.ts";
 import { renderFrostSpiritCreature } from "./creatures/north/spirits/frostSpirit.ts";
 import { renderCoralCrabCreature } from "./creatures/east/crabs/coralCrab.ts";
@@ -102,6 +103,7 @@ const CREATURE_RENDERERS:Readonly<Record<RegionalCreatureKind,CreatureRenderer>>
   "living-root":renderLivingRootCreature,
   "elder-cave-ent":renderElderCaveEntCreature,
   "snow-hare":renderSnowHareCreature,
+  "arctic-fox":renderArcticFoxCreature,
 };
 export function renderRegionalCreature(ctx:CanvasRenderingContext2D,
  creature:RegionalCreatureVisual,sx:number,sy:number,time=0):void {
