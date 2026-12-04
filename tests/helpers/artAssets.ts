@@ -62,6 +62,7 @@ import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PAL
 import { renderSnowHareCreature, drawSnowHare, CREATURE_PALETTE as SNOW_HARE_PALETTE } from "../../src/render/creatures/north/hares/snowHare.ts";
 import { renderArcticFoxCreature, drawArcticFox, CREATURE_PALETTE as ARCTIC_FOX_PALETTE } from "../../src/render/creatures/north/foxes/arcticFox.ts";
 import { renderBlizzardCrowCreature, drawBlizzardCrow, CREATURE_PALETTE as BLIZZARD_CROW_PALETTE } from "../../src/render/creatures/north/crows/blizzardCrow.ts";
+import { renderBrutalWalrusCreature, drawBrutalWalrus, CREATURE_PALETTE as BRUTAL_WALRUS_PALETTE } from "../../src/render/creatures/north/walruses/brutalWalrus.ts";
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
 import { renderHealGlow } from "../../src/render/healGlow.ts";
@@ -405,6 +406,10 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>renderArcticFoxCreature(c,{kind:"arctic-fox",hp:CREATURE_CATALOG["arctic-fox"].maxHp,id:"art-north-arctic-fox",moving:.6,motionPhase:1.4},0,0,1)},
   {id:"norte blizzard-crow",tier:"creature",fn:"renderBlizzardCrowCreature",
     draw:c=>renderBlizzardCrowCreature(c,{kind:"blizzard-crow",hp:CREATURE_CATALOG["blizzard-crow"].maxHp,id:"art-north-blizzard-crow",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte brutal-walrus",tier:"creature",fn:"renderBrutalWalrusCreature",
+    draw:c=>renderBrutalWalrusCreature(c,{kind:"brutal-walrus",hp:CREATURE_CATALOG["brutal-walrus"].maxHp,id:"art-north-brutal-walrus",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho da Morsa Brutal (sem moldura)",tier:"creature",fn:"drawBrutalWalrus",
+    draw:c=>drawBrutalWalrus(c,BRUTAL_WALRUS_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Corvo da Nevasca (sem moldura)",tier:"creature",fn:"drawBlizzardCrow",
     draw:c=>drawBlizzardCrow(c,BLIZZARD_CROW_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho da Raposa Ártica (sem moldura)",tier:"creature",fn:"drawArcticFox",

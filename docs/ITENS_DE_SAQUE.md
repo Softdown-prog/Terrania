@@ -4,7 +4,7 @@
 
 ## O que se achou
 
-- Há **115 itens** de saque diferentes nas cinco regiões (24 no Centro, 54 no Sul, 15 no Norte, 12 no Leste e 12 no Oeste; as Moedas de Ouro e a Carne Fibrosa caem no Sul e no Oeste), contando o `gel`.
+- Há **123 itens** de saque diferentes nas cinco regiões (24 no Centro, 54 no Sul, 23 no Norte, 12 no Leste e 12 no Oeste; as Moedas de Ouro e a Carne Fibrosa caem no Sul e no Oeste), contando o `gel`.
 - **Só 11 têm algum uso além de vender** (e duas raridades do Sul, que o Bazar compra bem). Os usos que existem hoje: o **gel** (poções, material); três materiais do **Centro** que também se **colhem nas cavernas** (Esporos de Cogumelo, Seiva Viva, Raiz Retorcida); a **alquimia do Sul** (Erva do Pântano, Glândula de Veneno, Flor do Deserto, Polpa de Cacto Hidratante); a **missão do poço** (Gosma Tóxica); e as **missões de montaria** que pedem Carne de Caça, Núcleo de Brasa e Polpa de Cacto (todas ainda não jogáveis, menos a do Cavalo de Batalha).
 - **Os outros mais de cem só servem para vender**, e **só há um comprador**: o **Ossuário**, no Poço Negro (Sul), e as raridades no **Bazar**, também no Sul. Quem caça no Centro, no Norte, no Leste ou no Oeste **não tem onde vender** o que cai sem ir até a cidade do Sul.
 - O preço do Ossuário vem da chance de queda (o que cai quase sempre vale 1 ou 2 moedas), então a venda rende muito pouco.
@@ -100,7 +100,7 @@
 | Polpa de Cacto Hidratante | Brotinho de Cacto Animado | 65% | 1 (Ossuário) | alquimia (Ixtal); missão do Lagarto das Areias (ainda não jogável) |
 | Espinho Verde | Brotinho de Cacto Animado | 55% | 1 (Ossuário) | só vender |
 
-### Norte (21 itens)
+### Norte (23 itens)
 
 | Item | Cai de | Chance | Vale (Ossuário) | Serve para |
 | --- | --- | --- | --- | --- |
@@ -122,6 +122,8 @@
 | Cauda Felpuda | Raposa Ártica | 20% | 2 (Ossuário) | só vender |
 | Pena Negra | Corvo da Nevasca | 65% | 1 (Ossuário) | só vender |
 | Olho de Corvo | Corvo da Nevasca | 10% | 3 (Ossuário) | só vender |
+| Presa de Morsa | Morsa Brutal | 50% | 3 (Ossuário) | só vender |
+| Gordura de Morsa | Morsa Brutal | 70% | 1 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

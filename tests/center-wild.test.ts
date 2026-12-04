@@ -93,7 +93,7 @@ test("o jogo usa: longe da vila a simulação povoa o entorno com eles; perto da
   const home = new OfflineSimulation(SEED);
   home.update(0.016, { x: 0, y: 0 }, false);
   assert.equal([...home.slimes.values()].filter(m => (CENTER_WILD_KINDS as readonly string[]).includes(m.kind)).length, 0, "na vila só há slimes");
-  assert.match(readFileSync("src/engine/OfflineSimulation.ts", "utf8"), /\.\.\.southSiteSpawns\(cx,cy,this\.seed\),\.\.\.centerSurfaceSpawns\(cx,cy,this\.seed\)\]\) \{/);
+  assert.match(readFileSync("src/engine/OfflineSimulation.ts", "utf8"), /\.\.\.southSiteSpawns\(cx,cy,this\.seed\),\.\.\.centerSurfaceSpawns\(cx,cy,this\.seed\)/);
 });
 
 test("só o Centro tem esses bichos: nas outras regiões, mesmo longe, o gerador não cria nada (e perto da fronteira só nasce no lado do Centro)", () => {

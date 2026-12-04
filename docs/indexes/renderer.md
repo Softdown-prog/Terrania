@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (409)
+## Todos os arquivos deste módulo (410)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -152,6 +152,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/north/hares/snowHare.ts`](../../src/render/creatures/north/hares/snowHare.ts)
 - [`src/render/creatures/north/mammoths/tundraMammoth.ts`](../../src/render/creatures/north/mammoths/tundraMammoth.ts)
 - [`src/render/creatures/north/spirits/frostSpirit.ts`](../../src/render/creatures/north/spirits/frostSpirit.ts)
+- [`src/render/creatures/north/walruses/brutalWalrus.ts`](../../src/render/creatures/north/walruses/brutalWalrus.ts)
 - [`src/render/creatures/north/wolves/glacialWolf.ts`](../../src/render/creatures/north/wolves/glacialWolf.ts)
 - [`src/render/creatures/north/yetis/borealYeti.ts`](../../src/render/creatures/north/yetis/borealYeti.ts)
 - [`src/render/creatures/shared/anatomy/axial.ts`](../../src/render/creatures/shared/anatomy/axial.ts)

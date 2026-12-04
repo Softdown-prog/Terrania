@@ -30,6 +30,8 @@ export const CENTER_DUNGEON_KINDS = ["living-root", "elder-cave-ent"] as const;
 /** Povo comum do Norte (lote 1 do bestiário, ADR 0189): as presas e os bichos pequenos da neve, para quem chega ao Norte com pouco nível. Moram na superfície (tundra e campo de neve). */
 export const NORTH_COMMON_KINDS = ["snow-hare", "arctic-fox", "blizzard-crow"] as const;
 export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
+/** Bichos da costa dos lagos congelados (ADR 0192): o habitat é o lago, mas nascem na margem (`northShoreSpawns`), nunca pelo povoamento comum. */
+export const NORTH_COAST_KINDS = ["brutal-walrus"] as const;
 export const REGIONAL_CREATURE_KINDS = [
   "basalt-golem", "cliff-draconid", "mire-hydra", "dune-scorpion", "solar-scarab",
   "boreal-yeti", "glacial-wolf", "frost-spirit", "coral-crab", "storm-serpent",
@@ -39,6 +41,7 @@ export const REGIONAL_CREATURE_KINDS = [
   ...CENTER_KINDS,
   ...CENTER_DUNGEON_KINDS,
   ...NORTH_COMMON_KINDS,
+  ...NORTH_COAST_KINDS,
 ] as const;
 export type RegionalCreatureKind = typeof REGIONAL_CREATURE_KINDS[number];
 export type CreatureKind = "slime" | RegionalCreatureKind;

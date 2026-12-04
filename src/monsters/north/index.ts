@@ -8,6 +8,7 @@ import { runicPolarBear } from "./bears/runic-polar-bear.ts";
 import { snowHare } from "./hares/snow-hare.ts";
 import { arcticFox } from "./foxes/arctic-fox.ts";
 import { blizzardCrow } from "./crows/blizzard-crow.ts";
+import { brutalWalrus } from "./walruses/brutal-walrus.ts";
 
 /** Região Norte: apenas agrega fichas, sem duplicar IA e render. */
 export const NORTH_MONSTERS = {
@@ -20,4 +21,5 @@ export const NORTH_MONSTERS = {
   "snow-hare": snowHare,
   "arctic-fox": arcticFox,
   "blizzard-crow": blizzardCrow,
+  "brutal-walrus": brutalWalrus,
 } as const satisfies Readonly<Record<string, CreatureDefinition>>;
