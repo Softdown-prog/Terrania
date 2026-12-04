@@ -18,13 +18,48 @@ const SILK: (p: Palette) => Palette = p => ({ ...p, base: shade(p.light, .1), da
 export const drawSilverUnicornBehind = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
   drawNeck(ctx, p, NECK);
   drawEquineHead(ctx, p, { x: 25, y: -56, time, bridle: false });
-  // chifre espiralado saindo da testa
-  ctx.save(); ctx.translate(30, -62); ctx.rotate(-.35);
-  const horn = ctx.createLinearGradient(-2, 0, 2, -22); horn.addColorStop(0, "#f4f0ff"); horn.addColorStop(.5, "#ffffff"); horn.addColorStop(1, "#cfe0ff");
-  ctx.fillStyle = horn; ctx.strokeStyle = EDGE; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(-2.6, 0); ctx.lineTo(0, -23); ctx.lineTo(2.6, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = rgba(p.dark, .5); ctx.lineWidth = .8; for (let i = 0; i < 6; i++) { const y = -3 - i * 3.4, w = 2.4 - i * .3; ctx.beginPath(); ctx.moveTo(-w, y + 1.2); ctx.lineTo(w, y - 1.2); ctx.stroke(); }
-  ctx.restore();
+  horn(ctx, p, time);
+  lashes(ctx, p, time);
   drawMane(ctx, SILK(p), NECK, time, 18, 12);
+};
+
+/** Chifre espiralado: afina de 2,9 de meia largura na base até a ponta, entorta de leve para trás, tem oito sulcos em diagonal (a espiral), um aro dourado na raiz e um brilho que pulsa na ponta. */
+const HORN_LEN = 23;
+const hornAt = (t: number): { x: number; y: number; w: number } => ({ x: -t * t * 1.6, y: -t * HORN_LEN, w: 2.9 * (1 - t) + .25 });
+const horn = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
+  ctx.save(); ctx.translate(30, -62); ctx.rotate(-.35);
+  const body = ctx.createLinearGradient(-3, 0, 3, -HORN_LEN); body.addColorStop(0, "#f4f0ff"); body.addColorStop(.5, "#ffffff"); body.addColorStop(1, "#cfe0ff");
+  ctx.beginPath();
+  for (let i = 0; i <= 10; i++) { const h = hornAt(i / 10); if (i) ctx.lineTo(h.x - h.w, h.y); else ctx.moveTo(h.x - h.w, h.y); }
+  for (let i = 10; i >= 0; i--) { const h = hornAt(i / 10); ctx.lineTo(h.x + h.w, h.y); }
+  ctx.closePath(); ctx.fillStyle = body; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.1; ctx.lineJoin = "round"; ctx.stroke();
+  // espiral: cada sulco sobe da esquerda para a direita, curvado como o corpo do chifre
+  ctx.lineCap = "round";
+  for (let i = 0; i < 8; i++) {
+    const t = .1 + i * .105, a = hornAt(t), m = hornAt(t + .04), c = hornAt(t + .085);
+    ctx.strokeStyle = rgba(p.dark, .6); ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(a.x - a.w, a.y + .6); ctx.quadraticCurveTo(m.x, m.y + .6, c.x + c.w, c.y); ctx.stroke();
+    ctx.strokeStyle = rgba("#ffffff", .85); ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(a.x - a.w, a.y - .2); ctx.quadraticCurveTo(m.x, m.y - .2, c.x + c.w, c.y - .8); ctx.stroke();
+  }
+  ctx.lineCap = "butt";
+  // aro dourado na raiz
+  ctx.fillStyle = "#d8b658"; ctx.strokeStyle = EDGE; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(-3.6, 1.2); ctx.lineTo(3.6, 1.2); ctx.lineTo(3.1, -2.4); ctx.lineTo(-3.1, -2.4); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = rgba("#ffffff", .7); ctx.lineWidth = .6; ctx.beginPath(); ctx.moveTo(-2.4, -1.4); ctx.lineTo(2.2, -1.4); ctx.stroke();
+  // brilho da ponta
+  const tip = hornAt(1), glow = .3 + (Math.sin(time * 2.4) + 1) * .15, halo = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 6);
+  halo.addColorStop(0, rgba("#ffffff", glow + .3)); halo.addColorStop(1, rgba("#ffffff", 0));
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(tip.x, tip.y, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+};
+
+/** Cílios: três fios curtos no canto de cima do olho (a pálpebra do cavalo fica em 0,8-6,4 da cabeça, em 25,-56); somem quando o olho pisca, no mesmo instante do cavalo. */
+const lashes = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
+  if (Math.sin(time * .7) > .985) return;
+  ctx.strokeStyle = shade(p.dark, -.3); ctx.lineWidth = .7; ctx.lineCap = "round";
+  for (const [t, len] of [[.55, 2.2], [.72, 2.6], [.88, 2.2]] as const) {
+    const u = 1 - t, x = u * u * .8 + 2 * t * u * 3.6 + t * t * 6.4, y = u * u * 2.4 + 2 * t * u * 1.1 + t * t * 2.6;
+    ctx.beginPath(); ctx.moveTo(25 + x, -56 + y); ctx.lineTo(25 + x + len * .55, -56 + y - len * .8); ctx.stroke();
+  }
+  ctx.lineCap = "butt";
 };
 
 export const drawSilverUnicorn = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {

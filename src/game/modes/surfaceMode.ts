@@ -3,6 +3,7 @@ import { dungeonEntranceNear } from "../../world/entrances.ts";
 import { nearestNpc } from "../../world/npcs.ts";
 import { questStepId, surfaceNearbyAction } from "../interactions.ts";
 import { NO_AMMO_MESSAGE } from "../messages/noAmmo.ts";
+import { applesNotice } from "../messages/fruit.ts";
 import { NO_MANA_MESSAGE } from "../messages/noMana.ts";
 import type { Frame, ModeHost } from "./types.ts";
 import { companionView } from "../../render/companion/companionView.ts";
@@ -59,6 +60,8 @@ export function tickSurface(host: ModeHost, frame: Frame): void {
   }
   const collectedGel = host.sim.inventory.gel - gelBefore;
   if (collectedGel > 0) host.effects.showGelPickup(host.sim.player, collectedGel);
+  const apples = host.sim.drainApples();
+  if (apples > 0) { host.hud.setTravelNotice(applesNotice(apples)); host.save(); }
   timers.saveClock += dt;
   if (timers.saveClock > 12) {
     timers.saveClock = 0;
@@ -104,6 +107,7 @@ export function tickSurface(host: ModeHost, frame: Frame): void {
     tracksVisible: !!quest && currentMountQuestStep(quest)?.id==="tracks",
     leadingHorse: !!quest && currentMountQuestStep(quest)?.id==="return",
     playerClass: heroClassLook(host.sim),
-    companion: host.sim.companion ? companionView(host.sim.companion) : undefined,
+    fruitTaken: id => host.sim.fruitTaken(id),
+    companion: host.sim.companion && !host.sim.companion.down ? companionView(host.sim.companion) : undefined,
   });
 }

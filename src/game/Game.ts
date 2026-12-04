@@ -13,6 +13,7 @@ import { nearestNpc, npcDialogue } from "../world/npcs.ts";
 import { QUEST_REWARD_POTIONS } from "../engine/character/Inventory.ts";
 import { InteriorRoom, hasInterior } from "../engine/rooms/InteriorRoom.ts";
 import { CaveRoom } from "../engine/rooms/CaveRoom.ts";
+import { gatherHint } from "../engine/rooms/CaveGathering.ts";
 import { nearbyStairsMove, roomAfterMove } from "../engine/rooms/caveStairs.ts";
 import type { CaveEntrance } from "../world/caves.ts";
 import { dungeonEntranceNear } from "../world/entrances.ts";
@@ -21,7 +22,7 @@ import { TILE_SIZE } from "../world/terrain.ts";
 import { JOURNEY_ARRIVAL, nearestWalkable } from "../engine/movement/Journey.ts";
 import { driveJourney, type JourneyEvent } from "./journeyDriver.ts";
 import { JOURNEY_MESSAGES } from "./messages/journeyMessages.ts";
-import type { MountAction } from "../engine/mounts/MountStable.ts";
+import type { MountAction, ParkedMount } from "../engine/mounts/MountStable.ts";
 import { runMountAction } from "../engine/mounts/MountActions.ts";
 import { buyArrows, buyFood, buyStaff, buySword, eatFood, equipArrow, equipBow, equipCrook, equipGear, equipStaff, equipWeapon, restAtInn, sellAllMaterials, sellMaterial, tradeGelForPotion, usePotion,
   type ShopContext, type ShopResult } from "./actions/shopActions.ts";
@@ -35,6 +36,7 @@ import { mountQuestAction, npcCompanionOffer, npcOffer, questStepId } from "./in
 import { dismissCompanion, recruitCompanion } from "./actions/companionActions.ts";
 import { heroClassSheet } from "../engine/character/classes/index.ts";
 import { bankDeposit, bankOnTalk, bankWithdraw } from "./actions/center/bankActions.ts";
+import { rideWithConductor } from "./actions/travelActions.ts";
 import { chooseRespawnPoint } from "./actions/center/shrineActions.ts";
 import { isHeroClassPlayable, manaMeter, type HeroClassId } from "../engine/character/classes/index.ts";
 import { CASTERS } from "../engine/character/Casters.ts";
@@ -68,6 +70,8 @@ export class Game {
   private world = new WorldRenderer(842136);
   private interior: InteriorRoom | null = null;
   private cave: CaveRoom | null = null;
+  /** A montaria que espera na entrada enquanto o herói está na caverna (ADR 0179). */
+  private parkedMount: ParkedMount | null = null;
   constructor(private readonly scene: CanvasScene, private readonly hud: GameUi) {
     this.host = this.createHost();
     const saved = loadLocalSave(),
@@ -105,6 +109,11 @@ export class Game {
     this.hud.onSwordPurchase(() => this.shop(buySword));
     this.hud.onInnRest(() => this.shop(restAtInn));
     this.hud.onShrineChoose(point => this.shop(context => chooseRespawnPoint(context, point)));
+    this.hud.onTravel(to => {
+      const { x, y } = this.sim.player, message = this.shop(context => rideWithConductor(context, to));
+      if (this.sim.player.x !== x || this.sim.player.y !== y) { this.travel.stopMotion(); this.hud.setJourney(null); } // chegou: a rota e a caminhada antigas não valem mais
+      return message;
+    });
     this.hud.onBankDeposit(amount => this.shop(context => bankDeposit(context, amount)));
     this.hud.onBankWithdraw(amount => this.shop(context => bankWithdraw(context, amount)));
     this.hud.onMaterialSale((market, material, quantity) => this.shop(context => sellMaterial(context, market, material, quantity)));
@@ -123,6 +132,7 @@ export class Game {
     this.hud.onGearEquip((slot, item) => this.shop(context => equipGear(context, slot, item)));
     this.hud.onCompanionRecruit(() => this.shop(recruitCompanion));
     this.hud.onCompanionDismiss(() => this.shop(dismissCompanion));
+    this.hud.onCompanionOrder(() => { if (this.sim.toggleCompanionOrder()) this.updateHud(); });
     this.hud.onTalk(() => this.talkToNpc());
     this.hud.onMountAction(action=>this.mountAction(action));
     this.hud.onRespawn(() => this.respawn());
@@ -170,13 +180,14 @@ export class Game {
     this.hud.updateInventory(inventory.gel, inventory.potion, inventory.food, inventory.materials, inventory.coins, inventory.elixirs);
     this.hud.updateBank(this.sim.bank.balance);
     this.hud.updateRespawnPoint(this.sim.respawnPoint);
+    this.hud.updateStations([...this.sim.stations]);
     this.hud.updateLoadout(inventory.loadout);
     this.hud.updateStaves(inventory.staves);
     this.hud.updateQuiver(inventory.quiver);
     this.hud.updateGear(inventory.gear);
     this.hud.updateMount(mounts);
     const companion = this.sim.companion;
-    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon } : null);
+    this.hud.updateCompanion(companion ? { heroClass: companion.heroClass, className: heroClassSheet(companion.heroClass).name, weapon: companion.profile.weapon, order: companion.order, hp: Math.ceil(companion.hp), maxHp: companion.maxHp, down: companion.down } : null);
   }
   /** Battle entries are derived from the same camera/viewport as the canvas. */
   private battleCreatures() {
@@ -359,13 +370,19 @@ export class Game {
     this.effects.reset();
     this.hud.setCombatTarget(null);
     this.hud.setBattleCreatures([],null);
-    this.sim.mounts.dismount();
+    // A montaria não entra na caverna: o herói desce e ela espera na entrada; ao sair, ele sobe de novo (ADR 0179).
+    this.parkedMount=this.sim.mounts.park();
     this.sim.expireDefeats(); // quem já podia voltar volta antes de a masmorra ser povoada (ADR 0029)
     this.cave=new CaveRoom(entrance,this.sim.player.hp,this.sim.player.maxHp,this.sim.defeated);
     this.cave.player.syncAdventureStateFrom(this.sim.player);
-    this.hud.setTravelNotice((entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
+    this.bringCompanion(this.cave);
+    this.hud.setTravelNotice((this.parkedMount ? "Você desmontou: sua montaria espera aqui fora. " : "")+(entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
       ? ". Andar 1 de "+this.cave.floorCount+": "+this.cave.floorName+"."
-      : ". O mapa agora acompanha o primeiro andar da caverna."));
+      : ". O mapa agora acompanha o primeiro andar da caverna.")+gatherHint(this.cave));
+  }
+  /** O companheiro recrutado acompanha o herói ao andar da caverna (ADR 0141): chega junto dele e luta lá com a arma do nível atual. */
+  private bringCompanion(cave: CaveRoom): void {
+    if (this.sim.companion) cave.joinCompanion(this.sim.companion, () => levelForExperience(this.sim.experience));
   }
   private changeCaveFloor(move:"descend"|"ascend"):void {
     if(!this.cave) return;
@@ -379,16 +396,22 @@ export class Game {
     this.hud.setCombatTarget(null);
     this.hud.setBattleCreatures([],null);
     this.cave=next;
+    this.bringCompanion(next);
     this.hud.setTravelNotice((move==="descend"?"Você desceu":"Você subiu")+" para o andar "+next.floorIndex+
-      " de "+next.floorCount+": "+next.floorName+".");
+      " de "+next.floorCount+": "+next.floorName+"."+gatherHint(next));
     this.save();
   }
   private leaveCave():void {
+    const alive=!this.cave||this.cave.player.hp>0;
     if(this.cave) {
       collectDrops(this.cave.drops,this.cave.player,this.sim.inventory,true); // nem sair da caverna
       this.sim.player.syncAdventureStateFrom(this.cave.player);
     }
     this.cave=null;
+    // A montaria que esperava na entrada volta a ser montada (só se o herói saiu vivo).
+    const remounted=this.parkedMount!==null&&alive&&this.sim.mounts.unpark(this.parkedMount);
+    this.parkedMount=null;
+    this.sim.regroupCompanion(); // o companheiro volta à superfície junto do herói (ADR 0141)
     this.travel.stopAll();
     this.travel.autoFollow=false;
     this.hud.setCombatTarget(null);
@@ -397,7 +420,7 @@ export class Game {
     this.input.clear();
     this.timers.accumulator=0;
     this.camera.snap(this.sim.player.x,this.sim.player.y);
-    this.hud.setTravelNotice("Você retornou à superfície pela mesma entrada.");
+    this.hud.setTravelNotice("Você retornou à superfície pela mesma entrada."+(remounted ? " Sua montaria esperava: você montou de novo." : ""));
     this.save();
     this.updateHud();
   }

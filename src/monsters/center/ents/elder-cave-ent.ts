@@ -15,4 +15,4 @@ export const elderCaveEnt = {
 } satisfies CreatureDefinition;
 
 /** Anda a passos pesados e diretos para o herói, devagar como uma árvore, e luta até cair. */
-export const elderCaveEntBehavior = { gait: "lumber", pursuit: "direct", cadence: .44, weave: 0 } satisfies SpeciesBehavior;
+export const elderCaveEntBehavior = { gait: "lumber", pursuit: "direct", cadence: .44, weave: 0, roam: 0 } satisfies SpeciesBehavior;

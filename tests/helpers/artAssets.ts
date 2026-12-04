@@ -32,6 +32,30 @@ import { drawEquineHead } from "../../src/render/creatures/mounts/equineHead.ts"
 import { drawSaddle } from "../../src/render/creatures/mounts/saddle.ts";
 import { drawQuadruped } from "../../src/render/creatures/shared/anatomy/quadruped.ts";
 import { WARHORSE_BODY } from "../../src/render/creatures/mounts/warhorse.ts";
+import { drawWarhorseFront, drawWarhorseRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { drawWarhorseFrontQuarter, drawWarhorseRearQuarter, WARHORSE_QUARTER } from "../../src/render/creatures/mounts/warhorseDiagonal.ts";
+import { drawLionFrontQuarter, drawLionRearQuarter } from "../../src/render/creatures/mounts/fireLionDiagonal.ts";
+import { drawElkFrontQuarter, drawElkRearQuarter } from "../../src/render/creatures/mounts/imperialElkDiagonal.ts";
+import { drawUnicornFrontQuarter, drawUnicornRearQuarter } from "../../src/render/creatures/mounts/silverUnicornDiagonal.ts";
+import { drawGoatFrontQuarter, drawGoatRearQuarter } from "../../src/render/creatures/mounts/mountainGoatDiagonal.ts";
+import { drawBearFrontQuarter, drawBearRearQuarter } from "../../src/render/creatures/mounts/cavernBearDiagonal.ts";
+import { drawGriffinFrontQuarter, drawGriffinRearQuarter } from "../../src/render/creatures/mounts/darkGriffinDiagonal.ts";
+import { drawBasiliskFrontQuarter, drawBasiliskRearQuarter } from "../../src/render/creatures/mounts/sandBasiliskDiagonal.ts";
+import { drawBeetleFrontQuarter, drawBeetleRearQuarter } from "../../src/render/creatures/mounts/cargoBeetleDiagonal.ts";
+import { drawHippocampusFrontQuarter, drawHippocampusRearQuarter } from "../../src/render/creatures/mounts/tidalHippocampusDiagonal.ts";
+import { drawQuarterBody } from "../../src/render/creatures/shared/anatomy/quarter.ts";
+import { drawBearFront, drawBearRear } from "../../src/render/creatures/mounts/cavernBearAxial.ts";
+import { drawGoatFront, drawGoatRear } from "../../src/render/creatures/mounts/mountainGoatAxial.ts";
+import { drawGriffinFront, drawGriffinRear } from "../../src/render/creatures/mounts/darkGriffinAxial.ts";
+import { drawHippocampusFront, drawHippocampusRear } from "../../src/render/creatures/mounts/tidalHippocampusAxial.ts";
+import { drawTidalHippocampusLayers } from "../../src/render/creatures/mounts/tidalHippocampus.ts";
+import { drawBeetleFront, drawBeetleRear } from "../../src/render/creatures/mounts/cargoBeetleAxial.ts";
+import { drawBasiliskFront, drawBasiliskRear } from "../../src/render/creatures/mounts/sandBasiliskAxial.ts";
+import { drawElkFront, drawElkRear } from "../../src/render/creatures/mounts/imperialElkAxial.ts";
+import { drawUnicornFront, drawUnicornRear } from "../../src/render/creatures/mounts/silverUnicornAxial.ts";
+import { equineFront, equineRear } from "../../src/render/creatures/mounts/warhorseAxial.ts";
+import { drawLionFront, drawLionRear } from "../../src/render/creatures/mounts/fireLionAxial.ts";
+import { axialBlob, axialMuscle, drawAxialLeg } from "../../src/render/creatures/shared/anatomy/axial.ts";
 import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
 import { renderWildBoarCreature, drawWildBoar, CREATURE_PALETTE as WILD_BOAR_PALETTE } from "../../src/render/creatures/center/boars/wildBoar.ts";
 import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
@@ -63,8 +87,8 @@ import { rat } from "../../src/render/creatures/south/rats/duneRat.ts";
 import { renderDuneRatDetail } from "../../src/render/creatures/south/rats/duneRat.ts";
 import { renderSandGoblinDetail } from "../../src/render/creatures/south/goblins/sandGoblin.ts";
 import { renderDesertOrcDetail } from "../../src/render/creatures/south/orcs/desertOrc.ts";
-import { renderSandBasiliskDetail } from "../../src/render/creatures/mounts/sandBasilisk.ts";
-import { renderCargoBeetleDetail } from "../../src/render/creatures/mounts/cargoBeetle.ts";
+import { drawSandBasiliskHead, renderSandBasiliskDetail } from "../../src/render/creatures/mounts/sandBasilisk.ts";
+import { drawCargoBeetleHead, renderCargoBeetleDetail } from "../../src/render/creatures/mounts/cargoBeetle.ts";
 import { renderSandBeetle } from "../../src/render/creatures/south/beetles/sandBeetle.ts";
 import { drawKnightSword } from "../../src/render/swords.ts";
 import { WEAPON_IDS } from "../../src/engine/character/Weapons.ts";
@@ -457,6 +481,104 @@ export const ASSETS: ArtAsset[] = [
     }},
   {id:"montaria: corpo de quatro patas montado",tier:"creature",fn:"drawQuadruped",
     draw:c=>drawQuadruped(c,MOUNT_PALETTES.warhorse,WARHORSE_BODY,1.2)},
+  {id:"montaria: Cavalo de Batalha visto de frente",tier:"creature",fn:"drawWarhorseFront",
+    draw:c=>drawWarhorseFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Cavalo de Batalha visto de costas",tier:"creature",fn:"drawWarhorseRear",
+    draw:c=>drawWarhorseRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Cavalo de Batalha em três quartos, de frente",tier:"creature",fn:"drawWarhorseFrontQuarter",
+    draw:c=>drawWarhorseFrontQuarter(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Cavalo de Batalha em três quartos, de costas",tier:"creature",fn:"drawWarhorseRearQuarter",
+    draw:c=>drawWarhorseRearQuarter(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Leão do Fogo em três quartos, de frente",tier:"creature",fn:"drawLionFrontQuarter",
+    draw:c=>drawLionFrontQuarter(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Leão do Fogo em três quartos, de costas",tier:"creature",fn:"drawLionRearQuarter",
+    draw:c=>drawLionRearQuarter(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Alce Imperial em três quartos, de frente",tier:"creature",fn:"drawElkFrontQuarter",
+    draw:c=>drawElkFrontQuarter(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Alce Imperial em três quartos, de costas",tier:"creature",fn:"drawElkRearQuarter",
+    draw:c=>drawElkRearQuarter(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Unicórnio de Prata em três quartos, de frente",tier:"creature",fn:"drawUnicornFrontQuarter",
+    draw:c=>drawUnicornFrontQuarter(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Unicórnio de Prata em três quartos, de costas",tier:"creature",fn:"drawUnicornRearQuarter",
+    draw:c=>drawUnicornRearQuarter(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Cabra da Montanha em três quartos, de frente",tier:"creature",fn:"drawGoatFrontQuarter",
+    draw:c=>drawGoatFrontQuarter(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Cabra da Montanha em três quartos, de costas",tier:"creature",fn:"drawGoatRearQuarter",
+    draw:c=>drawGoatRearQuarter(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Urso das Cavernas em três quartos, de frente",tier:"creature",fn:"drawBearFrontQuarter",
+    draw:c=>drawBearFrontQuarter(c,MOUNT_PALETTES["cavern-bear"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Urso das Cavernas em três quartos, de costas",tier:"creature",fn:"drawBearRearQuarter",
+    draw:c=>drawBearRearQuarter(c,MOUNT_PALETTES["cavern-bear"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Grifo Sombrio em três quartos, de frente",tier:"creature",fn:"drawGriffinFrontQuarter",
+    draw:c=>drawGriffinFrontQuarter(c,MOUNT_PALETTES["dark-griffin"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Grifo Sombrio em três quartos, de costas",tier:"creature",fn:"drawGriffinRearQuarter",
+    draw:c=>drawGriffinRearQuarter(c,MOUNT_PALETTES["dark-griffin"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"montaria: Lagarto das Areias em três quartos, de frente",tier:"creature",fn:"drawBasiliskFrontQuarter",
+    draw:c=>drawBasiliskFrontQuarter(c,MOUNT_PALETTES["sand-basilisk"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Lagarto das Areias em três quartos, de costas",tier:"creature",fn:"drawBasiliskRearQuarter",
+    draw:c=>drawBasiliskRearQuarter(c,MOUNT_PALETTES["sand-basilisk"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"cabeça do Lagarto das Areias",tier:"creature",fn:"drawSandBasiliskHead",
+    draw:c=>drawSandBasiliskHead(c,2)},
+  {id:"montaria: Besouro de Carga em três quartos, de frente",tier:"creature",fn:"drawBeetleFrontQuarter",
+    draw:c=>drawBeetleFrontQuarter(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Besouro de Carga em três quartos, de costas",tier:"creature",fn:"drawBeetleRearQuarter",
+    draw:c=>drawBeetleRearQuarter(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"cabeça do Besouro de Carga",tier:"creature",fn:"drawCargoBeetleHead",
+    draw:c=>drawCargoBeetleHead(c,2)},
+  {id:"montaria: Hipocampo das Marés em três quartos, de frente",tier:"creature",fn:"drawHippocampusFrontQuarter",
+    draw:c=>drawHippocampusFrontQuarter(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"frontSide"})},
+  {id:"montaria: Hipocampo das Marés em três quartos, de costas",tier:"creature",fn:"drawHippocampusRearQuarter",
+    draw:c=>drawHippocampusRearQuarter(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"backSide"})},
+  {id:"Hipocampo das Marés camada por camada (o desenho de lado)",tier:"creature",fn:"drawTidalHippocampusLayers",
+    draw:c=>drawTidalHippocampusLayers(c,MOUNT_PALETTES["tidal-hippocampus"],2,(_layer,paint)=>paint())},
+  {id:"montaria: molde do quadrúpede em três quartos",tier:"prop",fn:"drawQuarterBody",
+    draw:c=>drawQuarterBody(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1},1,WARHORSE_QUARTER,{head:()=>{},tail:()=>{},saddle:()=>{}})},
+  {id:"montaria: Cabra da Montanha vista de frente",tier:"creature",fn:"drawGoatFront",
+    draw:c=>drawGoatFront(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Cabra da Montanha vista de costas",tier:"creature",fn:"drawGoatRear",
+    draw:c=>drawGoatRear(c,MOUNT_PALETTES["mountain-goat"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Urso das Cavernas visto de frente",tier:"creature",fn:"drawBearFront",
+    draw:c=>drawBearFront(c,MOUNT_PALETTES["cavern-bear"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Urso das Cavernas visto de costas",tier:"creature",fn:"drawBearRear",
+    draw:c=>drawBearRear(c,MOUNT_PALETTES["cavern-bear"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Grifo Sombrio visto de frente",tier:"creature",fn:"drawGriffinFront",
+    draw:c=>drawGriffinFront(c,MOUNT_PALETTES["dark-griffin"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Grifo Sombrio visto de costas",tier:"creature",fn:"drawGriffinRear",
+    draw:c=>drawGriffinRear(c,MOUNT_PALETTES["dark-griffin"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Lagarto das Areias visto de frente",tier:"creature",fn:"drawBasiliskFront",
+    draw:c=>drawBasiliskFront(c,MOUNT_PALETTES["sand-basilisk"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Lagarto das Areias visto de costas",tier:"creature",fn:"drawBasiliskRear",
+    draw:c=>drawBasiliskRear(c,MOUNT_PALETTES["sand-basilisk"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Besouro de Carga visto de frente",tier:"creature",fn:"drawBeetleFront",
+    draw:c=>drawBeetleFront(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Besouro de Carga visto de costas",tier:"creature",fn:"drawBeetleRear",
+    draw:c=>drawBeetleRear(c,MOUNT_PALETTES["cargo-beetle"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Hipocampo das Marés visto de frente",tier:"creature",fn:"drawHippocampusFront",
+    draw:c=>drawHippocampusFront(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Hipocampo das Marés visto de costas",tier:"creature",fn:"drawHippocampusRear",
+    draw:c=>drawHippocampusRear(c,MOUNT_PALETTES["tidal-hippocampus"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Alce Imperial visto de frente",tier:"creature",fn:"drawElkFront",
+    draw:c=>drawElkFront(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Alce Imperial visto de costas",tier:"creature",fn:"drawElkRear",
+    draw:c=>drawElkRear(c,MOUNT_PALETTES["imperial-elk"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: Unicórnio de Prata visto de frente",tier:"creature",fn:"drawUnicornFront",
+    draw:c=>drawUnicornFront(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Unicórnio de Prata visto de costas",tier:"creature",fn:"drawUnicornRear",
+    draw:c=>drawUnicornRear(c,MOUNT_PALETTES["silver-unicorn"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: corpo de cavalo de frente (com crina, escala, chifre e freio opcionais)",tier:"creature",fn:"equineFront",
+    draw:c=>equineFront(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"front"},{hair:{dark:"#d8e4ff",light:"#ffffff"},scale:.95,horn:true,bridle:false})},
+  {id:"montaria: corpo de cavalo de costas (com cauda e escala opcionais)",tier:"creature",fn:"equineRear",
+    draw:c=>equineRear(c,MOUNT_PALETTES.warhorse,1.3,{phase:1,moving:1,facing:1,view:"back"},{hair:{dark:"#d8e4ff",light:"#ffffff"},scale:.95})},
+  {id:"montaria: Leão do Fogo visto de frente",tier:"creature",fn:"drawLionFront",
+    draw:c=>drawLionFront(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"front"})},
+  {id:"montaria: Leão do Fogo visto de costas",tier:"creature",fn:"drawLionRear",
+    draw:c=>drawLionRear(c,MOUNT_PALETTES["fire-lion"],1.3,{phase:1,moving:1,facing:1,view:"back"})},
+  {id:"montaria: volume redondo com degradê (tronco, peito, garupa)",tier:"prop",fn:"axialBlob",
+    draw:c=>{(["warhorse","fire-lion","silver-unicorn","cavern-bear"] as const).forEach((id,i)=>{c.save();c.translate(-30+i*20,-14);axialBlob(c,MOUNT_PALETTES[id],0,-14,9,8,i*.04);axialBlob(c,MOUNT_PALETTES[id],0,-26,7,5);c.restore();});}},
+  {id:"montaria: músculo da coxa vista de frente ou de costas",tier:"prop",fn:"axialMuscle",
+    draw:c=>{(["warhorse","fire-lion","silver-unicorn","cavern-bear"] as const).forEach((id,i)=>{c.save();c.translate(-30+i*20,-14);axialBlob(c,MOUNT_PALETTES[id],0,-16,10,9);axialMuscle(c,MOUNT_PALETTES[id],-4,-16,4.4,6.4);axialMuscle(c,MOUNT_PALETTES[id],4,-16,4.4,6.4);c.restore();});}},
+  {id:"montaria: perna de frente ou de costas (casco)",tier:"prop",fn:"drawAxialLeg",
+    draw:c=>{const spec={x:-8,hipY:-30,top:10,knee:5.4,ankle:3.2,upper:15.5,lower:15,foot:"hoof",far:false,splay:.6} as const;drawAxialLeg(c,MOUNT_PALETTES.warhorse,spec,3);drawAxialLeg(c,MOUNT_PALETTES.warhorse,{...spec,x:8,far:true},0);}},
   {id:"frame de composição regional",tier:"creature",fn:"renderRegionalFrame",
     draw:c=>renderRegionalFrame(c,{kind:"glacial-wolf",hp:CREATURE_CATALOG["glacial-wolf"].maxHp},0,0,1,
       {base:"#368cc4",light:"#a0f0fd",dark:"#24436e",accent:"#5bccf9",eye:"#e9fcfc"},drawWolf)},

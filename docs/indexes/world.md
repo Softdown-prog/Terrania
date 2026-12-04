@@ -19,7 +19,7 @@ Mundo procedural determinístico regionalizado, biomas, dificuldade, tiles, coli
 - [`src/world/mountLocations.ts`](../../src/world/mountLocations.ts)
 - [`src/world/mountQuests.ts`](../../src/world/mountQuests.ts)
 
-## Todos os arquivos deste módulo (64)
+## Todos os arquivos deste módulo (65)
 
 - [`src/world/README.md`](../../src/world/README.md)
 - [`src/world/aelaQuest.ts`](../../src/world/aelaQuest.ts)
@@ -47,6 +47,7 @@ Mundo procedural determinístico regionalizado, biomas, dificuldade, tiles, coli
 - [`src/world/center/capital/streets.ts`](../../src/world/center/capital/streets.ts)
 - [`src/world/center/capital/towers.ts`](../../src/world/center/capital/towers.ts)
 - [`src/world/center/capital/view.ts`](../../src/world/center/capital/view.ts)
+- [`src/world/center/fruitTrees.ts`](../../src/world/center/fruitTrees.ts)
 - [`src/world/collision.ts`](../../src/world/collision.ts)
 - [`src/world/entrances.ts`](../../src/world/entrances.ts)
 - [`src/world/landmarks.ts`](../../src/world/landmarks.ts)

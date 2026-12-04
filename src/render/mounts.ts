@@ -8,10 +8,11 @@ import { QUADRUPED_MOUNTS, isQuadrupedMount, mountRiderLift, mountRiderShiftX } 
 import { drawTidalHippocampus } from "./creatures/mounts/tidalHippocampus.ts";
 import { renderSandBasiliskDetail } from "./creatures/mounts/sandBasilisk.ts";
 import { renderCargoBeetleDetail } from "./creatures/mounts/cargoBeetle.ts";
+import { axialPainter } from "./creatures/mounts/axialMounts.ts";
 import { drawLit } from "./lighting/litSprite.ts";
 import { MOUNT_BOX } from "./lighting/lightRig.ts";
 import { FRAMES_PER_SECOND, stepTime } from "./lighting/visualKey.ts";
-import { RIDE_AMBIENT_FPS, RIDE_PHASE_STEPS, mountBob, stepRide, type MountRide } from "./creatures/shared/anatomy/gait.ts";
+import { RIDE_AMBIENT_FPS, RIDE_PHASE_STEPS, isAxialView, mountBob, stepRide, type MountRide } from "./creatures/shared/anatomy/gait.ts";
 
 /**
  * x/y = contato real com o solo; mantém contrato usado pela cena e miniatura. Com `ride` (a montaria sob o herói, ADR 0092) ela olha para onde o herói olha, a passada
@@ -24,9 +25,14 @@ export function renderMount(ctx:CanvasRenderingContext2D,id:MountId,x:number,y:n
   // O corpo entra em degraus de 1/10 s e recebe a luz comum (ADR 0090): o mesmo degrau volta do cache em vez de ser redesenhado.
   const stepped=ride?stepRide(ride):undefined;
   const t=stepped?Math.floor(time*RIDE_AMBIENT_FPS)/RIDE_AMBIENT_FPS:stepTime(time);
-  const key=stepped?`mount|${id}|r|${Math.round(stepped.phase/(Math.PI*2)*RIDE_PHASE_STEPS)}|${stepped.moving}|${stepped.facing}|${Math.round(t*RIDE_AMBIENT_FPS)}`:`mount|${id}|${Math.round(t*FRAMES_PER_SECOND)}`;
+  const painter=stepped?.view&&stepped.view!=="side"?axialPainter(id,stepped.view):undefined;
+  const view=painter?stepped!.view:"side";
+  const key=stepped?`mount|${id}|r|${Math.round(stepped.phase/(Math.PI*2)*RIDE_PHASE_STEPS)}|${stepped.moving}|${isAxialView(view)?view:view==="side"?stepped.facing:`${view}${stepped.facing}`}|${Math.round(t*RIDE_AMBIENT_FPS)}`:`mount|${id}|${Math.round(t*FRAMES_PER_SECOND)}`;
   drawLit({key,group:`mount|${id}`,box:MOUNT_BOX},ctx,lit=>{
     // A luz é aplicada depois, do mesmo lado; só o desenho vira para o lado em que a montaria olha.
+    // Andando para baixo ou para cima da tela (ADR 0144) a montaria vem de frente ou de costas: não espelha, tem o desenho dela.
+    // Nas diagonais (ADR 0165) o desenho em três quartos olha para a direita e espelha para a esquerda, como o de lado.
+    if(painter&&stepped){if(!isAxialView(view)&&stepped.facing<0)lit.scale(-1,1);painter(lit,p,t,stepped);return;}
     if(stepped&&stepped.facing<0)lit.scale(-1,1);
     const bob=stepped?mountBob(stepped):0;
     if(isQuadrupedMount(id)){
@@ -52,6 +58,7 @@ export function renderMount(ctx:CanvasRenderingContext2D,id:MountId,x:number,y:n
   ctx.restore();
 }
 export { mountRiderLift, mountRiderShiftX };
+export { mountHasAxialView, mountHasQuarterView } from "./creatures/mounts/axialMounts.ts";
 
 /** Pequeno cercado real na vila: não acrescenta colisões ocultas. */
 export function renderStableFence(ctx:CanvasRenderingContext2D,x:number,y:number,built:boolean):void {

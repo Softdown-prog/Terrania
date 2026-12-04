@@ -35,7 +35,9 @@
           <div class="quick-potion-actions">
             <small id="nutritionStatus">Comida: {{ hud.nutrition().reserve }} HP</small>
             @if (hud.companion(); as companion) {
-              <small id="companionLine" class="companion-line">Companheiro: {{ companion.className }}</small>
+              <small id="companionLine" class="companion-line">Companheiro: {{ companion.className }} {{ companion.down ? '(caiu)' : companion.hp + '/' + companion.maxHp }}{{ !companion.down && companion.order === 'wait' ? ' (esperando)' : '' }}</small>
+              <button id="companionOrder" type="button" class="companion-order" (click)="hud.toggleCompanionOrder()"
+                [attr.aria-label]="companion.order === 'wait' ? 'Mandar o companheiro seguir você' : 'Mandar o companheiro esperar aqui'">{{ companion.order === 'wait' ? 'Seguir' : 'Esperar' }}</button>
             }
             <button id="quickPotion" type="button" (click)="hud.usePotion()"
               [disabled]="hud.potions() === 0 || hud.hp() <= 0 || hud.hp() >= hud.maxHp()"
@@ -928,6 +930,16 @@
                 [disabled]="hud.respawnPoint() === 'capital-temple'" (click)="hud.chooseRespawnPoint('capital-temple')">Renascer no Templo da Concórdia</button>
               <button type="button" class="secondary-button" id="shrine-village"
                 [disabled]="hud.respawnPoint() === 'village'" (click)="hud.chooseRespawnPoint('village')">Renascer na Vila da Travessia</button>
+            </section>
+          } @else if (offer.item === 'travel') {
+            <section class="mount-stable-panel" aria-label="Viagem rápida">
+              <p id="travelPurse" class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }}. Só se viaja para lugares que o senhor já conhece.</p>
+              @for (destination of hud.travelOptions(offer.station ?? 'village'); track destination.id) {
+                <button type="button" class="secondary-button" [attr.id]="'travel-' + destination.id"
+                  [disabled]="!destination.known || hud.coins() < destination.fare" (click)="hud.travelTo(destination.id)">
+                  {{ destination.known ? 'Viajar para ' + destination.name + ' por ' + hud.coinText(destination.fare) : destination.name + ' (ainda não conhecido)' }}
+                </button>
+              }
             </section>
           } @else if (offer.item === 'sword') {
             <p class="dialog-note">Você tem {{ hud.coinText(hud.coins()) }} · {{ hud.weapons.forge.damage }} de dano · {{ hud.weapons.forge.interval }} s entre golpes · {{ hud.weapons.forge.windup * 1000 }} ms até o impacto</p>

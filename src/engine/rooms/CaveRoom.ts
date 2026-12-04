@@ -23,6 +23,7 @@ import { caveFloorCount, dungeonFloor } from "../../dungeons/index.ts";
 import { TILE_SIZE } from "../../world/terrain.ts";
 import { hash2 } from "../../world/random.ts";
 import type { CaveEntrance } from "../../world/caves.ts";
+import type { Companion } from "../companion/Companion.ts";
 
 /** De onde o herói chega ao andar: de cima (desceu ou entrou pela superfície) ou de baixo (subiu). */
 export type CaveArrival = "above" | "below";
@@ -46,6 +47,10 @@ export class CaveRoom {
   readonly chests = new CaveChests();
   /** Os pontos de coleta deste andar (ADR 0105). */
   readonly gathering = new CaveGathering();
+  /** O companheiro recrutado, quando está neste andar com o herói (ADR 0141); `joinCompanion` o traz e a ligação do jogo o leva embora ao sair. */
+  companion: Companion | null = null;
+  /** O nível do herói agora (a arma do companheiro vem dele); a ligação do jogo troca por uma leitura da simulação. */
+  heroLevel: () => number = () => 1;
   /** Se a bolsa tem lugar para o material de um ponto de coleta; a ligação do jogo troca por `inventory.canAddMaterial` a cada quadro. Sem ligação à bolsa nada se colhe (o material não se perde). */
   canGather: (item: string) => boolean = () => false;
   readonly collision: CollisionMap;
@@ -104,6 +109,12 @@ export class CaveRoom {
     for(const id of this.chests.respawn(this.player,this.defeated))this.drops.delete(id+":coin");
     this.gathering.respawn(this.player,this.defeated);
     return back;
+  }
+  /** O companheiro entra neste andar junto do herói, no ponto livre mais perto, e passa a lutar ao lado dele (ADR 0141). */
+  joinCompanion(companion: Companion, heroLevel: () => number): void {
+    this.companion = companion;
+    this.heroLevel = heroLevel;
+    companion.joinHero(this.player, this.collision);
   }
   /** Os baús abertos desde a última chamada (ids); `applyCaveVictories` os anota na simulação, para ficarem no save e voltarem depois. */
   drainOpenings():string[] { return this.chests.drainOpened(); }
@@ -214,6 +225,10 @@ export class CaveRoom {
     }
     this.chests.update(this.player,this.monsters,this.drops,this.floorIndex);
     this.gathering.update(this.player,this.floorIndex,this.canGather);
+    // O companheiro (ADR 0141): segue o herói e luta no estilo da vocação dele; o que derruba segue o mesmo caminho do que o herói derruba (saque e experiência ao herói).
+    this.companion?.update(dt,{hero:this.player,level:this.heroLevel(),monsters:this.monsters,collision:this.collision,
+      preferredTargetId:typeof targetId==="string" ? targetId : null,safeZone:false},
+      mob=>{const monster=this.monsters.get(mob.id);if(monster)this.defeat(mob.id,monster,defense);});
     // Como na superfície: o golpe em andamento segue virado para o alvo mesmo com o herói andando (fugir e atacar).
     const focused=typeof targetId==="string" ? this.monsters.get(targetId) : undefined;
     if(focused && this.player.attackTime>0)faceTarget(this.player,focused);

@@ -129,9 +129,10 @@ test("a marca do companheiro: o chão e a cabeça são camadas diferentes, e a e
 
 test("a ligação: a tela entrega o companheiro à cena, que o desenha entre a marca do chão e a da cabeça", () => {
   const mode = read("src/game/modes/surfaceMode.ts"), scene = read("src/ui/CanvasScene.ts");
-  assert.match(mode, /companion: host\.sim\.companion \? companionView\(host\.sim\.companion\) : undefined,/);
+  assert.match(mode, /companion: host\.sim\.companion && !host\.sim\.companion\.down \? companionView\(host\.sim\.companion\) : undefined,/);
   assert.match(scene, /readonly companion\?: CompanionView \| undefined;/);
-  assert.match(scene, /playerClass, companion \} = frame;/);
-  assert.match(scene, /leadingHorse,playerClass,companion\);/);
-  assert.match(scene, /if \(companion && Math\.abs\(companion\.x - cameraX\) < width \/ 2 \+ 40 && Math\.abs\(companion\.y - cameraY\) < height \/ 2 \+ 70\)\s*\n\s*actors\.push\(\{ y: companion\.y, draw: \(\) => \{\s*\n\s*const cx = companion\.x - left, cy = companion\.y - top;\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "ground"\);\s*\n\s*renderHero\(ctx, companion\.visual, cx, cy, time\);\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "above"\);/);
+  assert.match(scene, /playerClass, companion, fruitTaken \} = frame;/);
+  assert.match(scene, /leadingHorse,playerClass,companion,fruitTaken\);/);
+  assert.match(scene, /if \(companion && Math\.abs\(companion\.x - cameraX\) < width \/ 2 \+ 40 && Math\.abs\(companion\.y - cameraY\) < height \/ 2 \+ 70\)\s*\n\s*actors\.push\(\{ y: companion\.y, draw: \(\) => drawCompanion\(ctx, companion, left, top, time\) \}\);/);
+  assert.match(scene, /function drawCompanion\(ctx: CanvasRenderingContext2D, companion: CompanionView, left: number, top: number, time: number\): void \{\s*\n\s*const cx = companion\.x - left, cy = companion\.y - top;\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "ground"\);\s*\n\s*renderHero\(ctx, companion\.visual, cx, cy, time\);\s*\n\s*renderCompanionMarker\(ctx, cx, cy, time, "above"\);/);
 });

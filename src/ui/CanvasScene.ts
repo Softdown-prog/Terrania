@@ -19,7 +19,7 @@ import { drawCaveEntrance, drawCaveView } from '../render/cave.ts';
 import { rideOf } from '../render/hero/ride.ts';
 import { renderRootedFeet } from '../render/rootedFeet.ts';
 import { renderHealGlow } from '../render/healGlow.ts';
-import { mountRiderLift, mountRiderShiftX, renderMount, renderMountTracks, renderStableFence } from '../render/mounts.ts';
+import { mountHasAxialView, mountHasQuarterView, mountRiderLift, mountRiderShiftX, renderMount, renderMountTracks, renderStableFence } from '../render/mounts.ts';
 import { STABLE_MASTER, WILD_WARHORSE, WILD_HOOFPRINTS } from '../world/mountLocations.ts';
 import type { MountId } from '../actors/MountCatalog.ts';
 import { caveEntrancesInArea } from '../world/caves.ts';
@@ -27,7 +27,6 @@ import { TILE_SIZE } from '../world/terrain.ts';
 import type { CaveRoom } from '../engine/rooms/CaveRoom.ts';
 import { ROOM_WIDTH, ROOM_HEIGHT, type InteriorRoom } from '../engine/rooms/InteriorRoom.ts';
 import type { Effects } from '../render/Effects.ts';
-import type { SpellBolts } from '../render/spells/SpellBolts.ts';
 import type { Camera } from '../render/Camera.ts';
 import type { Point } from '../engine/movement/TapNavigator.ts';
 import { screenToWorld, screenToInterior } from '../input/tap.ts';
@@ -77,6 +76,35 @@ function renderGel(ctx: CanvasRenderingContext2D, x: number, y: number, time: nu
   ctx.restore();
 }
 
+/** O companheiro (ADR 0139, 0141): a marca no chão, o mesmo desenho do herói e a marca sobre a cabeça; igual na superfície e na caverna. `left` e `top` são o canto da tela no mundo. */
+function drawCompanion(ctx: CanvasRenderingContext2D, companion: CompanionView, left: number, top: number, time: number): void {
+  const cx = companion.x - left, cy = companion.y - top;
+  renderCompanionMarker(ctx, cx, cy, time, "ground");
+  renderHero(ctx, companion.visual, cx, cy, time);
+  renderCompanionMarker(ctx, cx, cy, time, "above");
+  // a barrinha de vida só aparece quando falta vida (ADR 0143): fina, sobre a seta
+  if (companion.health < 1) {
+    const w = 22, h = 3, x = Math.round(cx - w / 2), y = Math.round(cy - 46);
+    ctx.fillStyle = "rgba(10, 18, 20, 0.85)"; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = companion.health > 0.5 ? "#6fd08c" : companion.health > 0.25 ? "#e0b44a" : "#d8583f";
+    ctx.fillRect(x, y, Math.max(1, Math.round(w * companion.health)), h);
+  }
+}
+
+/** Maçãs na copa de uma macieira que ainda não foi colhida (ADR 0184): pontinhos vermelhos com brilho, no tamanho da árvore. */
+function drawApples(ctx: CanvasRenderingContext2D, sx: number, sy: number, variant: number, faded: boolean): void {
+  const scale = 0.86 + variant * 0.24;
+  ctx.save();
+  if (faded) ctx.globalAlpha = 0.36;
+  for (const [dx, dy] of [[-19, -60], [13, -74], [3, -47], [-7, -89], [22, -52]] as const) {
+    const x = sx + dx * scale, y = sy + dy * scale;
+    ctx.fillStyle = '#9c1f1f'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e04a3f'; ctx.beginPath(); ctx.arc(x - 0.6, y - 0.6, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,230,220,0.75)'; ctx.fillRect(Math.round(x - 1.6), Math.round(y - 1.8), 1, 1);
+  }
+  ctx.restore();
+}
+
 /** Shared by the game and honest, static world previews on the website. */
 export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRenderer,
   cameraX: number, cameraY: number, width: number, height: number,
@@ -85,7 +113,9 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   drops: ReadonlyArray<LootDrop> = [], effects?: Effects,
   playerGear?: GearState, playerWeapon?: WeaponId,
   mount: MountId | null = null, wildHorse=true, stableBuilt=false,
-  tracksVisible=false, leadingHorse=false, playerClass?: HeroClassLook, companion?: CompanionView): void {
+  tracksVisible=false, leadingHorse=false, playerClass?: HeroClassLook, companion?: CompanionView,
+  /** A macieira (id) já foi colhida? Sem isto, as macieiras aparecem sempre com fruta (prévias do site). */
+  fruitTaken?: (id: string) => boolean): void {
   beginLightingFrame(); // a luz comum das criaturas e montarias gasta, no máximo, poucas iluminações novas por quadro (ADR 0090)
   ctx.fillStyle = '#506f50'; ctx.fillRect(0, 0, width, height);
   world.render(ctx, cameraX, cameraY, width, height, time, animated);
@@ -100,7 +130,10 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   for (const prop of world.objects(cameraX, cameraY, width, height)) {
     const faded = (prop.kind === 'tree' || prop.kind === 'arch') &&
       Math.abs(player.x - prop.x) < (prop.kind === 'arch' ? 22 : 32) && player.y < prop.y && player.y > prop.y - 65;
-    actors.push({ y: prop.y, draw: () => renderScenery(ctx, prop, prop.x - left, prop.y - top, time, faded) });
+    actors.push({ y: prop.y, draw: () => {
+      renderScenery(ctx, prop, prop.x - left, prop.y - top, time, faded);
+      if (prop.fruitId && !fruitTaken?.(prop.fruitId)) drawApples(ctx, prop.x - left, prop.y - top, prop.variant, faded);
+    } });
   }
   // Each visible cell is checked once; entrances are genuine surface positions.
   for (const entry of caveEntrancesInArea(
@@ -151,22 +184,17 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
   }
   // O companheiro (ADR 0139): o mesmo desenho do herói, com a marca verde-água no chão e sobre a cabeça; entra na mesma ordem de profundidade dos outros personagens.
   if (companion && Math.abs(companion.x - cameraX) < width / 2 + 40 && Math.abs(companion.y - cameraY) < height / 2 + 70)
-    actors.push({ y: companion.y, draw: () => {
-      const cx = companion.x - left, cy = companion.y - top;
-      renderCompanionMarker(ctx, cx, cy, time, "ground");
-      renderHero(ctx, companion.visual, cx, cy, time);
-      renderCompanionMarker(ctx, cx, cy, time, "above");
-    } });
+    actors.push({ y: companion.y, draw: () => drawCompanion(ctx, companion, left, top, time) });
   actors.push({ y: player.y, draw: () => {
     // Montado (ADR 0092): a montaria olha para onde o herói olha e anda só quando ele anda; o herói senta no centro da sela e acompanha o lombo.
-    const ride = mount ? rideOf(player, "player", time) : undefined;
+    const ride = mount ? rideOf(player, "player", time, mountHasAxialView(mount), mountHasQuarterView(mount)) : undefined;
     // Brilho de cura (ADR 0098): a poça de luz fica no chão, por baixo da montaria e do herói; a aura vem por cima.
     const glow = player.healGlow ?? 0;
     if(glow>0)renderHealGlow(ctx,player.x-left,player.y-top,time,glow,"back");
     if(mount&&ride)renderMount(ctx,mount,player.x-left,player.y-top,time,ride);
     renderHero(ctx,
       { ...player, gear: playerGear, equippedWeapon: playerWeapon, ...playerClass, ride },
-      player.x-left+(mount&&ride?mountRiderShiftX(mount)*ride.facing:0),player.y-top-(mount?mountRiderLift(mount):0),time);
+      player.x-left+(mount&&ride&&(!ride.view||ride.view==="side")?mountRiderShiftX(mount)*ride.facing:0),player.y-top-(mount?mountRiderLift(mount):0),time);
     // Enraizado (ADR 0094): as raízes prendem os pés, no chão e não sobre a montaria.
     if((player.debuffs?.root ?? 0)>0)renderRootedFeet(ctx,player.x-left,player.y-top,time,player.debuffs!.root!);
     if(glow>0)renderHealGlow(ctx,player.x-left,player.y-top,time,glow,"front",mount?mountRiderLift(mount):0);
@@ -252,6 +280,8 @@ export interface SurfaceFrame {
   readonly playerClass?: HeroClassLook;
   /** O companheiro recrutado (ADR 0139), se houver. */
   readonly companion?: CompanionView | undefined;
+  /** A macieira (id) já foi colhida e ainda não deu fruta de novo (ADR 0184). */
+  readonly fruitTaken?: ((id: string) => boolean) | undefined;
 }
 
 /** Partículas flutuantes (pólen/vaga-lumes) em espaço de tela; sem estado nem alocação. */
@@ -319,7 +349,7 @@ export class CanvasScene {
       {x:room.player.x,y:room.player.y},zoom);
   }
   renderCave(room:CaveRoom,zoom:number,time:number,destination:Point|null=null,
-    gear?:GearState,weapon?:WeaponId,playerClass?:HeroClassLook,spells?:SpellBolts):void {
+    gear?:GearState,weapon?:WeaponId,playerClass?:HeroClassLook,effects?:Effects,companion?:CompanionView,combatTargetId?:string|null):void {
     const scale=Math.max(1,zoom),width=this.width/scale,height=this.height/scale;
     const left=room.player.x-width/2,top=room.player.y-height/2;
     this.ctx.setTransform(this.dpr*scale,0,0,this.dpr*scale,0,0);
@@ -335,8 +365,16 @@ export class CanvasScene {
     for(const node of room.gathering.standing.values())
       if(Math.abs(node.x-room.player.x)<=width/2+24&&Math.abs(node.y-room.player.y)<=height/2+30)
         loot.push({y:node.y,render:()=>drawCaveHerb(this.ctx,node.kind,node.x-left,node.y-top,time)});
+    // O companheiro entra na mesma fila de profundidade (ADR 0141).
+    if(companion&&Math.abs(companion.x-room.player.x)<=width/2+40&&Math.abs(companion.y-room.player.y)<=height/2+70)
+      loot.push({y:companion.y,render:()=>drawCompanion(this.ctx,companion,left,top,time)});
     drawCaveView(this.ctx,room,left,top,width,height,time,gear,weapon,playerClass,loot);
-    spells?.render(this.ctx,left,top);
+    // O alvo escolhido ganha o anel dourado também dentro da caverna (ADR 0178).
+    const target=combatTargetId?room.monsters.get(combatTargetId):undefined;
+    if(target)drawCombatTarget(this.ctx,target.x-left,target.y-top,time);
+    // As manchas, as faíscas do golpe, os números de dano e a magia: o mesmo que na superfície (ADR 0178).
+    effects?.renderGround(this.ctx,left,top);
+    effects?.render(this.ctx,left,top);
     if(destination)drawTarget(this.ctx,{x:destination.x-left,y:destination.y-top},time);
     this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
   }
@@ -357,11 +395,11 @@ export class CanvasScene {
   }
   render(frame: SurfaceFrame): void {
     const { world, camera, player, mobs, time, effects, destination, drops, combatTargetId,
-      playerGear, playerWeapon, mount, wildHorse, stableBuilt, tracksVisible, leadingHorse, playerClass, companion } = frame;
+      playerGear, playerWeapon, mount, wildHorse, stableBuilt, tracksVisible, leadingHorse, playerClass, companion, fruitTaken } = frame;
     const scale = camera.zoom, width = this.width / scale, height = this.height / scale;
     this.ctx.setTransform(this.dpr * scale, 0, 0, this.dpr * scale, 0, 0);
     drawWorldView(this.ctx, world, camera.renderX, camera.renderY, width, height, player, mobs, time, effects.enabled, drops, effects, playerGear, playerWeapon,
-      mount,wildHorse,stableBuilt,tracksVisible,leadingHorse,playerClass,companion);
+      mount,wildHorse,stableBuilt,tracksVisible,leadingHorse,playerClass,companion,fruitTaken);
     // Original Terrania visual: um anel dourado procedural, nunca arte copiada.
     if (combatTargetId) {
       const target = mobs.find(mob => mob.id === combatTargetId);

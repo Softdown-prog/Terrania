@@ -100,7 +100,7 @@ test("a ligação: o jogo compra e troca, o HUD guarda a lista à venda e a tela
   const game = read("src/game/Game.ts"), service = read("src/app/hud.service.ts"), page = read("src/app/game-page.html"), ui = read("src/ui/GameUi.ts");
   assert.match(game, /this\.hud\.onArrowBuy\(\(arrow, packs\) => this\.shop\(context => buyArrows\(context, arrow, packs\)\)\);/);
   assert.match(game, /this\.hud\.onArrowEquip\(arrow => this\.shop\(context => equipArrow\(context, arrow\)\)\);/);
-  assert.match(ui, /'shrine' \| 'academy' \| 'archery'; price: number/); assert.match(ui, /onArrowBuy\(callback: \(arrow: ArrowId, packs: number\) => string\): void;/); assert.match(ui, /onArrowEquip\(callback: \(arrow: ArrowId\) => string\): void;/);
+  assert.match(ui, /'shrine' \| 'academy' \| 'archery' \| 'travel'; price: number/); assert.match(ui, /onArrowBuy\(callback: \(arrow: ArrowId, packs: number\) => string\): void;/); assert.match(ui, /onArrowEquip\(callback: \(arrow: ArrowId\) => string\): void;/);
   assert.match(service, /buyArrows\(arrow: ArrowId, packs: number\): void \{ this\.npcTradeFeedback\.set\(this\.arrowBuyCallback\(arrow, packs\)\); \}/);
   assert.match(service, /equipArrow\(arrow: ArrowId\): void \{ this\.npcTradeFeedback\.set\(this\.arrowEquipCallback\(arrow\)\); \}/);
   assert.match(service, /arrowPurchase\(id, count, this\.coins\(\), this\.arrowPacks\(\)\[id\]\)/);

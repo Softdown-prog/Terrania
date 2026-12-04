@@ -1,6 +1,7 @@
 import type { WeaponId } from "../engine/character/Weapons.ts";
 import { Slime } from "./Slime.ts";
 import { pursuitStep, SPECIES_BEHAVIORS, speciesRetreats } from "../monsters/behavior.ts";
+import { patrolStep, PATROL_SPEED } from "../monsters/patrol.ts";
 import { ROOT_BEETLE_SHELL } from "../monsters/center/beetles/root-beetle.ts";
 import { duneRatInfectionOnBite } from "../monsters/south/rats/dune-rat.ts";
 import { sandGoblinCornered } from "../monsters/south/goblins/sand-goblin.ts";
@@ -35,10 +36,15 @@ export class RegionalMonster extends Slime {
   private quietSeconds = 0;
   private regenElapsed = 0;
   private readonly strikeSeed: number;
+  /** O ponto onde nasceu: a ronda gira em volta dele e a criatura volta para ele depois de uma perseguição. */
+  readonly homeX: number;
+  readonly homeY: number;
 
   constructor(id: string, kind: RegionalCreatureKind, x: number, y: number) {
     super(id, x, y, kind);
     this.kind = kind;
+    this.homeX = x;
+    this.homeY = y;
     this.definition = CREATURE_CATALOG[kind];
     this.strikeSeed = [...id].reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261);
   }
@@ -114,6 +120,11 @@ export class RegionalMonster extends Slime {
       const speed = ability.speed * this.swordSpeedMultiplier * speedBoost * vultureRage * (1 + .18 * this.enraged);
       const step=pursuitStep(this.kind,this.phase,dx,dy,d);
       moveBody(this,step.x*speed*step.pace*dt,step.y*speed*step.pace*dt,monsterWorld);
+    } else if (d >= 245 && this.hurtTime <= 0 && this.windup <= 0) {
+      // Sem ver o herói, ronda em volta de casa (ADR 0175) em vez de ficar parada.
+      const walk=patrolStep(this.strikeSeed,this.phase,this.homeX-this.x,this.homeY-this.y,SPECIES_BEHAVIORS[this.kind]);
+      const speed=ability.speed*PATROL_SPEED*walk.pace;
+      if(speed>0)moveBody(this,walk.x*speed*dt,walk.y*speed*dt,monsterWorld);
     }
     const traveled=Math.hypot(this.x-beforeX,this.y-beforeY);
     if(traveled>.001){

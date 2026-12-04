@@ -68,32 +68,81 @@ function fins(ctx: CanvasRenderingContext2D, p: Palette, time: number): void {
   ctx.restore();
 }
 
+/** Crista de nadadeira: cinco raios com membrana entre as pontas (borda recortada), que balançam; no lugar da franja de espinhos soltos. */
+function crest(ctx: CanvasRenderingContext2D, p: Palette, time: number): void {
+  const tips: Array<[number, number]> = [];
+  for (let i = 0; i < 5; i++) tips.push([-9 + i * 2.4 + Math.sin(time * 2.4 + i) * .8, -11.8 - (i % 2) * 1.6]);
+  const web = ctx.createLinearGradient(-8, -12, -2, -3); web.addColorStop(0, rgba(p.light, .85)); web.addColorStop(1, rgba(p.accent, .7));
+  ctx.beginPath(); ctx.moveTo(-5.4, -3.2);
+  tips.forEach(([x, y], i) => { const [px, py] = i ? tips[i - 1]! : [-5.4, -3.2]; ctx.quadraticCurveTo((px + x) / 2 - .6, (py + y) / 2 + 2.6, x, y); });
+  ctx.lineTo(4.6, -4.6); ctx.closePath(); ctx.fillStyle = web; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .8; ctx.lineJoin = "round"; ctx.stroke();
+  ctx.strokeStyle = rgba(GLINT, .65); ctx.lineWidth = .6; tips.forEach(([x, y], i) => { ctx.beginPath(); ctx.moveTo(-4.6 + i * 2.2, -3.6); ctx.lineTo(x, y + 1); ctx.stroke(); });
+}
+
+/** Nadadeira-orelha: duas folhas de membrana com raios saindo da nuca para trás, a de trás mais escura; ondulam devagar. */
+function finEars(ctx: CanvasRenderingContext2D, p: Palette, time: number): void {
+  for (const [dx, k, sz] of [[-3.4, -.25, .85], [-1.4, 0, 1]] as const) {
+    const w = Math.sin(time * 2 + dx) * .9;
+    ctx.save(); ctx.translate(dx, -1.4); ctx.scale(sz, sz);
+    ctx.beginPath(); ctx.moveTo(1, 0); ctx.quadraticCurveTo(-4, -7 + w, -12.4, -5.6 + w); ctx.quadraticCurveTo(-8.4, -2, -9.6, 1.6); ctx.quadraticCurveTo(-4, 1.2, 1.6, 3); ctx.closePath();
+    ctx.fillStyle = shade(p.accent, k); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.strokeStyle = rgba(GLINT, .55); ctx.lineWidth = .55; for (let j = 0; j < 4; j++) { ctx.beginPath(); ctx.moveTo(0, 1 + j * .4); ctx.lineTo(-10 + j * .5, -4.4 + w + j * 2.1); ctx.stroke(); }
+    ctx.restore();
+  }
+}
+
+/** Cabeça de hipocampo: focinho comprido de cavalo com ponta arredondada, narinas, boca fina, olho grande com sobrancelha e pálpebra, opérculo (tampa da guelra) atrás do olho, escamas na bochecha e dois bigodes que balançam sob o queixo. */
 function head(ctx: CanvasRenderingContext2D, p: Palette, time: number): void {
   ctx.save(); ctx.translate(26, -54);
+  finEars(ctx, p, time);
+  crest(ctx, p, time);
+  const skull = (): void => { ctx.beginPath(); ctx.moveTo(-6, 0); ctx.bezierCurveTo(-3, -6.4, 4, -6.6, 9, -3); ctx.bezierCurveTo(13, -1.4, 17, -.8, 20, .2); ctx.bezierCurveTo(23.6, 1.2, 23.4, 4.8, 20, 5.2); ctx.lineTo(12, 6.4); ctx.bezierCurveTo(10, 8.6, 6, 8.4, 3.6, 9); ctx.bezierCurveTo(-3, 9.4, -7, 5, -6, 0); ctx.closePath(); };
   const g = ctx.createLinearGradient(-5, -5, 17, 9); g.addColorStop(0, p.light); g.addColorStop(.5, p.base); g.addColorStop(1, shade(p.dark, .1));
-  ctx.beginPath(); ctx.moveTo(-6, 0); ctx.bezierCurveTo(-3, -6, 5, -6, 10, -2); ctx.lineTo(20, 0); ctx.quadraticCurveTo(23, 2, 20, 4.5); ctx.lineTo(10, 6); ctx.bezierCurveTo(4, 9, -4, 8, -6, 0); ctx.closePath();
-  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.3; ctx.lineJoin = "round"; ctx.stroke();
-  // franja de espinhos na testa
-  for (let i = 0; i < 5; i++) { const sway = Math.sin(time * 2.4 + i) * .8; ctx.fillStyle = i % 2 ? p.accent : p.light; ctx.beginPath(); ctx.moveTo(-5 + i * 2.6, -3.4); ctx.lineTo(-8 + i * 2.2 + sway, -10.5 - (i % 2) * 2); ctx.lineTo(-2.4 + i * 2.6, -4.6); ctx.closePath(); ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = .7; ctx.stroke(); }
-  ellipse(ctx, 18.6, 1.7, 1.5, .9, shade(p.dark, -.4));
-  ctx.strokeStyle = shade(p.dark, -.2); ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(9, 5); ctx.quadraticCurveTo(14, 4.6, 19.6, 3.6); ctx.stroke();
+  skull(); ctx.fillStyle = g; ctx.fill();
+  ctx.save(); skull(); ctx.clip();
+  ctx.strokeStyle = rgba(p.dark, .4); ctx.lineWidth = .7;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { ctx.beginPath(); ctx.arc(6 + c * 3.2 + r * 1.6, 3.6 + r * 2.4, 1.7, 0, Math.PI); ctx.stroke(); }
+  ctx.restore();
+  skull(); ctx.strokeStyle = EDGE; ctx.lineWidth = 1.3; ctx.lineJoin = "round"; ctx.stroke();
+  // opérculo: duas curvas atrás do olho
+  ctx.lineCap = "round"; ctx.strokeStyle = rgba(p.dark, .65); ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(-3.4, 3, 5.6, -.9, .95); ctx.stroke();
+  ctx.strokeStyle = rgba(p.light, .6); ctx.lineWidth = .6; ctx.beginPath(); ctx.arc(-3.4, 3, 4.6, -.9, .95); ctx.stroke();
+  // narinas e boca
+  ellipse(ctx, 19.2, 1.2, 1.5, .9, shade(p.dark, -.4)); ellipse(ctx, 16.6, .6, .7, .45, shade(p.dark, -.2));
+  ctx.strokeStyle = shade(p.dark, -.2); ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(9, 5.2); ctx.quadraticCurveTo(14, 5, 20.6, 3.8); ctx.stroke();
+  // bigodes sob o queixo
+  for (let i = 0; i < 2; i++) { const sway = Math.sin(time * 2.2 + i * 1.3) * 1.2; ctx.strokeStyle = i ? p.accent : shade(p.dark, -.1); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(13.4 - i * 3, 6.6 + i * .3); ctx.quadraticCurveTo(12.4 - i * 3, 10.6, 14 - i * 3 + sway, 13.6 + i * 1.6); ctx.stroke(); }
+  // sobrancelha, olho e pálpebra
+  ctx.strokeStyle = EDGE; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(-1.4, -4.4); ctx.quadraticCurveTo(2.6, -6.2, 6.6, -3.8); ctx.stroke();
   ellipse(ctx, 2.6, -1, 3.2, 3, EDGE); ellipse(ctx, 2.5, -1.1, 2.4, 2.3, p.accent); ellipse(ctx, 2.6, -1.1, 1.2, 1.6, EDGE); ellipse(ctx, 1.8, -2, .8, .7, GLINT);
+  ctx.strokeStyle = rgba(EDGE, .85); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(-.4, -2.6); ctx.quadraticCurveTo(2.6, -4.6, 5.8, -2.6); ctx.stroke(); ctx.lineCap = "butt";
   ctx.strokeStyle = rgba(GLINT, .5); ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(-2, -3.6); ctx.bezierCurveTo(3, -5, 9, -3, 15, -.4); ctx.stroke();
   ctx.restore();
   // guelras na base do pescoço
   for (let i = 0; i < 4; i++) { ctx.strokeStyle = i % 2 ? p.dark : rgba(p.accent, .9); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(15 + i * 1.6, -36 + i * 2.2); ctx.quadraticCurveTo(18 + i * 1.6, -34 + i * 2.2, 20 + i * 1.6, -35.4 + i * 2.2); ctx.stroke(); }
 }
 
-export const drawTidalHippocampus = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => {
-  tail(ctx, p, time);
-  drawNeck(ctx, p, NECK);
-  body(ctx, p);
-  head(ctx, p, time);
-  drawMane(ctx, { ...p, dark: shade(p.accent, -.1) }, NECK, time, 12, 8);
-  fins(ctx, p, time);
-  drawSaddle(ctx, p, TIDAL_HIPPOCAMPUS_TORSO);
+/** As camadas do bicho, na ordem em que são pintadas: quem chama pode inclinar ou encolher cada uma antes de pintá-la (as vistas em três quartos usam isso para virar o desenho de lado). */
+export type HippocampusLayer = "tail" | "neck" | "body" | "head" | "mane" | "fins" | "saddle" | "bubbles";
+export type HippocampusAround = (layer: HippocampusLayer, paint: () => void) => void;
+
+function bubbles(ctx: CanvasRenderingContext2D, time: number): void {
   for (let i = 0; i < 10; i++) {
     const x = -29 + i * 8, y = -45 + (i % 4) * 8 + Math.sin(time * 1.5 + i) * 2;
     ctx.strokeStyle = rgba(GLINT, .2 + i % 3 * .2); ctx.lineWidth = .75; ctx.beginPath(); ctx.arc(x, y, 1 + i % 3 * .7, 0, TAU); ctx.stroke();
   }
-};
+}
+
+/** O hipocampo inteiro, camada por camada (cauda, pescoço, corpo, cabeça, crina, nadadeiras, sela, bolhas), cada uma pintada por dentro de `around`. */
+export function drawTidalHippocampusLayers(ctx: CanvasRenderingContext2D, p: Palette, time: number, around: HippocampusAround): void {
+  around("tail", () => tail(ctx, p, time));
+  around("neck", () => drawNeck(ctx, p, NECK));
+  around("body", () => body(ctx, p));
+  around("head", () => head(ctx, p, time));
+  around("mane", () => drawMane(ctx, { ...p, dark: shade(p.accent, -.1) }, NECK, time, 12, 8));
+  around("fins", () => fins(ctx, p, time));
+  around("saddle", () => drawSaddle(ctx, p, TIDAL_HIPPOCAMPUS_TORSO));
+  around("bubbles", () => bubbles(ctx, time));
+}
+
+export const drawTidalHippocampus = (ctx: CanvasRenderingContext2D, p: Palette, time: number): void => drawTidalHippocampusLayers(ctx, p, time, (_layer, paint) => paint());

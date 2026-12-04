@@ -18,7 +18,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/modes/caveMode.ts`](../../src/game/modes/caveMode.ts)
 - [`src/game/modes/interiorMode.ts`](../../src/game/modes/interiorMode.ts)
 
-## Todos os arquivos deste módulo (47)
+## Todos os arquivos deste módulo (50)
 
 - [`src/game/Game.ts`](../../src/game/Game.ts)
 - [`src/game/PhaserGame.ts`](../../src/game/PhaserGame.ts)
@@ -31,6 +31,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/actions/shopActions.ts`](../../src/game/actions/shopActions.ts)
 - [`src/game/actions/shopContext.ts`](../../src/game/actions/shopContext.ts)
 - [`src/game/actions/south/alchemyActions.ts`](../../src/game/actions/south/alchemyActions.ts)
+- [`src/game/actions/travelActions.ts`](../../src/game/actions/travelActions.ts)
 - [`src/game/heroLook.ts`](../../src/game/heroLook.ts)
 - [`src/game/interactions.ts`](../../src/game/interactions.ts)
 - [`src/game/journeyDriver.ts`](../../src/game/journeyDriver.ts)
@@ -46,6 +47,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/messages/classIntro.ts`](../../src/game/messages/classIntro.ts)
 - [`src/game/messages/classRules.ts`](../../src/game/messages/classRules.ts)
 - [`src/game/messages/companionMessages.ts`](../../src/game/messages/companionMessages.ts)
+- [`src/game/messages/fruit.ts`](../../src/game/messages/fruit.ts)
 - [`src/game/messages/gearBonus.ts`](../../src/game/messages/gearBonus.ts)
 - [`src/game/messages/inventoryFeedback.ts`](../../src/game/messages/inventoryFeedback.ts)
 - [`src/game/messages/journeyMessages.ts`](../../src/game/messages/journeyMessages.ts)
@@ -63,6 +65,7 @@ Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir reg
 - [`src/game/messages/south/well/sign-needs-witnesses.ts`](../../src/game/messages/south/well/sign-needs-witnesses.ts)
 - [`src/game/messages/south/well/well-inspected.ts`](../../src/game/messages/south/well/well-inspected.ts)
 - [`src/game/messages/staffEffects.ts`](../../src/game/messages/staffEffects.ts)
+- [`src/game/messages/travel.ts`](../../src/game/messages/travel.ts)
 - [`src/game/modes/caveMode.ts`](../../src/game/modes/caveMode.ts)
 - [`src/game/modes/interiorMode.ts`](../../src/game/modes/interiorMode.ts)
 - [`src/game/modes/surfaceMode.ts`](../../src/game/modes/surfaceMode.ts)

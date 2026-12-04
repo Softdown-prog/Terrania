@@ -4,6 +4,7 @@ import { SOUTH_NPCS, SOUTH_NPC_LOOKS, SOUTH_DIALOGUES } from "./south/index.ts";
 import { aelaQuestProgress } from "../world/aelaQuest.ts";
 import { CENTER_NPCS, CENTER_NPC_LOOKS, CENTER_NPC_DIALOGUES } from "./center/index.ts";
 import { CAPITAL_NPCS, CAPITAL_NPC_LOOKS, CAPITAL_NPC_DIALOGUES, CITIZEN_PATROLS } from "./center/capital/index.ts";
+import { CONDUCTORS, CONDUCTOR_DIALOGUES, CONDUCTOR_LOOKS } from "./travel/index.ts";
 import { CAPITAL_DOORS } from "../world/center/capital/index.ts";
 import { aelaDialogue } from "./center/aela.ts";
 import type { Npc, NpcAppearance, NpcDialogueState } from "./types.ts";
@@ -29,7 +30,7 @@ export function npcPositionAt(npc: Npc, time = 0): { x: number; y: number; walki
 /** Somente os cinco NPCs reais; placas e portas não são NPCs. */
 export const NPC_CHARACTERS:readonly Npc[]=CENTER_NPCS;
 export const NPC_LOOKS:Readonly<Record<string,NpcAppearance>>={
-  ...CENTER_NPC_LOOKS,...SOUTH_NPC_LOOKS,...CAPITAL_NPC_LOOKS,
+  ...CENTER_NPC_LOOKS,...SOUTH_NPC_LOOKS,...CAPITAL_NPC_LOOKS,...CONDUCTOR_LOOKS,
 };
 export const NPCS:readonly Npc[]=[
   ...NPC_CHARACTERS,
@@ -42,6 +43,8 @@ export const NPCS:readonly Npc[]=[
   })),
   // A capital (ADR 0062): os moradores com função e, por último, as portas dos edifícios em que se pode entrar.
   ...CAPITAL_NPCS,
+  // Os condutores da viagem rápida, um por cidade (ADR 0182).
+  ...CONDUCTORS,
   ...CAPITAL_DOORS.map(d=>({id:d.id,name:d.name,role:"Interior",x:d.x,y:d.y,kind:"door" as const})),
 ];
 /** Sem alterar alcance, ordem nem restrição frontal das portas. */
@@ -67,6 +70,8 @@ export function npcDialogue(npc:Npc,kills:number,forgeAvailable=false):readonly 
   if(south)return south;
   const capital=CAPITAL_NPC_DIALOGUES[npc.id];
   if(capital)return capital;
+  const conductor=CONDUCTOR_DIALOGUES[npc.id];
+  if(conductor)return conductor;
   if(npc.id==="south-north-sign")return ["Portão das Presas — Estrada da Travessia ao norte.", "Dentro das muralhas vigora a paz de Gorrak."];
   if(npc.id==="south-south-sign")return ["Portão dos Ossos — deserto aberto, sem proteção contra monstros.", "Estrada das Ruínas e trilhas de caravanas ao sul."];
   if(npc.id==="south-well-sign")return ["Poço Negro. A água está escura e ninguém sabe a causa.", "Gorrak, Khemet e Sylrael conhecem três histórias diferentes."];

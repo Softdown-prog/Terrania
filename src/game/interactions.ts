@@ -1,4 +1,5 @@
 import { ARCHER_MASTER_ID, BANKER_ID, INNKEEPER_ID, MAGE_MASTER_ID, PRIESTESS_ID, companionGuildClass } from "../npcs/center/capital/index.ts";
+import { conductorStation } from "../engine/travel/fastTravel/index.ts";
 import { COMPANION_RECRUIT_PRICE } from "../engine/companion/recruit.ts";
 import { BREEZE_STAFF } from "../engine/character/weapons/staves/breeze.ts";
 import type { MountAction } from "../engine/mounts/MountStable.ts";
@@ -65,6 +66,9 @@ export function npcOffer(npcId: string, heroClass: HeroClassId = DEFAULT_HERO_CL
   if (npcId === "south-madame" || npcId === INNKEEPER_ID) return { item: "rest", price: INN_REST_PRICE };
   if (npcId === BANKER_ID) return { item: "bank", price: 0 };
   if (npcId === PRIESTESS_ID) return { item: "shrine", price: 0 };
+  // Os condutores da viagem rápida (ADR 0183): a oferta leva a estação do condutor, que a tela usa para listar os destinos.
+  const station = conductorStation(npcId);
+  if (station) return { item: "travel", price: 0, station };
   // A Academia Arcana só vende ao Mago (o preço é o do primeiro cajado elemental, ADR 0074).
   if (npcId === MAGE_MASTER_ID) return heroClassSheet(heroClass).weapon === "staff" ? { item: "academy", price: BREEZE_STAFF.price } : undefined;
   // A Irmandade dos Arqueiros só vende ao Arqueiro (o preço é o do pacote de flechas de junco, ADR 0118).

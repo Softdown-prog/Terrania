@@ -112,6 +112,6 @@ test("QA regional percorre Poço Negro e valida todas as conversas e três inter
   const issues = report.checks.filter(check => check.status !== "passed");
   assert.deepEqual(issues, [], "a cidade deve ser navegável sem teletransporte");
   assert.equal(report.status, "passed");
-  assert.equal(report.totals.npcInteractions, 19);
+  assert.equal(report.totals.npcInteractions, 20, "dezenove da cidade e a condutora da viagem rápida");
   assert.equal(report.totals.interiorsVisited, 3);
 });

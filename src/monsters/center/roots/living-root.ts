@@ -15,4 +15,4 @@ export const livingRoot = {
 } satisfies CreatureDefinition;
 
 /** Rasteja devagar, sempre em direção ao herói, sem recuar nem rodear: a raiz não foge. */
-export const livingRootBehavior = { gait: "crawl", pursuit: "direct", cadence: .42, weave: 0 } satisfies SpeciesBehavior;
+export const livingRootBehavior = { gait: "crawl", pursuit: "direct", cadence: .42, weave: 0, roam: 0 } satisfies SpeciesBehavior;

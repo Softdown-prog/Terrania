@@ -147,7 +147,7 @@ test("a ligação: a conversa com a guilda mostra o recrutamento, o dispensar e 
   assert.match(game, /this\.hud\.onCompanionRecruit\(\(\) => this\.shop\(recruitCompanion\)\);/);
   assert.match(game, /this\.hud\.onCompanionDismiss\(\(\) => this\.shop\(dismissCompanion\)\);/);
   assert.match(game, /this\.hud\.showNpcDialogue\(npc\.name, npc\.role, extra\.length \? \[\.\.\.lines, \.\.\.extra\] : lines, offer, npcCompanionOffer\(npc\.id\)\);/);
-  assert.match(game, /this\.hud\.updateCompanion\(companion \? \{ heroClass: companion\.heroClass, className: heroClassSheet\(companion\.heroClass\)\.name, weapon: companion\.profile\.weapon \} : null\);/);
+  assert.match(game, /this\.hud\.updateCompanion\(companion \? \{ heroClass: companion\.heroClass, className: heroClassSheet\(companion\.heroClass\)\.name, weapon: companion\.profile\.weapon, order: companion\.order, hp: Math\.ceil\(companion\.hp\), maxHp: companion\.maxHp, down: companion\.down \} : null\);/);
   assert.match(service, /recruitCompanion\(\): void \{ this\.npcTradeFeedback\.set\(this\.companionRecruitCallback\(\)\); \}/);
   assert.match(service, /dismissCompanion\(\): void \{ this\.npcTradeFeedback\.set\(this\.companionDismissCallback\(\)\); \}/);
   assert.match(service, /this\.npcCompanionOffer\.set\(companionOffer \?\? null\);/);
@@ -156,7 +156,7 @@ test("a ligação: a conversa com a guilda mostra o recrutamento, o dispensar e 
   assert.match(page, /id="companionRecruit" type="button" class="secondary-button" \[disabled\]="hud\.coins\(\) < guild\.price" \(click\)="hud\.recruitCompanion\(\)">Recrutar um companheiro \{\{ guild\.className \}\} · \{\{ hud\.coinText\(guild\.price\) \}\}/);
   assert.match(page, /id="companionDismiss" type="button" class="secondary-button" \(click\)="hud\.dismissCompanion\(\)">Dispensar o companheiro \(sem custo\)/);
   assert.match(page, /@if \(!hud\.npcOffer\(\)\) \{\s*\n\s*<p id="npcTradeFeedback"/, "o aviso aparece também para quem só recruta (o Comandante não vende nada)");
-  assert.match(page, /<small id="companionLine" class="companion-line">Companheiro: \{\{ companion\.className \}\}<\/small>/);
+  assert.match(page, /<small id="companionLine" class="companion-line">Companheiro: \{\{ companion\.className \}\} \{\{ companion\.down \? \x27\(caiu\)\x27 : companion\.hp \+ \x27\/\x27 \+ companion\.maxHp \}\}\{\{ !companion\.down && companion\.order === \x27wait\x27 \? \x27 \(esperando\)\x27 : \x27\x27 \}\}<\/small>/);
   assert.doesNotMatch(page, /companionLine[^>]*\(click\)/, "a linha da tela só informa: dispensar é na guilda, para um toque distraído não custar dinheiro");
 });
 
@@ -169,6 +169,6 @@ test("os textos exatos que o jogador lê", () => {
 });
 test("a ligação (2): a tela guarda o companheiro que o jogo manda e só mostra o aviso de moedas quando elas não bastam", () => {
   const page = read("src/app/game-page.html"), service = read("src/app/hud.service.ts");
-  assert.match(service, /updateCompanion\(companion: CompanionHud \| null\): void \{ this\.companion\.set\(companion\); \}/);
+  assert.match(service, /updateCompanion\(companion: CompanionHud \| null\): void \{\s+const now = this\.companion\(\);[\s\S]*?this\.companion\.set\(companion\);\s+\}/);
   assert.match(page, /@if \(hud\.coins\(\) < guild\.price\) \{\s*\n\s*<p id="companionMissing" class="dialog-note">Faltam \{\{ hud\.coinText\(guild\.price - hud\.coins\(\)\) \}\}\.<\/p>/);
 });

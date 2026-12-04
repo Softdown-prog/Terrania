@@ -7,6 +7,7 @@ import { NO_AMMO_MESSAGE } from "../messages/noAmmo.ts";
 import { NO_MANA_MESSAGE } from "../messages/noMana.ts";
 import type { Frame, ModeHost } from "./types.ts";
 import { heroClassLook } from "../heroLook.ts";
+import { companionView } from "../../render/companion/companionView.ts";
 
 /** Um quadro na caverna: `true` = terminou aqui; `false` = o herói saiu (escada ou queda) e a superfície ainda roda NESTE quadro. */
 export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean {
@@ -37,7 +38,10 @@ export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean 
     host.input.acknowledgeMovement();
     host.sim.advanceClock(dt); // o tempo de volta dos monstros também anda dentro da masmorra (ADR 0029)
     // A magia do Mago também se vê na caverna: o projétil voa e o estouro mostra o dano (ADR 0070).
-    host.effects.spells.update(paused ? 0 : dt, cave.player, cave.monsters.values());
+    // O golpe, o dano nos monstros e o dano no herói têm o mesmo retorno visual da superfície: faíscas, números e tremor de tela (ADR 0178). Isto também anda a magia.
+    const feedback = host.effects.update(paused ? 0 : dt, cave.player, [...cave.monsters.values()]);
+    if (feedback.hit) host.camera.shake(0.25);
+    if (feedback.hurt) host.camera.shake(0.65);
     // O que as criaturas derrubadas deixam no chão da caverna é recolhido ao chegar perto, como na superfície (ADR 0084).
     const changed = applyCaveVictories(host.sim, cave);
     // O que foi colhido vai para a bolsa e a tela avisa (ADR 0105).
@@ -73,7 +77,9 @@ export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean 
     }
     host.scene.renderCave(cave,host.camera.zoom,timers.clock,host.travel.navigator.target,
       host.sim.inventory.gear,host.sim.inventory.loadout.equipped,
-      heroClassLook(host.sim),host.effects.spells);
+      heroClassLook(host.sim),host.effects,
+      host.sim.companion && !host.sim.companion.down ? companionView(host.sim.companion) : undefined,
+      host.travel.combat.targetId);
     return true;
   }
   return false;
