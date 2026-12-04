@@ -1,13 +1,20 @@
 import type { RegionalCreatureKind } from "../monsters/catalog.ts";
 import { SPECIES_BEHAVIORS } from "../monsters/behavior.ts";
 import { hashString } from "./draw.ts";
+import { NATURAL_FACING } from "./creatures/shared/facing.ts";
 
 export interface MonsterMotionVisual {
   readonly kind: RegionalCreatureKind;
   readonly id?: string;
   readonly moving?: number;
   readonly motionPhase?: number;
+  /** Para que lado ela olha (-1 esquerda, 1 direita). */
+  readonly facing?: number;
 }
+/** Quanto o corpo desenhado de frente se inclina, em radianos, para o lado em que anda (ADR 0176). */
+export const FRONT_LEAN = .06;
+/** Quanto ele se desloca para esse lado, em pixels. */
+export const FRONT_SHIFT = 1.4;
 export interface MonsterPose {
   readonly lift:number;
   readonly sway:number;
@@ -36,6 +43,11 @@ export function monsterPose(actor:MonsterMotionVisual,time:number):MonsterPose {
     case "flap":lift-=1.5+2.8*Math.max(0,Math.sin(time*3.2+p*.3));tilt=.028*Math.sin(time*3.2);break;
     case "hop":lift-=5*hop*moving;stretchY+=.08*s*moving;break;
     case "burrow":lift-=1.1*foot*moving;stretchY-=.05*s*moving;break;
+  }
+  // Quem é desenhado de frente não vira o corpo: inclina-se e desloca-se um pouco para o lado em que anda, para o passo mostrar a direção.
+  if(!(actor.kind in NATURAL_FACING)&&(actor.facing===-1||actor.facing===1)&&spec.gait!=="burrow"){
+    tilt+=actor.facing*FRONT_LEAN*moving;
+    sway+=actor.facing*FRONT_SHIFT*moving;
   }
   return {lift,sway,tilt,stretchX,stretchY};
 }
