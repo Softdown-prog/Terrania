@@ -3,6 +3,7 @@ import type { ColorRamp } from "../../shared/regionalGeometry.ts";
 import { organic, shard, headEyes, curvedLeg, carapaceDetail } from "../../shared/regionalGeometry.ts";
 import { ellipse, rgba } from "../../../draw.ts";
 import { renderRegionalFrame } from "../../shared/regionalFrame.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 
 export const drawCrab = (ctx:CanvasRenderingContext2D,c:ColorRamp,time:number,
@@ -62,6 +63,7 @@ export const drawCrab = (ctx:CanvasRenderingContext2D,c:ColorRamp,time:number,
 const CREATURE_PALETTE: ColorRamp = {"base":"#af6745","light":"#f3a36d","dark":"#5a3d43","accent":"#7ab79a","eye":"#fff1b6"};
 export function renderCoralCrabCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderRegionalFrame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>drawCrab(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }

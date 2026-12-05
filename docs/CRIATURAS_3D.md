@@ -61,3 +61,8 @@ O dono pediu (2026-12-05) que cada monstro guarde **a receita de como chegou ali
 - Nunca baixar os pisos do contrato de arte nem apagar o desenho por código.
 - Nenhuma criatura nova entra sem **prévia aprovada pelo dono** e sem a captura do jogo.
 - O Blender fixado pelo City Horizon é o 4.2.3; aqui usamos o `bpy` 5.3 (a imagem pode diferir levemente). Sprites já gerados não são regerados sem motivo.
+
+
+## Conversão paralela do Leste — candidato
+
+Por autorização do dono em 2026-12-05, o Leste pode avançar em paralelo ao Norte, em branch de arte independente. Primeiro caranguejo de coral gigante: [ADR 0228](adr/0228-leste-caranguejo-sprite-3d.md), modelo individual em `scripts/sprites3d/east/`, receita e PNG nos caminhos canônicos. Folha real CH Blender, sem alterar o painter de reserva. A escala/visual em jogo ainda precisam de aceite; não considerar a conversão concluída até os checks e a captura real.

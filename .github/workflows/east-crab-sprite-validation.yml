@@ -1,0 +1,52 @@
+name: Leste - validar sprite do caranguejo
+on:
+  push:
+    branches: [feat/east-creature-sprites]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sprite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Arquitetura, receitas, registro e caminhada
+        run: |
+          npm run architecture:check
+          node --test --experimental-strip-types tests/creatures/creature-recipes.test.ts tests/creatures/sprite-registry.test.ts tests/creatures/walk-audit.test.ts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run bundle:check
+      - name: Capturas reais pelo renderer e no jogo
+        run: |
+          set -euo pipefail
+          npx playwright install --with-deps chromium
+          export CHROMIUM="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')"
+          mkdir -p out/east-crab-review
+          node scripts/sprites3d/preview.mjs out/east-crab-review/old-vs-new.png coral-crab
+          node --experimental-strip-types scripts/sprites3d/find-spawn.mts coral-crab -960 960 3550 11500 > out/east-crab-review/spawn.json
+          read -r hx hy < <(node -e 'const x=require("./out/east-crab-review/spawn.json"); console.log(x.hero.x,x.hero.y)')
+          npm run dev > out/east-crab-review/dev.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:5173/jogar/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:5173/jogar/ >/dev/null
+          node scripts/sprites3d/record-fight.mjs 'Caranguejo de Coral Gigante' "$hx" "$hy" knight out/east-crab-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: east-crab-real-game-review
+          path: out/east-crab-review/
+          if-no-files-found: warn
+          retention-days: 14

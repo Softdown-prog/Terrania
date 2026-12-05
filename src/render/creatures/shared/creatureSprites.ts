@@ -27,6 +27,8 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "tundra-mammoth": { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54 },
   "runic-polar-bear": { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50 },
   "glacial-wolf": { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 },
+  // Leste: folha candidata CH Blender (ADR 0228).
+  "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 },
 };
 
 /** Pinta a criatura pela folha 3D; devolve `false` (sem pintar nada) se a espécie não tem folha ou ela ainda não chegou, para o chamador usar o desenho por código. */
