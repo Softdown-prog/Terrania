@@ -150,6 +150,8 @@
 | Estilhaço Eterno | Elemental de Gelo | 70% | 1 (Ossuário) | só vender |
 | Névoa Engarrafada | Fantasma da Montanha | 50% | 1 (Ossuário) | só vender |
 | Lençol Gelado | Fantasma da Montanha | 30% | 1 (Ossuário) | só vender |
+| Essência de Nevoeiro | Espectro do Nevoeiro | 50% | 1 (Ossuário) | só vender |
+| Véu Gelado | Espectro do Nevoeiro | 30% | 1 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

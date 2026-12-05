@@ -34,8 +34,8 @@ export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
 export const NORTH_COAST_KINDS = ["brutal-walrus", "leopard-seal"] as const;
 /** Os povos do Norte (lote 2, ADR 0204): esquimós e bárbaros. Moram na superfície; os acampamentos virão depois. */
 export const NORTH_FOLK_KINDS = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer"] as const;
-/** Os espíritos das montanhas (lote L4, ADR 0217): rondam o campo de neve e somem e reaparecem. O espectro e o cavaleiro entram nos próximos. */
-export const NORTH_GHOST_KINDS = ["mountain-ghost"] as const;
+/** Os espíritos das montanhas (lote L4, ADR 0217): rondam o campo de neve e somem e reaparecem. O cavaleiro congelado entra no próximo. */
+export const NORTH_GHOST_KINDS = ["mountain-ghost", "mist-specter"] as const;
 /** Os brutamontes do gelo (lote 3, ADR 0213): lentos, de corpo duro. Moram na superfície; o troll e o elemental entram nos próximos. */
 export const NORTH_BRUTE_KINDS = ["snow-golem", "ice-troll", "ice-elemental"] as const;
 export const REGIONAL_CREATURE_KINDS = [

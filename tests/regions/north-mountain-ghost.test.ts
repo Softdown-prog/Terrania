@@ -37,7 +37,7 @@ test("a ficha: 150 de vida, toque de 24 que deixa lento 2,5 s, 135 de experiênc
   assert.equal(mountainGhost.status, "slow"); assert.equal(mountainGhost.statusSeconds, 2.5);
   assert.deepEqual([...mountainGhost.biomes], ["snowfield"]); assert.deepEqual([...mountainGhost.caveThemes], []);
   assert.equal(NORTH_MONSTERS["mountain-ghost"], mountainGhost); assert.equal(CREATURE_CATALOG["mountain-ghost"], mountainGhost);
-  assert.deepEqual([...NORTH_GHOST_KINDS], ["mountain-ghost"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("mountain-ghost"));
+  assert.deepEqual([...NORTH_GHOST_KINDS], ["mountain-ghost", "mist-specter"]); assert.ok(REGIONAL_CREATURE_KINDS.includes("mountain-ghost"));
   for (const theme of ["glacial", "basalt", "marsh", "desert", "coastal"] as const) assert.ok(!caveMonsterKinds(theme).includes("mountain-ghost"), theme);
   assert.ok(mountainGhost.range <= 32, "toque de perto: alcance abaixo do limite que faz criatura mágica manter distância");
   assert.ok(mountainGhost.contactDamage < CREATURE_CATALOG["frost-banshee"].contactDamage, "mais fraco que a banshee (37), do mesmo degrau");
