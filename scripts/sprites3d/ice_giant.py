@@ -316,7 +316,10 @@ mode = sys.argv[sys.argv.index('--')+4] if len(sys.argv)>sys.argv.index('--')+4 
 if mode == 'test':
     root.rotation_euler.z = math.radians(float(sys.argv[sys.argv.index('--')+5])) if len(sys.argv)>sys.argv.index('--')+5 else 0
     pose(math.pi/3, wind=float(sys.argv[sys.argv.index('--')+6]) if len(sys.argv)>sys.argv.index('--')+6 else 0); sc.render.filepath = f'{OUT}/test.png'; bpy.ops.render.render(write_still=True)
+elif mode == 'west':
+    render_set('west', math.radians(90))
 else:
     render_set('front', 0)
     render_set('back', math.pi)
     render_set('side', math.radians(-90))
+    render_set('west', math.radians(90))      # oeste de verdade (ADR 0237): este modelo olha para o lado oposto ao do kit

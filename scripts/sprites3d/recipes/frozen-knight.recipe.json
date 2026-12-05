@@ -135,10 +135,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/frozen-knight.png",
-    "bytes": 96581,
-    "sha256": "1f4d847fac4a690cf8c2170c36a11713e4988335e111f5a5300ba9632bef52cc",
+    "bytes": 125566,
+    "sha256": "603f99896ed71f5f7764d4d20f9b808025b98b654fd3e15301ca403f37c5b4f0",
     "width": 1152,
-    "height": 432,
+    "height": 576,
     "bpy": "5.3.0"
   }
 }

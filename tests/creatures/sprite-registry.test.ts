@@ -9,15 +9,16 @@ import { renderRegionalCreature } from "../../src/render/regionalCreatures.ts";
 import { CREATURE_CATALOG } from "../../src/actors/CreatureCatalog.ts";
 import { Recorder } from "../helpers/recordingContext.ts";
 
-/** Criaturas em 3D pré-renderizado (ADR 0225): toda espécie registrada tem folha 8 x 3 de células, leve, com os números do jogo coerentes com ela. */
-const COLUMNS = SPRITE_COLUMNS, ROWS = 3;
+/** Criaturas em 3D pré-renderizado (ADR 0225, 0235 e 0237): toda espécie registrada tem folha de 8 colunas e, conforme `layoutVersion`, 3 linhas (V1, oeste espelhado) ou 4 (V2: frente, costas, lado e oeste de verdade), leve, com os números do jogo coerentes com ela. */
+const COLUMNS = SPRITE_COLUMNS;
+const rowsOf = (spec: { layoutVersion?: 1 | 2 }): number => spriteRows(spec.layoutVersion ?? 1);
 const MAX_SHEET_KB = 250;
 /** O peso de TODAS as folhas junto: o teto do download das criaturas em sprite (ADR 0225). Subir exige motivo no ADR. */
 const MAX_TOTAL_KB = 12 * 1024;
 
 const entries = Object.entries(CREATURE_SPRITES) as [string, NonNullable<(typeof CREATURE_SPRITES)[keyof typeof CREATURE_SPRITES]>][];
 
-test("o formato da folha: 6 quadros de caminhada mais 2 de preparo (8 colunas) em 3 linhas", () => {
+test("o formato da folha: 6 quadros de caminhada mais 2 de preparo (8 colunas) em 4 linhas", () => {
   assert.equal(WALK_FRAMES, 6); assert.equal(COLUMNS, 8);
 });
 
@@ -30,14 +31,14 @@ test("o registro só tem espécies regionais de verdade, uma folha por espécie,
   assert.equal(new Set(entries.map(([, s]) => s.sheet)).size, entries.length, "folhas repetidas");
 });
 
-test("cada folha existe, é PNG RGBA do tamanho exato de 8 x 3 células e pesa até 250 KB", () => {
+test("cada folha existe, é PNG RGBA do tamanho exato de 8 x 4 células e pesa até 250 KB", () => {
   for (const [kind, spec] of entries) {
     const file = `public${spec.sheet}`;
     assert.ok(existsSync(file), `${kind}: falta ${file}`);
     const png = readFileSync(file);
     assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${kind}: assinatura PNG`);
     assert.equal(png.readUInt32BE(16), COLUMNS * spec.cell, `${kind}: largura`);
-    assert.equal(png.readUInt32BE(20), ROWS * spec.cell, `${kind}: altura`);
+    assert.equal(png.readUInt32BE(20), rowsOf(spec) * spec.cell, `${kind}: altura`);
     assert.equal(png.readUInt8(25), 6, `${kind}: RGBA`);
     assert.ok(statSync(file).size <= MAX_SHEET_KB * 1024, `${kind}: ${(statSync(file).size / 1024).toFixed(0)} KB`);
   }
@@ -72,7 +73,7 @@ const drawnImages = (kind: keyof typeof CREATURE_SPRITES, over: Record<string, u
 test("toda espécie registrada pinta pela folha (o painter chama renderSpriteCreature): UM drawImage da célula certa, pés no ponto do registro, e a regra do quadro 0 parado", () => {
   for (const [kind, spec] of entries) {
     const k = kind as keyof typeof CREATURE_SPRITES;
-    setSpriteSheetForTests(spec.sheet, { width: COLUMNS * spec.cell, height: ROWS * spec.cell });
+    setSpriteSheetForTests(spec.sheet, { width: COLUMNS * spec.cell, height: rowsOf(spec) * spec.cell });
     try {
       const still = drawnImages(k, { vertical: 1 });
       assert.equal(still.length, 1, `${kind}: um desenho só (esqueceu a linha de renderSpriteCreature no painter?)`);
@@ -83,40 +84,45 @@ test("toda espécie registrada pinta pela folha (o painter chama renderSpriteCre
       assert.deepEqual(drawnImages(k, { vertical: -1 })[0]!.slice(0, 2), [0, spec.cell], `${kind}: de costas = linha 1`);
       assert.deepEqual(drawnImages(k, { vertical: 0, facing: 1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 2 * spec.cell], `${kind}: andando de lado, fase π = quadro 3, linha 2`);
       assert.deepEqual(drawnImages(k, { vertical: 1, casting: 1 })[0]!.slice(0, 2), [WINDUP_FULL * spec.cell, 0], `${kind}: preparo no auge = coluna 7`);
+      assert.deepEqual(drawnImages(k, { vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 3 * spec.cell], `${kind}: andando para o oeste, fase π = quadro 3, linha 3 (oeste de verdade)`);
+      assert.deepEqual(drawnImages(k, { vertical: 0, facing: -1, casting: 1 })[0]!.slice(0, 2), [WINDUP_FULL * spec.cell, 3 * spec.cell], `${kind}: preparo para o oeste = coluna 7, linha 3`);
     } finally { setSpriteSheetForTests(spec.sheet, null); }
     assert.equal(drawnImages(k, { vertical: 1 }).length, 0, `${kind}: sem a folha, usa o desenho por código (nenhuma imagem)`);
   }
 });
 
-test("os lotes 1 a 7 do Norte (ADR 0226, 0227, 0229, 0231, 0232, 0233 e 0234) estão registrados, com os números medidos no Blender", () => {
-  assert.deepEqual(CREATURE_SPRITES["snow-hare"], { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52 });
-  assert.deepEqual(CREATURE_SPRITES["arctic-fox"], { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50 });
-  assert.deepEqual(CREATURE_SPRITES["blizzard-crow"], { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52 });
-  assert.deepEqual(CREATURE_SPRITES["boreal-yeti"], { sheet: "/creatures/boreal-yeti.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 22, barY: -70 });
-  assert.deepEqual(CREATURE_SPRITES["tundra-mammoth"], { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54 });
-  assert.deepEqual(CREATURE_SPRITES["runic-polar-bear"], { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50 });
-  assert.deepEqual(CREATURE_SPRITES["glacial-wolf"], { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 });
-  assert.deepEqual(CREATURE_SPRITES["brutal-walrus"], { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50 });
-  assert.deepEqual(CREATURE_SPRITES["leopard-seal"], { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50 });
-  assert.deepEqual(CREATURE_SPRITES["snow-golem"], { sheet: "/creatures/snow-golem.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 126, shadowRadius: 24, barY: -78 });
-  assert.deepEqual(CREATURE_SPRITES["mountain-ghost"], { sheet: "/creatures/mountain-ghost.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 24, barY: -80 });
-  assert.deepEqual(CREATURE_SPRITES["mist-specter"], { sheet: "/creatures/mist-specter.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 });
-  assert.deepEqual(CREATURE_SPRITES["ice-troll"], { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80 });
-  assert.deepEqual(CREATURE_SPRITES["ice-dragon"], { sheet: "/creatures/ice-dragon.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 133, shadowRadius: 32, barY: -62 });
-  assert.deepEqual(CREATURE_SPRITES["frost-banshee"], { sheet: "/creatures/frost-banshee.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 });
-  assert.deepEqual(CREATURE_SPRITES["frost-spirit"], { sheet: "/creatures/frost-spirit.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 });
-  assert.deepEqual(CREATURE_SPRITES["ice-elemental"], { sheet: "/creatures/ice-elemental.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 22, barY: -70 });
-  assert.deepEqual(CREATURE_SPRITES["eskimo-hunter"], { sheet: "/creatures/eskimo-hunter.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 });
-  assert.deepEqual(CREATURE_SPRITES["eskimo-shaman"], { sheet: "/creatures/eskimo-shaman.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 });
-  assert.deepEqual(CREATURE_SPRITES["snow-barbarian"], { sheet: "/creatures/snow-barbarian.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 });
-  assert.deepEqual(CREATURE_SPRITES["snow-berserker"], { sheet: "/creatures/snow-berserker.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 });
-  assert.deepEqual(CREATURE_SPRITES["snow-archer"], { sheet: "/creatures/snow-archer.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 });
-  assert.deepEqual(CREATURE_SPRITES["frozen-knight"], { sheet: "/creatures/frozen-knight.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 });
+test("os lotes 1 a 7 do Norte (ADR 0226, 0227, 0229, 0231, 0232, 0233 e 0234) e o lote 1 do Centro (ADR 0236) estão registrados, com os números medidos no Blender", () => {
+  assert.deepEqual(CREATURE_SPRITES["snow-hare"], { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["arctic-fox"], { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["blizzard-crow"], { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["boreal-yeti"], { sheet: "/creatures/boreal-yeti.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 22, barY: -70, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["tundra-mammoth"], { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["runic-polar-bear"], { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["glacial-wolf"], { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["brutal-walrus"], { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["leopard-seal"], { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["snow-golem"], { sheet: "/creatures/snow-golem.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 126, shadowRadius: 24, barY: -78, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["mountain-ghost"], { sheet: "/creatures/mountain-ghost.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 24, barY: -80, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["mist-specter"], { sheet: "/creatures/mist-specter.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["ice-troll"], { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["ice-dragon"], { sheet: "/creatures/ice-dragon.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 133, shadowRadius: 32, barY: -62, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["frost-banshee"], { sheet: "/creatures/frost-banshee.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["frost-spirit"], { sheet: "/creatures/frost-spirit.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["gray-wolf"], { sheet: "/creatures/gray-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["wild-boar"], { sheet: "/creatures/wild-boar.png", cell: 160, pxPerUnit: 1.42, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["giant-rat"], { sheet: "/creatures/giant-rat.png", cell: 112, pxPerUnit: 1.4, footX: 56, footY: 94, shadowRadius: 17, barY: -52, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["ice-elemental"], { sheet: "/creatures/ice-elemental.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 22, barY: -70, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["eskimo-hunter"], { sheet: "/creatures/eskimo-hunter.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["eskimo-shaman"], { sheet: "/creatures/eskimo-shaman.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["snow-barbarian"], { sheet: "/creatures/snow-barbarian.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["snow-berserker"], { sheet: "/creatures/snow-berserker.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["snow-archer"], { sheet: "/creatures/snow-archer.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 });
+  assert.deepEqual(CREATURE_SPRITES["frozen-knight"], { sheet: "/creatures/frozen-knight.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 });
 });
 
 
 test("Caranguejo de Coral Gigante (ADR 0228): folha real do CH Blender registrada com pivô e escala candidatos", () => {
-  assert.deepEqual(CREATURE_SPRITES["coral-crab"], { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 });
+  assert.deepEqual(CREATURE_SPRITES["coral-crab"], { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 });
 });
 
 
@@ -136,12 +142,13 @@ test("V2: quatro linhas, oeste independente em repouso, caminhada e preparo; V1 
 });
 
 test("V2: Canvas usa a linha oeste sem escala negativa e recusa folha de versão errada", () => {
-  const legacy = CREATURE_SPRITES["coral-crab"]!;
-  const v2 = { ...legacy, layoutVersion: 2 as const };
+  const v2 = CREATURE_SPRITES["coral-crab"]!;
+  assert.equal(v2.layoutVersion, 2);
+  const legacy = { ...v2, layoutVersion: 1 as const };
   const c = { base: "#a06040", light: "#e0a070", dark: "#503040", accent: "#7ab79a", eye: "#fff1b6", extra: "#7ab79a" };
   const actor = { kind: "coral-crab", hp: CREATURE_CATALOG["coral-crab"].maxHp, id: "test-v2",
     vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI } as const;
-  const run = (spec: typeof legacy, height: number, width = 8 * spec.cell) => {
+  const run = (spec: { sheet: string; cell: number; pxPerUnit: number; footX: number; footY: number; shadowRadius: number; barY: number; layoutVersion?: 1 | 2 }, height: number, width = 8 * spec.cell) => {
     const recorder = new Recorder(), ctx = recorder.ctx;
     const draws: number[][] = [], scales: number[][] = [];
     const draw = ctx.drawImage.bind(ctx) as (...args: unknown[]) => void;
@@ -169,7 +176,7 @@ test("V2: Canvas usa a linha oeste sem escala negativa e recusa folha de versão
 
 test("folha incompatível no cache real retorna ao painter procedural", () => {
   const spec = CREATURE_SPRITES["coral-crab"]!;
-  setSpriteSheetForTests(spec.sheet, { width: 8 * spec.cell, height: 4 * spec.cell });
+  setSpriteSheetForTests(spec.sheet, { width: 8 * spec.cell, height: 3 * spec.cell });
   try {
     assert.equal(drawnImages("coral-crab", { vertical: 0, facing: -1 }).length, 0);
   } finally { setSpriteSheetForTests(spec.sheet, null); }

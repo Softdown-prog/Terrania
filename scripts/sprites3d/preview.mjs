@@ -13,7 +13,7 @@ const bundle = await build({ stdin: { contents: `
   import { renderRegionalCreature } from "./src/render/regionalCreatures.ts";
   import { CREATURE_CATALOG } from "./src/actors/CreatureCatalog.ts";
   globalThis.R = renderRegionalCreature; globalThis.MAXHP = (k) => CREATURE_CATALOG[k].maxHp;`, resolveDir: root, loader: "ts" }, bundle: true, format: "iife", write: false, logLevel: "error" });
-const COLS = 9, CELLW = 110, ROWH = 130, SCALE = 3;
+const COLS = 11, CELLW = 110, ROWH = 130, SCALE = 3;
 const W = COLS * CELLW + 90, H = kinds.length * 2 * ROWH + 20;
 const br = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 const page = await br.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });
@@ -27,8 +27,8 @@ await page.addScriptTag({ content: bundle.outputFiles[0].text });
 await page.evaluate(async ({ kinds, CELLW, ROWH, SCALE, W, H }) => {
   const c = document.getElementById("c"), x = c.getContext("2d");
   x.fillStyle = "#e3ecf3"; x.fillRect(0, 0, W * SCALE, H * SCALE); x.scale(SCALE, SCALE);
-  // Colunas: parado de frente, de costas, 6 quadros de lado andando e o preparo do golpe no auge.
-  const cases = [{ vertical: 1 }, { vertical: -1 }, ...[0, 1, 2, 3, 4, 5].map(n => ({ vertical: 0, facing: 1, moving: 1, motionPhase: n * Math.PI / 3 + .05 })), { vertical: 0, facing: 1, casting: 1 }];
+  // Colunas: parado de frente, de costas, 6 quadros de lado andando (leste), o preparo do golpe no auge e, no fim, o oeste: andando e preparo (linha 4 da folha, ADR 0237).
+  const cases = [{ vertical: 1 }, { vertical: -1 }, ...[0, 1, 2, 3, 4, 5].map(n => ({ vertical: 0, facing: 1, moving: 1, motionPhase: n * Math.PI / 3 + .05 })), { vertical: 0, facing: 1, casting: 1 }, { vertical: 0, facing: -1, moving: 1, motionPhase: 2 * Math.PI / 3 + .05 }, { vertical: 0, facing: -1, casting: 1 }];
   const paintRow = (kind, ki, row) => {
     const y = 20 + (ki * 2 + row) * ROWH + ROWH - 30;
     x.fillStyle = "#44546a"; x.font = "10px sans-serif"; x.fillText(`${kind}: ${row ? "3D" : "antigo (por código)"}`, 4, y - ROWH + 40);

@@ -21,39 +21,43 @@ export interface CreatureSpriteSpec extends SpriteLayout {
 
 export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, CreatureSpriteSpec>>> = {
   // 128 px = 128 unidades do mundo (1 px por unidade): o gigante tem ~75 unidades de altura, o dobro do herói.
-  "ice-giant": { sheet: "/creatures/ice-giant.png", cell: 128, pxPerUnit: 1, footX: 64, footY: 112, shadowRadius: 22, barY: -86 },
+  "ice-giant": { sheet: "/creatures/ice-giant.png", cell: 128, pxPerUnit: 1, footX: 64, footY: 112, shadowRadius: 22, barY: -86, layoutVersion: 2 },
   // Lote 1 do Norte (ADR 0226): modelos medidos para ocupar o mesmo espaço do desenho antigo (ver receitas em scripts/sprites3d/recipes).
-  "snow-hare": { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52 },
-  "arctic-fox": { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50 },
-  "blizzard-crow": { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52 },
+  "snow-hare": { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52, layoutVersion: 2 },
+  "arctic-fox": { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50, layoutVersion: 2 },
+  "blizzard-crow": { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52, layoutVersion: 2 },
   // Lote 2 do Norte (ADR 0227): yeti, mamute, urso polar e lobo glacial.
-  "boreal-yeti": { sheet: "/creatures/boreal-yeti.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 22, barY: -70 },
-  "tundra-mammoth": { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54 },
-  "runic-polar-bear": { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50 },
-  "glacial-wolf": { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 },
+  "boreal-yeti": { sheet: "/creatures/boreal-yeti.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 22, barY: -70, layoutVersion: 2 },
+  "tundra-mammoth": { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54, layoutVersion: 2 },
+  "runic-polar-bear": { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50, layoutVersion: 2 },
+  "glacial-wolf": { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 },
   // Lote 3 do Norte (ADR 0229): morsa, foca-leopardo e troll de gelo.
-  "brutal-walrus": { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50 },
-  "leopard-seal": { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50 },
-  "ice-troll": { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80 },
+  "brutal-walrus": { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50, layoutVersion: 2 },
+  "leopard-seal": { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50, layoutVersion: 2 },
+  "ice-troll": { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80, layoutVersion: 2 },
   // Lote 4 do Norte (ADR 0231): golem de neve, fantasma da montanha e espectro do nevoeiro.
-  "snow-golem": { sheet: "/creatures/snow-golem.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 126, shadowRadius: 24, barY: -78 },
-  "mountain-ghost": { sheet: "/creatures/mountain-ghost.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 24, barY: -80 },
-  "mist-specter": { sheet: "/creatures/mist-specter.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 },
+  "snow-golem": { sheet: "/creatures/snow-golem.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 126, shadowRadius: 24, barY: -78, layoutVersion: 2 },
+  "mountain-ghost": { sheet: "/creatures/mountain-ghost.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 24, barY: -80, layoutVersion: 2 },
+  "mist-specter": { sheet: "/creatures/mist-specter.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80, layoutVersion: 2 },
   // Lote 5 do Norte (ADR 0232): dragão de gelo jovem e elemental de gelo.
-  "ice-dragon": { sheet: "/creatures/ice-dragon.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 133, shadowRadius: 32, barY: -62 },
-  "ice-elemental": { sheet: "/creatures/ice-elemental.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 22, barY: -70 },
+  "ice-dragon": { sheet: "/creatures/ice-dragon.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 133, shadowRadius: 32, barY: -62, layoutVersion: 2 },
+  "ice-elemental": { sheet: "/creatures/ice-elemental.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 22, barY: -70, layoutVersion: 2 },
   // Lote 6 do Norte (ADR 0233): os humanoides (esquimós, bárbaros e cavaleiro congelado), todos sobre o esqueleto de pessoa `biped.py`.
-  "eskimo-hunter": { sheet: "/creatures/eskimo-hunter.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 },
-  "eskimo-shaman": { sheet: "/creatures/eskimo-shaman.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 },
-  "snow-barbarian": { sheet: "/creatures/snow-barbarian.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 },
-  "snow-berserker": { sheet: "/creatures/snow-berserker.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 },
-  "snow-archer": { sheet: "/creatures/snow-archer.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 },
-  "frozen-knight": { sheet: "/creatures/frozen-knight.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72 },
+  "eskimo-hunter": { sheet: "/creatures/eskimo-hunter.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 },
+  "eskimo-shaman": { sheet: "/creatures/eskimo-shaman.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 },
+  "snow-barbarian": { sheet: "/creatures/snow-barbarian.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 },
+  "snow-berserker": { sheet: "/creatures/snow-berserker.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 },
+  "snow-archer": { sheet: "/creatures/snow-archer.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 },
+  "frozen-knight": { sheet: "/creatures/frozen-knight.png", cell: 144, pxPerUnit: 1.5, footX: 72, footY: 122, shadowRadius: 14, barY: -72, layoutVersion: 2 },
   // Lote 7 do Norte (ADR 0234): os dois espíritos de gelo, a banshee e o espírito da geada (flutuam, sem pernas).
-  "frost-banshee": { sheet: "/creatures/frost-banshee.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 },
-  "frost-spirit": { sheet: "/creatures/frost-spirit.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 },
+  "frost-banshee": { sheet: "/creatures/frost-banshee.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80, layoutVersion: 2 },
+  "frost-spirit": { sheet: "/creatures/frost-spirit.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80, layoutVersion: 2 },
+  // Lote 1 do Centro (ADR 0236): lobo cinzento, javali e rato gigante (andam de quatro, como as feras do Norte).
+  "gray-wolf": { sheet: "/creatures/gray-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 },
+  "wild-boar": { sheet: "/creatures/wild-boar.png", cell: 160, pxPerUnit: 1.42, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 },
+  "giant-rat": { sheet: "/creatures/giant-rat.png", cell: 112, pxPerUnit: 1.4, footX: 56, footY: 94, shadowRadius: 17, barY: -52, layoutVersion: 2 },
   // Leste: folha candidata CH Blender (ADR 0228).
-  "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 },
+  "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 },
 };
 
 /** Desenha somente uma folha compatível com o registro; nunca adivinhar a versão pelas dimensões. */

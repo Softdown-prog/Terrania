@@ -144,10 +144,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/runic-polar-bear.png",
-    "bytes": 143166,
-    "sha256": "8343a0e11e0382c1c275c43cda9d91c47a83a2514d2382860b501a2b951098e2",
+    "bytes": 175427,
+    "sha256": "6ff74d360edb7c71064a37803932e1be8394d01b602f96794eec7a0308af62cc",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

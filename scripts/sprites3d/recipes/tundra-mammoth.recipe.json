@@ -158,10 +158,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/tundra-mammoth.png",
-    "bytes": 222607,
-    "sha256": "7a8d9c90b499e61a495da263d606ea3b2e7626ecd606b37c92ecda45445fe130",
+    "bytes": 172430,
+    "sha256": "c53977ee106be5b2e0972d2b7731e7f86b0ac42a1c289f5b12b8eb20476a97f2",
     "width": 1536,
-    "height": 576,
+    "height": 768,
     "bpy": "5.3.0"
   }
 }

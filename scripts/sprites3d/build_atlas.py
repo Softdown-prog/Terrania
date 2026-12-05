@@ -3,16 +3,16 @@
 Uso: python scripts/sprites3d/build_atlas.py <pasta dos quadros> <saída.png> [lado da célula, padrão 128] [palette]
 `palette` (quarto argumento) reduz a folha a 256 cores com transparência (continua RGBA, mas com poucas cores, e por isso comprime bem): use quando o PNG passar de 250 KB (pelagem de gelo cheia de grão).
 
-Os quadros vêm de `ice_giant.py` (`front_N.png` (de frente), `back_N.png` (de costas), `side_N.png` (de lado); N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso).
+Os quadros vêm de `ice_giant.py` (`front_N.png` (de frente), `back_N.png` (de costas), `side_N.png` (de lado), `west_N.png` (oeste); N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso).
 Cada célula tem 128 x 128 px; a câmera é a mesma em todos os quadros, então os pés ficam sempre no mesmo ponto da célula (FOOT_X, FOOT_Y).
-Linhas: 0 de frente (descendo), 1 de costas (subindo), 2 de lado (olhando para a direita). Colunas: os 8 quadros.
+Linhas: 0 de frente (descendo), 1 de costas (subindo), 2 de lado (olhando para a direita), 3 oeste (de lado olhando para a esquerda, renderizado de verdade). Colunas: os 8 quadros.
 """
 import sys
 from PIL import Image
 
 CELL = int(sys.argv[3]) if len(sys.argv) > 3 else 128
 PALETTE = len(sys.argv) > 4 and sys.argv[4] == "palette"
-ROWS = ("front", "back", "side")
+ROWS = ("front", "back", "side", "west")   # a 4ª linha é o oeste de verdade (ADR 0237)
 COLUMNS = 8
 
 def main(src: str, out: str) -> None:

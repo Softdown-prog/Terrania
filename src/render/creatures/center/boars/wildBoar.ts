@@ -5,6 +5,7 @@
  * da mandíbula. No golpe a cabeça inteira baixa e as ventas sopram vapor; a vida que falta aparece em arranhões. O desenho olha para a esquerda; o corpo é montado
  * olhando para a direita e espelhado. Não decide acerto, dano nem saque.
  */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
@@ -125,6 +126,7 @@ export function drawWildBoar(ctx: CanvasRenderingContext2D, c: Palette, time: nu
 }
 
 export function renderWildBoarCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "wild-boar", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawWildBoar(surface, colors, t, motion), 24);
 }

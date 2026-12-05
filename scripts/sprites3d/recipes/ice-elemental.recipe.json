@@ -105,10 +105,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/ice-elemental.png",
-    "bytes": 115741,
-    "sha256": "2b630e8552bdccc43596e351dbea211de1fbd04c9e9067c56ec56de3bc0e0899",
+    "bytes": 144542,
+    "sha256": "8f9533cb66e42724190a6762c2058786accc012818546c7202738150f91731ef",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

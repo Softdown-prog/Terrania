@@ -108,10 +108,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/snow-golem.png",
-    "bytes": 146195,
-    "sha256": "1af0cd37a1fbea8e94037b77b641eb8b5f424bd09824986993208f6a7bc8bee8",
+    "bytes": 187854,
+    "sha256": "0ac391845399e9f622778be69e08cf87972a4558c653c937ea396d51e0829864",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

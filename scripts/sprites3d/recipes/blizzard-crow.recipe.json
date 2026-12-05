@@ -134,10 +134,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/blizzard-crow.png",
-    "bytes": 118250,
-    "sha256": "38d449af8e27a8cb35513d381a1c6e2eb00646c4264aac8e4095dd88255ae2a8",
+    "bytes": 144845,
+    "sha256": "9472676e97e232ef38457ff1ca82158577c8b7ac636a811d132cf18f36fcea40",
     "width": 1024,
-    "height": 384,
+    "height": 512,
     "bpy": "5.3.0"
   }
 }

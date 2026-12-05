@@ -8,7 +8,7 @@ python scripts/sprites3d/ice_giant.py -- /tmp/quadros 256 64 all      # pasta, r
 python scripts/sprites3d/build_atlas.py /tmp/quadros public/creatures/ice-giant.png
 ```
 
-Os quadros saem como `front_N.png`, `back_N.png` e `side_N.png` (N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso). Não rode na CI: o Blender é pesado e a folha já está versionada em `public/creatures/`.
+Os quadros saem como `front_N.png`, `back_N.png`, `side_N.png` e `west_N.png` (N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso). Para acrescentar só o oeste a uma folha antiga de 3 linhas: rode o script da criatura com o modo `west` (`-- <pasta> <res> <amostras> west`) e `python3 scripts/sprites3d/add_west.py <folha> <pasta> <célula> palette` (ADR 0237). Não rode na CI: o Blender é pesado e a folha já está versionada em `public/creatures/`.
 
 ## Ver a criatura no jogo (ADR 0225, guia em `docs/CRIATURAS_3D.md`)
 

@@ -1,6 +1,6 @@
 # ADR 0234 — Lote 7 do Norte em 3D: Banshee da Geada e Espírito da Geada
 
-**Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado). Com este lote o **Norte inteiro** (24 espécies) fica em 3D.
+**Estado:** mesclado em 2026-12-05, depois da aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado). Com este lote o **Norte inteiro** (24 espécies) fica em 3D.
 
 ## Contexto
 Os lotes 1 a 6 já foram mesclados (animais, brutamontes, fantasmas, gigante, dragão, elemental e humanoides). Sobravam os dois espíritos de gelo que flutuam, no estilo dos fantasmas do lote 4 (ADR 0231).

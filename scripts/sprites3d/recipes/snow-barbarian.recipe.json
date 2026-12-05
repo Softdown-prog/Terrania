@@ -207,10 +207,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/snow-barbarian.png",
-    "bytes": 102147,
-    "sha256": "7e1d19a97e5ff7ccc5701c832d31880629c34928b5b0214ba77c94fc01e65ff7",
+    "bytes": 134949,
+    "sha256": "e744b714a5bdcd6dd27bb6e14ab79c4dcaca29bf2360f12f6b1beee79e6145a7",
     "width": 1152,
-    "height": 432,
+    "height": 576,
     "bpy": "5.3.0"
   }
 }

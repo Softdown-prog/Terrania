@@ -105,10 +105,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/mountain-ghost.png",
-    "bytes": 157520,
-    "sha256": "1626ee875794fae2559b22da67f9741e8e3ead13e2b61aa13ab5bddef92f9675",
+    "bytes": 213112,
+    "sha256": "e71998bd15c5127489a084f07059ab8a7afe697b441e9b41fcabdc123134bc2c",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

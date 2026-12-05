@@ -7,16 +7,74 @@
     "elevationDegrees": 28,
     "distance": 20,
     "views": [
-      { "row": 0, "name": "front", "rootYawDegrees": 0 },
-      { "row": 1, "name": "back", "rootYawDegrees": 180 },
-      { "row": 2, "name": "side", "rootYawDegrees": 90, "note": "a criatura olha para +X; o jogo espelha quando ela anda para -X" }
+      {
+        "row": 0,
+        "name": "front",
+        "rootYawDegrees": 0
+      },
+      {
+        "row": 1,
+        "name": "back",
+        "rootYawDegrees": 180
+      },
+      {
+        "row": 2,
+        "name": "side",
+        "rootYawDegrees": 90,
+        "note": "a criatura olha para +X (direita); sem a linha west o jogo espelha esta linha quando ela anda para -X"
+      },
+      {
+        "row": 3,
+        "name": "west",
+        "rootYawDegrees": -90,
+        "note": "a criatura olha para -X (esquerda), renderizada de verdade (ADR 0237); folhas antigas de 3 linhas continuam espelhando a linha side"
+      }
     ]
   },
   "lights": [
-    { "name": "sun", "type": "SUN", "energy": 3.2, "angleDegrees": 6, "color": [1.0, 0.96, 0.9], "rotationDegrees": [52, 0, -38], "note": "sol quente de cima à esquerda" },
-    { "name": "rim", "type": "SUN", "energy": 1.6, "angleDegrees": 10, "color": [0.6, 0.8, 1.0], "rotationDegrees": [70, 0, 150], "note": "contraluz azul" }
+    {
+      "name": "sun",
+      "type": "SUN",
+      "energy": 3.2,
+      "angleDegrees": 6,
+      "color": [
+        1.0,
+        0.96,
+        0.9
+      ],
+      "rotationDegrees": [
+        52,
+        0,
+        -38
+      ],
+      "note": "sol quente de cima à esquerda"
+    },
+    {
+      "name": "rim",
+      "type": "SUN",
+      "energy": 1.6,
+      "angleDegrees": 10,
+      "color": [
+        0.6,
+        0.8,
+        1.0
+      ],
+      "rotationDegrees": [
+        70,
+        0,
+        150
+      ],
+      "note": "contraluz azul"
+    }
   ],
-  "world": { "color": [0.62, 0.76, 0.95], "strength": 0.28 },
+  "world": {
+    "color": [
+      0.62,
+      0.76,
+      0.95
+    ],
+    "strength": 0.28
+  },
   "render": {
     "engine": "CYCLES",
     "device": "CPU",
@@ -31,10 +89,10 @@
   },
   "sheet": {
     "columns": 8,
-    "rows": 3,
+    "rows": 4,
     "walkFrames": 6,
     "windupFrames": 2,
     "maxBytesPerSheet": 250000,
-    "note": "colunas 0-5 caminhada (quadro 0 = parado), 6-7 preparo do golpe (meio e auge); linhas frente, costas, lado"
+    "note": "colunas 0-5 caminhada (quadro 0 = parado), 6-7 preparo do golpe (meio e auge); linhas frente, costas, lado (leste) e oeste (a 4a linha é opcional: sem ela o jogo espelha o lado)"
   }
 }
