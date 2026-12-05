@@ -5,6 +5,7 @@
  * dentes e língua. A vida que falta aparece em arranhões. O desenho olha para a esquerda (como as outras criaturas do Centro); o corpo é montado olhando para a
  * direita e espelhado. Não decide acerto, dano nem saque.
  */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
@@ -152,6 +153,7 @@ export function drawGrayWolf(ctx: CanvasRenderingContext2D, c: Palette, time: nu
 }
 
 export function renderGrayWolfCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "gray-wolf", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawGrayWolf(surface, colors, t, motion), 21);
 }
