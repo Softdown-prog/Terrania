@@ -30,6 +30,7 @@ test("o arquivo existe e a gente de cada acampamento está fixa", () => {
     0: ["eskimo-hunter", "eskimo-hunter", "eskimo-shaman"],
     1: ["eskimo-shaman", "eskimo-hunter", "snow-barbarian"],
     2: ["snow-barbarian", "snow-berserker", "snow-archer"],
+    3: [],
   });
   assert.equal(RESIDENT_MIN_TILES, 2); assert.equal(RESIDENT_MAX_TILES, 6);
   for (const v of [0, 1, 2] as const) for (const kind of CAMP_RESIDENTS[v]) assert.ok((NORTH_FOLK_KINDS as readonly string[]).includes(kind), `${v}/${kind}`);

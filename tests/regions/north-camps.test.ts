@@ -15,12 +15,12 @@ import { Recorder } from "../helpers/recordingContext.ts";
 const SEED = 842136;
 const camps = ((): ReturnType<typeof getNorthCampForCell>[] => {
   const out: ReturnType<typeof getNorthCampForCell>[] = [];
-  for (let cx = -120; cx <= 120; cx += 2) for (let cy = -245; cy <= -29; cy += 2) { const c = getNorthCampForCell(cx, cy, SEED); if (c) out.push(c); }
+  for (let cx = -120; cx <= 120; cx += 2) for (let cy = -245; cy <= -29; cy += 2) { const c = getNorthCampForCell(cx, cy, SEED); if (c && c.kind === "ice-camp") out.push(c); }
   return out;
 })();
 
 test("as três plantas: nomes, peças e a regra de que tudo cabe na pegada de 112 × (−64, +48) px", () => {
-  assert.deepEqual(CAMP_NAMES, { 0: "Acampamento de Caça", 1: "Aldeia do Totem", 2: "Posto Guerreiro" });
+  assert.deepEqual(CAMP_NAMES, { 0: "Acampamento de Caça", 1: "Aldeia do Totem", 2: "Posto Guerreiro", 3: "Pouso do Viajante" });
   const count = (v: CampVariant, kind: string): number => CAMP_PIECES[v].filter(p => p.kind === kind).length;
   assert.deepEqual([count(0, "tent"), count(0, "fire"), count(0, "rack"), count(0, "sled")], [3, 1, 1, 1]);
   assert.deepEqual([count(1, "tent"), count(1, "totem"), count(1, "fire"), count(1, "sled")], [3, 1, 1, 1]);

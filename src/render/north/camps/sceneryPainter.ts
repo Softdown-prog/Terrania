@@ -8,7 +8,7 @@ import { paintCampPiece } from "./paint.ts";
  * herói passar atrás e na frente dela. Tudo é sprite pintado uma vez, exceto a fogueira, que balança com o relógio.
  */
 export const paintCampScenery: SceneryPainter = ({ ctx, prop, time }) => {
-  const code = Math.max(0, Math.floor(prop.variant)), v = Math.min(2, Math.floor(code / 100)) as CampVariant, idx = code % 100;
+  const code = Math.max(0, Math.floor(prop.variant)), v = Math.min(3, Math.floor(code / 100)) as CampVariant, idx = code % 100;
   const piece = CAMP_PIECES[v][idx];
   if (!piece) return;
   // A peça nasce no meio da frente da base (para ordenar com o herói); o desenho parte do centro da base.

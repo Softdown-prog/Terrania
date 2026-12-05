@@ -158,7 +158,7 @@ test("a cena pinta o estilo gelo com o pintor do Norte e o terreno liga a geleir
   const terrain = readFileSync("src/world/terrain.ts", "utf8");
   assert.match(terrain, /biome === 'snowfield' && ground === 'sand' && p\.weights\.north > GLACIER_MIN_NORTH && isGlacier\(tx, ty, seed\)/);
   assert.match(terrain, /const rock = glacier \|\|/);
-  assert.match(terrain, /const tree = !cleared && !glacier &&/);
+  assert.match(terrain, /const tree = !cleared && !campClear && !glacier &&/);
   const renderer = readFileSync("src/render/WorldRenderer.ts", "utf8");
   assert.match(renderer, /tile\.glacier \? "ice" as const : rockStyleFor\(tile\.biome\)/);
 });

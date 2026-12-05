@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (355)
+## Todos os arquivos deste módulo (356)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -317,6 +317,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-snow-berserker.test.ts`](../../tests/regions/north-snow-berserker.test.ts)
 - [`tests/regions/north-snow-golem.test.ts`](../../tests/regions/north-snow-golem.test.ts)
 - [`tests/regions/north-snow-hare.test.ts`](../../tests/regions/north-snow-hare.test.ts)
+- [`tests/regions/north-traveler-camp.test.ts`](../../tests/regions/north-traveler-camp.test.ts)
 - [`tests/regions/north-tundra-mammoth.test.ts`](../../tests/regions/north-tundra-mammoth.test.ts)
 - [`tests/respawn.test.ts`](../../tests/respawn.test.ts)
 - [`tests/rider-motion.test.ts`](../../tests/rider-motion.test.ts)

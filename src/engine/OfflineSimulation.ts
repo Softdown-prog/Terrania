@@ -41,6 +41,7 @@ import { BOWS, type BowId } from "./character/Bows.ts";
 import { arrowStrikeTarget, resolveArrowStrike } from "./combat/ArrowCombat.ts";
 import { TILE_SIZE } from "../world/terrain.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
+import { restingByTravelerFire, travelerRest } from "../world/north/travelerCamps.ts";
 import { resolveSpellStrike, spellReach, spellStrikeTargets } from "./combat/SpellCombat.ts";
 import { NO_GEAR_BONUS, gearBonus, scaledMaxMana, type GearBonus } from "./character/gearBonus.ts";
 import type { CombatProfile } from "./combat/CombatProfile.ts";
@@ -129,6 +130,8 @@ export class OfflineSimulation {
   private spawnedChunk = "";
   /** Segundos de jogo desde o começo da aventura; só anda enquanto se joga (ADR 0029). */
   private clock = 0;
+  /** Resto de tempo do descanso na fogueira do Pouso do Viajante (ADR 0216). */
+  private restElapsed = 0;
   /** Quando cada derrotado volta (segundos do relógio). Quem nunca volta não entra. */
   private readonly respawnAt = new Map<string, number>();
   private nextRespawnScan = 0;
@@ -284,6 +287,13 @@ export class OfflineSimulation {
     const staff = CASTERS[this.equippedCaster], reach = spellReach(this.equippedCaster);
     return { interval: staff.interval, weapon, ranged: { reach, ready: this.manaPoints >= staff.manaCost }, followStop: reach - 4 };
   }
+  /** Quem está junto da fogueira de um Pouso do Viajante (ADR 0216) recupera vida: 1 ponto a cada 1/6 de segundo, e o brilho de cura acende enquanto isso. */
+  private restByTravelerFire(dt: number): void {
+    const rest = travelerRest(this.player.hp, this.player.maxHp, restingByTravelerFire(this.player.x, this.player.y), this.restElapsed, dt);
+    if (rest.hp > this.player.hp) this.player.healGlow = Math.max(this.player.healGlow, 0.5);
+    this.player.hp = rest.hp;
+    this.restElapsed = rest.elapsed;
+  }
   private regenerateMana(dt: number, outdoors: boolean): void { this.manaPoints = regenerateMana(this.manaPoints, this.heroClass, this.level, dt, this.gearBonus, outdoors); }
   /** Faz o relógio andar fora da superfície (na caverna, por exemplo); só valores positivos e finitos. */
   advanceClock(dt: number): void {
@@ -401,6 +411,7 @@ export class OfflineSimulation {
     if (this.awaitingRespawn || !Number.isFinite(dt) || dt <= 0) return false;
     dt = Math.min(dt, 0.1);
     this.regenerateMana(dt, true);
+    this.restByTravelerFire(dt);
     // Cavalaria altera somente o tempo do passo, nunca a malha de colisão.
     const beforeX=this.player.x,beforeY=this.player.y;
     const collision = {

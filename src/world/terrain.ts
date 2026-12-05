@@ -3,6 +3,7 @@ import { BLACK_LAKE_THRESHOLD, blackLakeNoise } from "./south/blackLake.ts";
 import { villageGround, starterCaveTrail } from './village.ts';
 import { southCityGround, SOUTH_CITY } from './southCity.ts';
 import { capitalGround, nearCapital } from './center/capital/index.ts';
+import { nearTravelerCamp } from './north/travelerCamps.ts';
 import { classifyBiome, type Biome } from './biomes.ts';
 import { getTerrainProfile } from './terrainProfiles.ts';
 import { GLACIER_MIN_NORTH, isGlacier } from './north/glacier.ts';
@@ -82,12 +83,15 @@ export function getTile(tx: number, ty: number, seed: number): Tile {
   // A terra em volta da capital é limpa: lago, margem de areia e mata viram campo, sem árvore nem pedra (ADR 0055).
   const cleared = nearCapital(tx, ty);
   if (cleared && (ground === 'water' || ground === 'forest' || ground === 'sand')) ground = 'grass';
+  // A terra em volta de um Pouso do Viajante (ADR 0216) também é limpa, mas sem trocar a neve por grama: só some a água (vira neve), a árvore, a pedra e a geleira.
+  const campClear = nearTravelerCamp(tx, ty);
+  if (campClear && ground === 'water') ground = 'sand';
   // Geleiras do Norte (ADR 0200): manchas de blocos de gelo na neve profunda, só longe do centro e da capital.
-  const glacier = !cleared && !center && biome === 'snowfield' && ground === 'sand' && p.weights.north > GLACIER_MIN_NORTH && isGlacier(tx, ty, seed);
-  const tree = !cleared && !glacier && ((ground === 'forest' && detail > 0.80) ||
+  const glacier = !cleared && !campClear && !center && biome === 'snowfield' && ground === 'sand' && p.weights.north > GLACIER_MIN_NORTH && isGlacier(tx, ty, seed);
+  const tree = !cleared && !campClear && !glacier && ((ground === 'forest' && detail > 0.80) ||
     (biome === 'tundra' && ground === 'grass' && detail > (forest > PINE_GROVE_NOISE ? PINE_GROVE_DETAIL : 0.987)) ||
     (biome === 'snowfield' && ground === 'sand' && forest > PINE_GROVE_NOISE && detail > SNOW_GROVE_DETAIL));
-  const rock = glacier || !cleared && ground !== 'water' && ground !== 'path' && !center &&
+  const rock = glacier || !cleared && !campClear && ground !== 'water' && ground !== 'path' && !center &&
     detail < (p.weights.west > 0.4 ? 0.09 : 0.022);
   return { ground, biome: ground === 'path' ? 'trail' :
     ground === 'water' && isBlackLake(tx, ty, seed, p.weights.south) ? 'black-lake' :

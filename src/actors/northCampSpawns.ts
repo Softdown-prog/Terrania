@@ -15,6 +15,8 @@ export const CAMP_RESIDENTS: Readonly<Record<CampVariant, readonly RegionalCreat
   0: ["eskimo-hunter", "eskimo-hunter", "eskimo-shaman"],
   1: ["eskimo-shaman", "eskimo-hunter", "snow-barbarian"],
   2: ["snow-barbarian", "snow-berserker", "snow-archer"],
+  // O Pouso do Viajante (ADR 0216) é seguro: ninguém mora nele.
+  3: [],
 };
 /** O morador nasce de 2 a 6 tiles do centro do acampamento (para os lados e à frente); nunca sobre uma peça sólida (a colisão é a mesma da arte). Não há vila no Norte forte, então nenhuma checagem de zona protegida. */
 export const RESIDENT_MIN_TILES = 2;

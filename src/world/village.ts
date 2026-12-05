@@ -34,9 +34,10 @@ export function starterCaveTrail(tx: number, ty: number): boolean {
 }
 import { southCitySafe } from './southCity.ts';
 import { capitalSafe } from './center/capital/index.ts';
+import { travelerCampSafe } from './north/travelerCamps.ts';
 /** Contrato único de zonas urbanas protegidas para todos os monstros da superfície. */
 export function protectedSurfaceTile(tx:number,ty:number):boolean{
-  return villageGround(tx,ty)!==null || southCitySafe(tx,ty) || capitalSafe(tx,ty);
+  return villageGround(tx,ty)!==null || southCitySafe(tx,ty) || capitalSafe(tx,ty) || travelerCampSafe(tx,ty);
 }
 /** Fachadas sólidas; portas ficam a 29px da origem, livres para interação. */
 export function villageBlocks(x: number, y: number, r: number): boolean {

@@ -1,4 +1,5 @@
 export { paintNorthCamp, paintCampPiece } from "./paint.ts";
+export { paintCampBench } from "./bench.ts";
 export { paintCampFire } from "./fire.ts";
 export { paintCampGround } from "./ground.ts";
 export { paintCampRack } from "./rack.ts";

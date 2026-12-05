@@ -169,7 +169,7 @@ import { drawTowerSconce } from "../../src/render/south/towers/interior/sconce.t
 import { drawTowerWallFace } from "../../src/render/south/towers/interior/wallFace.ts";
 import { drawTowerWindow } from "../../src/render/south/towers/interior/window.ts";
 import { RUIN_NAMES, RUIN_PIECES, type RuinVariant } from "../../src/world/southRuins.ts";
-import { paintNorthCamp, paintCampPiece, paintCampFire, paintCampGround, paintCampRack, paintCampSled, paintCampStake, paintCampTent, paintCampTotem } from "../../src/render/north/camps/index.ts";
+import { paintNorthCamp, paintCampPiece, paintCampBench, paintCampFire, paintCampGround, paintCampRack, paintCampSled, paintCampStake, paintCampTent, paintCampTotem } from "../../src/render/north/camps/index.ts";
 import { CAMP_NAMES, CAMP_PIECES, type CampVariant } from "../../src/world/north/camps.ts";
 import { paintCityPaving } from "../../src/render/south/city/paving/index.ts";
 import { paintCapitalBench, paintCapitalGate, paintCapitalLamp, paintCapitalMonument, paintCapitalTower, paintCapitalTree, paintCapitalWall, paintCapitalWallSide } from "../../src/render/center/capital/props/index.ts";
@@ -689,7 +689,7 @@ export const ASSETS: ArtAsset[] = [
     .map<ArtAsset>(kind => ({ id: "marco " + kind, tier: "structure", fn: "paintRegionalLandmark",
       draw: c => paintRegionalLandmark(c, kind, 0) })),
   // Acampamentos de gelo do Norte (ADR 0211): cada peça tem o seu arquivo em render/north/camps/ e entra no contrato sozinha, como `prop`.
-  ...([0, 1, 2] as const satisfies readonly CampVariant[]).map<ArtAsset>(variant => ({
+  ...([0, 1, 2, 3] as const satisfies readonly CampVariant[]).map<ArtAsset>(variant => ({
     id: "acampamento " + CAMP_NAMES[variant], tier: "structure", fn: "paintNorthCamp", draw: c => paintNorthCamp(c, variant) })),
   { id: "acampamento: tenda de pele", tier: "prop", fn: "paintCampTent", draw: c => paintCampTent(c, CAMP_PIECES[0][0]!, 0, 0) },
   { id: "acampamento: tenda larga", tier: "prop", fn: "paintCampTent", draw: c => paintCampTent(c, CAMP_PIECES[1][1]!, 1, 1) },
@@ -700,6 +700,8 @@ export const ASSETS: ArtAsset[] = [
   { id: "acampamento: estaca", tier: "prop", fn: "paintCampStake", draw: c => paintCampStake(c, CAMP_PIECES[2][0]!, 2, 0) },
   { id: "acampamento: estaca com pena", tier: "prop", fn: "paintCampStake", draw: c => paintCampStake(c, CAMP_PIECES[2][1]!, 2, 1) },
   { id: "acampamento: chão pisado", tier: "prop", fn: "paintCampGround", draw: c => paintCampGround(c, 1) },
+  { id: "acampamento: tronco-banco do Pouso do Viajante", tier: "prop", fn: "paintCampBench", draw: c => paintCampBench(c, CAMP_PIECES[3][4]!, 3, 4) },
+  { id: "acampamento: fogueira do Pouso do Viajante", tier: "prop", fn: "paintCampFire", draw: c => paintCampFire(c, CAMP_PIECES[3][3]!, 3, 3, 0.4) },
   { id: "acampamento: peça avulsa", tier: "prop", fn: "paintCampPiece", draw: c => paintCampPiece(c, CAMP_PIECES[0][0]!, 0, 0) },
   ...([0, 1, 2, 3] as const satisfies readonly RuinVariant[]).map<ArtAsset>(variant => ({
     id: "ruína " + RUIN_NAMES[variant], tier: "structure", fn: "paintSouthRuin",

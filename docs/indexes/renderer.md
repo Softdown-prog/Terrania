@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (436)
+## Todos os arquivos deste módulo (437)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -267,6 +267,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/lighting/visualKey.ts`](../../src/render/lighting/visualKey.ts)
 - [`src/render/monsterMotion.ts`](../../src/render/monsterMotion.ts)
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
+- [`src/render/north/camps/bench.ts`](../../src/render/north/camps/bench.ts)
 - [`src/render/north/camps/brush.ts`](../../src/render/north/camps/brush.ts)
 - [`src/render/north/camps/fire.ts`](../../src/render/north/camps/fire.ts)
 - [`src/render/north/camps/ground.ts`](../../src/render/north/camps/ground.ts)

@@ -1,4 +1,5 @@
 import { CAMP_PIECES, type CampPiece, type CampVariant } from "../../../world/north/camps.ts";
+import { paintCampBench } from "./bench.ts";
 import { paintCampFire } from "./fire.ts";
 import { paintCampGround } from "./ground.ts";
 import { paintCampRack } from "./rack.ts";
@@ -12,6 +13,7 @@ export function paintCampPiece(c: CanvasRenderingContext2D, piece: CampPiece, v:
   const at = { ...piece, x: 0, y: 0 };
   if (piece.kind === "tent") paintCampTent(c, at, v, idx);
   else if (piece.kind === "fire") paintCampFire(c, at, v, idx, time);
+  else if (piece.kind === "bench") paintCampBench(c, at, v, idx);
   else if (piece.kind === "totem") paintCampTotem(c, at, v, idx);
   else if (piece.kind === "rack") paintCampRack(c, at, v, idx);
   else if (piece.kind === "sled") paintCampSled(c, at, v, idx);
@@ -24,7 +26,7 @@ export function paintCampPiece(c: CanvasRenderingContext2D, piece: CampPiece, v:
  * o herói passar atrás e na frente dela na ordem certa.
  */
 export function paintNorthCamp(c: CanvasRenderingContext2D, variant: number, time = 0): void {
-  const v = (Number.isFinite(variant) ? Math.max(0, Math.min(2, Math.floor(variant))) : 0) as CampVariant;
+  const v = (Number.isFinite(variant) ? Math.max(0, Math.min(3, Math.floor(variant))) : 0) as CampVariant;
   c.save();
   paintCampGround(c, v);
   CAMP_PIECES[v].map((piece, idx) => ({ piece, idx })).sort((a, b) => (a.piece.y + a.piece.h / 2) - (b.piece.y + b.piece.h / 2))
