@@ -4,6 +4,10 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { REGIONAL_CREATURE_KINDS } from "../../src/monsters/catalog.ts";
 import { CREATURE_SPRITES } from "../../src/render/creatures/shared/creatureSprites.ts";
 import { WALK_FRAMES, WINDUP_FULL } from "../../src/render/sprites/spriteCell.ts";
+import { setSpriteSheetForTests } from "../../src/render/sprites/spriteSheet.ts";
+import { renderRegionalCreature } from "../../src/render/regionalCreatures.ts";
+import { CREATURE_CATALOG } from "../../src/actors/CreatureCatalog.ts";
+import { Recorder } from "../helpers/recordingContext.ts";
 
 /** Criaturas em 3D pré-renderizado (ADR 0225): toda espécie registrada tem folha 8 x 3 de células, leve, com os números do jogo coerentes com ela. */
 const COLUMNS = WINDUP_FULL + 1, ROWS = 3;
@@ -54,4 +58,38 @@ test("todas as folhas juntas pesam até 12 MB e a pasta não guarda arquivo sem 
   const total = files.reduce((n, f) => n + statSync(`public/creatures/${f}`).size, 0);
   assert.ok(total <= MAX_TOTAL_KB * 1024, `${(total / 1024).toFixed(0)} KB`);
   assert.deepEqual(files.filter(f => !(f.replace(/\.png$/, "") in CREATURE_SPRITES)), [], "folha sem registro");
+});
+
+/** Pinta a espécie pelo caminho público do jogo e devolve os argumentos de cada `drawImage` (origem x, y, w, h e destino x, y, w, h). */
+const drawnImages = (kind: keyof typeof CREATURE_SPRITES, over: Record<string, unknown>): number[][] => {
+  const r = new Recorder(), ctx = r.ctx as unknown as { drawImage: (...a: unknown[]) => void };
+  const images: number[][] = [], draw = ctx.drawImage.bind(ctx);
+  ctx.drawImage = (...a: unknown[]) => { images.push(a.slice(1) as number[]); draw(...a); };
+  renderRegionalCreature(r.ctx, { kind, hp: CREATURE_CATALOG[kind!].maxHp, id: "t", motionPhase: 0, moving: 0, ...over } as never, 0, 0, 1);
+  return images;
+};
+
+test("toda espécie registrada pinta pela folha (o painter chama renderSpriteCreature): UM drawImage da célula certa, pés no ponto do registro, e a regra do quadro 0 parado", () => {
+  for (const [kind, spec] of entries) {
+    const k = kind as keyof typeof CREATURE_SPRITES;
+    setSpriteSheetForTests(spec.sheet, { width: COLUMNS * spec.cell, height: ROWS * spec.cell });
+    try {
+      const still = drawnImages(k, { vertical: 1 });
+      assert.equal(still.length, 1, `${kind}: um desenho só (esqueceu a linha de renderSpriteCreature no painter?)`);
+      const [sx, sy, sw, sh, dx, dy, dw, dh] = still[0]!, size = spec.cell / spec.pxPerUnit;
+      assert.deepEqual([sx, sy, sw, sh], [0, 0, spec.cell, spec.cell], `${kind}: parada = quadro 0, linha de frente`);
+      assert.ok(Math.abs(dx! + spec.footX / spec.pxPerUnit) < 1e-9 && Math.abs(dy! + spec.footY / spec.pxPerUnit) < 1e-9, `${kind}: pés`);
+      assert.ok(Math.abs(dw! - size) < 1e-9 && Math.abs(dh! - size) < 1e-9, `${kind}: escala`);
+      assert.deepEqual(drawnImages(k, { vertical: -1 })[0]!.slice(0, 2), [0, spec.cell], `${kind}: de costas = linha 1`);
+      assert.deepEqual(drawnImages(k, { vertical: 0, facing: 1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 2 * spec.cell], `${kind}: andando de lado, fase π = quadro 3, linha 2`);
+      assert.deepEqual(drawnImages(k, { vertical: 1, casting: 1 })[0]!.slice(0, 2), [WINDUP_FULL * spec.cell, 0], `${kind}: preparo no auge = coluna 7`);
+    } finally { setSpriteSheetForTests(spec.sheet, null); }
+    assert.equal(drawnImages(k, { vertical: 1 }).length, 0, `${kind}: sem a folha, usa o desenho por código (nenhuma imagem)`);
+  }
+});
+
+test("o lote 1 do Norte (ADR 0226) está registrado: lebre, raposa e corvo, com os números medidos no Blender", () => {
+  assert.deepEqual(CREATURE_SPRITES["snow-hare"], { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52 });
+  assert.deepEqual(CREATURE_SPRITES["arctic-fox"], { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50 });
+  assert.deepEqual(CREATURE_SPRITES["blizzard-crow"], { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52 });
 });

@@ -1,0 +1,23 @@
+# ADR 0226 — Lote 1 do Norte em 3D (lebre, raposa, corvo), kit compartilhado e receitas por criatura
+
+**Estado:** implementado; a prévia lado a lado e as capturas do jogo vão ao dono para aprovar antes do lote 2. Segue a decisão do dono do ADR 0225 (só os monstros; lotes por região; um por vez).
+
+## Contexto
+O dono escolheu o primeiro lote (Lebre da Neve, Raposa Ártica, Corvo da Nevasca) e pediu duas coisas: (1) **normas** para que Claude, Codex ou qualquer pessoa sigam o mesmo caminho ("senão um faz de um jeito, o outro de outro"); (2) que cada monstro guarde **a receita de como foi feito** (escala, cor, renderização), como o CH Blender faz, para outros modelos seguirem em vez de gerar tudo do zero.
+
+## Decisão
+1. **Kit compartilhado** `scripts/sprites3d/kit.py`: câmera ortográfica a 28°, luz (sol quente e contraluz azul), Cycles/AgX/OIDN, materiais de pelo e pena, `merge()` (esferas unidas por voxel, sem emendas), `locks()` (tufos), `report()` (linha pronta do registro e quanto o modelo cresce) e as três vistas × (6 quadros de caminhada + 2 de preparo). `build_atlas.py` aceita a célula como terceiro argumento.
+2. **Estúdio único em arquivo:** `scripts/sprites3d/studio/terrania_creature_studio_v1.json` (câmera, luzes, mundo, renderizador, formato da folha). O kit lê esse arquivo. Mudar um número muda todas as criaturas: só com aprovação do dono e re-render de todas.
+3. **Receita por criatura** `scripts/sprites3d/recipes/<espécie>.recipe.json` (contrato `TERRANIA_CREATURE_RECIPE_V1`, nomes de conceito iguais aos do CH Blender: `contract`, `assetId`, `studioPreset`, `outputs` com hash): modelo (script, escala do root, jeito de andar), `stage`, resolução e amostras, **registro do jogo**, **escala** (largura do desenho antigo, crescimento), **materiais** (cada cor, brilho e relevo), lições aprendidas e **carimbo do resultado** (bytes, sha256, versão do Blender). Os scripts leem escala, materiais e registro da receita (`recipe()`, `materials()`, `build()`); verificado: a receita reproduz o quadro de antes pixel a pixel nas três criaturas. `stamp_recipe.py <espécie> <bpy>` grava o carimbo. O Gigante de Gelo tem receita de registro (`legacy`): o piloto é anterior ao kit.
+4. **Escala (norma):** o sprite novo ocupa o mesmo espaço do desenho antigo. Medido na prévia (régua = herói de 37 unidades): lebre `pxPerUnit` 1,6 (modelo ×1,94), raposa 1,5 (×2,22), corvo 1,5 (×1,78); células 112, 160 e 128 (≥ 1,5 px por unidade para ficar nítido a zoom 1,25). A primeira tentativa saiu com metade do tamanho (unidade errada); corrigida antes de entregar.
+5. **Quadro 0 = pose parada** (o jogo mostra esse quadro quando a criatura está quieta); o jogo já ergue o corpo (hop, flap, gallop): os quadros assam só membros, asas, cabeça.
+6. **Registro:** três linhas novas em `CREATURE_SPRITES`, uma linha `renderSpriteCreature` em cada painter (o desenho por código fica de reserva). Folhas: lebre 98,7 KB, raposa 112,3 KB, corvo 118,3 KB (teto 250 KB cada; total das folhas ~0,5 MB de 12 MB).
+7. **Norma para qualquer IA ou pessoa:** `AGENTS.md` e `docs/CRIATURAS_3D.md` (passo 0 e seção "Receitas"): comece pela receita de uma criatura parecida; nada de número solto no script; carimbe a receita; mantenha a escala; prévia aprovada pelo dono; caminhada e respawn em `walk-audit`.
+8. **CH Blender:** o repositório tem receitas e jobs próprios e um perfil candidato `tools/terrania` (8 direções, clips idle/walk/attack/hurt/death), diferente do formato do jogo (8 × 3). Não foi alterado: ligar os dois (um perfil só) é decisão do dono e exige acesso de escrita ao Ch_blender. Atualizar o Blender para a 5 (autorizado pelo dono "se necessário") não é necessário: o Terrania usa `bpy` 5.3 pelo pip.
+
+## Caminhada e respawn (regra do dono)
+`tests/creatures/walk-audit.test.ts` já cobre as três espécies na amostra de caminhada (de frente, sai do lugar, persegue/patrulha pelo estado visual) e a lista do respawn regular inclui Lebre da Neve e Raposa Ártica (o corvo já constava). Nas capturas do jogo a lebre, a raposa e o corvo aparecem andando e atacando o herói.
+
+## Verificação
+- `tests/creatures/creature-recipes.test.ts` (14 testes): toda espécie registrada tem receita e vice-versa; registro da receita = registro do jogo; sha256 e peso da folha = carimbo; resolução = 3 × célula; crescimento da receita = calculado; script carrega a própria receita e não escreve `stage(`/`report(` soltos; estúdio único. Mutação: mudar `footY` na receita da raposa e acrescentar um byte à folha da lebre reprovam.
+- `tests/creatures/sprite-registry.test.ts`: teste genérico "toda espécie registrada pinta pela folha" (um `drawImage`, pés no ponto do registro, regra do quadro 0) e o registro do lote 1.

@@ -1,0 +1,40 @@
+{
+  "id": "TERRANIA_CREATURE_STUDIO_V1",
+  "visualContract": "TERRANIA_PRERENDERED_CREATURE_V1",
+  "doc": "Estúdio único de todas as criaturas 3D do Terrania (ADR 0225/0226). Mudar qualquer número aqui muda TODAS as criaturas: só com aprovação do dono e re-render de todas as folhas.",
+  "camera": {
+    "projection": "orthographic",
+    "elevationDegrees": 28,
+    "distance": 20,
+    "views": [
+      { "row": 0, "name": "front", "rootYawDegrees": 0 },
+      { "row": 1, "name": "back", "rootYawDegrees": 180 },
+      { "row": 2, "name": "side", "rootYawDegrees": 90, "note": "a criatura olha para +X; o jogo espelha quando ela anda para -X" }
+    ]
+  },
+  "lights": [
+    { "name": "sun", "type": "SUN", "energy": 3.2, "angleDegrees": 6, "color": [1.0, 0.96, 0.9], "rotationDegrees": [52, 0, -38], "note": "sol quente de cima à esquerda" },
+    { "name": "rim", "type": "SUN", "energy": 1.6, "angleDegrees": 10, "color": [0.6, 0.8, 1.0], "rotationDegrees": [70, 0, 150], "note": "contraluz azul" }
+  ],
+  "world": { "color": [0.62, 0.76, 0.95], "strength": 0.28 },
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "threads": 4,
+    "denoiser": "OPENIMAGEDENOISE",
+    "viewTransform": "AgX",
+    "transparent": true,
+    "outputFormat": "PNG_RGBA",
+    "supersample": 3,
+    "downsample": "LANCZOS_PREMULTIPLIED_ALPHA",
+    "randomSeed": 7
+  },
+  "sheet": {
+    "columns": 8,
+    "rows": 3,
+    "walkFrames": 6,
+    "windupFrames": 2,
+    "maxBytesPerSheet": 250000,
+    "note": "colunas 0-5 caminhada (quadro 0 = parado), 6-7 preparo do golpe (meio e auge); linhas frente, costas, lado"
+  }
+}

@@ -6,6 +6,7 @@
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { OUTLINE } from "../../shared/southGeometry.ts";
 import { creatureMotion, type CreatureMotion } from "../../shared/creatureMotion.ts";
 import { furAlong } from "../../shared/anatomy/fur.ts";
@@ -113,6 +114,7 @@ export function drawBlizzardCrow(ctx: CanvasRenderingContext2D, c: Palette, time
 }
 
 export function renderBlizzardCrowCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "blizzard-crow", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawBlizzardCrow(surface, colors, t, motion), 14);
 }

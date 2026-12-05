@@ -1,6 +1,6 @@
 """Junta os quadros renderizados do Blender numa folha só (ADR 0224).
 
-Uso: python scripts/sprites3d/build_atlas.py <pasta dos quadros> <saída.png>
+Uso: python scripts/sprites3d/build_atlas.py <pasta dos quadros> <saída.png> [lado da célula, padrão 128]
 
 Os quadros vêm de `ice_giant.py` (`front_N.png` (de frente), `back_N.png` (de costas), `side_N.png` (de lado); N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso).
 Cada célula tem 128 x 128 px; a câmera é a mesma em todos os quadros, então os pés ficam sempre no mesmo ponto da célula (FOOT_X, FOOT_Y).
@@ -9,7 +9,7 @@ Linhas: 0 de frente (descendo), 1 de costas (subindo), 2 de lado (olhando para a
 import sys
 from PIL import Image
 
-CELL = 128
+CELL = int(sys.argv[3]) if len(sys.argv) > 3 else 128
 ROWS = ("front", "back", "side")
 COLUMNS = 8
 
