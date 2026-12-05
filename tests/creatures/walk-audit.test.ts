@@ -5,6 +5,7 @@ import { RegionalMonster, regionalSurfaceSpawns } from "../../src/actors/Regiona
 import { northShoreSpawns } from "../../src/actors/northSpawns.ts";
 import { northFlockSpawns } from "../../src/actors/northFlockSpawns.ts";
 import { northCampSpawns } from "../../src/actors/northCampSpawns.ts";
+import { northRuinSpawns } from "../../src/actors/northRuinSpawns.ts";
 import { REGIONAL_CREATURE_KINDS, type RegionalCreatureKind } from "../../src/monsters/catalog.ts";
 import { OfflineSimulation, type OfflineSave } from "../../src/engine/OfflineSimulation.ts";
 import { MAX_EXPERIENCE } from "../../src/engine/character/Experience.ts";
@@ -134,6 +135,53 @@ test("os moradores dos acampamentos de gelo (cercados de tendas e estacas) tamb�
   }
   assert.ok(tried >= 30, `só ${tried} moradores foram testados`);
   assert.equal(stuck, 0, `${stuck} de ${tried} moradores de acampamento ficaram sem se mexer`);
+});
+
+test("os guardas das ruínas geladas (cercados de muros, colunas e estátuas) também saem do lugar quando o herói chega", () => {
+  const guards: RegionalMonster[] = [];
+  for (let cx = -330; cx <= 330; cx += 1) for (let cy = -330; cy <= -150; cy += 1) guards.push(...northRuinSpawns(cx, cy, SEED));
+  assert.ok(guards.length >= 300, `poucos guardas de ruína (${guards.length})`);
+  let tried = 0, stuck = 0;
+  const kinds = new Set<string>();
+  for (const spawned of guards.filter((_, i) => i % 4 === 0)) {
+    const heroAt = ([[170, 0], [-170, 0], [0, 170], [0, -170]] as const).find(([ox, oy]) => canWalkOnSeed(spawned.x + ox, spawned.y + oy, SEED));
+    if (!heroAt) continue;
+    const sim = new OfflineSimulation(SEED, saveAt(spawned.x + heroAt[0], spawned.y + heroAt[1]));
+    sim.update(TICK, STILL, false, null);
+    const mob = sim.slimes.get(spawned.id); if (!mob) continue;
+    tried++; kinds.add(mob.kind);
+    const x0 = mob.x, y0 = mob.y;
+    for (let i = 0; i < 60 * 6; i++) sim.update(TICK, STILL, false, null);
+    if (Math.hypot(mob.x - x0, mob.y - y0) < 12) stuck++;
+  }
+  assert.ok(tried >= 60, `só ${tried} guardas foram testados`);
+  assert.deepEqual([...kinds].sort(), ["frozen-knight", "mist-specter", "mountain-ghost"]);
+  assert.equal(stuck, 0, `${stuck} de ${tried} guardas de ruína ficaram sem se mexer`);
+});
+
+test("o respawn de quem guarda a ruína: só volta depois do prazo, com o herói longe, e no mesmo lugar", () => {
+  const guards: RegionalMonster[] = [];
+  for (let cx = -330; cx <= 330 && guards.length < 40; cx++) for (let cy = -330; cy <= -150; cy++) guards.push(...northRuinSpawns(cx, cy, SEED));
+  for (const kind of ["frozen-knight", "mountain-ghost", "mist-specter"] as const) {
+    const spawned = guards.find(mob => mob.kind === kind && (() => { const probe = new OfflineSimulation(SEED, saveAt(mob.x + 64, mob.y)); return probe.player.x === mob.x + 64 && probe.player.y === mob.y; })())!;
+    assert.ok(spawned, `${kind}: nenhum guarda com chão livre ao lado`);
+    const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 64, spawned.y));
+    sim.update(TICK, STILL, false, null);
+    assert.ok(sim.slimes.has(spawned.id), `${kind}: nasceu perto do herói`);
+    sim.slimes.delete(spawned.id); sim.defeated.add(spawned.id); sim.noteDefeat(spawned.id, spawned.kind);
+    const seconds = respawnSecondsForId(spawned.id, spawned.kind)!;
+    spendTime(sim, seconds - 5);
+    sim.player.x = spawned.x + 900; sim.player.y = spawned.y;
+    for (let i = 0; i < 120; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), true, `${kind}: voltou antes do prazo`);
+    spendTime(sim, 10);
+    for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), false, `${kind}: com o prazo vencido e o herói longe, devia voltar`);
+    sim.player.x = spawned.x + 70; sim.player.y = spawned.y;
+    for (let i = 0; i < 5; i++) sim.update(TICK, STILL, false, null);
+    const back = sim.slimes.get(spawned.id);
+    assert.ok(back && Math.hypot(back.homeX - spawned.x, back.homeY - spawned.y) < 1, `${kind}: voltou ao mundo no lugar de nascimento`);
+  }
 });
 
 /** O primeiro nascimento da espécie com chão livre 64 px à direita (o motor tira o herói de cima de árvore, pedra ou lago; aí o teste mediria outro lugar). */
