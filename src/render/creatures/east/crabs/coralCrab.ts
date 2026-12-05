@@ -60,7 +60,7 @@ export const drawCrab = (ctx:CanvasRenderingContext2D,c:ColorRamp,time:number,
     }
   }
 };
-const CREATURE_PALETTE: ColorRamp = {"base":"#af6745","light":"#f3a36d","dark":"#5a3d43","accent":"#7ab79a","eye":"#fff1b6"};
+const CREATURE_PALETTE = {"base":"#af6745","light":"#f3a36d","dark":"#5a3d43","accent":"#7ab79a","eye":"#fff1b6","extra":"#7ab79a"} satisfies ColorRamp & { extra: string };
 export function renderCoralCrabCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
   if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
