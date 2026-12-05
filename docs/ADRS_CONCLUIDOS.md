@@ -34,6 +34,14 @@ A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somen
 
 [ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/4e0592c0360acd74b6e9871aee7574b0815a0684/docs/adr/0137-compras-em-quantidade.md).
 
+## 0138
+
+**Vender tudo no Bazar e no Ossuário.** A prévia soma quantidades e preços apenas dos materiais aceitos pela banca. A confirmação alerta sobre ingredientes de elixires. Cancelar preserva a bolsa e a carteira. Confirmar paga o total e retira apenas os materiais aceitos. Se o total não cabe na carteira, a operação é recusada integralmente. A venda por quantidade de um único material é tratada separadamente em [Compras em quantidade](COMPRAS_EM_QUANTIDADE.md).
+
+**Evidência.** Na base `4174f315e16c10a178281e0778f8fc358793f7a6`, passaram 14 unitários e 14 casos de Playwright, sem falhas nem pulos. Em desktop e Android emulado, os [testes de venda](../tests/browser/sell-all.spec.ts) e a prova complementar conferiram prévia, cancelamento e confirmação nas duas bancas. Com 123 Terrania Gold iniciais, o Bazar pagou 565 por 3 itens raros, deixando 4 Rabos de Rato. O Ossuário pagou 10 por 7 itens comuns, deixando 2 Dentes Dourados de Roedor. Android físico ficou fora da validação.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/4174f315e16c10a178281e0778f8fc358793f7a6/docs/adr/0138-vender-tudo.md).
+
 ## 0178
 
 **Retorno visual do combate na caverna.** O alvo selecionado recebe o anel dourado aos pés. A caverna usa os mesmos efeitos da superfície para faíscas, números de dano do monstro e do herói, manchas de gel e magia. O golpe que fere o monstro solicita tremor de 0,25 e o dano recebido pelo herói solicita 0,65. Os efeitos são reiniciados ao entrar e sair.
