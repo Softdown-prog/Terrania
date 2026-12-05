@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (56)
+## Todos os arquivos deste módulo (57)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -46,6 +46,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/blizzard_crow.py`](../../scripts/sprites3d/blizzard_crow.py)
 - [`scripts/sprites3d/boreal_yeti.py`](../../scripts/sprites3d/boreal_yeti.py)
 - [`scripts/sprites3d/build_atlas.py`](../../scripts/sprites3d/build_atlas.py)
+- [`scripts/sprites3d/check_sheet.py`](../../scripts/sprites3d/check_sheet.py)
 - [`scripts/sprites3d/find-spawn.mts`](../../scripts/sprites3d/find-spawn.mts)
 - [`scripts/sprites3d/glacial_wolf.py`](../../scripts/sprites3d/glacial_wolf.py)
 - [`scripts/sprites3d/ice_giant.py`](../../scripts/sprites3d/ice_giant.py)

@@ -293,6 +293,7 @@
 - [`docs/adr/0225-monstros-em-3d-pre-renderizado.md`](../../docs/adr/0225-monstros-em-3d-pre-renderizado.md)
 - [`docs/adr/0226-lote-1-do-norte-em-3d-kit-e-receitas.md`](../../docs/adr/0226-lote-1-do-norte-em-3d-kit-e-receitas.md)
 - [`docs/adr/0227-lote-2-do-norte-em-3d.md`](../../docs/adr/0227-lote-2-do-norte-em-3d.md)
+- [`docs/adr/0228-conferencia-de-folha-e-yeti-corrigido.md`](../../docs/adr/0228-conferencia-de-folha-e-yeti-corrigido.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
