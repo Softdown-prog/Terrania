@@ -48,6 +48,7 @@ export const drawBasaltGolem=(ctx:CanvasRenderingContext2D,c:ColorRamp,
       ctx.lineTo(footX-6+nail*5,footY+3);ctx.stroke();
     }
   }
+  const activeFist = { x: 27 + Math.sin(phase + Math.PI) * walk * 2, y: -7 - charge * 15 };
   // Ombros e braços segmentados: um punho se ergue ao preparar o golpe.
   for(const side of [-1,1]){
     const windup=side>0?charge:charge*.3;
@@ -58,7 +59,8 @@ export const drawBasaltGolem=(ctx:CanvasRenderingContext2D,c:ColorRamp,
       elbowX,elbowY,c,10);
     basaltPlate(ctx,[[side*6,-43],[side*20,-43],
       [side*30,-32],[side*21,-22],[side*12,-29]],c,charge*.45);
-    const fistX=side*(27+armStep*2),fistY=-7-windup*15;
+    const fistX=side>0?activeFist.x:side*(27+armStep*2);
+    const fistY=side>0?activeFist.y:-7-windup*15;
     basaltPlate(ctx,[[fistX-8,fistY-5],[fistX+4,fistY-9],
       [fistX+11,fistY-2],[fistX+7,fistY+7],[fistX-7,fistY+5]],c,charge);
     for(let knuckle=0;knuckle<3;knuckle++){
@@ -102,8 +104,8 @@ export const drawBasaltGolem=(ctx:CanvasRenderingContext2D,c:ColorRamp,
   if(charge>.02){
     // Pó e pequenos detritos seguem o punho ativo, não um círculo global.
     for(let i=0;i<9;i++){
-      const x=26+Math.sin(i*2.4+time*.8)*8;
-      const y=-29-i*3+Math.cos(i*3+time)*2;
+      const x=activeFist.x-1+Math.sin(i*2.4+time*.8)*8;
+      const y=activeFist.y-7-i*3+Math.cos(i*3+time)*2;
       ellipse(ctx,x,y,1+i%3*.4,.7+i%2*.4,
         rgba(i%2?c.accent:c.light,charge*(1-i/10)*.8));
     }
