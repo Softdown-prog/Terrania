@@ -77,6 +77,6 @@ for (const kind of kinds) {
     assert.match(src, new RegExp(`recipe\\('${kind}'\\)`), `${kind}: o script deve carregar a própria receita`);
     assert.match(src, /build\(R\)/, `${kind}: o script deve montar o estúdio com build(R)`);
     assert.doesNotMatch(src, /\bstage\(|\breport\(/, `${kind}: stage/report com números soltos no script: ponha na receita`);
-    for (const key of Object.keys(r.materials)) assert.ok(["fur", "feather", "plain"].includes(r.materials[key]!.kind), `${kind}: material ${key} de tipo desconhecido`);
+    for (const key of Object.keys(r.materials)) assert.ok(["fur", "feather", "plain", "glow", "crystal"].includes(r.materials[key]!.kind), `${kind}: material ${key} de tipo desconhecido`);
   });
 }

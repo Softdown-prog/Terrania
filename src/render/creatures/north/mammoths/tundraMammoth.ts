@@ -12,6 +12,7 @@ import { OUTLINE } from "../../shared/southGeometry.ts";
 import { creatureMotion, type CreatureMotion } from "../../shared/creatureMotion.ts";
 import { furAlong } from "../../shared/anatomy/fur.ts";
 import { clamp01, ellipse, rgba } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 
 export const CREATURE_PALETTE: Palette = { base: "#7a5a46", light: "#b08e6c", dark: "#40322d", accent: "#e4eef2", eye: "#1d140f", extra: "#9fc4d6" };
 const MAX_HP = 450;
@@ -118,6 +119,7 @@ export function drawTundraMammoth(ctx: CanvasRenderingContext2D, c: Palette, tim
 }
 
 export function renderTundraMammothCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "tundra-mammoth", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawTundraMammoth(surface, colors, t, motion), 34);
 }

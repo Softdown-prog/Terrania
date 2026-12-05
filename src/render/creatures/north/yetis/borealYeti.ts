@@ -11,6 +11,7 @@ import { OUTLINE } from "../../shared/southGeometry.ts";
 import { creatureMotion, type CreatureMotion } from "../../shared/creatureMotion.ts";
 import { furAlong } from "../../shared/anatomy/fur.ts";
 import { clamp01, ellipse, rgba } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 
 export const CREATURE_PALETTE: Palette = { base: "#cfdde8", light: "#f6fbff", dark: "#6f89a3", accent: "#9edcf1", eye: "#7fe6ff", extra: "#3b4a5c" };
 const MAX_HP = 380;
@@ -138,6 +139,7 @@ export function drawBorealYeti(ctx: CanvasRenderingContext2D, c: Palette, time: 
 }
 
 export function renderBorealYetiCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "boreal-yeti", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawBorealYeti(surface, colors, t, motion), 30);
 }

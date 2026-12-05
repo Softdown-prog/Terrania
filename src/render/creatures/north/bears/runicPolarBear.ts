@@ -14,6 +14,7 @@ import { drawTorso, torsoPath, type TorsoSpec } from "../../shared/anatomy/torso
 import { quadrupedLegs, type QuadrupedSpec } from "../../shared/anatomy/quadruped.ts";
 import { furAlong, furFlow } from "../../shared/anatomy/fur.ts";
 import { clamp01, ellipse, rgba } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 
 export const CREATURE_PALETTE: Palette = { base: "#cfe3e8", light: "#f5fdff", dark: "#6f9db0", accent: "#53baf0", eye: "#1f3a52", extra: "#a6c4cf" };
 const MAX_HP = 340;
@@ -121,6 +122,7 @@ export function drawRunicPolarBear(ctx: CanvasRenderingContext2D, c: Palette, ti
 }
 
 export function renderRunicPolarBearCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "runic-polar-bear", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawRunicPolarBear(surface, colors, t, motion), 28);
 }
