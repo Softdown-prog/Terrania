@@ -27,6 +27,10 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "tundra-mammoth": { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54 },
   "runic-polar-bear": { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50 },
   "glacial-wolf": { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 },
+  // Lote 3 do Norte (ADR 0229): morsa, foca-leopardo e troll de gelo.
+  "brutal-walrus": { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50 },
+  "leopard-seal": { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50 },
+  "ice-troll": { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80 },
 };
 
 /** Pinta a criatura pela folha 3D; devolve `false` (sem pintar nada) se a espécie não tem folha ou ela ainda não chegou, para o chamador usar o desenho por código. */

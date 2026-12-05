@@ -1,6 +1,7 @@
 """Junta os quadros renderizados do Blender numa folha só (ADR 0224).
 
-Uso: python scripts/sprites3d/build_atlas.py <pasta dos quadros> <saída.png> [lado da célula, padrão 128]
+Uso: python scripts/sprites3d/build_atlas.py <pasta dos quadros> <saída.png> [lado da célula, padrão 128] [palette]
+`palette` (quarto argumento) reduz a folha a 256 cores com transparência (continua RGBA, mas com poucas cores, e por isso comprime bem): use quando o PNG passar de 250 KB (pelagem de gelo cheia de grão).
 
 Os quadros vêm de `ice_giant.py` (`front_N.png` (de frente), `back_N.png` (de costas), `side_N.png` (de lado); N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso).
 Cada célula tem 128 x 128 px; a câmera é a mesma em todos os quadros, então os pés ficam sempre no mesmo ponto da célula (FOOT_X, FOOT_Y).
@@ -10,6 +11,7 @@ import sys
 from PIL import Image
 
 CELL = int(sys.argv[3]) if len(sys.argv) > 3 else 128
+PALETTE = len(sys.argv) > 4 and sys.argv[4] == "palette"
 ROWS = ("front", "back", "side")
 COLUMNS = 8
 
@@ -32,6 +34,8 @@ def main(src: str, out: str) -> None:
                     a = p[3]
                     sp[x, y] = (min(255, p[0] * 255 // a), min(255, p[1] * 255 // a), min(255, p[2] * 255 // a), a) if a else (0, 0, 0, 0)
             sheet.paste(small, (c * CELL, r * CELL))
+    if PALETTE:
+        sheet = sheet.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA")
     sheet.save(out, optimize=True)
 
 if __name__ == "__main__":
