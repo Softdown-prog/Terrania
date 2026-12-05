@@ -48,6 +48,10 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   // Lote 7 do Norte (ADR 0234): os dois espíritos de gelo, a banshee e o espírito da geada (flutuam, sem pernas).
   "frost-banshee": { sheet: "/creatures/frost-banshee.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 },
   "frost-spirit": { sheet: "/creatures/frost-spirit.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 },
+  // Lote 1 do Centro (ADR 0235): lobo cinzento, javali e rato gigante (andam de quatro, como as feras do Norte).
+  "gray-wolf": { sheet: "/creatures/gray-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 },
+  "wild-boar": { sheet: "/creatures/wild-boar.png", cell: 160, pxPerUnit: 1.42, footX: 80, footY: 113, shadowRadius: 24, barY: -50 },
+  "giant-rat": { sheet: "/creatures/giant-rat.png", cell: 112, pxPerUnit: 1.4, footX: 56, footY: 94, shadowRadius: 17, barY: -52 },
   // Leste: folha candidata CH Blender (ADR 0228).
   "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 },
 };
