@@ -9,3 +9,11 @@ python scripts/sprites3d/build_atlas.py /tmp/quadros public/creatures/ice-giant.
 ```
 
 Os quadros saem como `front_N.png`, `back_N.png` e `side_N.png` (N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso). Não rode na CI: o Blender é pesado e a folha já está versionada em `public/creatures/`.
+
+## Ver a criatura no jogo (ADR 0225, guia em `docs/CRIATURAS_3D.md`)
+
+```
+npx tsx scripts/sprites3d/find-spawn.mts ice-giant -9000 -5200      # onde ela nasce (y em tiles) e onde pôr o herói
+npm run dev &                                                        # jogo em 127.0.0.1:5173
+node scripts/sprites3d/record-fight.mjs 'Gigante de Gelo' <heroX> <heroY> knight /tmp/luta   # vídeo + capturas a..d
+```

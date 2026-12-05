@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (33)
+## Todos os arquivos deste módulo (35)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -43,7 +43,9 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/routes.json`](../../scripts/routes.json)
 - [`scripts/sprites3d/README.md`](../../scripts/sprites3d/README.md)
 - [`scripts/sprites3d/build_atlas.py`](../../scripts/sprites3d/build_atlas.py)
+- [`scripts/sprites3d/find-spawn.mts`](../../scripts/sprites3d/find-spawn.mts)
 - [`scripts/sprites3d/ice_giant.py`](../../scripts/sprites3d/ice_giant.py)
+- [`scripts/sprites3d/record-fight.mjs`](../../scripts/sprites3d/record-fight.mjs)
 - [`scripts/verify-build.mjs`](../../scripts/verify-build.mjs)
 - [`scripts/verify-live-theme.mjs`](../../scripts/verify-live-theme.mjs)
 - [`scripts/write-runtime-config.mjs`](../../scripts/write-runtime-config.mjs)

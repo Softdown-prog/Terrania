@@ -21,3 +21,6 @@
 - `tests/creatures/sprite-registry.test.ts` (5 testes): formato 8 × 3, o registro só tem espécies regionais de verdade e `/creatures/<espécie>.png`, cada folha existe como PNG RGBA do tamanho exato e até 250 KB, os números do jogo cabem na célula, as folhas juntas até 12 MB e nenhuma folha sem registro.
 - `tests/regions/north-ice-giant-sprite.test.ts` (14 testes): a vista, a célula (limiares exatos), o espelho, um `drawImage` com a célula e a posição certas, barra de vida em `barY` e sombra com o raio do registro, avisos do golpe, espécie sem registro intacta e o desenho de reserva.
 - Mutação à mão: 11 estragos no registro, na célula e no quadro; os que sobreviveram (espécie sem registro, folha ainda não chegou, raio da sombra) viraram asserções; todos pegos.
+
+## Guia de uso
+O passo a passo para converter cada criatura, a ordem dos lotes, os limites medidos e as regras para quem continuar estão em [docs/CRIATURAS_3D.md](../CRIATURAS_3D.md); a decisão do dono está em [docs/DECISOES_TOMADAS.md](../DECISOES_TOMADAS.md).
