@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (364)
+## Todos os arquivos deste módulo (365)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -232,6 +232,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/monster-regions.test.ts`](../../tests/monster-regions.test.ts)
 - [`tests/monsters/basalt-golem-dust.test.ts`](../../tests/monsters/basalt-golem-dust.test.ts)
 - [`tests/monsters/cave-feedback.test.ts`](../../tests/monsters/cave-feedback.test.ts)
+- [`tests/monsters/cliff-draconid-embers.test.ts`](../../tests/monsters/cliff-draconid-embers.test.ts)
 - [`tests/monsters/front-lean.test.ts`](../../tests/monsters/front-lean.test.ts)
 - [`tests/monsters/patrol.test.ts`](../../tests/monsters/patrol.test.ts)
 - [`tests/monsters/slime-region.test.ts`](../../tests/monsters/slime-region.test.ts)

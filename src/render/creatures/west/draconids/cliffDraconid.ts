@@ -85,8 +85,9 @@ export const drawDraconid=(ctx:CanvasRenderingContext2D,c:ColorRamp,
   carapaceDetail(ctx,0,-26,11,14,c,13);
   headEyes(ctx,[[-4,-49],[5,-49]],c,2.1);
   // Mandíbula e presas sinalizam a conjuração sem deslocar a hitbox.
+  const mouthX=11,mouthY=-42+charge*3;
   ctx.fillStyle=OUTLINE;ctx.beginPath();ctx.moveTo(-5,-41);
-  ctx.quadraticCurveTo(2,-37+charge*3,11,-42+charge*3);
+  ctx.quadraticCurveTo(2,-37+charge*3,mouthX,mouthY);
   ctx.quadraticCurveTo(4,-35+charge*7,-5,-39);
   ctx.closePath();ctx.fill();
   for(let tooth=0;tooth<3;tooth++){
@@ -96,10 +97,10 @@ export const drawDraconid=(ctx:CanvasRenderingContext2D,c:ColorRamp,
     ctx.lineTo(x+2,-40);ctx.closePath();ctx.fill();
   }
   shard(ctx,0,-38,4,5,c.accent);
-  // Sopro acumulando partículas no focinho, só durante casting.
+  // A primeira brasa acompanha a boca; as demais oscilam na preparação.
   if(charge>.02){
     for(let i=0;i<9;i++){
-      const x=13+i*3.2,y=-39+Math.sin(time*2.7+i*1.4)*4+i*.3;
+      const x=mouthX+2+i*3.2,y=mouthY+(i===0?0:Math.sin(time*2.7+i*1.4)*4+i*.3);
       ellipse(ctx,x,y,1.4+i%3*.4,1+i%2*.4,
         rgba(i%3?c.accent:c.light,charge*(1-i/10)*.83));
     }
