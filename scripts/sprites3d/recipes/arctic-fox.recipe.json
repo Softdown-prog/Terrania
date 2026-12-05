@@ -146,10 +146,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/arctic-fox.png",
-    "bytes": 112252,
-    "sha256": "3d8f9dfc865739efb28517bd07b241a5d3ee2de53d74a36a923ba12bd4fa13dd",
+    "bytes": 142382,
+    "sha256": "88973609b4bf790adb26069f51e00b0d4bf5c3f00749fbeb68921052fd7653ec",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

@@ -6,7 +6,7 @@
 O dono pediu a "região central" depois do Norte. O Centro tem 11 espécies mais o slime base. Este lote pega as três que andam de quatro patas, porque reaproveitam o esqueleto de quadrúpede do kit (`quad_legs`, `trot_pose`) já testado com as feras do Norte.
 
 ## Decisão
-Três folhas novas (8 colunas x 3 linhas: frente, costas e lado de verdade; colunas 0 a 5 andando, 6 e 7 preparo do golpe), feitas em Blender por código, com receita em `scripts/sprites3d/recipes/`:
+Três folhas novas (8 colunas x 4 linhas: frente, costas, lado e oeste de verdade, ver ADR 0236; colunas 0 a 5 andando, 6 e 7 preparo do golpe), feitas em Blender por código, com receita em `scripts/sprites3d/recipes/`:
 - **Lobo Cinzento** (`gray_wolf.py`, célula 160): parente do lobo glacial sem os cristais; pelagem cinza com crina nas costas, olhos amarelos. Preparo = bote (agacha, baixa a cabeça, abre a mandíbula).
 - **Javali** (`wild_boar.py`, célula 160, `pxPerUnit` 1,42): corpo baixo e pesado, crina eriçada, focinho de disco, presas, rabo enrolado. Preparo = investida (cabeça baixa, uma pata raspa o chão).
 - **Rato Gigante** (`giant_rat.py`, célula 112, `pxPerUnit` 1,4): corpo arqueado, cauda longa e rosada (curvada para cima para caber na célula), bigodes, olhos vermelhos. Preparo = bote curto.

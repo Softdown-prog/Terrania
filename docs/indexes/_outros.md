@@ -301,6 +301,7 @@
 - [`docs/adr/0233-lote-6-do-norte-humanoides-em-3d.md`](../../docs/adr/0233-lote-6-do-norte-humanoides-em-3d.md)
 - [`docs/adr/0234-lote-7-do-norte-banshee-e-espirito-em-3d.md`](../../docs/adr/0234-lote-7-do-norte-banshee-e-espirito-em-3d.md)
 - [`docs/adr/0235-lote-1-do-centro-em-3d.md`](../../docs/adr/0235-lote-1-do-centro-em-3d.md)
+- [`docs/adr/0236-direcao-oeste-de-verdade-nas-criaturas-3d.md`](../../docs/adr/0236-direcao-oeste-de-verdade-nas-criaturas-3d.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

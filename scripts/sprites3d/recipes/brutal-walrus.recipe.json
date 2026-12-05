@@ -154,10 +154,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/brutal-walrus.png",
-    "bytes": 203941,
-    "sha256": "b7bcb9cf1694ee6f0d1331b8772cc2b98a05f930c4ac13bba5d26e5e11c580ba",
+    "bytes": 240326,
+    "sha256": "e86b6d3d4433b132d1fd8b6e2d605efa80fd163254258e18855cc796f7855a4f",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

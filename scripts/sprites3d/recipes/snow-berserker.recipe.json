@@ -183,10 +183,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/snow-berserker.png",
-    "bytes": 124868,
-    "sha256": "a20dd3a8124f2c2d5b308603e494ab1f93b7eb73bed2cb7264d8576482016f4e",
+    "bytes": 167708,
+    "sha256": "3c03338ed7c7dd1890f33b1fa65f0a7d4851e8843e10deac1e3781a70c58746e",
     "width": 1152,
-    "height": 432,
+    "height": 576,
     "bpy": "5.3.0"
   }
 }

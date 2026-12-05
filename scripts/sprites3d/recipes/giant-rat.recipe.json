@@ -157,10 +157,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/giant-rat.png",
-    "bytes": 43061,
-    "sha256": "e4a676cff6a5ae91d7864d043db7bac85c432ec797fdb470bd9ab073224205de",
+    "bytes": 61067,
+    "sha256": "5b349d0b6e0fc41e2d91ec623273a7147b0897c91d3cf5d1cbc98faaff9dea3b",
     "width": 896,
-    "height": 336,
+    "height": 448,
     "bpy": "5.3.0"
   }
 }

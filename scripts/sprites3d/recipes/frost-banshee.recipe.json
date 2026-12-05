@@ -129,10 +129,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/frost-banshee.png",
-    "bytes": 135561,
-    "sha256": "29d2d99f363736ea2acca75bebabf95cf0f480f7a4345c28923457b111793ec5",
+    "bytes": 178014,
+    "sha256": "dc829a2e3b0b985551410ea0ad9eab0bf1fb1334db4eed1434ffa685c2dbfbb8",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

@@ -145,10 +145,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/gray-wolf.png",
-    "bytes": 77310,
-    "sha256": "f8c95ac94cf2d24c5854872d1b8d1739031c7c766096bb7ad96ed6ca10e3550a",
+    "bytes": 112028,
+    "sha256": "5e27449a2f5c7dd47b3f9cfab3c6fc957b307bca0297126845a6b01863e2325c",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

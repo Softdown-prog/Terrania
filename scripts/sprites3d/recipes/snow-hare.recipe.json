@@ -150,10 +150,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/snow-hare.png",
-    "bytes": 98718,
-    "sha256": "00c2e16565b1e7f33f35d34b41091d52fd731f77337cd8f8e01a288a7076f520",
+    "bytes": 121470,
+    "sha256": "f061e8c3ada84074196986ce8fe47a8e028d1e877167adf524f3f502cb78c782",
     "width": 896,
-    "height": 336,
+    "height": 448,
     "bpy": "5.3.0"
   }
 }

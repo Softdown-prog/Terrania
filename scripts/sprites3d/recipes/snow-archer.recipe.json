@@ -206,10 +206,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/snow-archer.png",
-    "bytes": 106580,
-    "sha256": "515d2d2c049d32ff5f3273c0111cf60fa0252d72c92f333827a1898a85b58ef7",
+    "bytes": 147059,
+    "sha256": "b6fabba2ab57dadec0ffe97fd2738c48738bd4074378951c74143fe15a15c75c",
     "width": 1152,
-    "height": 432,
+    "height": 576,
     "bpy": "5.3.0"
   }
 }

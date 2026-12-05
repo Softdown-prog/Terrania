@@ -1,4 +1,4 @@
-"""Confere folhas de criatura 8x3 contra o contrato do jogo: nenhuma das 24 células vazia ou com o modelo encostando na borda (corte no jogo).
+"""Confere folhas de criatura 8x4 (frente, costas, lado e oeste; ADR 0236) contra o contrato do jogo: nenhuma das 32 células vazia ou com o modelo encostando na borda (corte no jogo).
 Mesma regra do validador do CH Blender (Ch_blender/tools/terrania/runtime_contract.py), que também confere escala, pés e peso; rode os dois em folha nova.
 
     python3 scripts/sprites3d/check_sheet.py                      # todas as folhas de public/creatures
@@ -13,9 +13,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 def check(path, cell):
     bad = []
     with Image.open(path) as im:
-        if im.mode != 'RGBA' or im.size != (8 * cell, 3 * cell):
-            return [f'formato {im.mode} {im.size}, esperado RGBA {(8 * cell, 3 * cell)}']
-        for r in range(3):
+        if im.mode != 'RGBA' or im.size != (8 * cell, 4 * cell):
+            return [f'formato {im.mode} {im.size}, esperado RGBA {(8 * cell, 4 * cell)}']
+        for r in range(4):
             for c in range(8):
                 b = im.crop((c * cell, r * cell, (c + 1) * cell, (r + 1) * cell)).getchannel('A').getbbox()
                 if not b or b[0] == 0 or b[1] == 0 or b[2] == cell or b[3] == cell:

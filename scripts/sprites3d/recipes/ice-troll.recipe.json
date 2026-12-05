@@ -142,10 +142,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/ice-troll.png",
-    "bytes": 151886,
-    "sha256": "d28d730fddc775d1b8109ef9f74fc0578063b4f68c2353e9fa2d32b33f7f5dba",
+    "bytes": 196140,
+    "sha256": "8144bec0eff51e0d13ecb382b56421eeec45535b2e7f2c5e77260063e3321e48",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

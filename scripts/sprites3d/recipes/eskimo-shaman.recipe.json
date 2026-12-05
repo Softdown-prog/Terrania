@@ -182,10 +182,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/eskimo-shaman.png",
-    "bytes": 103850,
-    "sha256": "27f2a8c65982721c786cd250f3448a06cbff2a97793ee2a6bbefe9630e153205",
+    "bytes": 137997,
+    "sha256": "dc898aaf1df826be2fba7cd67c797e78ce4d8b94b21577849a01b913c937c61a",
     "width": 1152,
-    "height": 432,
+    "height": 576,
     "bpy": "5.3.0"
   }
 }

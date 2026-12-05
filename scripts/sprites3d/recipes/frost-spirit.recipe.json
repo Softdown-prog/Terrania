@@ -128,10 +128,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/frost-spirit.png",
-    "bytes": 129211,
-    "sha256": "335e0bdfd889e940247a71ab02a52aac47c32e26210d74787b16fb532a17e3ce",
+    "bytes": 172214,
+    "sha256": "47fe5bc366f6c3effbb2cbdf58feafdbf12664fcd7b8d7040606bb98b49b3391",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

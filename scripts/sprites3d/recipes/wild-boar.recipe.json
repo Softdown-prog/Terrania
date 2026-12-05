@@ -159,10 +159,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/wild-boar.png",
-    "bytes": 77574,
-    "sha256": "6df9c81e084474bb0b7245654ee339e5905b05efb56a63391f55753428d90137",
+    "bytes": 109064,
+    "sha256": "f054dd9b8441647e59b15518a2a7a109de70de31dfe6149c9b2901f2cba6b271",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

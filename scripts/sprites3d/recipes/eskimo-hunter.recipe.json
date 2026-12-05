@@ -164,10 +164,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/eskimo-hunter.png",
-    "bytes": 105520,
-    "sha256": "6564faa47edde15fd4110645210cb2d6541c0cf90a3463e7e1235940d391e1d2",
+    "bytes": 137452,
+    "sha256": "8e76b8ef5f4ac4f909a8088037a17a53ff46098c05810f53a9c657d32941727c",
     "width": 1152,
-    "height": 432,
+    "height": 576,
     "bpy": "5.3.0"
   }
 }

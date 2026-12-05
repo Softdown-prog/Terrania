@@ -63,6 +63,6 @@ export const renderSpriteCreature = (ctx: CanvasRenderingContext2D, actor: Regio
   const image = loadSpriteSheet(spec.sheet);
   if (!image) return false;
   const motion = creatureMotion(actor, actor.kind, CREATURE_CATALOG[actor.kind].maxHp);
-  paintSpriteFrame(ctx, image, spec, spriteCell(motion, actor.vertical, actor.facing), c, actor, sx, sy, time);
+  paintSpriteFrame(ctx, image, spec, spriteCell(motion, actor.vertical, actor.facing, image.height >= 4 * spec.cell), c, actor, sx, sy, time);
   return true;
 };

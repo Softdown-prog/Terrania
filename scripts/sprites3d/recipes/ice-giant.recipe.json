@@ -58,10 +58,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/ice-giant.png",
-    "bytes": 176891,
-    "sha256": "a0b684bea478aa6b41e5f07b3fede562faa252b0969ed4e8fa3db2e4356bcba4",
+    "bytes": 204193,
+    "sha256": "c0934da708b5f058b4a0c7c4c619d064e0f2e6d7d94da6ba6f102d3d10bc3b99",
     "width": 1024,
-    "height": 384,
+    "height": 512,
     "bpy": "5.3.0"
   }
 }

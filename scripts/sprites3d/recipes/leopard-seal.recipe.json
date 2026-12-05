@@ -131,10 +131,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/leopard-seal.png",
-    "bytes": 171081,
-    "sha256": "b78a190e8b15e91b5c933e2c75535ff38d3033784aee046eca9adcc9d7e51d6a",
+    "bytes": 204390,
+    "sha256": "8680c48ba7d3fc413ff5ec08e3344e8eefdd809c09f691e11b07d25c9a1dba9d",
     "width": 1536,
-    "height": 576,
+    "height": 768,
     "bpy": "5.3.0"
   }
 }

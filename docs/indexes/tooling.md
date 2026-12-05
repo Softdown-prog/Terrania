@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (99)
+## Todos os arquivos deste módulo (100)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -43,6 +43,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/resolve-worker-target.mjs`](../../scripts/resolve-worker-target.mjs)
 - [`scripts/routes.json`](../../scripts/routes.json)
 - [`scripts/sprites3d/README.md`](../../scripts/sprites3d/README.md)
+- [`scripts/sprites3d/add_west.py`](../../scripts/sprites3d/add_west.py)
 - [`scripts/sprites3d/arctic_fox.py`](../../scripts/sprites3d/arctic_fox.py)
 - [`scripts/sprites3d/biped.py`](../../scripts/sprites3d/biped.py)
 - [`scripts/sprites3d/blizzard_crow.py`](../../scripts/sprites3d/blizzard_crow.py)

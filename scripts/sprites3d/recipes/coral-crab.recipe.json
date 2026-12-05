@@ -84,10 +84,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/coral-crab.png",
-    "bytes": 169034,
-    "sha256": "542c4ce5236984278879c1d4e467ccb02ddd2462a5cfbf34d2c34f8464c4e27e",
+    "bytes": 196523,
+    "sha256": "2afbf2ca90cac54d605d3e49fc841fdac91304b3c25331fbdb1f11783fcdd66f",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   },
   "sourceRender": {

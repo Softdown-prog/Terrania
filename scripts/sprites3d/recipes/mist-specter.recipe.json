@@ -115,10 +115,10 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/mist-specter.png",
-    "bytes": 128983,
-    "sha256": "34bb483b2058d6ae01fab7d83a90e8c9c2ac5c35bc06a1182d0d50506fac8723",
+    "bytes": 160611,
+    "sha256": "7a3c7e7b1549d21f465b29ec89d384166f0836d0b712b217332784c35df9b95c",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

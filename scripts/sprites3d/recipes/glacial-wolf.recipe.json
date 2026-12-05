@@ -154,10 +154,10 @@
   ],
   "outputs": {
     "sheet": "public/creatures/glacial-wolf.png",
-    "bytes": 141654,
-    "sha256": "df739c098dcd73defc6d4a291944e31243b78bb5a3995775c46d1ff2aad46388",
+    "bytes": 182145,
+    "sha256": "7c8609b15dd88e195cf74a1f219b797e1d7852a8bca6c0020922a24dd021b438",
     "width": 1280,
-    "height": 480,
+    "height": 640,
     "bpy": "5.3.0"
   }
 }

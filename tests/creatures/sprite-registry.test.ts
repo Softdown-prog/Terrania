@@ -9,15 +9,15 @@ import { renderRegionalCreature } from "../../src/render/regionalCreatures.ts";
 import { CREATURE_CATALOG } from "../../src/actors/CreatureCatalog.ts";
 import { Recorder } from "../helpers/recordingContext.ts";
 
-/** Criaturas em 3D pré-renderizado (ADR 0225): toda espécie registrada tem folha 8 x 3 de células, leve, com os números do jogo coerentes com ela. */
-const COLUMNS = WINDUP_FULL + 1, ROWS = 3;
+/** Criaturas em 3D pré-renderizado (ADR 0225 e 0236): toda espécie registrada tem folha 8 x 4 de células (frente, costas, lado e oeste), leve, com os números do jogo coerentes com ela. */
+const COLUMNS = WINDUP_FULL + 1, ROWS = 4;
 const MAX_SHEET_KB = 250;
 /** O peso de TODAS as folhas junto: o teto do download das criaturas em sprite (ADR 0225). Subir exige motivo no ADR. */
 const MAX_TOTAL_KB = 12 * 1024;
 
 const entries = Object.entries(CREATURE_SPRITES) as [string, NonNullable<(typeof CREATURE_SPRITES)[keyof typeof CREATURE_SPRITES]>][];
 
-test("o formato da folha: 6 quadros de caminhada mais 2 de preparo (8 colunas) em 3 linhas", () => {
+test("o formato da folha: 6 quadros de caminhada mais 2 de preparo (8 colunas) em 4 linhas", () => {
   assert.equal(WALK_FRAMES, 6); assert.equal(COLUMNS, 8);
 });
 
@@ -30,7 +30,7 @@ test("o registro só tem espécies regionais de verdade, uma folha por espécie,
   assert.equal(new Set(entries.map(([, s]) => s.sheet)).size, entries.length, "folhas repetidas");
 });
 
-test("cada folha existe, é PNG RGBA do tamanho exato de 8 x 3 células e pesa até 250 KB", () => {
+test("cada folha existe, é PNG RGBA do tamanho exato de 8 x 4 células e pesa até 250 KB", () => {
   for (const [kind, spec] of entries) {
     const file = `public${spec.sheet}`;
     assert.ok(existsSync(file), `${kind}: falta ${file}`);
@@ -83,9 +83,20 @@ test("toda espécie registrada pinta pela folha (o painter chama renderSpriteCre
       assert.deepEqual(drawnImages(k, { vertical: -1 })[0]!.slice(0, 2), [0, spec.cell], `${kind}: de costas = linha 1`);
       assert.deepEqual(drawnImages(k, { vertical: 0, facing: 1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 2 * spec.cell], `${kind}: andando de lado, fase π = quadro 3, linha 2`);
       assert.deepEqual(drawnImages(k, { vertical: 1, casting: 1 })[0]!.slice(0, 2), [WINDUP_FULL * spec.cell, 0], `${kind}: preparo no auge = coluna 7`);
+      assert.deepEqual(drawnImages(k, { vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 3 * spec.cell], `${kind}: andando para o oeste, fase π = quadro 3, linha 3 (oeste de verdade)`);
+      assert.deepEqual(drawnImages(k, { vertical: 0, facing: -1, casting: 1 })[0]!.slice(0, 2), [WINDUP_FULL * spec.cell, 3 * spec.cell], `${kind}: preparo para o oeste = coluna 7, linha 3`);
     } finally { setSpriteSheetForTests(spec.sheet, null); }
     assert.equal(drawnImages(k, { vertical: 1 }).length, 0, `${kind}: sem a folha, usa o desenho por código (nenhuma imagem)`);
   }
+});
+
+test("folha antiga de 3 linhas (sem oeste): para o oeste continua espelhando a linha do lado", () => {
+  const [kind, spec] = entries[0]!; const k = kind as keyof typeof CREATURE_SPRITES;
+  setSpriteSheetForTests(spec.sheet, { width: COLUMNS * spec.cell, height: 3 * spec.cell });
+  try {
+    assert.deepEqual(drawnImages(k, { vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 2 * spec.cell], "linha 2 (lado) espelhada");
+    assert.deepEqual(drawnImages(k, { vertical: 0, facing: 1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [3 * spec.cell, 2 * spec.cell], "leste: linha 2");
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
 });
 
 test("os lotes 1 a 7 do Norte (ADR 0226, 0227, 0229, 0231, 0232, 0233 e 0234) e o lote 1 do Centro (ADR 0235) estão registrados, com os números medidos no Blender", () => {

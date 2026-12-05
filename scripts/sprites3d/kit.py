@@ -342,7 +342,7 @@ def report(kind, box, target_z, cell, ppu, shadow, bar):
 
 # ---------- renderização ----------
 def run(a, root, pose, frames=6):
-    """Renderiza as três vistas (front, back, side) x (6 de caminhada + 2 de preparo) em `a.out`, ou um quadro de teste.
+    """Renderiza as quatro vistas (front, back, side, west) x (6 de caminhada + 2 de preparo) em `a.out`, ou um quadro de teste (`test`), ou só o oeste (`west`).
     Modo test: `-- <pasta> <res> <amostras> test <yaw> <preparo> <fase em graus>`."""
     sc.cycles.samples = a.samples
     sc.render.resolution_x = sc.render.resolution_y = a.res
@@ -353,6 +353,7 @@ def run(a, root, pose, frames=6):
         sc.render.filepath = f'{a.out}/test.png'; bpy.ops.render.render(write_still=True)
         return
     for name, yaw in VIEWS:
+        if a.mode == 'west' and name != 'west': continue   # modo west: só a 4ª linha, para acrescentar o oeste a uma folha de 3 linhas
         root.rotation_euler.z = yaw
         for f in range(frames + 2):
             if f < frames: pose(2 * math.pi * f / frames, 0.0)
