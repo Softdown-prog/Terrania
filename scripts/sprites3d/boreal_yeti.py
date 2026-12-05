@@ -88,8 +88,8 @@ def pose(ph, wind=0.0):
         ELB[s_].rotation_euler.x = -.1 - max(0.0, -sw) * .3
     ball.scale = (.0001,) * 3
     if wind > 0:                                            # arremesso: o braço direito sobe sobre a cabeça com a bola de neve; boca aberta
-        SHD[1].rotation_euler.x = LEAN * .75 - wind * 1.6
-        ELB[1].rotation_euler.x = -wind * .9
+        SHD[1].rotation_euler.x = LEAN * .75 - wind * 1.2
+        ELB[1].rotation_euler.x = -wind * .95
         SHD[-1].rotation_euler.x = LEAN * .75 + .3 * wind
         torso.rotation_euler.x = -LEAN + wind * .25
         jaw.rotation_euler.x = wind * .5
