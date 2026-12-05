@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (369)
+## Todos os arquivos deste módulo (370)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -104,6 +104,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/south-market.spec.ts`](../../tests/browser/south-market.spec.ts)
 - [`tests/browser/south-stable.spec.ts`](../../tests/browser/south-stable.spec.ts)
 - [`tests/browser/south-well-quest.spec.ts`](../../tests/browser/south-well-quest.spec.ts)
+- [`tests/browser/summit-griffin.spec.ts`](../../tests/browser/summit-griffin.spec.ts)
 - [`tests/browser/support/returning-player.ts`](../../tests/browser/support/returning-player.ts)
 - [`tests/browser/tower-interior.spec.ts`](../../tests/browser/tower-interior.spec.ts)
 - [`tests/browser/warhorse-guide.spec.ts`](../../tests/browser/warhorse-guide.spec.ts)
