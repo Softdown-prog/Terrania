@@ -15,7 +15,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/east/index.ts`](../../src/monsters/east/index.ts)
 - [`src/monsters/west/index.ts`](../../src/monsters/west/index.ts)
 
-## Todos os arquivos deste módulo (74)
+## Todos os arquivos deste módulo (75)
 
 - [`src/monsters/README.md`](../../src/monsters/README.md)
 - [`src/monsters/behavior.ts`](../../src/monsters/behavior.ts)
@@ -53,6 +53,7 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/north/golems/snow-golem.ts`](../../src/monsters/north/golems/snow-golem.ts)
 - [`src/monsters/north/hares/snow-hare.ts`](../../src/monsters/north/hares/snow-hare.ts)
 - [`src/monsters/north/index.ts`](../../src/monsters/north/index.ts)
+- [`src/monsters/north/knights/frozen-knight.ts`](../../src/monsters/north/knights/frozen-knight.ts)
 - [`src/monsters/north/mammoths/tundra-mammoth.ts`](../../src/monsters/north/mammoths/tundra-mammoth.ts)
 - [`src/monsters/north/seals/leopard-seal.ts`](../../src/monsters/north/seals/leopard-seal.ts)
 - [`src/monsters/north/specters/mist-specter.ts`](../../src/monsters/north/specters/mist-specter.ts)

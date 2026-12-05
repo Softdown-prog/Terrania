@@ -17,6 +17,7 @@ import { renderSnowGolemCreature } from "./creatures/north/golems/snowGolem.ts";
 import { renderIceTrollCreature } from "./creatures/north/trolls/iceTroll.ts";
 import { renderMountainGhostCreature } from "./creatures/north/ghosts/mountainGhost.ts";
 import { renderMistSpecterCreature } from "./creatures/north/specters/mistSpecter.ts";
+import { renderFrozenKnightCreature } from "./creatures/north/knights/frozenKnight.ts";
 import { renderIceElementalCreature } from "./creatures/north/elementals/iceElemental.ts";
 import { renderBlizzardCrowCreature } from "./creatures/north/crows/blizzardCrow.ts";
 import { renderBrutalWalrusCreature } from "./creatures/north/walruses/brutalWalrus.ts";
@@ -130,6 +131,7 @@ const CREATURE_RENDERERS:Readonly<Record<RegionalCreatureKind,CreatureRenderer>>
   "ice-elemental":renderIceElementalCreature,
   "mountain-ghost":renderMountainGhostCreature,
   "mist-specter":renderMistSpecterCreature,
+  "frozen-knight":renderFrozenKnightCreature,
   "brutal-walrus":renderBrutalWalrusCreature,
   "leopard-seal":renderLeopardSealCreature,
 };

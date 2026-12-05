@@ -8,6 +8,7 @@ import { sandGoblinCornered } from "../monsters/south/goblins/sand-goblin.ts";
 import { desertOrcClubKnockback, DESERT_ORC_CLUB_PUSH_DISTANCE } from "../monsters/south/orcs/desert-orc.ts";
 import { clayTrollRegeneration } from "../monsters/south/trolls/clay-troll.ts";
 import { iceTrollRegeneration } from "../monsters/north/trolls/ice-troll.ts";
+import { knightShield } from "../monsters/north/knights/frozen-knight.ts";
 import { MIST_SCREAM_RADIUS, MIST_SCREAM_STUN } from "../monsters/north/specters/mist-specter.ts";
 import { GHOST_AWARE_DISTANCE, GHOST_CYCLE_SECONDS, ghostPhase, ghostReappearance } from "../monsters/north/ghosts/mountain-ghost.ts";
 import { ICE_SHATTER_DAMAGE, ICE_SHATTER_RADIUS } from "../monsters/north/elementals/ice-elemental.ts";
@@ -83,6 +84,8 @@ export class RegionalMonster extends Slime {
   }
   override takeHit(sourceX: number, sourceY: number, damage = 1): void {
     if (this.intangible) return;
+    // O escudo do Cavaleiro Congelado (ADR 0219): de frente passa só metade do golpe.
+    if (this.kind === "frozen-knight") damage = knightShield(damage, this.facing, this.x, sourceX);
     super.takeHit(sourceX,sourceY,damage);
     this.quietSeconds=0;
     this.regenElapsed=0;

@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (439)
+## Todos os arquivos deste módulo (440)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -158,6 +158,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/north/ghosts/mountainGhost.ts`](../../src/render/creatures/north/ghosts/mountainGhost.ts)
 - [`src/render/creatures/north/golems/snowGolem.ts`](../../src/render/creatures/north/golems/snowGolem.ts)
 - [`src/render/creatures/north/hares/snowHare.ts`](../../src/render/creatures/north/hares/snowHare.ts)
+- [`src/render/creatures/north/knights/frozenKnight.ts`](../../src/render/creatures/north/knights/frozenKnight.ts)
 - [`src/render/creatures/north/mammoths/tundraMammoth.ts`](../../src/render/creatures/north/mammoths/tundraMammoth.ts)
 - [`src/render/creatures/north/seals/leopardSeal.ts`](../../src/render/creatures/north/seals/leopardSeal.ts)
 - [`src/render/creatures/north/specters/mistSpecter.ts`](../../src/render/creatures/north/specters/mistSpecter.ts)

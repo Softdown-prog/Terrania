@@ -152,6 +152,9 @@
 | Lençol Gelado | Fantasma da Montanha | 30% | 1 (Ossuário) | só vender |
 | Essência de Nevoeiro | Espectro do Nevoeiro | 50% | 1 (Ossuário) | só vender |
 | Véu Gelado | Espectro do Nevoeiro | 30% | 1 (Ossuário) | só vender |
+| Elmo Congelado | Cavaleiro Congelado | 50% | 1 (Ossuário) | só vender |
+| Escudo de Gelo Rachado | Cavaleiro Congelado | 25% | 1 (Ossuário) | só vender |
+| Lâmina Gélida | Cavaleiro Congelado | 15% | 2 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

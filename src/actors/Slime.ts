@@ -103,8 +103,8 @@ export class Slime implements CreatureView {
       default: return 0;
     }
   }
-  /** Imune a congelamento (ADR 0215): a lentidão das magias de cajado e a do golpe da espada de gelo não pegam no Elemental de Gelo. */
-  get freezeImmune(): boolean { return this.kind === "ice-elemental"; }
+  /** Imune a congelamento (ADR 0215, 0219): a lentidão das magias de cajado e a do golpe da espada de gelo não pegam no Elemental de Gelo nem no Cavaleiro Congelado. */
+  get freezeImmune(): boolean { return this.kind === "ice-elemental" || this.kind === "frozen-knight"; }
   /** Se a criatura está queimando agora (queimadura da espada de fogo ou da magia de brasa): o Troll do Gelo não se cura enquanto durar (ADR 0214). */
   get burning(): boolean { return this.swordEffects.has("fire") || this.spellBurn !== null; }
   /** Quanto o fogo (golpe de espada ou de magia e queimadura) pesa a mais sobre a criatura: 1 é o normal; o Golem de Neve leva `FIRE_WEAKNESS` (ADR 0213). */
