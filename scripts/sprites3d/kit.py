@@ -49,13 +49,15 @@ def recipe(kind):
 
 
 def materials(R):
-    """Cria no Blender os materiais da receita (`R['materials']`): devolve {chave: material}. Tipos: fur, feather, plain."""
+    """Cria no Blender os materiais da receita (`R['materials']`): devolve {chave: material}. Tipos: fur, feather, plain, glow, crystal."""
     out = {}
     for key, spec in R['materials'].items():
         spec = dict(spec); kind = spec.pop('kind')
         if kind == 'fur': out[key] = fur_mat(key, spec.pop('base'), spec.pop('tip'), **spec)
         elif kind == 'feather': out[key] = feather_mat(key, spec.pop('base'), spec.pop('sheen'), **spec)
         elif kind == 'plain': out[key] = mat(key, spec.pop('color'), **spec)
+        elif kind == 'glow': out[key] = glow_mat(key, spec.pop('color'), **spec)
+        elif kind == 'crystal': out[key] = crystal_mat(key, spec.pop('color'), **spec)
         else: raise ValueError(f'material {key}: tipo desconhecido {kind}')
     return out
 
@@ -236,6 +238,54 @@ def locks(parent, pts, m, L=.34, r=.1, seed=1, down=True):
         tilt = (rnd.uniform(-.25, .25), rnd.uniform(-.25, .25))
         cone(f'lock{seed}_{i}', (x, y, z), r * (0.8 + rnd.random() * .5), 0.0, l, m,
              rot=((math.pi if down else 0) + tilt[0], tilt[1], 0), parent=parent, verts=6, flat=False)
+
+
+# ---------- esqueleto de quadrúpede ----------
+def quad_legs(root, x, front, back, fur, claw=None, up=(.14, .1, .08), lo=(.07, .055, .05), paw=(.1, .16, .065), sc_front=1.0, sc_back=1.0):
+    """Quatro pernas de dois ossos para lobo, urso, mamute... `x` = afastamento lateral das pernas; `front`/`back` = dict(top_y, top_z, knee_y, knee_z, paw_y):
+    onde a coxa nasce (ombro ou quadril), o joelho e a pata. Devolve (SH, HP, KN): empties do ombro, do quadril e dos joelhos (chave (kind, lado)).
+    `up`/`lo` = raios da coxa e da canela; `paw` = escala do pé; `claw` = material das garras (ou None)."""
+    SH = {s_: empty(f'sh{s_}', (s_ * x, front['top_y'], front['top_z']), root) for s_ in (-1, 1)}
+    HP = {s_: empty(f'hp{s_}', (s_ * x, back['top_y'], back['top_z']), root) for s_ in (-1, 1)}
+    KN = {}
+    for s_ in (-1, 1):
+        KN[('f', s_)] = empty(f'knf{s_}', (s_ * x, front['knee_y'], front['knee_z']), SH[s_])
+        KN[('b', s_)] = empty(f'knb{s_}', (s_ * x, back['knee_y'], back['knee_z']), HP[s_])
+    bpy.context.view_layer.update()
+    for kind, base, d, k_ in (('f', SH, front, sc_front), ('b', HP, back, sc_back)):
+        for s_ in (-1, 1):
+            e, kn = base[s_], KN[(kind, s_)]
+            ty, tz, ky, kz, py = d['top_y'], d['top_z'], d['knee_y'], d['knee_z'], d['paw_y']
+            tube(f'up{kind}{s_}', [(s_ * x, ty, tz), (s_ * x, (ty + ky) / 2, (tz + kz) / 2), (s_ * x, ky, kz)], [r * k_ for r in up], fur, parent=e)
+            tube(f'lo{kind}{s_}', [(s_ * x, ky, kz), (s_ * x, (ky + py) / 2, kz * .55), (s_ * x, py, .08 * k_)], [r * k_ for r in lo], fur, parent=kn)
+            sphere(f'paw{kind}{s_}', (s_ * x, py - .04 * k_, .06 * k_), tuple(p * k_ for p in paw), fur, sub=3, parent=kn)
+            if claw:
+                for cx in (-.04 * k_, .04 * k_):
+                    sphere(f'claw{kind}{s_}{cx}', (s_ * x + cx, py - .19 * k_, .04 * k_), (.018 * k_, .03 * k_, .018 * k_), claw, sub=2, parent=kn)
+    return SH, HP, KN
+
+
+def trot_pose(SH, HP, KN, ph, amp=.55, knee=.9):
+    """Passo de trote em diagonal (ombro de um lado com o quadril do outro), em 6 quadros lê melhor que o galope. Devolve (s, c) = (sin, cos) da fase."""
+    s = math.sin(ph); c = math.cos(ph)
+    for kind, E in (('f', SH), ('b', HP)):
+        for s_ in (-1, 1):
+            sign = s_ if kind == 'f' else -s_
+            swing = sign * s * amp
+            E[s_].rotation_euler.x = swing * (1 if kind == 'f' else -1) * -1
+            lift = max(0.0, -sign * s)
+            KN[(kind, s_)].rotation_euler.x = lift * knee if kind == 'f' else -lift * knee
+    return s, c
+
+
+def glow_mat(name, color, strength=4.0):
+    """Material que brilha (runas, olhos de gelo, cristais): cor + emissão."""
+    return mat(name, color, rough=.2, spec=1.0, emit=color, emit_s=strength)
+
+
+def crystal_mat(name, color=(.55, .85, 1.0), glow=.5):
+    """Cristal de gelo translúcido com um brilho azul."""
+    return mat(name, color, rough=.08, trans=.7, spec=1.0, emit=(color[0] * .4, color[1] * .7, color[2]), emit_s=glow, ior=1.31)
 
 
 # ---------- cenário, luz e câmera ----------

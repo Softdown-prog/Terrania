@@ -15,6 +15,7 @@ import { drawTorso, torsoPath, type TorsoSpec } from "../../shared/anatomy/torso
 import { quadrupedLegs, type QuadrupedSpec } from "../../shared/anatomy/quadruped.ts";
 import { furAlong, furFlow } from "../../shared/anatomy/fur.ts";
 import { clamp01, ellipse, rgba, shade } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 
 export const CREATURE_PALETTE: Palette = { base: "#5f8fb8", light: "#cdeaf7", dark: "#233a58", accent: "#7fe0ff", eye: "#eaffff", extra: "#9cc3dc" };
 const MAX_HP = 140;
@@ -156,6 +157,7 @@ export function drawGlacialWolf(ctx: CanvasRenderingContext2D, c: Palette, time:
 }
 
 export function renderGlacialWolfCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "glacial-wolf", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawGlacialWolf(surface, colors, t, motion), 23);
 }

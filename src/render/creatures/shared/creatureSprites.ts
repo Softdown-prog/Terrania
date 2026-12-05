@@ -22,6 +22,11 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "snow-hare": { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52 },
   "arctic-fox": { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50 },
   "blizzard-crow": { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52 },
+  // Lote 2 do Norte (ADR 0227): yeti, mamute, urso polar e lobo glacial.
+  "boreal-yeti": { sheet: "/creatures/boreal-yeti.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 22, barY: -70 },
+  "tundra-mammoth": { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54 },
+  "runic-polar-bear": { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50 },
+  "glacial-wolf": { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 },
 };
 
 /** Pinta a criatura pela folha 3D; devolve `false` (sem pintar nada) se a espécie não tem folha ou ela ainda não chegou, para o chamador usar o desenho por código. */

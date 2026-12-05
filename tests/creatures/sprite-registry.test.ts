@@ -88,8 +88,12 @@ test("toda espécie registrada pinta pela folha (o painter chama renderSpriteCre
   }
 });
 
-test("o lote 1 do Norte (ADR 0226) está registrado: lebre, raposa e corvo, com os números medidos no Blender", () => {
+test("os lotes 1 e 2 do Norte (ADR 0226 e 0227) estão registrados, com os números medidos no Blender", () => {
   assert.deepEqual(CREATURE_SPRITES["snow-hare"], { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52 });
   assert.deepEqual(CREATURE_SPRITES["arctic-fox"], { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50 });
   assert.deepEqual(CREATURE_SPRITES["blizzard-crow"], { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52 });
+  assert.deepEqual(CREATURE_SPRITES["boreal-yeti"], { sheet: "/creatures/boreal-yeti.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 22, barY: -70 });
+  assert.deepEqual(CREATURE_SPRITES["tundra-mammoth"], { sheet: "/creatures/tundra-mammoth.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 136, shadowRadius: 30, barY: -54 });
+  assert.deepEqual(CREATURE_SPRITES["runic-polar-bear"], { sheet: "/creatures/runic-polar-bear.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 114, shadowRadius: 24, barY: -50 });
+  assert.deepEqual(CREATURE_SPRITES["glacial-wolf"], { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 });
 });
