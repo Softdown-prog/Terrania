@@ -88,7 +88,7 @@ test("toda espécie registrada pinta pela folha (o painter chama renderSpriteCre
   }
 });
 
-test("os lotes 1, 2 e 3 do Norte (ADR 0226, 0227 e 0229) estão registrados, com os números medidos no Blender", () => {
+test("os lotes 1 a 4 do Norte (ADR 0226, 0227, 0229 e 0231) estão registrados, com os números medidos no Blender", () => {
   assert.deepEqual(CREATURE_SPRITES["snow-hare"], { sheet: "/creatures/snow-hare.png", cell: 112, pxPerUnit: 1.6, footX: 56, footY: 94, shadowRadius: 17, barY: -52 });
   assert.deepEqual(CREATURE_SPRITES["arctic-fox"], { sheet: "/creatures/arctic-fox.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 120, shadowRadius: 24, barY: -50 });
   assert.deepEqual(CREATURE_SPRITES["blizzard-crow"], { sheet: "/creatures/blizzard-crow.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 97, shadowRadius: 18, barY: -52 });
@@ -98,6 +98,9 @@ test("os lotes 1, 2 e 3 do Norte (ADR 0226, 0227 e 0229) estão registrados, com
   assert.deepEqual(CREATURE_SPRITES["glacial-wolf"], { sheet: "/creatures/glacial-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50 });
   assert.deepEqual(CREATURE_SPRITES["brutal-walrus"], { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50 });
   assert.deepEqual(CREATURE_SPRITES["leopard-seal"], { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50 });
+  assert.deepEqual(CREATURE_SPRITES["snow-golem"], { sheet: "/creatures/snow-golem.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 126, shadowRadius: 24, barY: -78 });
+  assert.deepEqual(CREATURE_SPRITES["mountain-ghost"], { sheet: "/creatures/mountain-ghost.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 127, shadowRadius: 24, barY: -80 });
+  assert.deepEqual(CREATURE_SPRITES["mist-specter"], { sheet: "/creatures/mist-specter.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 122, shadowRadius: 24, barY: -80 });
   assert.deepEqual(CREATURE_SPRITES["ice-troll"], { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80 });
 });
 
