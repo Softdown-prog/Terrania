@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (72)
+## Todos os arquivos deste módulo (76)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -52,6 +52,8 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/east/coral_crab.py`](../../scripts/sprites3d/east/coral_crab.py)
 - [`scripts/sprites3d/find-spawn.mts`](../../scripts/sprites3d/find-spawn.mts)
 - [`scripts/sprites3d/glacial_wolf.py`](../../scripts/sprites3d/glacial_wolf.py)
+- [`scripts/sprites3d/ice_dragon.py`](../../scripts/sprites3d/ice_dragon.py)
+- [`scripts/sprites3d/ice_elemental.py`](../../scripts/sprites3d/ice_elemental.py)
 - [`scripts/sprites3d/ice_giant.py`](../../scripts/sprites3d/ice_giant.py)
 - [`scripts/sprites3d/ice_troll.py`](../../scripts/sprites3d/ice_troll.py)
 - [`scripts/sprites3d/kit.py`](../../scripts/sprites3d/kit.py)
@@ -67,6 +69,8 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/recipes/brutal-walrus.recipe.json`](../../scripts/sprites3d/recipes/brutal-walrus.recipe.json)
 - [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
 - [`scripts/sprites3d/recipes/glacial-wolf.recipe.json`](../../scripts/sprites3d/recipes/glacial-wolf.recipe.json)
+- [`scripts/sprites3d/recipes/ice-dragon.recipe.json`](../../scripts/sprites3d/recipes/ice-dragon.recipe.json)
+- [`scripts/sprites3d/recipes/ice-elemental.recipe.json`](../../scripts/sprites3d/recipes/ice-elemental.recipe.json)
 - [`scripts/sprites3d/recipes/ice-giant.recipe.json`](../../scripts/sprites3d/recipes/ice-giant.recipe.json)
 - [`scripts/sprites3d/recipes/ice-troll.recipe.json`](../../scripts/sprites3d/recipes/ice-troll.recipe.json)
 - [`scripts/sprites3d/recipes/leopard-seal.recipe.json`](../../scripts/sprites3d/recipes/leopard-seal.recipe.json)
