@@ -1,5 +1,6 @@
 import { regionalLandmarkBlocks } from "./regionalLandmarks.ts";
 import { northCampBlocks } from "./north/camps.ts";
+import { iceRuinBlocks } from "./north/ruins.ts";
 import { southRuinBlocks } from "./southRuins.ts";
 import { southTowerBlocks } from "./towers/placement.ts";
 /** Landmarks are shared with collision so decorative masonry is never passable. */
@@ -15,7 +16,7 @@ export const LANDMARKS = [
 ];
 export function landmarkBlocks(x: number, y: number, radius: number, seed?: number): boolean {
   return (seed !== undefined && (regionalLandmarkBlocks(x, y, radius, seed) || southRuinBlocks(x, y, radius, seed) ||
-    southTowerBlocks(x, y, radius, seed) || northCampBlocks(x, y, radius, seed))) || LANDMARKS.some((prop) => {
+    southTowerBlocks(x, y, radius, seed) || northCampBlocks(x, y, radius, seed) || iceRuinBlocks(x, y, radius, seed))) || LANDMARKS.some((prop) => {
     if (prop.kind === "arch")
       return [-26, 26].some(
         (offset) =>

@@ -9,6 +9,7 @@ import { fruitTreeAt } from "../world/center/fruitTrees.ts";
 import { LANDMARKS } from "../world/landmarks.ts";
 import { LANDMARK_CELL_TILES, getRegionalLandmarkForCell } from "../world/regionalLandmarks.ts";
 import { CAMP_CELL_TILES, CAMP_PIECES, getNorthCampForCell } from "../world/north/camps.ts";
+import { ICE_RUIN_PIECES, RUIN_CELL_TILES as ICE_RUIN_CELL_TILES, getIceRuinForCell } from "../world/north/ruins.ts";
 import { RUIN_CELL_TILES, getSouthRuinForCell } from "../world/southRuins.ts";
 import { TOWER_CELL_TILES, getSouthTowerForCell } from "../world/towers/placement.ts";
 import { RUIN_BACK_DEPTH, RUIN_FRONT_DEPTH } from "./south/ruins/depth.ts";
@@ -148,6 +149,14 @@ export class WorldRenderer {
         Math.floor(camp.tileY / CHUNK_TILES) === cy)
       CAMP_PIECES[camp.variant].forEach((piece, i) => props.push({ kind: "north-camp", variant: camp.variant * 100 + i,
         x: camp.x + piece.x, y: camp.y + piece.y + piece.h / 2 }));
+    const iceRuin = getIceRuinForCell(
+      Math.floor(cx * CHUNK_TILES / ICE_RUIN_CELL_TILES),
+      Math.floor(cy * CHUNK_TILES / ICE_RUIN_CELL_TILES), this.seed,
+    );
+    if (iceRuin && Math.floor(iceRuin.tileX / CHUNK_TILES) === cx &&
+        Math.floor(iceRuin.tileY / CHUNK_TILES) === cy)
+      ICE_RUIN_PIECES[iceRuin.variant].forEach((piece, i) => props.push({ kind: "north-ruin", variant: iceRuin.variant * 100 + i,
+        x: iceRuin.x + piece.x, y: iceRuin.y + piece.y + piece.h / 2 }));
     const tower = getSouthTowerForCell(
       Math.floor(cx * CHUNK_TILES / TOWER_CELL_TILES),
       Math.floor(cy * CHUNK_TILES / TOWER_CELL_TILES), this.seed,

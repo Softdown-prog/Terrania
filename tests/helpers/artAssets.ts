@@ -174,6 +174,8 @@ import { drawTowerWindow } from "../../src/render/south/towers/interior/window.t
 import { RUIN_NAMES, RUIN_PIECES, type RuinVariant } from "../../src/world/southRuins.ts";
 import { paintNorthCamp, paintCampPiece, paintCampBench, paintCampFire, paintCampGround, paintCampRack, paintCampSled, paintCampStake, paintCampTent, paintCampTotem } from "../../src/render/north/camps/index.ts";
 import { CAMP_NAMES, CAMP_PIECES, type CampVariant } from "../../src/world/north/camps.ts";
+import { paintIceRuin, paintIceRuinPiece, paintIceRuinBrazier, paintIceRuinGround, paintIceRuinPillar, paintIceRuinRubble, paintIceRuinStatue, paintIceRuinWall } from "../../src/render/north/ruins/index.ts";
+import { ICE_RUIN_NAMES, ICE_RUIN_PIECES, type IceRuinVariant } from "../../src/world/north/ruins.ts";
 import { paintCityPaving } from "../../src/render/south/city/paving/index.ts";
 import { paintCapitalBench, paintCapitalGate, paintCapitalLamp, paintCapitalMonument, paintCapitalTower, paintCapitalTree, paintCapitalWall, paintCapitalWallSide } from "../../src/render/center/capital/props/index.ts";
 import { paintCapitalPaving } from "../../src/render/center/capital/paving/index.ts";
@@ -717,6 +719,18 @@ export const ASSETS: ArtAsset[] = [
   { id: "acampamento: chão pisado", tier: "prop", fn: "paintCampGround", draw: c => paintCampGround(c, 1) },
   { id: "acampamento: tronco-banco do Pouso do Viajante", tier: "prop", fn: "paintCampBench", draw: c => paintCampBench(c, CAMP_PIECES[3][4]!, 3, 4) },
   { id: "acampamento: fogueira do Pouso do Viajante", tier: "prop", fn: "paintCampFire", draw: c => paintCampFire(c, CAMP_PIECES[3][3]!, 3, 3, 0.4) },
+  // Ruínas geladas do Norte (ADR 0220): cada peça tem o seu arquivo em render/north/ruins/ e entra no contrato sozinha, como `prop`.
+  ...([0, 1, 2] as const satisfies readonly IceRuinVariant[]).map<ArtAsset>(variant => ({
+    id: "ruína gelada " + ICE_RUIN_NAMES[variant], tier: "structure", fn: "paintIceRuin", draw: c => paintIceRuin(c, variant) })),
+  { id: "ruína gelada: lanço de muro", tier: "prop", fn: "paintIceRuinWall", draw: c => paintIceRuinWall(c, ICE_RUIN_PIECES[0][0]!, 0, 0) },
+  { id: "ruína gelada: toco de torre", tier: "prop", fn: "paintIceRuinWall", draw: c => paintIceRuinWall(c, ICE_RUIN_PIECES[2][0]!, 2, 0) },
+  { id: "ruína gelada: coluna quebrada", tier: "prop", fn: "paintIceRuinPillar", draw: c => paintIceRuinPillar(c, ICE_RUIN_PIECES[0][2]!, 0, 2) },
+  { id: "ruína gelada: estátua de cavaleiro", tier: "prop", fn: "paintIceRuinStatue", draw: c => paintIceRuinStatue(c, ICE_RUIN_PIECES[1][2]!, 1, 2) },
+  { id: "ruína gelada: estátua sem cabeça", tier: "prop", fn: "paintIceRuinStatue", draw: c => paintIceRuinStatue(c, ICE_RUIN_PIECES[2][7]!, 2, 7) },
+  { id: "ruína gelada: braseiro de chama azul", tier: "prop", fn: "paintIceRuinBrazier", draw: c => paintIceRuinBrazier(c, ICE_RUIN_PIECES[0][6]!, 0, 6, 0.4) },
+  { id: "ruína gelada: entulho", tier: "prop", fn: "paintIceRuinRubble", draw: c => paintIceRuinRubble(c, ICE_RUIN_PIECES[0][8]!, 0, 8) },
+  { id: "ruína gelada: chão de lajes", tier: "prop", fn: "paintIceRuinGround", draw: c => paintIceRuinGround(c, 1) },
+  { id: "ruína gelada: peça avulsa", tier: "prop", fn: "paintIceRuinPiece", draw: c => paintIceRuinPiece(c, ICE_RUIN_PIECES[0][0]!, 0, 0) },
   { id: "acampamento: peça avulsa", tier: "prop", fn: "paintCampPiece", draw: c => paintCampPiece(c, CAMP_PIECES[0][0]!, 0, 0) },
   ...([0, 1, 2, 3] as const satisfies readonly RuinVariant[]).map<ArtAsset>(variant => ({
     id: "ruína " + RUIN_NAMES[variant], tier: "structure", fn: "paintSouthRuin",

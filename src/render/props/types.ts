@@ -8,7 +8,7 @@ import type { CapitalPropKind } from "../../world/center/capital/index.ts";
 
 /** Um objeto do cenário a desenhar (ADR 0048). Os campos `south-*` só valem para o tipo da região correspondente. */
 export interface Scenery {
-  kind: "tree" | "rock" | "arch" | "sign" | "fire" | "house" | "regional-landmark" | "south-ruin" | "south-tower" | "south-city" | "south-decor" | "center-capital" | "north-camp";
+  kind: "tree" | "rock" | "arch" | "sign" | "fire" | "house" | "regional-landmark" | "south-ruin" | "south-tower" | "south-city" | "south-decor" | "center-capital" | "north-camp" | "north-ruin";
   /** Só `rock`: o estilo da pedra, escolhido pelo bioma (ausente = pedra de musgo de sempre). */
   rockStyle?: RockStyle;
   /** Só `south-decor`: o tipo de decoração do deserto (sem colisão, só visual). */
@@ -18,6 +18,7 @@ export interface Scenery {
   /** Só `center-capital`: qual peça da muralha da capital desenhar. */
   capitalKind?: CapitalPropKind;
   /** Só `north-camp`: `variant` é `variante * 100 + índice da peça` do acampamento de gelo (ADR 0211); cada peça sai sozinha, na sua posição. */
+  /** Só `north-ruin`: `variant` é `variante * 100 + índice da peça` da ruína gelada (ADR 0220); cada peça sai sozinha, na sua posição. */
   cityKind?: SouthCityPropKind;
   cityId?: string;
   landmarkKind?: RegionalLandmarkKind;

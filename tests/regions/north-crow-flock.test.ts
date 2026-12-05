@@ -27,11 +27,11 @@ test("o arquivo existe e as constantes estão fixas", () => {
 
 test("contagem exata de bandos e de corvos numa faixa do Norte (semente 842136)", () => {
   assert.equal(chunks, 119641);
-  assert.equal(flocks.length, 5529);
+  assert.equal(flocks.length, 5527);
   const sizes: Record<number, number> = {};
   for (const f of flocks) sizes[f.mobs.length] = (sizes[f.mobs.length] ?? 0) + 1;
-  assert.deepEqual(sizes, { 1: 1, 2: 7, 3: 2843, 4: 2331, 5: 347 });
-  assert.equal(flocks.reduce((n, f) => n + f.mobs.length, 0), 19603);
+  assert.deepEqual(sizes, { 1: 1, 2: 7, 3: 2841, 4: 2331, 5: 347 });
+  assert.equal(flocks.reduce((n, f) => n + f.mobs.length, 0), 19597);
 });
 
 test("a maioria dos bandos tem de 3 a 5 corvos e nenhum passa de 5", () => {
@@ -56,7 +56,7 @@ test("só corvos da nevasca, com ids estáveis e únicos, e o mesmo mundo para a
     assert.equal(i === 0, n === 0);
     assert.ok(!ids.has(m.id)); ids.add(m.id);
   });
-  assert.equal(ids.size, 19603);
+  assert.equal(ids.size, 19597);
   const again = northFlockSpawns(-326, -330, SEED);
   assert.deepEqual(again.map(m => [m.id, m.x, m.y]), northFlockSpawns(-326, -330, SEED).map(m => [m.id, m.x, m.y]));
   assert.deepEqual(again.map(m => [m.x, m.y]), [[-166896, -168528], [-166800, -168528], [-166864, -168592]]);

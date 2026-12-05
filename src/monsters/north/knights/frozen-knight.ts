@@ -5,7 +5,7 @@ import type { SpeciesBehavior } from "../../behavior.ts";
  * Cavaleiro Congelado (lote L4 do Norte, ADR 0219): a elite de armadura, um cavaleiro preso no gelo que ainda guarda a rota. Anda direto para o herói, devagar e pesado, e bate
  * com a espada (toque de 35). Leva **escudo**: golpes que vêm **de frente** (do lado para onde ele olha) causam só metade do dano (`KNIGHT_SHIELD_FACTOR`); pelas costas o dano é inteiro,
  * então rodeá-lo compensa. É **imune a lentidão** (`Slime.freezeImmune`: a lentidão das magias de cajado e a do golpe da espada de gelo não pegam). Anda pelo campo de neve, na superfície;
- * as ruínas geladas, onde ele fará guarda, vêm no próximo ADR.
+ * as ruínas geladas, onde ele faz guarda, vieram nos ADR 0220 (cenário) e 0221 (guardas).
  */
 export const frozenKnight = {
   name: "Cavaleiro Congelado", maxHp: 400, contactDamage: 35, experience: 300,

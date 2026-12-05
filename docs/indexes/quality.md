@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (360)
+## Todos os arquivos deste módulo (361)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -308,6 +308,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-glacial-wolf.test.ts`](../../tests/regions/north-glacial-wolf.test.ts)
 - [`tests/regions/north-glacier.test.ts`](../../tests/regions/north-glacier.test.ts)
 - [`tests/regions/north-ice-elemental.test.ts`](../../tests/regions/north-ice-elemental.test.ts)
+- [`tests/regions/north-ice-ruins.test.ts`](../../tests/regions/north-ice-ruins.test.ts)
 - [`tests/regions/north-ice-troll.test.ts`](../../tests/regions/north-ice-troll.test.ts)
 - [`tests/regions/north-lakes.test.ts`](../../tests/regions/north-lakes.test.ts)
 - [`tests/regions/north-leopard-seal.test.ts`](../../tests/regions/north-leopard-seal.test.ts)

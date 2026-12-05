@@ -7,7 +7,7 @@
 2. **O escudo:** golpes que vêm **de frente** (do lado para onde ele olha) passam só pela metade (`KNIGHT_SHIELD_FACTOR = .5`, arredondado, no mínimo 1); **pelas costas o dano é inteiro**. A conta é `knightShield(dano, olhar, xDele, xDoGolpe)`, aplicada em `RegionalMonster.takeHit` só para `frozen-knight`. Mesmo x conta como de frente; dano que não é positivo passa como está. Vale para espada, magia e flecha (todo golpe com origem).
 3. **Imune a lentidão** (`Slime.freezeImmune`, o mesmo do Elemental de Gelo): a lentidão das magias de cajado e a da espada de gelo não pegam.
 4. **O jeito de andar:** passo de armadura (`stride`), direto (`direct`), cadência .8, balanço .05: firme, sem zigue-zague.
-5. **Mora no campo de neve, na superfície** (sem cavernas). As ruínas geladas, onde ele faz guarda, vêm no ADR 0220.
+5. **Mora no campo de neve, na superfície** (sem cavernas). As ruínas geladas, onde ele faz guarda, vêm nos ADR 0220 (cenário) e 0221 (guardas).
 6. **A arte** (`src/render/creatures/north/knights/frozenKnight.ts`): elmo de viseira com fenda azul que brilha e penacho de cristais, ombreiras, peitoral com rachadura de gelo, espada longa de gelo, escudo redondo com brasão rachado, pernas de placas que andam com a passada, capa rasgada e geada. Ferido, a armadura racha mais e perde geada. Cabe sob a barra de vida (y = −66). O piso do contrato de arte (30 curvas) foi cumprido enriquecendo o desenho (rebites, cotoveleiras, faces, fios de geada, aro do escudo), sem baixar o piso.
 7. **Registros:** `NORTH_KNIGHT_KINDS`, `behavior.ts`, `types.ts` (especial `frost-blade`), pintor em `regionalCreatures.ts`. Total: 58 criaturas regionais, 59 no catálogo.
 
