@@ -15,6 +15,7 @@ import { renderSnowBerserkerCreature } from "./creatures/north/barbarians/snowBe
 import { renderSnowArcherCreature } from "./creatures/north/barbarians/snowArcher.ts";
 import { renderSnowGolemCreature } from "./creatures/north/golems/snowGolem.ts";
 import { renderIceTrollCreature } from "./creatures/north/trolls/iceTroll.ts";
+import { renderMountainGhostCreature } from "./creatures/north/ghosts/mountainGhost.ts";
 import { renderIceElementalCreature } from "./creatures/north/elementals/iceElemental.ts";
 import { renderBlizzardCrowCreature } from "./creatures/north/crows/blizzardCrow.ts";
 import { renderBrutalWalrusCreature } from "./creatures/north/walruses/brutalWalrus.ts";
@@ -66,6 +67,8 @@ export interface RegionalCreatureVisual {
  readonly moving?:number;
  /** Para que lado a criatura olha (-1 esquerda, 1 direita); as espécies de perfil são espelhadas quando olham para o lado contrário ao do desenho. */
  readonly facing?:number;
+ /** Opacidade de 0 a 1 (só desenho): o Fantasma da Montanha esmaece e volta (ADR 0217); ausente = opaco. */
+ readonly fade?:number;
 }
 type CreatureRenderer=(ctx:CanvasRenderingContext2D,creature:RegionalCreatureVisual,
  sx:number,sy:number,time:number)=>void;
@@ -124,11 +127,15 @@ const CREATURE_RENDERERS:Readonly<Record<RegionalCreatureKind,CreatureRenderer>>
   "snow-golem":renderSnowGolemCreature,
   "ice-troll":renderIceTrollCreature,
   "ice-elemental":renderIceElementalCreature,
+  "mountain-ghost":renderMountainGhostCreature,
   "brutal-walrus":renderBrutalWalrusCreature,
   "leopard-seal":renderLeopardSealCreature,
 };
 export function renderRegionalCreature(ctx:CanvasRenderingContext2D,
  creature:RegionalCreatureVisual,sx:number,sy:number,time=0):void {
  // O estado visual entra em degraus (10 quadros por segundo, oito posições de passada): é o que deixa a luz comum guardar e reaproveitar quadros.
+ const fade=typeof creature.fade==="number"&&Number.isFinite(creature.fade)?Math.min(1,Math.max(0,creature.fade)):1;
+ if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
  CREATURE_RENDERERS[creature.kind](ctx,stepVisual(creature),sx,sy,stepTime(time+stepStagger(creature)));
+ if(fade<1)ctx.restore();
 }

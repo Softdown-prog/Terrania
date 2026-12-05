@@ -8,6 +8,7 @@ import { sandGoblinCornered } from "../monsters/south/goblins/sand-goblin.ts";
 import { desertOrcClubKnockback, DESERT_ORC_CLUB_PUSH_DISTANCE } from "../monsters/south/orcs/desert-orc.ts";
 import { clayTrollRegeneration } from "../monsters/south/trolls/clay-troll.ts";
 import { iceTrollRegeneration } from "../monsters/north/trolls/ice-troll.ts";
+import { GHOST_AWARE_DISTANCE, GHOST_CYCLE_SECONDS, ghostPhase, ghostReappearance } from "../monsters/north/ghosts/mountain-ghost.ts";
 import { ICE_SHATTER_DAMAGE, ICE_SHATTER_RADIUS } from "../monsters/north/elementals/ice-elemental.ts";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS, SOUTH_COMMON_KINDS, SOUTH_SURFACE_KINDS,
   sandBeetleBuried, type RegionalCreatureKind, type CreatureDefinition } from "./CreatureCatalog.ts";
@@ -44,6 +45,13 @@ export class RegionalMonster extends Slime {
   private regenElapsed = 0;
   private readonly strikeSeed: number;
   private totemElapsed = 0;
+  /** Relógio do ciclo do Fantasma da Montanha (ADR 0217); cada indivíduo começa num ponto diferente do ciclo. */
+  private ghostClock = 0;
+  private ghostCycle = -1;
+  /** Opacidade para o desenho (1 = opaco). Campo próprio, não acessor: o estado visual é copiado por espalhamento. */
+  fade = 1;
+  /** Intangível (fantasma esmaecendo ou voltando): não ataca e os golpes passam. */
+  intangible = false;
   /** Desvio de obstáculo na perseguição (ADR 0205). */
   private readonly detour: DetourState;
   /** O ponto onde nasceu: a ronda gira em volta dele e a criatura volta para ele depois de uma perseguição. */
@@ -58,6 +66,7 @@ export class RegionalMonster extends Slime {
     this.definition = CREATURE_CATALOG[kind];
     this.strikeSeed = [...id].reduce((h,ch)=>Math.imul(h^ch.charCodeAt(0),16777619),2166136261);
     this.detour = newDetour(this.strikeSeed);
+    if (this.definition.special === "phase-blink") this.ghostClock = hash2(this.strikeSeed, 17, 7333) * GHOST_CYCLE_SECONDS;
   }
   /** O totem do Xamã (ADR 0206): a cada pulso cura os aliados feridos por perto; devolve os ids curados. Só vale para quem tem `frost-totem`. */
   totemTick(dt: number, others: Iterable<Slime>): string[] {
@@ -72,6 +81,7 @@ export class RegionalMonster extends Slime {
     return super.defense + (this.kind === "sand-beetle" && sandBeetleBuried(this.hp) ? 2 : 0) + (this.kind === "root-beetle" ? ROOT_BEETLE_SHELL : 0) + (this.kind === "snow-berserker" ? berserkDefense(this.hp, this.definition.maxHp) : 0);
   }
   override takeHit(sourceX: number, sourceY: number, damage = 1): void {
+    if (this.intangible) return;
     super.takeHit(sourceX,sourceY,damage);
     this.quietSeconds=0;
     this.regenElapsed=0;
@@ -117,6 +127,7 @@ export class RegionalMonster extends Slime {
         world.canMove(x, y),
       speedAt: (x, y) => world.speedAt?.(x, y) ?? 1,
     } : world;
+    if (this.definition.special === "phase-blink" && this.ghostTick(dt, hero, monsterWorld)) return;
     const dx = hero.x - this.x, dy = hero.y - this.y, d = Math.hypot(dx, dy);
     const ability = this.definition;
     if ((ability.special === "fire" || ability.special === "lava-burst") && this.hp < ability.maxHp * .5) this.enraged = 1;
@@ -162,6 +173,8 @@ export class RegionalMonster extends Slime {
       if(Math.abs(stepX)>.001 && Math.abs(stepX)>=Math.abs(stepY)*.4)this.facing=stepX<0?-1:1;
     } else if(d<245 && Math.abs(dx)>6)this.facing=dx<0?-1:1;
     if(retreating)return;
+    // Esmaecendo ou voltando, o fantasma é só névoa: nada de golpe.
+    if(this.intangible){this.windup=0;return;}
     const inSight = d <= ability.range && d > .001 && clearPath(this, hero, world);
     if (this.windup > 0) {
       this.windup = Math.max(0, this.windup - dt);
@@ -195,6 +208,25 @@ export class RegionalMonster extends Slime {
       this.contactCooldown = ability.interval * (ability.special==="carrion-dive" &&
         hero.hp < hero.maxHp*.5 ? .72 : 1);
     }
+  }
+  /** O ciclo do Fantasma da Montanha: avança o relógio, atualiza opacidade e intangibilidade e, uma vez por ciclo, na volta, reaparece junto do herói que o vê (se o lugar estiver livre). Devolve `true` no quadro do salto. */
+  private ghostTick(dt: number, hero: Player, world: CollisionMap): boolean {
+    this.ghostClock += dt;
+    const g = ghostPhase(this.ghostClock);
+    this.fade = g.fade;
+    this.intangible = g.intangible;
+    if (g.state !== "returning" || this.ghostCycle === g.cycle) return false;
+    this.ghostCycle = g.cycle;
+    if (Math.hypot(hero.x - this.x, hero.y - this.y) > GHOST_AWARE_DISTANCE) return false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const spot = ghostReappearance(this.strikeSeed, g.cycle, hero.x, hero.y, attempt);
+      if (!world.canMove(spot.x, spot.y)) continue;
+      // O salto é o quadro inteiro: olha para onde foi e não anda nem ataca nesse quadro.
+      if (Math.abs(spot.x - this.x) > .05) this.facing = spot.x < this.x ? -1 : 1;
+      this.x = spot.x; this.y = spot.y; this.windup = 0;
+      return true;
+    }
+    return false;
   }
   private strike(hero: Player, world: CollisionMap, defense: number, ranged: boolean): void {
     const d = this.definition;

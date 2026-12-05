@@ -281,6 +281,7 @@
 - [`docs/adr/0214-troll-do-gelo.md`](../../docs/adr/0214-troll-do-gelo.md)
 - [`docs/adr/0215-elemental-de-gelo.md`](../../docs/adr/0215-elemental-de-gelo.md)
 - [`docs/adr/0216-pouso-do-viajante.md`](../../docs/adr/0216-pouso-do-viajante.md)
+- [`docs/adr/0217-fantasma-da-montanha.md`](../../docs/adr/0217-fantasma-da-montanha.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
