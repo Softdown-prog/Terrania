@@ -9,7 +9,8 @@ import { northRuinSpawns } from "../../src/actors/northRuinSpawns.ts";
 import { REGIONAL_CREATURE_KINDS, type RegionalCreatureKind } from "../../src/monsters/catalog.ts";
 import { OfflineSimulation, type OfflineSave } from "../../src/engine/OfflineSimulation.ts";
 import { MAX_EXPERIENCE } from "../../src/engine/character/Experience.ts";
-import { canWalkOnSeed } from "../../src/world/collision.ts";
+import { canWalkOnSeed, SeedCollision } from "../../src/world/collision.ts";
+import { clearPath } from "../../src/engine/movement/TapNavigator.ts";
 import { respawnSecondsForId } from "../../src/engine/combat/respawn.ts";
 
 /**
@@ -254,4 +255,41 @@ test("ao voltar, a criatura reaparece no mesmo lugar e com a vida cheia", () => 
   assert.ok(back, "voltou ao mundo ao se aproximar");
   assert.equal(back!.hp, 110, "vida cheia");
   assert.ok(Math.hypot(back!.homeX - spawned.x, back!.homeY - spawned.y) < 1, "no lugar de nascimento");
+});
+
+
+test("Caranguejo de Coral Gigante: nascimento natural no Leste, caminhada e respawn regular", () => {
+  const world = new SeedCollision(SEED);
+  let spawned: RegionalMonster | undefined;
+  for (let cx = 222; cx <= 718 && !spawned; cx++) for (let cy = -60; cy <= 60 && !spawned; cy++) {
+    spawned = regionalSurfaceSpawns(cx, cy, SEED).find(m => m.kind === "coral-crab" &&
+      world.canMove(m.x + 230, m.y) && clearPath({ x: m.x + 230, y: m.y }, m, world) &&
+      world.canMove(m.x + 64, m.y));
+  }
+  assert.ok(spawned, "nenhum caranguejo natural com caminho livre na amostra costeira");
+  const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 230, spawned.y));
+  sim.update(TICK, STILL, false, null);
+  const mob = sim.slimes.get(spawned.id);
+  assert.ok(mob, "nasceu naturalmente perto do herói");
+  const x0 = mob.x, y0 = mob.y;
+  for (let i = 0; i < 360; i++) sim.update(TICK, STILL, false, null);
+  assert.ok(Math.hypot(mob.x - x0, mob.y - y0) > 12, "andou no terreno real");
+  assert.ok(mob.x > x0 && mob.facing === 1, "caminhou na direção do herói");
+  sim.slimes.delete(spawned.id); sim.defeated.add(spawned.id); sim.noteDefeat(spawned.id, spawned.kind);
+  const seconds = respawnSecondsForId(spawned.id, spawned.kind);
+  assert.equal(seconds, 285);
+  sim.player.x = spawned.x + 64; sim.player.y = spawned.y;
+  spendTime(sim, 280);
+  for (let i = 0; i < 120; i++) sim.update(TICK, STILL, false, null);
+  assert.equal(sim.defeated.has(spawned.id), true, "não voltou antes do prazo");
+  spendTime(sim, 10);
+  for (let i = 0; i < 120; i++) sim.update(TICK, STILL, false, null);
+  assert.equal(sim.defeated.has(spawned.id), true, "não voltou na cara do herói");
+  sim.player.x = spawned.x + 900; sim.player.y = spawned.y;
+  for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
+  assert.equal(sim.defeated.has(spawned.id), false, "voltou após o prazo e com herói longe");
+  sim.player.x = spawned.x + 64; sim.player.y = spawned.y;
+  for (let i = 0; i < 5; i++) sim.update(TICK, STILL, false, null);
+  const back = sim.slimes.get(spawned.id);
+  assert.ok(back && back.hp === 240 && Math.hypot(back.homeX - spawned.x, back.homeY - spawned.y) < 1, "voltou com vida cheia no nascimento original");
 });
