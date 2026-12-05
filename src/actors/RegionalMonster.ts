@@ -10,6 +10,7 @@ import { clayTrollRegeneration } from "../monsters/south/trolls/clay-troll.ts";
 import { iceTrollRegeneration } from "../monsters/north/trolls/ice-troll.ts";
 import { knightShield } from "../monsters/north/knights/frozen-knight.ts";
 import { MIST_SCREAM_RADIUS, MIST_SCREAM_STUN } from "../monsters/north/specters/mist-specter.ts";
+import { inBreathCone } from "../monsters/north/dragons/ice-dragon.ts";
 import { GIANT_STOMP_RADIUS, GIANT_STOMP_STUN } from "../monsters/north/giants/ice-giant.ts";
 import { GHOST_AWARE_DISTANCE, GHOST_CYCLE_SECONDS, ghostPhase, ghostReappearance } from "../monsters/north/ghosts/mountain-ghost.ts";
 import { ICE_SHATTER_DAMAGE, ICE_SHATTER_RADIUS } from "../monsters/north/elementals/ice-elemental.ts";
@@ -41,6 +42,9 @@ export class RegionalMonster extends Slime {
   facing: -1 | 1 = -1;
   private cooldown = 0;
   private windup = 0;
+  /** A mira do sopro do Dragão de Gelo (ADR 0223): a direção do herói quando o preparo começou. */
+  private aimX = 0;
+  private aimY = 0;
   private enraged = 0;
   private frozenFloor = false;
   private successfulHits = 0;
@@ -206,6 +210,7 @@ export class RegionalMonster extends Slime {
       (ability.special!=="sand-throw" || sandGoblinCornered(this.hp,ability.maxHp));
     if (ranged && this.cooldown === 0 && inSight && d > 36) {
       this.windup = .42;
+      this.aimX = dx; this.aimY = dy;
       this.cooldown = ability.interval + .42;
     }
     if (d <= 29 && this.contactCooldown === 0 && inSight) {
@@ -235,6 +240,8 @@ export class RegionalMonster extends Slime {
   }
   private strike(hero: Player, world: CollisionMap, defense: number, ranged: boolean): void {
     const d = this.definition;
+    // O sopro do Dragão de Gelo (ADR 0223) só atinge quem está dentro do cone da mira.
+    if (ranged && d.special === "frost-breath" && !inBreathCone(this.aimX, this.aimY, hero.x - this.x, hero.y - this.y)) return;
     const base = d.special === "berserk" && berserkRaging(this.hp, d.maxHp) ? Math.round(d.contactDamage * RAGE_DAMAGE) : d.contactDamage;
     // Rajadas especiais têm alcance, mas nunca atravessam rocha sólida.
     const power = (ranged ? Math.max(1, Math.round(base * .75)) : base) +

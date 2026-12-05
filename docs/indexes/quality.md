@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (363)
+## Todos os arquivos deste módulo (364)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -307,6 +307,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-frozen-lake.test.ts`](../../tests/regions/north-frozen-lake.test.ts)
 - [`tests/regions/north-glacial-wolf.test.ts`](../../tests/regions/north-glacial-wolf.test.ts)
 - [`tests/regions/north-glacier.test.ts`](../../tests/regions/north-glacier.test.ts)
+- [`tests/regions/north-ice-dragon.test.ts`](../../tests/regions/north-ice-dragon.test.ts)
 - [`tests/regions/north-ice-elemental.test.ts`](../../tests/regions/north-ice-elemental.test.ts)
 - [`tests/regions/north-ice-giant.test.ts`](../../tests/regions/north-ice-giant.test.ts)
 - [`tests/regions/north-ice-ruins.test.ts`](../../tests/regions/north-ice-ruins.test.ts)

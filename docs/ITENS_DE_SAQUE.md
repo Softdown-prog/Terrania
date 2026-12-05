@@ -158,6 +158,9 @@
 | Bloco de Gelo Eterno | Gigante de Gelo | 50% | 2 (Ossuário) | só vender |
 | Colar de Presas Geladas | Gigante de Gelo | 25% | 2 (Ossuário) | só vender |
 | Lasca de Gelo Azul | Gigante de Gelo | 65% | 1 (Ossuário) | só vender |
+| Escama de Gelo | Dragão de Gelo Jovem | 60% | 2 (Ossuário) | só vender |
+| Presa de Dragão Jovem | Dragão de Gelo Jovem | 25% | 3 (Ossuário) | só vender |
+| Coração Gélido | Dragão de Gelo Jovem | 8% | 5 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |
