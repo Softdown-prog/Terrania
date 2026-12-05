@@ -27,7 +27,7 @@
         "row": 3,
         "name": "west",
         "rootYawDegrees": -90,
-        "note": "a criatura olha para -X (esquerda), renderizada de verdade (ADR 0236); folhas antigas de 3 linhas continuam espelhando a linha side"
+        "note": "a criatura olha para -X (esquerda), renderizada de verdade (ADR 0237); folhas antigas de 3 linhas continuam espelhando a linha side"
       }
     ]
   },

@@ -234,3 +234,7 @@ Dois estilos visuais (ADR 0032): o comum (`cave.ts` + `caveDetails.ts`) e a **Gr
 (`caveStyles/luminous/`, uma peça por arquivo). O estilo sai de `world/caveStyle/` e só muda a aparência.
 
 **Cadastro de cenário por região (ADR 0048):** `props/registry.ts` reúne os pintores de cenário de cada região (`south/sceneryPainters.ts` entrega os do Sul); `scenery.ts` pergunta a ele primeiro e só desenha os tipos comuns. `props/spriteCache.ts` guarda os sprites pintados uma vez; `props/types.ts` tem o objeto `Scenery` e o tipo `SceneryPainter`. Região nova: uma linha em `REGION_PAINTERS`.
+
+## Folhas de criaturas V2
+
+ADR 0235: `spriteCell` seleciona 8×3 V1 ou 8×4 V2 explícito; `paintCreatureSheet` exige dimensões do registro e recusa incompatibilidade, preservando fallback procedural. Oeste V2 usa linha 3 sem espelhar. Nenhum asset publicado mudou; kit/receitas e orçamento pendentes.

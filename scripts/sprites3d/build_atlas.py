@@ -12,7 +12,7 @@ from PIL import Image
 
 CELL = int(sys.argv[3]) if len(sys.argv) > 3 else 128
 PALETTE = len(sys.argv) > 4 and sys.argv[4] == "palette"
-ROWS = ("front", "back", "side", "west")   # a 4ª linha é o oeste de verdade (ADR 0236)
+ROWS = ("front", "back", "side", "west")   # a 4ª linha é o oeste de verdade (ADR 0237)
 COLUMNS = 8
 
 def main(src: str, out: str) -> None:

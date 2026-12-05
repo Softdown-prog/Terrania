@@ -1,4 +1,4 @@
-"""Confere folhas de criatura 8x4 (frente, costas, lado e oeste; ADR 0236) contra o contrato do jogo: nenhuma das 32 células vazia ou com o modelo encostando na borda (corte no jogo).
+"""Confere folhas de criatura 8x4 (frente, costas, lado e oeste; ADR 0237) contra o contrato do jogo: nenhuma das 32 células vazia ou com o modelo encostando na borda (corte no jogo).
 Mesma regra do validador do CH Blender (Ch_blender/tools/terrania/runtime_contract.py), que também confere escala, pés e peso; rode os dois em folha nova.
 
     python3 scripts/sprites3d/check_sheet.py                      # todas as folhas de public/creatures

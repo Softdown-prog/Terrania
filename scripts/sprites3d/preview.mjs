@@ -27,7 +27,7 @@ await page.addScriptTag({ content: bundle.outputFiles[0].text });
 await page.evaluate(async ({ kinds, CELLW, ROWH, SCALE, W, H }) => {
   const c = document.getElementById("c"), x = c.getContext("2d");
   x.fillStyle = "#e3ecf3"; x.fillRect(0, 0, W * SCALE, H * SCALE); x.scale(SCALE, SCALE);
-  // Colunas: parado de frente, de costas, 6 quadros de lado andando (leste), o preparo do golpe no auge e, no fim, o oeste: andando e preparo (linha 4 da folha, ADR 0236).
+  // Colunas: parado de frente, de costas, 6 quadros de lado andando (leste), o preparo do golpe no auge e, no fim, o oeste: andando e preparo (linha 4 da folha, ADR 0237).
   const cases = [{ vertical: 1 }, { vertical: -1 }, ...[0, 1, 2, 3, 4, 5].map(n => ({ vertical: 0, facing: 1, moving: 1, motionPhase: n * Math.PI / 3 + .05 })), { vertical: 0, facing: 1, casting: 1 }, { vertical: 0, facing: -1, moving: 1, motionPhase: 2 * Math.PI / 3 + .05 }, { vertical: 0, facing: -1, casting: 1 }];
   const paintRow = (kind, ki, row) => {
     const y = 20 + (ki * 2 + row) * ROWH + ROWH - 30;

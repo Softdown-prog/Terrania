@@ -88,8 +88,8 @@ test("o preparo do arremesso: braço no meio do caminho até 60%, braço no alto
 
 const GIANT = CREATURE_SPRITES["ice-giant"]!;
 const SHEET_URL = GIANT.sheet;
-const fakeSheet = { width: 1024, height: 512 };      // 8 x 4 células (a 4ª linha é o oeste, ADR 0236)
-const oldSheet = { width: 1024, height: 384 };       // folha antiga de 3 linhas: o oeste é o lado espelhado
+const fakeSheet = { width: 1024, height: 512 };      // 8 x 4 células (a 4ª linha é o oeste, ADR 0237)
+const oldSheet = { width: 1024, height: 384 };       // folha de 3 linhas (V1): incompatível com o registro V2
 /** Um contexto que registra os `drawImage` e as escalas negativas, em cima do gravador de arte. */
 function spy(): { r: Recorder; images: number[][]; flips: number } {
   const r = new Recorder(), ctx = r.ctx as unknown as { drawImage: (...a: unknown[]) => void; scale: (x: number, y: number) => void };
@@ -133,13 +133,12 @@ test("a célula acompanha o preparo e a caminhada: arremesso no alto é a coluna
   } finally { setSpriteSheetForTests(SHEET_URL, null); }
 });
 
-test("folha antiga de 3 linhas: o lado esquerdo desenha espelhado (um flip antes e outro depois, sem sobrar)", () => {
+test("folha de 3 linhas para uma espécie registrada como V2 é recusada: o gigante volta ao desenho por código (nenhum drawImage)", () => {
   setSpriteSheetForTests(SHEET_URL, oldSheet);
   try {
-    const side = spy() as unknown as { r: Recorder; images: number[][]; flipsCount: number };
+    const side = spy() as unknown as { r: Recorder; images: number[][] };
     renderIceGiantCreature(side.r.ctx, actor({ vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI }), 0, 0, 1);
-    assert.deepEqual(side.images[0]!.slice(0, 4), [3 * 128, 2 * 128, 128, 128], "fase π: quadro 3, linha de lado");
-    assert.equal(side.flipsCount, 2, "espelha para desenhar e desfaz em seguida");
+    assert.equal(side.images.length, 0, "a leitura nunca adivinha o formato pelo tamanho da folha");
   } finally { setSpriteSheetForTests(SHEET_URL, null); }
 });
 

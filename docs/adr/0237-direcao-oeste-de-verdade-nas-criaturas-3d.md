@@ -1,4 +1,4 @@
-# ADR 0236 — A direção oeste de verdade nas criaturas 3D (4ª linha da folha)
+# ADR 0237 — A direção oeste de verdade nas criaturas 3D (4ª linha da folha)
 
 **Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224). Pedido do dono em 2026-12-05: "gerar a direção oeste para todas as criaturas que estão sem até agora, num lote só".
 

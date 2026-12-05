@@ -1,4 +1,4 @@
-"""Lobo Cinzento em 3D (ADR 0235, lote 1 do Centro). Números (escala, materiais, registro) em recipes/gray-wolf.recipe.json.
+"""Lobo Cinzento em 3D (ADR 0236, lote 1 do Centro). Números (escala, materiais, registro) em recipes/gray-wolf.recipe.json.
 
     python scripts/sprites3d/gray_wolf.py -- /tmp/lobo 480 64 all
     python scripts/sprites3d/build_atlas.py /tmp/lobo public/creatures/gray-wolf.png 160 palette

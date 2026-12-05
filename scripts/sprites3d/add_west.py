@@ -1,4 +1,4 @@
-"""Acrescenta a 4ª linha (oeste, a criatura olhando para a esquerda de verdade) a uma folha de 3 linhas, sem refazer as outras (ADR 0236).
+"""Acrescenta a 4ª linha (oeste, a criatura olhando para a esquerda de verdade) a uma folha de 3 linhas, sem refazer as outras (ADR 0237).
 
 Uso: python3 scripts/sprites3d/add_west.py <folha.png> <pasta com west_0..west_7.png> <lado da célula> [palette] [cores]
 Os quadros vêm do modo `west` do script da criatura (`... -- <pasta> <res> <amostras> west`). As três primeiras linhas ficam exatamente como estavam;

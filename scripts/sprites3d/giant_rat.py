@@ -1,4 +1,4 @@
-"""Rato Gigante em 3D (ADR 0235, lote 1 do Centro). Números em recipes/giant-rat.recipe.json.
+"""Rato Gigante em 3D (ADR 0236, lote 1 do Centro). Números em recipes/giant-rat.recipe.json.
 
     python scripts/sprites3d/giant_rat.py -- /tmp/rato 336 48 all
     python scripts/sprites3d/build_atlas.py /tmp/rato public/creatures/giant-rat.png 112 palette

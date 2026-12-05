@@ -322,4 +322,4 @@ else:
     render_set('front', 0)
     render_set('back', math.pi)
     render_set('side', math.radians(-90))
-    render_set('west', math.radians(90))      # oeste de verdade (ADR 0236): este modelo olha para o lado oposto ao do kit
+    render_set('west', math.radians(90))      # oeste de verdade (ADR 0237): este modelo olha para o lado oposto ao do kit

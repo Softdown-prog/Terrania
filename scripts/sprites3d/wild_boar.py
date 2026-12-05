@@ -1,4 +1,4 @@
-"""Javali Selvagem em 3D (ADR 0235, lote 1 do Centro). Números em recipes/wild-boar.recipe.json.
+"""Javali Selvagem em 3D (ADR 0236, lote 1 do Centro). Números em recipes/wild-boar.recipe.json.
 
     python scripts/sprites3d/wild_boar.py -- /tmp/javali 480 64 all
     python scripts/sprites3d/build_atlas.py /tmp/javali public/creatures/wild-boar.png 160 palette
