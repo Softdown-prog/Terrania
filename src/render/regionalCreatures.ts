@@ -6,6 +6,24 @@ import { renderMireHydraCreature } from "./creatures/south/hydras/mireHydra.ts";
 import { renderDuneScorpionCreature } from "./creatures/south/scorpions/duneScorpion.ts";
 import { renderSolarScarabCreature } from "./creatures/south/beetles/solarScarab.ts";
 import { renderBorealYetiCreature } from "./creatures/north/yetis/borealYeti.ts";
+import { renderSnowHareCreature } from "./creatures/north/hares/snowHare.ts";
+import { renderArcticFoxCreature } from "./creatures/north/foxes/arcticFox.ts";
+import { renderEskimoHunterCreature } from "./creatures/north/eskimos/eskimoHunter.ts";
+import { renderEskimoShamanCreature } from "./creatures/north/eskimos/eskimoShaman.ts";
+import { renderSnowBarbarianCreature } from "./creatures/north/barbarians/snowBarbarian.ts";
+import { renderSnowBerserkerCreature } from "./creatures/north/barbarians/snowBerserker.ts";
+import { renderSnowArcherCreature } from "./creatures/north/barbarians/snowArcher.ts";
+import { renderSnowGolemCreature } from "./creatures/north/golems/snowGolem.ts";
+import { renderIceTrollCreature } from "./creatures/north/trolls/iceTroll.ts";
+import { renderMountainGhostCreature } from "./creatures/north/ghosts/mountainGhost.ts";
+import { renderMistSpecterCreature } from "./creatures/north/specters/mistSpecter.ts";
+import { renderFrozenKnightCreature } from "./creatures/north/knights/frozenKnight.ts";
+import { renderIceGiantCreature } from "./creatures/north/giants/iceGiant.ts";
+import { renderIceDragonCreature } from "./creatures/north/dragons/iceDragon.ts";
+import { renderIceElementalCreature } from "./creatures/north/elementals/iceElemental.ts";
+import { renderBlizzardCrowCreature } from "./creatures/north/crows/blizzardCrow.ts";
+import { renderBrutalWalrusCreature } from "./creatures/north/walruses/brutalWalrus.ts";
+import { renderLeopardSealCreature } from "./creatures/north/seals/leopardSeal.ts";
 import { renderGlacialWolfCreature } from "./creatures/north/wolves/glacialWolf.ts";
 import { renderFrostSpiritCreature } from "./creatures/north/spirits/frostSpirit.ts";
 import { renderCoralCrabCreature } from "./creatures/east/crabs/coralCrab.ts";
@@ -53,6 +71,10 @@ export interface RegionalCreatureVisual {
  readonly moving?:number;
  /** Para que lado a criatura olha (-1 esquerda, 1 direita); as espécies de perfil são espelhadas quando olham para o lado contrário ao do desenho. */
  readonly facing?:number;
+ /** Vista de quem anda: -1 de costas, 0 de lado, 1 de frente (só as espécies de sprite 3D leem; ADR 0224). */
+ readonly vertical?:number;
+ /** Opacidade de 0 a 1 (só desenho): o Fantasma da Montanha esmaece e volta (ADR 0217); ausente = opaco. */
+ readonly fade?:number;
 }
 type CreatureRenderer=(ctx:CanvasRenderingContext2D,creature:RegionalCreatureVisual,
  sx:number,sy:number,time:number)=>void;
@@ -100,9 +122,30 @@ const CREATURE_RENDERERS:Readonly<Record<RegionalCreatureKind,CreatureRenderer>>
   "walking-mushroom":renderWalkingMushroomCreature,
   "living-root":renderLivingRootCreature,
   "elder-cave-ent":renderElderCaveEntCreature,
+  "snow-hare":renderSnowHareCreature,
+  "arctic-fox":renderArcticFoxCreature,
+  "blizzard-crow":renderBlizzardCrowCreature,
+  "eskimo-hunter":renderEskimoHunterCreature,
+  "eskimo-shaman":renderEskimoShamanCreature,
+  "snow-barbarian":renderSnowBarbarianCreature,
+  "snow-berserker":renderSnowBerserkerCreature,
+  "snow-archer":renderSnowArcherCreature,
+  "snow-golem":renderSnowGolemCreature,
+  "ice-troll":renderIceTrollCreature,
+  "ice-elemental":renderIceElementalCreature,
+  "mountain-ghost":renderMountainGhostCreature,
+  "mist-specter":renderMistSpecterCreature,
+  "frozen-knight":renderFrozenKnightCreature,
+  "ice-giant":renderIceGiantCreature,
+  "ice-dragon":renderIceDragonCreature,
+  "brutal-walrus":renderBrutalWalrusCreature,
+  "leopard-seal":renderLeopardSealCreature,
 };
 export function renderRegionalCreature(ctx:CanvasRenderingContext2D,
  creature:RegionalCreatureVisual,sx:number,sy:number,time=0):void {
  // O estado visual entra em degraus (10 quadros por segundo, oito posições de passada): é o que deixa a luz comum guardar e reaproveitar quadros.
+ const fade=typeof creature.fade==="number"&&Number.isFinite(creature.fade)?Math.min(1,Math.max(0,creature.fade)):1;
+ if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
  CREATURE_RENDERERS[creature.kind](ctx,stepVisual(creature),sx,sy,stepTime(time+stepStagger(creature)));
+ if(fade<1)ctx.restore();
 }

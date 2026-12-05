@@ -27,6 +27,23 @@ export const CENTER_WILD_KINDS = ["wild-boar", "gray-wolf", "walking-mushroom"] 
 export type CenterKind = typeof CENTER_KINDS[number];
 /** As da Masmorra das Raízes (ADR 0094): a elite Raiz-Viva e o chefe Ent Ancião. Só moram nos andares da masmorra, nunca na superfície nem na Gruta comum. */
 export const CENTER_DUNGEON_KINDS = ["living-root", "elder-cave-ent"] as const;
+/** Povo comum do Norte (lote 1 do bestiário, ADR 0189): as presas e os bichos pequenos da neve, para quem chega ao Norte com pouco nível. Moram na superfície (tundra e campo de neve). */
+export const NORTH_COMMON_KINDS = ["snow-hare", "arctic-fox", "blizzard-crow"] as const;
+export type NorthCommonKind = typeof NORTH_COMMON_KINDS[number];
+/** Bichos da costa dos lagos congelados (ADR 0192): o habitat é o lago, mas nascem na margem (`northShoreSpawns`), nunca pelo povoamento comum. */
+export const NORTH_COAST_KINDS = ["brutal-walrus", "leopard-seal"] as const;
+/** Os povos do Norte (lote 2, ADR 0204): esquimós e bárbaros. Moram na superfície; os acampamentos virão depois. */
+export const NORTH_FOLK_KINDS = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer"] as const;
+/** Os espíritos das montanhas (lote L4, ADR 0217): rondam o campo de neve e somem e reaparecem. O cavaleiro congelado entra no próximo. */
+export const NORTH_GHOST_KINDS = ["mountain-ghost", "mist-specter"] as const;
+/** O guerreiro de armadura (lote L4, ADR 0219): o cavaleiro congelado, de escudo e imune a lentidão. */
+export const NORTH_KNIGHT_KINDS = ["frozen-knight"] as const;
+/** Os gigantes do gelo (lote L5, ADR 0222): o Gigante de Gelo, de blocos e pisão. O Dragão Jovem entra no próximo. */
+export const NORTH_GIANT_KINDS = ["ice-giant"] as const;
+/** Os dragões do gelo (lote L5, ADR 0223): o Dragão de Gelo Jovem, de sopro em cone. */
+export const NORTH_DRAGON_KINDS = ["ice-dragon"] as const;
+/** Os brutamontes do gelo (lote 3, ADR 0213): lentos, de corpo duro. Moram na superfície; o troll e o elemental entram nos próximos. */
+export const NORTH_BRUTE_KINDS = ["snow-golem", "ice-troll", "ice-elemental"] as const;
 export const REGIONAL_CREATURE_KINDS = [
   "basalt-golem", "cliff-draconid", "mire-hydra", "dune-scorpion", "solar-scarab",
   "boreal-yeti", "glacial-wolf", "frost-spirit", "coral-crab", "storm-serpent",
@@ -35,6 +52,14 @@ export const REGIONAL_CREATURE_KINDS = [
   ...SOUTH_SURFACE_KINDS,
   ...CENTER_KINDS,
   ...CENTER_DUNGEON_KINDS,
+  ...NORTH_COMMON_KINDS,
+  ...NORTH_COAST_KINDS,
+  ...NORTH_FOLK_KINDS,
+  ...NORTH_BRUTE_KINDS,
+  ...NORTH_GHOST_KINDS,
+  ...NORTH_KNIGHT_KINDS,
+  ...NORTH_GIANT_KINDS,
+  ...NORTH_DRAGON_KINDS,
 ] as const;
 export type RegionalCreatureKind = typeof REGIONAL_CREATURE_KINDS[number];
 export type CreatureKind = "slime" | RegionalCreatureKind;

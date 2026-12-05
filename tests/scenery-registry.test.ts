@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { SCENERY_PAINTERS, mergePainters, regionPainterFor } from "../src/render/props/registry.ts";
 import { SOUTH_SCENERY_PAINTERS } from "../src/render/south/sceneryPainters.ts";
 import { CENTER_SCENERY_PAINTERS } from "../src/render/center/sceneryPainters.ts";
+import { NORTH_SCENERY_PAINTERS } from "../src/render/north/sceneryPainters.ts";
 import { blit, clearSpriteCache, sprite } from "../src/render/props/spriteCache.ts";
 import { renderScenery, clearSceneryCache, type Scenery } from "../src/render/scenery.ts";
 import { Recorder } from "./helpers/recordingContext.ts";
@@ -15,14 +16,16 @@ import { withDocument } from "./helpers/paintChunk.ts";
  */
 const SOUTH_KINDS = ["south-city", "south-decor", "south-ruin", "south-tower"];
 const CENTER_KINDS = ["center-capital"];
+const NORTH_KINDS = ["north-camp", "north-ruin"];
 const COMMON_KINDS = ["tree", "rock", "arch", "sign", "fire", "house", "regional-landmark"];
 const noopPainter = (): void => undefined;
 
-test("o cadastro tem exatamente os tipos do Sul (quatro) e do Centro (um), e os tipos comuns não estão nele", () => {
-  assert.deepEqual([...SCENERY_PAINTERS.keys()].sort(), [...CENTER_KINDS, ...SOUTH_KINDS]);
+test("o cadastro tem exatamente os tipos do Sul (quatro), do Centro (um) e do Norte (dois), e os tipos comuns não estão nele", () => {
+  assert.deepEqual([...SCENERY_PAINTERS.keys()].sort(), [...CENTER_KINDS, ...NORTH_KINDS, ...SOUTH_KINDS]);
   assert.deepEqual(Object.keys(SOUTH_SCENERY_PAINTERS).sort(), SOUTH_KINDS);
   assert.deepEqual(Object.keys(CENTER_SCENERY_PAINTERS).sort(), CENTER_KINDS);
-  for (const kind of [...SOUTH_KINDS, ...CENTER_KINDS]) assert.equal(typeof regionPainterFor(kind), "function", kind);
+  assert.deepEqual(Object.keys(NORTH_SCENERY_PAINTERS).sort(), NORTH_KINDS);
+  for (const kind of [...SOUTH_KINDS, ...CENTER_KINDS, ...NORTH_KINDS]) assert.equal(typeof regionPainterFor(kind), "function", kind);
   for (const kind of COMMON_KINDS) assert.equal(regionPainterFor(kind), undefined, `${kind} é comum`);
   assert.equal(regionPainterFor("nada"), undefined);
   assert.equal(regionPainterFor(""), undefined);
@@ -128,10 +131,12 @@ test("os tipos comuns continuam no scenery.ts e os regionais saíram dele", () =
 
 test("o cadastro só conhece regiões: ele importa apenas dos pintores de região e cada pintor mora na pasta da sua peça", () => {
   const registry = readFileSync("src/render/props/registry.ts", "utf8");
-  assert.deepEqual([...registry.matchAll(/from "(\.[^"]+)"/g)].map(m => m[1]).sort(), ["../center/sceneryPainters.ts", "../south/sceneryPainters.ts", "./types.ts"]);
+  assert.deepEqual([...registry.matchAll(/from "(\.[^"]+)"/g)].map(m => m[1]).sort(), ["../center/sceneryPainters.ts", "../north/sceneryPainters.ts", "../south/sceneryPainters.ts", "./types.ts"]);
   const south = readFileSync("src/render/south/sceneryPainters.ts", "utf8");
   assert.deepEqual([...south.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["city", "decor", "ruins", "towers"]);
   const center = readFileSync("src/render/center/sceneryPainters.ts", "utf8");
   assert.deepEqual([...center.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["capital"]);
-  assert.match(registry, /const REGION_PAINTERS: readonly RegionPainters\[\] = \[SOUTH_SCENERY_PAINTERS, CENTER_SCENERY_PAINTERS\];/);
+  const north = readFileSync("src/render/north/sceneryPainters.ts", "utf8");
+  assert.deepEqual([...north.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["camps", "ruins"]);
+  assert.match(registry, /const REGION_PAINTERS: readonly RegionPainters\[\] = \[SOUTH_SCENERY_PAINTERS, CENTER_SCENERY_PAINTERS, NORTH_SCENERY_PAINTERS\];/);
 });

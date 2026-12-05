@@ -8,6 +8,8 @@ import {
 import { fruitTreeAt } from "../world/center/fruitTrees.ts";
 import { LANDMARKS } from "../world/landmarks.ts";
 import { LANDMARK_CELL_TILES, getRegionalLandmarkForCell } from "../world/regionalLandmarks.ts";
+import { CAMP_CELL_TILES, CAMP_PIECES, getNorthCampForCell } from "../world/north/camps.ts";
+import { ICE_RUIN_PIECES, RUIN_CELL_TILES as ICE_RUIN_CELL_TILES, getIceRuinForCell } from "../world/north/ruins.ts";
 import { RUIN_CELL_TILES, getSouthRuinForCell } from "../world/southRuins.ts";
 import { TOWER_CELL_TILES, getSouthTowerForCell } from "../world/towers/placement.ts";
 import { RUIN_BACK_DEPTH, RUIN_FRONT_DEPTH } from "./south/ruins/depth.ts";
@@ -32,6 +34,8 @@ function fruitId(isTree: boolean, tx: number, ty: number, seed: number): { fruit
   const id = isTree ? fruitTreeAt(tx, ty, seed) : null;
   return id ? { fruitId: id } : {};
 }
+/** Biomas do gelo do Norte: as árvores daqui são pinheiros cobertos de neve (ADR 0201). */
+const SNOW_BIOMES: ReadonlySet<string> = new Set(["tundra", "snowfield", "frozen-lake"]);
 const CACHE_CAPACITY = 24;
 /** Quantos passos de geração o `warmAhead` dá por quadro (ADR 0047). Um chunk tem uns 20 passos: pouco por quadro, vários quadros por chunk. */
 const PREFETCH_STEPS_PER_FRAME = 2;
@@ -89,13 +93,15 @@ export class WorldRenderer {
             y: ty * TILE_SIZE + 23,
             // Pedra: variação própria, porque o `decoration` de um tile de pedra é sempre pequeno (ADR 0035).
             variant: tile.rock ? rockVariant(tx, ty, this.seed) : tile.decoration,
-            ...(tile.rock ? { rockStyle: rockStyleFor(tile.biome) } : {}),
+            ...(tile.rock ? { rockStyle: tile.glacier ? "ice" as const : rockStyleFor(tile.biome) } : {}),
+            ...(tile.tree && SNOW_BIOMES.has(tile.biome) ? { snow: true as const } : {}),
             ...(fruitId(tile.tree, tx, ty, this.seed)),
           });
         // Decoração do deserto (ADR 0036): só visual, sem colisão, em chão livre de areia fora da cidade.
         const decor = southDecorProp(tx, ty, this.seed);
         if (decor) props.push(decor);
-        if (tile.ground === "water") {
+        // Gelo não ondula nem faz espuma: o lago congelado é só a camada de gelo do chunk (ADR 0187).
+        if (tile.ground === "water" && tile.biome !== "frozen-lake") {
           const black = tile.biome === "black-lake";
           water.push({
             x: tx * TILE_SIZE + 8,
@@ -135,6 +141,22 @@ export class WorldRenderer {
       for (const layer of ["back", "front"] as const)
         props.push({ kind: "south-ruin", ruinLayer: layer, variant: ruin.variant, x: ruin.x,
           y: ruin.y + (layer === "back" ? -RUIN_BACK_DEPTH : RUIN_FRONT_DEPTH) });
+    const camp = getNorthCampForCell(
+      Math.floor(cx * CHUNK_TILES / CAMP_CELL_TILES),
+      Math.floor(cy * CHUNK_TILES / CAMP_CELL_TILES), this.seed,
+    );
+    if (camp && Math.floor(camp.tileX / CHUNK_TILES) === cx &&
+        Math.floor(camp.tileY / CHUNK_TILES) === cy)
+      CAMP_PIECES[camp.variant].forEach((piece, i) => props.push({ kind: "north-camp", variant: camp.variant * 100 + i,
+        x: camp.x + piece.x, y: camp.y + piece.y + piece.h / 2 }));
+    const iceRuin = getIceRuinForCell(
+      Math.floor(cx * CHUNK_TILES / ICE_RUIN_CELL_TILES),
+      Math.floor(cy * CHUNK_TILES / ICE_RUIN_CELL_TILES), this.seed,
+    );
+    if (iceRuin && Math.floor(iceRuin.tileX / CHUNK_TILES) === cx &&
+        Math.floor(iceRuin.tileY / CHUNK_TILES) === cy)
+      ICE_RUIN_PIECES[iceRuin.variant].forEach((piece, i) => props.push({ kind: "north-ruin", variant: iceRuin.variant * 100 + i,
+        x: iceRuin.x + piece.x, y: iceRuin.y + piece.y + piece.h / 2 }));
     const tower = getSouthTowerForCell(
       Math.floor(cx * CHUNK_TILES / TOWER_CELL_TILES),
       Math.floor(cy * CHUNK_TILES / TOWER_CELL_TILES), this.seed,

@@ -21,11 +21,15 @@ import { LANDMARK_CELL_TILES, getRegionalLandmarkForCell } from "../world/region
 import { buildRoadMask, drawRoadStones, drawRoadVerge, drawWheelRut, planRoadTile, quantizeVariation, roadProfile, roadSprite,
   type RoadMask, type RoadPiece } from "./roads/index.ts";
 import { blackLakeLayerCanvas } from "./south/terrain/blackLake/index.ts";
+import { frozenLakeLayerCanvas } from "./north/terrain/frozenLake/index.ts";
 import { CITY_EARTH_LOOK, DUNES_LOOK, HARDPAN_LOOK, duneReliefCanvas } from "./south/terrain/dunes/index.ts";
 import { CityEarth } from "./south/city/earth.ts";
+import { northCampsInArea } from "../world/north/camps.ts";
+import { iceRuinsInArea } from "../world/north/ruins.ts";
 import { southRuinsInArea } from "../world/southRuins.ts";
 import { southTowersInArea } from "../world/towers/placement.ts";
 import { caveEntrancesInArea } from "../world/caves.ts";
+import { isSnowGround, paintSnowGround } from "./north/terrain/snowGround.ts";
 
 /** Pares (sombra, luz) por tipo de solo; a mistura segue ruído contínuo. */
 const PALETTE: Record<Ground, { lo: string; hi: string }> = {
@@ -228,6 +232,8 @@ function drawDetails(ctx: CanvasRenderingContext2D, grid: Grid, lx: number, ly: 
     drawBlackWater(ctx, grid, lx, ly, x, y, r);
     return;
   }
+  // Lago congelado: a camada do chunk já desenha o gelo, as rachaduras e a neve da margem (ADR 0187).
+  if (tile.ground === "water" && tile.biome === "frozen-lake") return;
   if (tile.ground === "water") {
     const d = grid.shore(lx, ly);
     ctx.strokeStyle = "rgba(160,222,214,.22)";
@@ -271,6 +277,8 @@ function drawDetails(ctx: CanvasRenderingContext2D, grid: Grid, lx: number, ly: 
     if (g !== "water") return;
     const [dx, dy] = DIRS[k] as readonly [number, number];
     if (grid.at(lx + dx, ly + dy).biome === "black-lake") { drawBlackShore(ctx, x, y, k, dx, dy, r); return; }
+    // Margem de gelo: sem junco nem areia molhada, só o monte de neve da camada do lago (ADR 0187).
+    if (grid.at(lx + dx, ly + dy).biome === "frozen-lake") return;
     const wet = dx
       ? ctx.createLinearGradient(x + (dx > 0 ? 32 : 0), 0, x + (dx > 0 ? 24 : 8), 0)
       : ctx.createLinearGradient(0, y + (dy > 0 ? 32 : 0), 0, y + (dy > 0 ? 24 : 8));
@@ -291,18 +299,17 @@ function drawDetails(ctx: CanvasRenderingContext2D, grid: Grid, lx: number, ly: 
     }
   });
 
-  if (tile.biome === "snowfield" || tile.biome === "tundra") {
-    ctx.fillStyle = "rgba(252,255,255,.48)";
-    for (let i = 0; i < 5; i++)
-      ctx.fillRect(x + r(300 + i) * 28 + 2, y + r(310 + i) * 28 + 2, 1.4, 1.4);
-  } else if (tile.biome === "stone-peak" || tile.biome === "volcanic") {
+  if (tile.biome === "stone-peak" || tile.biome === "volcanic") {
     ctx.strokeStyle = "rgba(28,34,43,.3)";
     ctx.beginPath();
     ctx.moveTo(x + 3, y + 27); ctx.lineTo(x + 15, y + 7);
     ctx.lineTo(x + 20, y + 17); ctx.lineTo(x + 29, y + 4); ctx.stroke();
   }
 
-  if (tile.ground === "grass" || tile.ground === "forest") {
+  if (isSnowGround(tile.biome, tile.ground)) {
+    // Neve e tundra (ADR 0201): detalhe próprio, sem grama verde, flor nem onda de areia.
+    paintSnowGround(ctx, x, y, r, tile.biome === "tundra");
+  } else if (tile.ground === "grass" || tile.ground === "forest") {
     const forest = tile.ground === "forest";
     const dark = forest ? "#2f4f3e" : "#3d6a45", mid = forest ? "#4a6f48" : "#5e8d4d", lite = forest ? "#86a468" : "#a9c97a";
     for (let i = 0; i < 6; i++) {
@@ -449,6 +456,10 @@ export function* generateChunkSteps(cx: number, cy: number, seed: number): Gener
   // Lago negro: água com profundidade, costa orgânica, lama molhada e um fio de luz na borda (ADR 0039).
   const lake = blackLakeLayerCanvas(cx, cy, seed, (lx, ly) => { const t = grid.at(lx, ly); return t.ground === "water" && t.biome === "black-lake"; });
   if (lake) ctx.drawImage(lake, 0, 0);
+  yield;
+  // Lago congelado do Norte: gelo com costa orgânica, rachaduras e monte de neve na margem (ADR 0187).
+  const ice = frozenLakeLayerCanvas(cx, cy, seed, (lx, ly) => { const t = grid.at(lx, ly); return t.ground === "water" && t.biome === "frozen-lake"; });
+  if (ice) ctx.drawImage(ice, 0, 0);
   yield;
   batch = 0;
   for (let y = 0; y < CHUNK_TILES; y++)
@@ -632,6 +643,10 @@ export function drawWorldAtlas(
       mark(cave.tileX,cave.tileY,"#a3f1ce",5);
     for (const ruin of southRuinsInArea(startX,startY,endX,endY,seed))
       mark(ruin.tileX,ruin.tileY,"#d98c5f",4);
+    for (const camp of northCampsInArea(startX,startY,endX,endY,seed))
+      mark(camp.tileX,camp.tileY,"#8fd3f0",4);
+    for (const ruin of iceRuinsInArea(startX,startY,endX,endY,seed))
+      mark(ruin.tileX,ruin.tileY,"#c9b8ff",4);
     for (const tower of southTowersInArea(startX,startY,endX,endY,seed))
       mark(tower.tileX,tower.tileY,"#b985ff",5);
   }

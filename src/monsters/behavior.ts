@@ -20,6 +20,24 @@ import { tundraMammothBehavior } from "./north/mammoths/tundra-mammoth.ts";
 import { frostSpiritBehavior } from "./north/spirits/frost-spirit.ts";
 import { glacialWolfBehavior } from "./north/wolves/glacial-wolf.ts";
 import { borealYetiBehavior } from "./north/yetis/boreal-yeti.ts";
+import { snowHareBehavior } from "./north/hares/snow-hare.ts";
+import { arcticFoxBehavior } from "./north/foxes/arctic-fox.ts";
+import { blizzardCrowBehavior } from "./north/crows/blizzard-crow.ts";
+import { brutalWalrusBehavior } from "./north/walruses/brutal-walrus.ts";
+import { leopardSealBehavior } from "./north/seals/leopard-seal.ts";
+import { eskimoHunterBehavior } from "./north/eskimos/eskimo-hunter.ts";
+import { eskimoShamanBehavior } from "./north/eskimos/eskimo-shaman.ts";
+import { snowBarbarianBehavior } from "./north/barbarians/snow-barbarian.ts";
+import { snowBerserkerBehavior } from "./north/barbarians/snow-berserker.ts";
+import { snowArcherBehavior } from "./north/barbarians/snow-archer.ts";
+import { snowGolemBehavior } from "./north/golems/snow-golem.ts";
+import { iceTrollBehavior } from "./north/trolls/ice-troll.ts";
+import { iceElementalBehavior } from "./north/elementals/ice-elemental.ts";
+import { mountainGhostBehavior } from "./north/ghosts/mountain-ghost.ts";
+import { mistSpecterBehavior } from "./north/specters/mist-specter.ts";
+import { frozenKnightBehavior } from "./north/knights/frozen-knight.ts";
+import { iceGiantBehavior } from "./north/giants/ice-giant.ts";
+import { iceDragonBehavior } from "./north/dragons/ice-dragon.ts";
 import { sandBeetleBehavior } from "./south/beetles/sand-beetle.ts";
 import { solarScarabBehavior } from "./south/beetles/solar-scarab.ts";
 import { mirageImpBehavior } from "./south/demons/mirage-imp.ts";
@@ -103,6 +121,24 @@ export const SPECIES_BEHAVIORS: Readonly<Record<RegionalCreatureKind, SpeciesBeh
   "walking-mushroom": walkingMushroomBehavior,
   "living-root": livingRootBehavior,
   "elder-cave-ent": elderCaveEntBehavior,
+  "snow-hare": snowHareBehavior,
+  "arctic-fox": arcticFoxBehavior,
+  "blizzard-crow": blizzardCrowBehavior,
+  "brutal-walrus": brutalWalrusBehavior,
+  "leopard-seal": leopardSealBehavior,
+  "eskimo-hunter": eskimoHunterBehavior,
+  "eskimo-shaman": eskimoShamanBehavior,
+  "snow-barbarian": snowBarbarianBehavior,
+  "snow-berserker": snowBerserkerBehavior,
+  "snow-archer": snowArcherBehavior,
+  "snow-golem": snowGolemBehavior,
+  "ice-troll": iceTrollBehavior,
+  "ice-elemental": iceElementalBehavior,
+  "mountain-ghost": mountainGhostBehavior,
+  "mist-specter": mistSpecterBehavior,
+  "frozen-knight": frozenKnightBehavior,
+  "ice-giant": iceGiantBehavior,
+  "ice-dragon": iceDragonBehavior,
 });
 
 /** A direção e o ritmo mudam conforme a espécie, sem contornar colisões. */

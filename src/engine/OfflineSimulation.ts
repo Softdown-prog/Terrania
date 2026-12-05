@@ -3,6 +3,10 @@ export { MAX_KILLS } from "./Limits.ts";
 import { resolveSwordStrike, swordStrikeTargets } from "./combat/SwordCombat.ts";
 import { RegionalMonster, regionalSurfaceSpawns, southCommonSpawns, rollCreatureLoot } from "../actors/RegionalMonster.ts";
 import { centerSurfaceSpawns } from "../actors/centerSpawns.ts";
+import { northShoreSpawns } from "../actors/northSpawns.ts";
+import { northFlockSpawns } from "../actors/northFlockSpawns.ts";
+import { northCampSpawns } from "../actors/northCampSpawns.ts";
+import { northRuinSpawns } from "../actors/northRuinSpawns.ts";
 import { southSiteSpawns } from "../actors/southSiteSpawns.ts";
 import { Player } from "../actors/Player.ts";
 import { MountStable, type MountSave } from "./mounts/MountStable.ts";
@@ -38,6 +42,7 @@ import { BOWS, type BowId } from "./character/Bows.ts";
 import { arrowStrikeTarget, resolveArrowStrike } from "./combat/ArrowCombat.ts";
 import { TILE_SIZE } from "../world/terrain.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
+import { restingByTravelerFire, travelerRest } from "../world/north/travelerCamps.ts";
 import { resolveSpellStrike, spellReach, spellStrikeTargets } from "./combat/SpellCombat.ts";
 import { NO_GEAR_BONUS, gearBonus, scaledMaxMana, type GearBonus } from "./character/gearBonus.ts";
 import type { CombatProfile } from "./combat/CombatProfile.ts";
@@ -126,6 +131,8 @@ export class OfflineSimulation {
   private spawnedChunk = "";
   /** Segundos de jogo desde o começo da aventura; só anda enquanto se joga (ADR 0029). */
   private clock = 0;
+  /** Resto de tempo do descanso na fogueira do Pouso do Viajante (ADR 0216). */
+  private restElapsed = 0;
   /** Quando cada derrotado volta (segundos do relógio). Quem nunca volta não entra. */
   private readonly respawnAt = new Map<string, number>();
   private nextRespawnScan = 0;
@@ -281,6 +288,13 @@ export class OfflineSimulation {
     const staff = CASTERS[this.equippedCaster], reach = spellReach(this.equippedCaster);
     return { interval: staff.interval, weapon, ranged: { reach, ready: this.manaPoints >= staff.manaCost }, followStop: reach - 4 };
   }
+  /** Quem está junto da fogueira de um Pouso do Viajante (ADR 0216) recupera vida: 1 ponto a cada 1/6 de segundo, e o brilho de cura acende enquanto isso. */
+  private restByTravelerFire(dt: number): void {
+    const rest = travelerRest(this.player.hp, this.player.maxHp, restingByTravelerFire(this.player.x, this.player.y), this.restElapsed, dt);
+    if (rest.hp > this.player.hp) this.player.healGlow = Math.max(this.player.healGlow, 0.5);
+    this.player.hp = rest.hp;
+    this.restElapsed = rest.elapsed;
+  }
   private regenerateMana(dt: number, outdoors: boolean): void { this.manaPoints = regenerateMana(this.manaPoints, this.heroClass, this.level, dt, this.gearBonus, outdoors); }
   /** Faz o relógio andar fora da superfície (na caverna, por exemplo); só valores positivos e finitos. */
   advanceClock(dt: number): void {
@@ -354,7 +368,7 @@ export class OfflineSimulation {
     for (let cy = y0 - 2; cy <= y0 + 2; cy++)
       for (let cx = x0 - 2; cx <= x0 + 2; cx++) {
         for (const slime of [...slimeSpawns(cx, cy, this.seed), ...regionalSurfaceSpawns(cx, cy, this.seed),
-          ...southCommonSpawns(cx,cy,this.seed),...southSiteSpawns(cx,cy,this.seed),...centerSurfaceSpawns(cx,cy,this.seed)]) {
+          ...southCommonSpawns(cx,cy,this.seed),...southSiteSpawns(cx,cy,this.seed),...centerSurfaceSpawns(cx,cy,this.seed),...northShoreSpawns(cx,cy,this.seed),...northFlockSpawns(cx,cy,this.seed),...northCampSpawns(cx,cy,this.seed),...northRuinSpawns(cx,cy,this.seed)]) {
           // O derrotado volta quando o prazo passa e o herói está longe (não aparece na tela): ADR 0029.
           if (this.defeated.has(slime.id) && this.due(slime.id) &&
               Math.hypot(slime.x - this.player.x, slime.y - this.player.y) > RESPAWN_MIN_DISTANCE) this.release(slime.id);
@@ -398,6 +412,7 @@ export class OfflineSimulation {
     if (this.awaitingRespawn || !Number.isFinite(dt) || dt <= 0) return false;
     dt = Math.min(dt, 0.1);
     this.regenerateMana(dt, true);
+    this.restByTravelerFire(dt);
     // Cavalaria altera somente o tempo do passo, nunca a malha de colisão.
     const beforeX=this.player.x,beforeY=this.player.y;
     const collision = {
@@ -434,6 +449,7 @@ export class OfflineSimulation {
       }
       if (distance < CHUNK_PIXELS * 2) {
         slime.update(dt, this.player, this.collision, defense);
+        if (slime instanceof RegionalMonster) slime.totemTick(dt, this.slimes.values());
         if (slime.hp <= 0) {
           this.registerDefeat(id,slime,defense);
           changed=true;

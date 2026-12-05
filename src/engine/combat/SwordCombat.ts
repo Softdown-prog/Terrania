@@ -10,7 +10,8 @@ import type { Player } from "../../actors/Player.ts";
 export function swordHitDamage(weapon: WeaponId, target: Slime): number {
   const definition=WEAPONS[weapon];
   const effectiveArmor=Math.floor(target.defense*(weapon==="astral"?.75:1));
-  return Math.max(1,definition.damage-effectiveArmor);
+  const power=definition.special==="fire"?Math.round(definition.damage*target.fireWeakness):definition.damage;
+  return Math.max(1,power-effectiveArmor);
 }
 /** Alcance, cone e número de alvos do golpe: única fonte para o solo, a caverna e o alvo clássico. */
 export function swordArc(weapon: WeaponId): { readonly reach: number; readonly cone: number; readonly targets: number } {

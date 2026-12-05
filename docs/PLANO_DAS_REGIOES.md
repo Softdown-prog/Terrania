@@ -1,6 +1,6 @@
 # Plano das regiões: Leste, Oeste, Norte, extremos e a dificuldade por profundidade
 
-**Proposta** (4 de dezembro de 2026), escrita a partir do pedido do dono. **Nada daqui está feito.** Todos os nomes, níveis e números são **propostas que o dono ajusta**; ao ajustar, só mudam estas linhas. O que já existe está dito em cada parte. Os bestiários de cada região continuam nos documentos próprios ([Leste](BESTIARIO_LESTE.md), [Oeste](BESTIARIO_OESTE.md), [Norte](BESTIARIO_NORTE.md)); este texto cuida do **resto do ecossistema**: cidades, masmorras, missões, montarias e a escada de dificuldade.
+**Proposta** (4 de dezembro de 2026), escrita a partir do pedido do dono. **Quase nada daqui está feito** (a conta da escada de dificuldade já existe, ADR 0185). Todos os nomes, níveis e números são **propostas que o dono ajusta**; ao ajustar, só mudam estas linhas. O que já existe está dito em cada parte. Os bestiários de cada região continuam nos documentos próprios ([Leste](BESTIARIO_LESTE.md), [Oeste](BESTIARIO_OESTE.md), [Norte](BESTIARIO_NORTE.md)); este texto cuida do **resto do ecossistema**: cidades, masmorras, missões, montarias e a escada de dificuldade.
 
 ## 1. A regra que organiza tudo: quanto mais longe do centro, mais perigoso
 
@@ -14,7 +14,7 @@ O mapa já tem a medida pronta: a distância até a Vila da Travessia, em tiles 
 | 9.000 a 12.500 | o interior profundo | 70 a 90 | chefes e grupos fortes |
 | 12.500 até a borda (15.625) | os **extremos** | 90 a 100 | o mais perigoso do jogo |
 
-Dentro de cada região, **a cidade fica na faixa de 40 a 70**, em lugar seguro (a lei da cidade protege), e os monstros ficam mais fortes a cada passo para fora dela. O Poço Negro (a 7.756 tiles) já segue isso. **Implementação proposta:** uma função pura `levelBandAt(x, y)` que devolve a faixa; cada ficha de monstro ganha um nível sugerido; o mapa e o diário mostram "perigo: baixo, médio, alto, extremo". Sem número mágico solto: a faixa vem da tabela acima.
+Dentro de cada região, **a cidade fica na faixa de 40 a 70**, em lugar seguro (a lei da cidade protege), e os monstros ficam mais fortes a cada passo para fora dela. O Poço Negro (a 7.756 tiles) já segue isso. **Implementação proposta:** uma função pura `levelBandAt(x, y)` que devolve a faixa; cada ficha de monstro ganha um nível sugerido; o mapa e o diário mostram "perigo: baixo, médio, alto, extremo". Sem número mágico solto: a faixa vem da tabela acima. **Feito (ADR 0185):** a conta (`src/world/levelBand.ts`: `levelBandAt` e `suggestedLevelAt`, cinco rótulos de perigo); faltam as fichas de monstro e o mapa usarem o nível sugerido.
 
 ## 2. Os cantos e o Extremo Sul
 
@@ -107,3 +107,18 @@ Hoje **só a do Cavalo de Batalha é jogável**; as outras nove têm roteiro em 
 4. **Oeste**: a cidade dos gigantes "Pico-Alto" e as três torres, de acordo?
 5. A regra de que **o item da missão de montaria também pode ser comprado** (mais caro) para a missão nunca travar, de acordo?
 6. Por qual região começar depois da escada de dificuldade: **Norte** (a que sugiro) ou outra?
+
+## 10. A visão do dono para cada bioma (2026-12-04)
+
+O dono descreveu o que imagina em cada região; vale como regra de arte e de criaturas.
+
+- **Centro (humanos):** a região **preservada** pelos humanos, por isso cheia de floresta (o ser humano precisa dela). É a região das macieiras (ADR 0184).
+- **Oeste (rochoso):** está certo, mas **falta variedade**: hoje há **um só tipo de pedra** e elas ficam **muito perto umas das outras**. Fazer: vários tipos de pedra (granito, xisto, basalto, pedra clara, pedra com musgo e com minério), espaçadas com variação (aglomerados e clareiras), para um bioma rochoso de verdade.
+- **Norte (gelado):** os polos do mundo: **Alasca, Polo Norte, Sibéria**. Florestas de **pinheiros**, geleiras, lagos congelados, neve. **Feito (ADR 0186):** bosques de pinheiros na tundra e na neve profunda; **Arte do lago congelado (ADR 0187)** e **pedras com neve (ADR 0188)** feitas; **Geleiras (ADR 0200)** feitas: manchas de blocos de gelo na neve profunda; **Mais lagos (ADR 0202)** feitos: lagoas e grandes lagos. **Bando de corvos (ADR 0203)** feito. **Arte com mais detalhe (ADR 0201):** geleira em cristais, pinheiro nevado, pedra e chão de neve refeitos.
+- **Leste (caribenho):** **Caribe, Jamaica, Haiti, Havaí**: ilhas tropicais, praias, palmeiras, **piratas** e monstros do mar.
+- **Sul (deserto):** criaturas de **fogo e calor** (escorpiões, demônios, goblins, orcs, trolls, hostis). A história: elas **queimaram e devastaram a floresta** e sobrou o deserto; mesmo numa floresta, transformariam tudo em deserto.
+- **Pântano (região menor):** bioma **úmido**: musgo, lodo, plantas densas, alagados; criaturas de lugar molhado. Fica na diagonal sudeste, perto do Sul.
+- **Extremos:** abrigam as criaturas **mais tenebrosas**, que ainda precisam ser criadas.
+- **Montarias:** quanto **mais rara** a montaria, **mais tarefas** a missão tem (ir longe, falar com NPCs em vários lugares, trazer saque). A escada das dez missões vai de 2 a 7 etapas, as mais raras com mais cidades e regiões no caminho.
+- **Aparência dos monstros:** melhorar a arte deles, região por região, no mesmo cuidado que as criaturas do Centro.
+

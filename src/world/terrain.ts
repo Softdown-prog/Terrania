@@ -3,13 +3,25 @@ import { BLACK_LAKE_THRESHOLD, blackLakeNoise } from "./south/blackLake.ts";
 import { villageGround, starterCaveTrail } from './village.ts';
 import { southCityGround, SOUTH_CITY } from './southCity.ts';
 import { capitalGround, nearCapital } from './center/capital/index.ts';
+import { nearTravelerCamp } from './north/travelerCamps.ts';
 import { classifyBiome, type Biome } from './biomes.ts';
 import { getTerrainProfile } from './terrainProfiles.ts';
+import { GLACIER_MIN_NORTH, isGlacier } from './north/glacier.ts';
+import { isNorthLake } from './north/lakes.ts';
 export const TILE_SIZE = 32;
 export const CHUNK_TILES = 16;
 export const CHUNK_PIXELS = TILE_SIZE * CHUNK_TILES;
+/**
+ * Bosques de pinheiros do Norte (ADR 0186): onde o ruído de mata passa deste valor, a tundra ganha pinheiros em cerca de
+ * 10% dos tiles de grama (`detail` acima do segundo valor, que já é a faixa dos pinheiros: a árvore com `decoration` > 0.9
+ * é desenhada como pinheiro); fora dos bosques fica a tundra rala de sempre (1,3%).
+ */
+export const PINE_GROVE_NOISE = 0.56;
+export const PINE_GROVE_DETAIL = 0.9;
+export const SNOW_GROVE_DETAIL = 0.94;
 export type Ground = 'grass' | 'forest' | 'path' | 'sand' | 'water';
-export interface Tile { ground: Ground; biome: Biome; tree: boolean; rock: boolean; decoration: number; }
+/** `glacier` só aparece (como `true`) nos tiles de geleira do Norte (ADR 0200): bloqueiam como pedra, mas são desenhados como gelo. */
+export interface Tile { ground: Ground; biome: Biome; tree: boolean; rock: boolean; decoration: number; glacier?: true; }
 /** Lagos negros dos Ermos do Sul: manchas de água escura, só longe do centro (ADR 0017).
  * Ruído de duas escalas dá margem irregular; o limiar deixa ~2,6% do Sul alagado.
  */
@@ -55,7 +67,7 @@ export function getTile(tx: number, ty: number, seed: number): Tile {
   } else if (p.coast > 0.42 && terrain + p.coast * 0.32 > 0.82) ground = 'water';
   else if (p.coast > 0.27 || biome === 'beach' || biome === 'island') ground = 'sand';
   else if (p.weights.north > 0.4 && p.temperature < 0.27) {
-    ground = !center && terrain < 0.22 ? 'water' :
+    ground = !center && (terrain < 0.22 || isNorthLake(tx, ty, seed, p.weights.north)) ? 'water' :
       p.humidity > 0.48 || p.altitude > 0.45 ? 'sand' : 'grass';
   } else if (isBlackLake(tx, ty, seed, p.weights.south)) {
     ground = 'water';
@@ -71,15 +83,21 @@ export function getTile(tx: number, ty: number, seed: number): Tile {
   // A terra em volta da capital é limpa: lago, margem de areia e mata viram campo, sem árvore nem pedra (ADR 0055).
   const cleared = nearCapital(tx, ty);
   if (cleared && (ground === 'water' || ground === 'forest' || ground === 'sand')) ground = 'grass';
-  const tree = !cleared && ((ground === 'forest' && detail > 0.80) ||
-    (biome === 'tundra' && ground === 'grass' && detail > 0.987));
-  const rock = !cleared && ground !== 'water' && ground !== 'path' && !center &&
+  // A terra em volta de um Pouso do Viajante (ADR 0216) também é limpa, mas sem trocar a neve por grama: só some a água (vira neve), a árvore, a pedra e a geleira.
+  const campClear = nearTravelerCamp(tx, ty);
+  if (campClear && ground === 'water') ground = 'sand';
+  // Geleiras do Norte (ADR 0200): manchas de blocos de gelo na neve profunda, só longe do centro e da capital.
+  const glacier = !cleared && !campClear && !center && biome === 'snowfield' && ground === 'sand' && p.weights.north > GLACIER_MIN_NORTH && isGlacier(tx, ty, seed);
+  const tree = !cleared && !campClear && !glacier && ((ground === 'forest' && detail > 0.80) ||
+    (biome === 'tundra' && ground === 'grass' && detail > (forest > PINE_GROVE_NOISE ? PINE_GROVE_DETAIL : 0.987)) ||
+    (biome === 'snowfield' && ground === 'sand' && forest > PINE_GROVE_NOISE && detail > SNOW_GROVE_DETAIL));
+  const rock = glacier || !cleared && !campClear && ground !== 'water' && ground !== 'path' && !center &&
     detail < (p.weights.west > 0.4 ? 0.09 : 0.022);
   return { ground, biome: ground === 'path' ? 'trail' :
     ground === 'water' && isBlackLake(tx, ty, seed, p.weights.south) ? 'black-lake' :
     ground === 'water' && p.temperature < 0.28 ? 'frozen-lake' :
     ground !== 'water' && biome === 'open-sea' ? 'island' : biome,
-    tree, rock, decoration: detail };
+    tree, rock, decoration: detail, ...(glacier ? { glacier: true as const } : {}) };
 }
 export function isWalkable(tx: number, ty: number, seed: number): boolean {
   const tile = getTile(tx, ty, seed);

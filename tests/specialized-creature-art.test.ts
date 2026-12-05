@@ -1,14 +1,14 @@
-import { drawSpirit } from "../src/render/creatures/north/spirits/frostSpirit.ts";
+import { drawFrostSpirit, CREATURE_PALETTE as FROST_SPIRIT_PALETTE } from "../src/render/creatures/north/spirits/frostSpirit.ts";
 import { triton } from "../src/render/creatures/east/tritons/tideHunterTriton.ts";
 import { octopus } from "../src/render/creatures/east/octopuses/abyssalOctopus.ts";
 import { drawBasaltGolem } from "../src/render/creatures/west/golems/basaltGolem.ts";
 import { drawHydra } from "../src/render/creatures/south/hydras/mireHydra.ts";
 import { drawDraconid } from "../src/render/creatures/west/draconids/cliffDraconid.ts";
-import { drawWolf } from "../src/render/creatures/north/wolves/glacialWolf.ts";
+import { drawGlacialWolf, CREATURE_PALETTE as GLACIAL_WOLF_PALETTE } from "../src/render/creatures/north/wolves/glacialWolf.ts";
 import { drawScorpion } from "../src/render/creatures/south/scorpions/duneScorpion.ts";
 import { drawCrab } from "../src/render/creatures/east/crabs/coralCrab.ts";
 import { drawSerpent } from "../src/render/creatures/east/serpents/stormSerpent.ts";
-import { bear } from "../src/render/creatures/north/bears/runicPolarBear.ts";
+import { drawRunicPolarBear, CREATURE_PALETTE as RUNIC_BEAR_PALETTE } from "../src/render/creatures/north/bears/runicPolarBear.ts";
 import { salamander } from "../src/render/creatures/west/salamanders/magmaSalamander.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -75,7 +75,7 @@ test("profundidade visual não altera parâmetros de combate e loot",()=>{
 });
 
 
-test("42 criaturas possuem corpo procedural específico, e não só ficha de atributos", async()=>{
+test("60 criaturas possuem corpo procedural específico, e não só ficha de atributos", async()=>{
   const { REGIONAL_CREATURE_KINDS }=await import("../src/actors/CreatureCatalog.ts");
   const { readFileSync, existsSync }=await import("node:fs");
   const paths: Record<string,string>={
@@ -107,6 +107,24 @@ test("42 criaturas possuem corpo procedural específico, e não só ficha de atr
     "boreal-yeti":"north/yetis/borealYeti",
     "glacial-wolf":"north/wolves/glacialWolf",
     "frost-spirit":"north/spirits/frostSpirit",
+    "snow-hare":"north/hares/snowHare",
+    "arctic-fox":"north/foxes/arcticFox",
+    "blizzard-crow":"north/crows/blizzardCrow",
+    "brutal-walrus":"north/walruses/brutalWalrus",
+    "leopard-seal":"north/seals/leopardSeal",
+    "eskimo-hunter":"north/eskimos/eskimoHunter",
+    "eskimo-shaman":"north/eskimos/eskimoShaman",
+    "snow-barbarian":"north/barbarians/snowBarbarian",
+    "snow-berserker":"north/barbarians/snowBerserker",
+    "snow-archer":"north/barbarians/snowArcher",
+    "snow-golem":"north/golems/snowGolem",
+    "ice-troll":"north/trolls/iceTroll",
+    "ice-elemental":"north/elementals/iceElemental",
+    "mountain-ghost":"north/ghosts/mountainGhost",
+    "mist-specter":"north/specters/mistSpecter",
+    "frozen-knight":"north/knights/frozenKnight",
+    "ice-giant":"north/giants/iceGiant",
+    "ice-dragon":"north/dragons/iceDragon",
     "coral-crab":"east/crabs/coralCrab",
     "storm-serpent":"east/serpents/stormSerpent",
     "sand-beetle":"south/beetles/sandBeetle",
@@ -122,7 +140,7 @@ test("42 criaturas possuem corpo procedural específico, e não só ficha de atr
     "gray-wolf":"center/wolves/grayWolf",
     "walking-mushroom":"center/mushrooms/walkingMushroom",
   };
-  assert.equal(REGIONAL_CREATURE_KINDS.length,42);
+  assert.equal(REGIONAL_CREATURE_KINDS.length,60);
   for(const kind of REGIONAL_CREATURE_KINDS){
     const loc=paths[kind];
     assert.ok(loc,kind+" não tem arte individual");
@@ -201,7 +219,7 @@ test("render de monstros: registro apenas delega a paleta e função exclusivas 
   const { readFileSync }=await import("node:fs");
   const { REGIONAL_CREATURE_KINDS }=await import("../src/actors/CreatureCatalog.ts");
   const root=readFileSync("src/render/regionalCreatures.ts","utf8");
-  assert.equal(REGIONAL_CREATURE_KINDS.length,42);
+  assert.equal(REGIONAL_CREATURE_KINDS.length,60);
   for(const kind of REGIONAL_CREATURE_KINDS){
     const named="render"+kind.split("-").map(part=>part[0]!.toUpperCase()+part.slice(1)).join("")+"Creature";
     if(kind!=="sand-beetle"){
@@ -243,11 +261,11 @@ test("seis anatomias especializadas animam passada e conjuração reais, com sa�
   const bulky={base:"#a4a9ad",dark:"#344351",light:"#edf8f7",accent:"#ff9955",eyes:"#f6d181"};
   type Detail=(ctx:CanvasRenderingContext2D,phase:number,moving:number,casting:number)=>void;
   const species:ReadonlyArray<{kind:string;draw:Detail}>=[
-    {kind:"glacial-wolf",draw:(c,p,m,a)=>drawWolf(c,regional,1.3,p,m,a)},
+    {kind:"glacial-wolf",draw:(c,p,m,a)=>drawGlacialWolf(c,GLACIAL_WOLF_PALETTE,1.3,{seed:.3,phase:p,moving:m,bite:a,wound:0})},
     {kind:"dune-scorpion",draw:(c,p,m,a)=>drawScorpion(c,regional,1.3,p,m,a)},
     {kind:"coral-crab",draw:(c,p,m,a)=>drawCrab(c,regional,1.3,p,m,a)},
     {kind:"storm-serpent",draw:(c,p,m,a)=>drawSerpent(c,regional,1.3,p,m,a)},
-    {kind:"runic-polar-bear",draw:(c,p,m,a)=>bear(c,bulky,1.3,p,m,a)},
+    {kind:"runic-polar-bear",draw:(c,p,m,a)=>drawRunicPolarBear(c,RUNIC_BEAR_PALETTE,1.3,{seed:.3,phase:p,moving:m,bite:a,wound:0})},
     {kind:"magma-salamander",draw:(c,p,m,a)=>salamander(c,bulky,1.3,p,m,a)},
   ];
   const signatures=new Set<string>();
@@ -336,7 +354,7 @@ test("espírito, tritão e polvo desenham movimento e conjuração na própria e
   const abyss={base:"#7a58ae",dark:"#354668",light:"#bb78c9",accent:"#4adbc8",eyes:"#ffe987"};
   type Draw=(ctx:CanvasRenderingContext2D,t:number,phase:number,moving:number,casting:number)=>void;
   const species:ReadonlyArray<{kind:string,draw:Draw}>=[
-    {kind:"frost-spirit",draw:(ctx,t,p,m,c)=>drawSpirit(ctx,cold,t,p,m,c)},
+    {kind:"frost-spirit",draw:(ctx,t,p,m,c)=>drawFrostSpirit(ctx,FROST_SPIRIT_PALETTE,t,{seed:.3,phase:p,moving:m,bite:c,wound:0})},
     {kind:"tide-hunter-triton",draw:(ctx,t,p,m,c)=>triton(ctx,tide,t,p,m,c)},
     {kind:"abyssal-octopus",draw:(ctx,t,p,m,c)=>octopus(ctx,abyss,t,p,m,c)},
   ];

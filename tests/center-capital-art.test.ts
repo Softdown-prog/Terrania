@@ -161,6 +161,6 @@ test("o cenário põe cada peça da capital no cache, uma vez por variação, e 
   assert.equal(draw("gate", 0).calls.drawImage, 1, "carimba o sprite uma vez");
   const source = readFileSync("src/render/center/capital/sceneryPainter.ts", "utf8");
   assert.match(source, /sprite\(`center-capital-\$\{kind\}-\$\{v\}`, w, h, ox, oy,/);
-  assert.match(readFileSync("src/render/props/registry.ts", "utf8"), /\[SOUTH_SCENERY_PAINTERS, CENTER_SCENERY_PAINTERS\]/);
+  assert.match(readFileSync("src/render/props/registry.ts", "utf8"), /\[SOUTH_SCENERY_PAINTERS, CENTER_SCENERY_PAINTERS, NORTH_SCENERY_PAINTERS\]/);
   clearSceneryCache();
 });

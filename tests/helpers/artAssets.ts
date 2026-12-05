@@ -3,9 +3,9 @@ import { renderCliffDraconidCreature } from "../../src/render/creatures/west/dra
 import { renderMireHydraCreature } from "../../src/render/creatures/south/hydras/mireHydra.ts";
 import { renderDuneScorpionCreature } from "../../src/render/creatures/south/scorpions/duneScorpion.ts";
 import { renderSolarScarabCreature } from "../../src/render/creatures/south/beetles/solarScarab.ts";
-import { renderBorealYetiCreature } from "../../src/render/creatures/north/yetis/borealYeti.ts";
-import { renderGlacialWolfCreature } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
-import { renderFrostSpiritCreature } from "../../src/render/creatures/north/spirits/frostSpirit.ts";
+import { renderBorealYetiCreature, drawBorealYeti, CREATURE_PALETTE as BOREAL_YETI_PALETTE } from "../../src/render/creatures/north/yetis/borealYeti.ts";
+import { renderGlacialWolfCreature, drawGlacialWolf, CREATURE_PALETTE as GLACIAL_WOLF_PALETTE } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
+import { renderFrostSpiritCreature, drawFrostSpirit, CREATURE_PALETTE as FROST_SPIRIT_PALETTE } from "../../src/render/creatures/north/spirits/frostSpirit.ts";
 import { renderCoralCrabCreature } from "../../src/render/creatures/east/crabs/coralCrab.ts";
 import { renderStormSerpentCreature } from "../../src/render/creatures/east/serpents/stormSerpent.ts";
 import { renderSummitGriffinCreature } from "../../src/render/creatures/west/griffins/summitGriffin.ts";
@@ -13,9 +13,9 @@ import { renderMagmaSalamanderCreature } from "../../src/render/creatures/west/s
 import { renderRottenMarshEntCreature } from "../../src/render/creatures/south/ents/rottenMarshEnt.ts";
 import { renderPoisonScoutToadCreature } from "../../src/render/creatures/south/toads/poisonScoutToad.ts";
 import { renderCarrionSandwormCreature } from "../../src/render/creatures/south/worms/carrionSandworm.ts";
-import { renderTundraMammothCreature } from "../../src/render/creatures/north/mammoths/tundraMammoth.ts";
-import { renderFrostBansheeCreature } from "../../src/render/creatures/north/banshees/frostBanshee.ts";
-import { renderRunicPolarBearCreature } from "../../src/render/creatures/north/bears/runicPolarBear.ts";
+import { renderTundraMammothCreature, drawTundraMammoth, CREATURE_PALETTE as TUNDRA_MAMMOTH_PALETTE } from "../../src/render/creatures/north/mammoths/tundraMammoth.ts";
+import { renderFrostBansheeCreature, drawFrostBanshee, CREATURE_PALETTE as FROST_BANSHEE_PALETTE } from "../../src/render/creatures/north/banshees/frostBanshee.ts";
+import { renderRunicPolarBearCreature, drawRunicPolarBear, CREATURE_PALETTE as RUNIC_POLAR_BEAR_PALETTE } from "../../src/render/creatures/north/bears/runicPolarBear.ts";
 import { renderAbyssalOctopusCreature } from "../../src/render/creatures/east/octopuses/abyssalOctopus.ts";
 import { renderTideHunterTritonCreature } from "../../src/render/creatures/east/tritons/tideHunterTriton.ts";
 import { renderMossSlimeCreature, drawMossSlime, CREATURE_PALETTE as MOSS_SLIME_PALETTE } from "../../src/render/creatures/center/slimes/mossSlime.ts";
@@ -59,6 +59,24 @@ import { axialBlob, axialMuscle, drawAxialLeg } from "../../src/render/creatures
 import { PALETTES as MOUNT_PALETTES } from "../../src/render/creatures/mounts/geometry.ts";
 import { renderWildBoarCreature, drawWildBoar, CREATURE_PALETTE as WILD_BOAR_PALETTE } from "../../src/render/creatures/center/boars/wildBoar.ts";
 import { renderGrayWolfCreature, drawGrayWolf, CREATURE_PALETTE as GRAY_WOLF_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
+import { renderSnowHareCreature, drawSnowHare, CREATURE_PALETTE as SNOW_HARE_PALETTE } from "../../src/render/creatures/north/hares/snowHare.ts";
+import { renderArcticFoxCreature, drawArcticFox, CREATURE_PALETTE as ARCTIC_FOX_PALETTE } from "../../src/render/creatures/north/foxes/arcticFox.ts";
+import { renderBlizzardCrowCreature, drawBlizzardCrow, CREATURE_PALETTE as BLIZZARD_CROW_PALETTE } from "../../src/render/creatures/north/crows/blizzardCrow.ts";
+import { renderBrutalWalrusCreature, drawBrutalWalrus, CREATURE_PALETTE as BRUTAL_WALRUS_PALETTE } from "../../src/render/creatures/north/walruses/brutalWalrus.ts";
+import { renderEskimoHunterCreature, drawEskimoHunter, CREATURE_PALETTE as ESKIMO_HUNTER_PALETTE } from "../../src/render/creatures/north/eskimos/eskimoHunter.ts";
+import { renderSnowBerserkerCreature, drawSnowBerserker, CREATURE_PALETTE as SNOW_BERSERKER_PALETTE } from "../../src/render/creatures/north/barbarians/snowBerserker.ts";
+import { renderSnowGolemCreature, drawSnowGolem, CREATURE_PALETTE as SNOW_GOLEM_PALETTE } from "../../src/render/creatures/north/golems/snowGolem.ts";
+import { renderIceTrollCreature, drawIceTroll, CREATURE_PALETTE as ICE_TROLL_PALETTE } from "../../src/render/creatures/north/trolls/iceTroll.ts";
+import { renderIceDragonCreature, drawIceDragon, CREATURE_PALETTE as ICE_DRAGON_PALETTE } from "../../src/render/creatures/north/dragons/iceDragon.ts";
+import { renderIceGiantCreature, drawIceGiant, CREATURE_PALETTE as ICE_GIANT_PALETTE } from "../../src/render/creatures/north/giants/iceGiant.ts";
+import { renderFrozenKnightCreature, drawFrozenKnight, CREATURE_PALETTE as FROZEN_KNIGHT_PALETTE } from "../../src/render/creatures/north/knights/frozenKnight.ts";
+import { renderMistSpecterCreature, drawMistSpecter, CREATURE_PALETTE as MIST_SPECTER_PALETTE } from "../../src/render/creatures/north/specters/mistSpecter.ts";
+import { renderMountainGhostCreature, drawMountainGhost, CREATURE_PALETTE as MOUNTAIN_GHOST_PALETTE } from "../../src/render/creatures/north/ghosts/mountainGhost.ts";
+import { renderIceElementalCreature, drawIceElemental, CREATURE_PALETTE as ICE_ELEMENTAL_PALETTE } from "../../src/render/creatures/north/elementals/iceElemental.ts";
+import { renderSnowArcherCreature, drawSnowArcher, CREATURE_PALETTE as SNOW_ARCHER_PALETTE } from "../../src/render/creatures/north/barbarians/snowArcher.ts";
+import { renderSnowBarbarianCreature, drawSnowBarbarian, CREATURE_PALETTE as SNOW_BARBARIAN_PALETTE } from "../../src/render/creatures/north/barbarians/snowBarbarian.ts";
+import { renderEskimoShamanCreature, drawEskimoShaman, CREATURE_PALETTE as ESKIMO_SHAMAN_PALETTE } from "../../src/render/creatures/north/eskimos/eskimoShaman.ts";
+import { renderLeopardSealCreature, drawLeopardSeal, CREATURE_PALETTE as LEOPARD_SEAL_PALETTE } from "../../src/render/creatures/north/seals/leopardSeal.ts";
 import { renderWalkingMushroomCreature, drawWalkingMushroom, CREATURE_PALETTE as WALKING_MUSHROOM_PALETTE } from "../../src/render/creatures/center/mushrooms/walkingMushroom.ts";
 import { renderRootedFeet } from "../../src/render/rootedFeet.ts";
 import { renderHealGlow } from "../../src/render/healGlow.ts";
@@ -81,7 +99,6 @@ import { renderCactusSproutCreature } from "../../src/render/creatures/south/pla
 import { renderRegionalFrame } from "../../src/render/creatures/shared/regionalFrame.ts";
 import { renderWave2Frame } from "../../src/render/creatures/shared/wave2Frame.ts";
 import { renderWave3Frame } from "../../src/render/creatures/shared/wave3Frame.ts";
-import { drawWolf } from "../../src/render/creatures/north/wolves/glacialWolf.ts";
 import { griffin } from "../../src/render/creatures/west/griffins/summitGriffin.ts";
 import { rat } from "../../src/render/creatures/south/rats/duneRat.ts";
 import { renderDuneRatDetail } from "../../src/render/creatures/south/rats/duneRat.ts";
@@ -157,6 +174,10 @@ import { drawTowerSconce } from "../../src/render/south/towers/interior/sconce.t
 import { drawTowerWallFace } from "../../src/render/south/towers/interior/wallFace.ts";
 import { drawTowerWindow } from "../../src/render/south/towers/interior/window.ts";
 import { RUIN_NAMES, RUIN_PIECES, type RuinVariant } from "../../src/world/southRuins.ts";
+import { paintNorthCamp, paintCampPiece, paintCampBench, paintCampFire, paintCampGround, paintCampRack, paintCampSled, paintCampStake, paintCampTent, paintCampTotem } from "../../src/render/north/camps/index.ts";
+import { CAMP_NAMES, CAMP_PIECES, type CampVariant } from "../../src/world/north/camps.ts";
+import { paintIceRuin, paintIceRuinPiece, paintIceRuinBrazier, paintIceRuinGround, paintIceRuinPillar, paintIceRuinRubble, paintIceRuinStatue, paintIceRuinWall } from "../../src/render/north/ruins/index.ts";
+import { ICE_RUIN_NAMES, ICE_RUIN_PIECES, type IceRuinVariant } from "../../src/world/north/ruins.ts";
 import { paintCityPaving } from "../../src/render/south/city/paving/index.ts";
 import { paintCapitalBench, paintCapitalGate, paintCapitalLamp, paintCapitalMonument, paintCapitalTower, paintCapitalTree, paintCapitalWall, paintCapitalWallSide } from "../../src/render/center/capital/props/index.ts";
 import { paintCapitalPaving } from "../../src/render/center/capital/paving/index.ts";
@@ -174,6 +195,10 @@ import { drawCaveHerb } from "../../src/render/caveHerbArt.ts";
 import { drawBones, drawCrackedEarth, drawDesertCactus, drawDesertShrub, drawDryGrass } from "../../src/render/south/decor/index.ts";
 import { drawMossRock } from "../../src/render/rocks/mossRock.ts";
 import { drawSandstoneRock } from "../../src/render/south/rocks/sandstoneRock.ts";
+import { drawFrostRock } from "../../src/render/north/rocks/frostRock.ts";
+import { drawIceBlock } from "../../src/render/north/rocks/iceBlock.ts";
+import { drawWinterPine, drawWinterTrunk } from "../../src/render/north/trees/winterPine.ts";
+import { paintSnowGround } from "../../src/render/north/terrain/snowGround.ts";
 import { drawWheelRut } from "../../src/render/roads/wheelRut.ts";
 import { drawRoadStones } from "../../src/render/roads/roadStones.ts";
 import { drawRoadVerge } from "../../src/render/roads/roadVerge.ts";
@@ -395,6 +420,90 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>drawRootBeetle(c,ROOT_BEETLE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Javali Selvagem (sem moldura)",tier:"creature",fn:"drawWildBoar",
     draw:c=>drawWildBoar(c,WILD_BOAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"norte snow-hare",tier:"creature",fn:"renderSnowHareCreature",
+    draw:c=>renderSnowHareCreature(c,{kind:"snow-hare",hp:CREATURE_CATALOG["snow-hare"].maxHp,id:"art-north-snow-hare",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte arctic-fox",tier:"creature",fn:"renderArcticFoxCreature",
+    draw:c=>renderArcticFoxCreature(c,{kind:"arctic-fox",hp:CREATURE_CATALOG["arctic-fox"].maxHp,id:"art-north-arctic-fox",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte blizzard-crow",tier:"creature",fn:"renderBlizzardCrowCreature",
+    draw:c=>renderBlizzardCrowCreature(c,{kind:"blizzard-crow",hp:CREATURE_CATALOG["blizzard-crow"].maxHp,id:"art-north-blizzard-crow",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte brutal-walrus",tier:"creature",fn:"renderBrutalWalrusCreature",
+    draw:c=>renderBrutalWalrusCreature(c,{kind:"brutal-walrus",hp:CREATURE_CATALOG["brutal-walrus"].maxHp,id:"art-north-brutal-walrus",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte leopard-seal",tier:"creature",fn:"renderLeopardSealCreature",
+    draw:c=>renderLeopardSealCreature(c,{kind:"leopard-seal",hp:CREATURE_CATALOG["leopard-seal"].maxHp,id:"art-north-leopard-seal",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"norte eskimo-hunter",tier:"creature",fn:"renderEskimoHunterCreature",
+    draw:c=>renderEskimoHunterCreature(c,{kind:"eskimo-hunter",hp:CREATURE_CATALOG["eskimo-hunter"].maxHp,id:"art-north-eskimo-hunter",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Esquimó Caçador (sem moldura)",tier:"creature",fn:"drawEskimoHunter",
+    draw:c=>drawEskimoHunter(c,ESKIMO_HUNTER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"norte eskimo-shaman",tier:"creature",fn:"renderEskimoShamanCreature",
+    draw:c=>renderEskimoShamanCreature(c,{kind:"eskimo-shaman",hp:CREATURE_CATALOG["eskimo-shaman"].maxHp,id:"art-north-eskimo-shaman",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Esquimó Xamã (sem moldura)",tier:"creature",fn:"drawEskimoShaman",
+    draw:c=>drawEskimoShaman(c,ESKIMO_SHAMAN_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"norte snow-barbarian",tier:"creature",fn:"renderSnowBarbarianCreature",
+    draw:c=>renderSnowBarbarianCreature(c,{kind:"snow-barbarian",hp:CREATURE_CATALOG["snow-barbarian"].maxHp,id:"art-north-snow-barbarian",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Bárbaro da Neve (sem moldura)",tier:"creature",fn:"drawSnowBarbarian",
+    draw:c=>drawSnowBarbarian(c,SNOW_BARBARIAN_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"norte snow-berserker",tier:"creature",fn:"renderSnowBerserkerCreature",
+    draw:c=>renderSnowBerserkerCreature(c,{kind:"snow-berserker",hp:CREATURE_CATALOG["snow-berserker"].maxHp,id:"art-north-snow-berserker",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Bárbaro Berserker (sem moldura)",tier:"creature",fn:"drawSnowBerserker",
+    draw:c=>drawSnowBerserker(c,SNOW_BERSERKER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte snow-archer",tier:"creature",fn:"renderSnowArcherCreature",
+    draw:c=>renderSnowArcherCreature(c,{kind:"snow-archer",hp:CREATURE_CATALOG["snow-archer"].maxHp,id:"art-north-snow-archer",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Arqueiro Bárbaro (sem moldura)",tier:"creature",fn:"drawSnowArcher",
+    draw:c=>drawSnowArcher(c,SNOW_ARCHER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte snow-golem",tier:"creature",fn:"renderSnowGolemCreature",
+    draw:c=>renderSnowGolemCreature(c,{kind:"snow-golem",hp:CREATURE_CATALOG["snow-golem"].maxHp,id:"art-north-snow-golem",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Golem de Neve (sem moldura)",tier:"creature",fn:"drawSnowGolem",
+    draw:c=>drawSnowGolem(c,SNOW_GOLEM_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte ice-troll",tier:"creature",fn:"renderIceTrollCreature",
+    draw:c=>renderIceTrollCreature(c,{kind:"ice-troll",hp:CREATURE_CATALOG["ice-troll"].maxHp,id:"art-north-ice-troll",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Troll do Gelo (sem moldura)",tier:"creature",fn:"drawIceTroll",
+    draw:c=>drawIceTroll(c,ICE_TROLL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte ice-elemental",tier:"creature",fn:"renderIceElementalCreature",
+    draw:c=>renderIceElementalCreature(c,{kind:"ice-elemental",hp:CREATURE_CATALOG["ice-elemental"].maxHp,id:"art-north-ice-elemental",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Elemental de Gelo (sem moldura)",tier:"creature",fn:"drawIceElemental",
+    draw:c=>drawIceElemental(c,ICE_ELEMENTAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte mountain-ghost",tier:"creature",fn:"renderMountainGhostCreature",
+    draw:c=>renderMountainGhostCreature(c,{kind:"mountain-ghost",hp:CREATURE_CATALOG["mountain-ghost"].maxHp,id:"art-north-mountain-ghost",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Fantasma da Montanha (sem moldura)",tier:"creature",fn:"drawMountainGhost",
+    draw:c=>drawMountainGhost(c,MOUNTAIN_GHOST_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte mist-specter",tier:"creature",fn:"renderMistSpecterCreature",
+    draw:c=>renderMistSpecterCreature(c,{kind:"mist-specter",hp:CREATURE_CATALOG["mist-specter"].maxHp,id:"art-north-mist-specter",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Espectro do Nevoeiro (sem moldura)",tier:"creature",fn:"drawMistSpecter",
+    draw:c=>drawMistSpecter(c,MIST_SPECTER_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte frozen-knight",tier:"creature",fn:"renderFrozenKnightCreature",
+    draw:c=>renderFrozenKnightCreature(c,{kind:"frozen-knight",hp:CREATURE_CATALOG["frozen-knight"].maxHp,id:"art-north-frozen-knight",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Cavaleiro Congelado (sem moldura)",tier:"creature",fn:"drawFrozenKnight",
+    draw:c=>drawFrozenKnight(c,FROZEN_KNIGHT_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.6})},
+  {id:"norte ice-giant",tier:"creature",fn:"renderIceGiantCreature",
+    draw:c=>renderIceGiantCreature(c,{kind:"ice-giant",hp:CREATURE_CATALOG["ice-giant"].maxHp,id:"art-north-ice-giant",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Gigante de Gelo (sem moldura)",tier:"creature",fn:"drawIceGiant",
+    draw:c=>drawIceGiant(c,ICE_GIANT_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.6,wound:.6})},
+  {id:"norte ice-dragon",tier:"creature",fn:"renderIceDragonCreature",
+    draw:c=>renderIceDragonCreature(c,{kind:"ice-dragon",hp:CREATURE_CATALOG["ice-dragon"].maxHp,id:"art-north-ice-dragon",moving:.6,motionPhase:1.4},0,0,1)},
+  {id:"desenho do Dragão de Gelo Jovem (sem moldura)",tier:"creature",fn:"drawIceDragon",
+    draw:c=>drawIceDragon(c,ICE_DRAGON_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.6,wound:.7})},
+  {id:"desenho da Foca-Leopardo (sem moldura)",tier:"creature",fn:"drawLeopardSeal",
+    draw:c=>drawLeopardSeal(c,LEOPARD_SEAL_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Urso Polar Rúnico (sem moldura)",tier:"creature",fn:"drawRunicPolarBear",
+    draw:c=>drawRunicPolarBear(c,RUNIC_POLAR_BEAR_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Lobo Glacial (sem moldura)",tier:"creature",fn:"drawGlacialWolf",
+    draw:c=>drawGlacialWolf(c,GLACIAL_WOLF_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho da Banshee da Geada (sem moldura)",tier:"creature",fn:"drawFrostBanshee",
+    draw:c=>drawFrostBanshee(c,FROST_BANSHEE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Espírito da Geada (sem moldura)",tier:"creature",fn:"drawFrostSpirit",
+    draw:c=>drawFrostSpirit(c,FROST_SPIRIT_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Yeti Boreal (sem moldura)",tier:"creature",fn:"drawBorealYeti",
+    draw:c=>drawBorealYeti(c,BOREAL_YETI_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Mamute Blindado (sem moldura)",tier:"creature",fn:"drawTundraMammoth",
+    draw:c=>drawTundraMammoth(c,TUNDRA_MAMMOTH_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho da Morsa Brutal (sem moldura)",tier:"creature",fn:"drawBrutalWalrus",
+    draw:c=>drawBrutalWalrus(c,BRUTAL_WALRUS_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho do Corvo da Nevasca (sem moldura)",tier:"creature",fn:"drawBlizzardCrow",
+    draw:c=>drawBlizzardCrow(c,BLIZZARD_CROW_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho da Raposa Ártica (sem moldura)",tier:"creature",fn:"drawArcticFox",
+    draw:c=>drawArcticFox(c,ARCTIC_FOX_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
+  {id:"desenho da Lebre da Neve (sem moldura)",tier:"creature",fn:"drawSnowHare",
+    draw:c=>drawSnowHare(c,SNOW_HARE_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Lobo Cinzento (sem moldura)",tier:"creature",fn:"drawGrayWolf",
     draw:c=>drawGrayWolf(c,GRAY_WOLF_PALETTE,1,{seed:.3,phase:1.4,moving:.6,bite:.5,wound:.4})},
   {id:"desenho do Cogumelo Andante (sem moldura)",tier:"creature",fn:"drawWalkingMushroom",
@@ -581,7 +690,8 @@ export const ASSETS: ArtAsset[] = [
     draw:c=>{const spec={x:-8,hipY:-30,top:10,knee:5.4,ankle:3.2,upper:15.5,lower:15,foot:"hoof",far:false,splay:.6} as const;drawAxialLeg(c,MOUNT_PALETTES.warhorse,spec,3);drawAxialLeg(c,MOUNT_PALETTES.warhorse,{...spec,x:8,far:true},0);}},
   {id:"frame de composição regional",tier:"creature",fn:"renderRegionalFrame",
     draw:c=>renderRegionalFrame(c,{kind:"glacial-wolf",hp:CREATURE_CATALOG["glacial-wolf"].maxHp},0,0,1,
-      {base:"#368cc4",light:"#a0f0fd",dark:"#24436e",accent:"#5bccf9",eye:"#e9fcfc"},drawWolf)},
+      {base:"#368cc4",light:"#a0f0fd",dark:"#24436e",accent:"#5bccf9",eye:"#e9fcfc"},
+      (surface,colors,t)=>drawGlacialWolf(surface,{...colors,extra:"#9cc3dc"},t,{seed:.3,phase:0,moving:0,bite:0,wound:0}))},
   {id:"frame de composição segunda leva",tier:"creature",fn:"renderWave2Frame",
     draw:c=>renderWave2Frame(c,{kind:"summit-griffin",hp:CREATURE_CATALOG["summit-griffin"].maxHp},0,0,1,
       {base:"#88909e",dark:"#414957",light:"#d2d6d6",accent:"#d5a24c",eyes:"#ffc866"},griffin)},
@@ -605,6 +715,33 @@ export const ASSETS: ArtAsset[] = [
   ...(["ice-spire", "desert-obelisk", "coast-beacon", "mountain-monolith"] as const satisfies readonly RegionalLandmarkKind[])
     .map<ArtAsset>(kind => ({ id: "marco " + kind, tier: "structure", fn: "paintRegionalLandmark",
       draw: c => paintRegionalLandmark(c, kind, 0) })),
+  // Acampamentos de gelo do Norte (ADR 0211): cada peça tem o seu arquivo em render/north/camps/ e entra no contrato sozinha, como `prop`.
+  ...([0, 1, 2, 3] as const satisfies readonly CampVariant[]).map<ArtAsset>(variant => ({
+    id: "acampamento " + CAMP_NAMES[variant], tier: "structure", fn: "paintNorthCamp", draw: c => paintNorthCamp(c, variant) })),
+  { id: "acampamento: tenda de pele", tier: "prop", fn: "paintCampTent", draw: c => paintCampTent(c, CAMP_PIECES[0][0]!, 0, 0) },
+  { id: "acampamento: tenda larga", tier: "prop", fn: "paintCampTent", draw: c => paintCampTent(c, CAMP_PIECES[1][1]!, 1, 1) },
+  { id: "acampamento: fogueira", tier: "prop", fn: "paintCampFire", draw: c => paintCampFire(c, CAMP_PIECES[0][3]!, 0, 3, 0.4) },
+  { id: "acampamento: totem", tier: "prop", fn: "paintCampTotem", draw: c => paintCampTotem(c, CAMP_PIECES[1][0]!, 1, 0) },
+  { id: "acampamento: varal", tier: "prop", fn: "paintCampRack", draw: c => paintCampRack(c, CAMP_PIECES[0][4]!, 0, 4) },
+  { id: "acampamento: trenó", tier: "prop", fn: "paintCampSled", draw: c => paintCampSled(c, CAMP_PIECES[0][5]!, 0, 5) },
+  { id: "acampamento: estaca", tier: "prop", fn: "paintCampStake", draw: c => paintCampStake(c, CAMP_PIECES[2][0]!, 2, 0) },
+  { id: "acampamento: estaca com pena", tier: "prop", fn: "paintCampStake", draw: c => paintCampStake(c, CAMP_PIECES[2][1]!, 2, 1) },
+  { id: "acampamento: chão pisado", tier: "prop", fn: "paintCampGround", draw: c => paintCampGround(c, 1) },
+  { id: "acampamento: tronco-banco do Pouso do Viajante", tier: "prop", fn: "paintCampBench", draw: c => paintCampBench(c, CAMP_PIECES[3][4]!, 3, 4) },
+  { id: "acampamento: fogueira do Pouso do Viajante", tier: "prop", fn: "paintCampFire", draw: c => paintCampFire(c, CAMP_PIECES[3][3]!, 3, 3, 0.4) },
+  // Ruínas geladas do Norte (ADR 0220): cada peça tem o seu arquivo em render/north/ruins/ e entra no contrato sozinha, como `prop`.
+  ...([0, 1, 2] as const satisfies readonly IceRuinVariant[]).map<ArtAsset>(variant => ({
+    id: "ruína gelada " + ICE_RUIN_NAMES[variant], tier: "structure", fn: "paintIceRuin", draw: c => paintIceRuin(c, variant) })),
+  { id: "ruína gelada: lanço de muro", tier: "prop", fn: "paintIceRuinWall", draw: c => paintIceRuinWall(c, ICE_RUIN_PIECES[0][0]!, 0, 0) },
+  { id: "ruína gelada: toco de torre", tier: "prop", fn: "paintIceRuinWall", draw: c => paintIceRuinWall(c, ICE_RUIN_PIECES[2][0]!, 2, 0) },
+  { id: "ruína gelada: coluna quebrada", tier: "prop", fn: "paintIceRuinPillar", draw: c => paintIceRuinPillar(c, ICE_RUIN_PIECES[0][2]!, 0, 2) },
+  { id: "ruína gelada: estátua de cavaleiro", tier: "prop", fn: "paintIceRuinStatue", draw: c => paintIceRuinStatue(c, ICE_RUIN_PIECES[1][2]!, 1, 2) },
+  { id: "ruína gelada: estátua sem cabeça", tier: "prop", fn: "paintIceRuinStatue", draw: c => paintIceRuinStatue(c, ICE_RUIN_PIECES[2][7]!, 2, 7) },
+  { id: "ruína gelada: braseiro de chama azul", tier: "prop", fn: "paintIceRuinBrazier", draw: c => paintIceRuinBrazier(c, ICE_RUIN_PIECES[0][6]!, 0, 6, 0.4) },
+  { id: "ruína gelada: entulho", tier: "prop", fn: "paintIceRuinRubble", draw: c => paintIceRuinRubble(c, ICE_RUIN_PIECES[0][8]!, 0, 8) },
+  { id: "ruína gelada: chão de lajes", tier: "prop", fn: "paintIceRuinGround", draw: c => paintIceRuinGround(c, 1) },
+  { id: "ruína gelada: peça avulsa", tier: "prop", fn: "paintIceRuinPiece", draw: c => paintIceRuinPiece(c, ICE_RUIN_PIECES[0][0]!, 0, 0) },
+  { id: "acampamento: peça avulsa", tier: "prop", fn: "paintCampPiece", draw: c => paintCampPiece(c, CAMP_PIECES[0][0]!, 0, 0) },
   ...([0, 1, 2, 3] as const satisfies readonly RuinVariant[]).map<ArtAsset>(variant => ({
     id: "ruína " + RUIN_NAMES[variant], tier: "structure", fn: "paintSouthRuin",
     draw: c => paintSouthRuin(c, variant, "all") })),
@@ -721,7 +858,12 @@ export const ASSETS: ArtAsset[] = [
   ...([0, 1, 2, 3, 4, 5] as const).flatMap<ArtAsset>(shape => [
     { id: `pedra de musgo formato ${shape}`, tier: "prop", fn: "drawMossRock", draw: c => drawMossRock(c, shape) },
     { id: `pedra de arenito formato ${shape}`, tier: "prop", fn: "drawSandstoneRock", draw: c => drawSandstoneRock(c, shape) },
+    { id: `pedra de neve formato ${shape}`, tier: "prop", fn: "drawFrostRock", draw: c => drawFrostRock(c, shape) },
+    { id: `bloco de geleira formato ${shape}`, tier: "prop", fn: "drawIceBlock", draw: c => drawIceBlock(c, shape) },
   ]),
+  // Pinheiros do Norte (ADR 0201): quatro formatos nevados e o tronco sem grama.
+  ...([0, 1, 2, 3] as const).map<ArtAsset>(shape => ({ id: `pinheiro nevado formato ${shape}`, tier: "prop", fn: "drawWinterPine", draw: c => drawWinterPine(c, shape) })),
+  { id: "tronco do pinheiro nevado", tier: "prop", fn: "drawWinterTrunk", draw: c => drawWinterTrunk(c) },
   // Decoração do deserto do Sul (ADR 0036): cada formato de cada peça é uma peça própria.
   ...([0, 1, 2, 3] as const).flatMap<ArtAsset>(shape => [
     { id: `capim seco formato ${shape}`, tier: "prop", fn: "drawDryGrass", draw: c => drawDryGrass(c, shape) },
@@ -781,6 +923,7 @@ export const NOT_AN_ASSET: Record<string, string> = {
   paintSword: "compositor genérico de uma espada; a peça final drawKnightSword já é auditada para todas as onze armas",
   paintSwordTrail: "pintor compartilhado do rastro do golpe; efeito transitório auditado em testes de regressão",
   drawKnightTrail: "rastro temporário composto com a espada e o golpe do herói; cada lâmina está registrada em ASSETS",
+  paintSnowGround: "textura de chão de um tile de neve (ondas de vento, brilhos, capim seco), não uma peça isolada; coberta em tests/regions/north-snow-art.test.ts",
   drawWorldView: "compõe a cena inteira a partir das peças registradas",
   drawWorldAtlas: "cartografia do mapa, não uma peça de arte",
   drawInterior: "composição de ambiente interno; as peças dele devem ser registradas se forem extraídas",
