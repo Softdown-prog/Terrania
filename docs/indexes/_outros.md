@@ -191,7 +191,6 @@
 - [`docs/adr/0114-arqueiro-a2a-corpo.md`](../../docs/adr/0114-arqueiro-a2a-corpo.md)
 - [`docs/adr/0115-ci-masmorra-solta-a-tecla-na-pagina.md`](../../docs/adr/0115-ci-masmorra-solta-a-tecla-na-pagina.md)
 - [`docs/adr/0116-arqueiro-a2b-arco-e-pose.md`](../../docs/adr/0116-arqueiro-a2b-arco-e-pose.md)
-- [`docs/adr/0117-arqueiro-a3a-flechas-e-compra.md`](../../docs/adr/0117-arqueiro-a3a-flechas-e-compra.md)
 - [`docs/adr/0118-arqueiro-a3b-irmandade-dos-arqueiros.md`](../../docs/adr/0118-arqueiro-a3b-irmandade-dos-arqueiros.md)
 - [`docs/adr/0119-arqueiro-liberado.md`](../../docs/adr/0119-arqueiro-liberado.md)
 - [`docs/adr/0120-arqueiro-a4a-arcos-e-troca.md`](../../docs/adr/0120-arqueiro-a4a-arcos-e-troca.md)
