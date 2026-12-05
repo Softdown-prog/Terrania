@@ -71,6 +71,8 @@ export interface RegionalCreatureVisual {
  readonly moving?:number;
  /** Para que lado a criatura olha (-1 esquerda, 1 direita); as espécies de perfil são espelhadas quando olham para o lado contrário ao do desenho. */
  readonly facing?:number;
+ /** Vista de quem anda: -1 de costas, 0 de lado, 1 de frente (só as espécies de sprite 3D leem; ADR 0224). */
+ readonly vertical?:number;
  /** Opacidade de 0 a 1 (só desenho): o Fantasma da Montanha esmaece e volta (ADR 0217); ausente = opaco. */
  readonly fade?:number;
 }

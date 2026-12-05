@@ -28,6 +28,7 @@ import { AXE_PUSH, snowBarbarianCharge } from "../monsters/north/barbarians/snow
 import { SNOW_FIST_PUSH } from "../monsters/north/golems/snow-golem.ts";
 import { berserkDefense, berserkRaging, RAGE_DAMAGE, RAGE_SPEED } from "../monsters/north/barbarians/snow-berserker.ts";
 import type { Player } from "./Player.ts";
+import { verticalHeading, type Vertical } from "./heading.ts";
 import { protectedSurfaceTile } from "../world/village.ts";
 
 /** Instância viva do bestiário, compatível com a Battle List e o motor solo. */
@@ -40,6 +41,8 @@ export class RegionalMonster extends Slime {
   moving = 0;
   /** Para onde a criatura olha: o sentido em que anda e, parada perto do herói, o lado dele (-1 esquerda, 1 direita). Só desenho; nada de regra de jogo. */
   facing: -1 | 1 = -1;
+  /** Vista de quem anda (só o desenho lê): -1 de costas, 0 de lado, 1 de frente (ADR 0224). */
+  vertical: Vertical = 1;
   private cooldown = 0;
   private windup = 0;
   /** A mira do sopro do Dragão de Gelo (ADR 0223): a direção do herói quando o preparo começou. */
@@ -180,7 +183,11 @@ export class RegionalMonster extends Slime {
     if(traveled>.001){
       const stepX=this.x-beforeX, stepY=this.y-beforeY;
       if(Math.abs(stepX)>.001 && Math.abs(stepX)>=Math.abs(stepY)*.4)this.facing=stepX<0?-1:1;
-    } else if(d<245 && Math.abs(dx)>6)this.facing=dx<0?-1:1;
+      this.vertical=verticalHeading(stepX,stepY);
+    } else if(d<245){
+      if(Math.abs(dx)>6)this.facing=dx<0?-1:1;
+      this.vertical=verticalHeading(dx,dy);
+    }
     if(retreating)return;
     // Esmaecendo ou voltando, o fantasma é só névoa: nada de golpe.
     if(this.intangible){this.windup=0;return;}

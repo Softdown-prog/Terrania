@@ -13,7 +13,7 @@ Estado e comportamento do herói e das criaturas; catálogo inicial de espécies
 - [`src/actors/CreatureCatalog.ts`](../../src/actors/CreatureCatalog.ts)
 - [`src/actors/MountCatalog.ts`](../../src/actors/MountCatalog.ts)
 
-## Todos os arquivos deste módulo (22)
+## Todos os arquivos deste módulo (23)
 
 - [`src/actors/CreatureCatalog.ts`](../../src/actors/CreatureCatalog.ts)
 - [`src/actors/MountCatalog.ts`](../../src/actors/MountCatalog.ts)
@@ -22,6 +22,7 @@ Estado e comportamento do herói e das criaturas; catálogo inicial de espécies
 - [`src/actors/RegionalMonster.ts`](../../src/actors/RegionalMonster.ts)
 - [`src/actors/Slime.ts`](../../src/actors/Slime.ts)
 - [`src/actors/centerSpawns.ts`](../../src/actors/centerSpawns.ts)
+- [`src/actors/heading.ts`](../../src/actors/heading.ts)
 - [`src/actors/mounts/cargoBeetle.ts`](../../src/actors/mounts/cargoBeetle.ts)
 - [`src/actors/mounts/cavernBear.ts`](../../src/actors/mounts/cavernBear.ts)
 - [`src/actors/mounts/darkGriffin.ts`](../../src/actors/mounts/darkGriffin.ts)

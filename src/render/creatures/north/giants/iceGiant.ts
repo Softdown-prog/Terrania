@@ -10,6 +10,7 @@ import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import { OUTLINE } from "../../shared/southGeometry.ts";
 import { creatureMotion, type CreatureMotion } from "../../shared/creatureMotion.ts";
 import { ellipse, rgba } from "../../../draw.ts";
+import { renderIceGiantSprite } from "./iceGiantSprite.ts";
 
 export const CREATURE_PALETTE: Palette = { base: "#7fa4c4", light: "#e3f3ff", dark: "#2f4d6e", accent: "#7fdcff", eye: "#eafcff", extra: "#16273b" };
 const MAX_HP = 470;
@@ -152,6 +153,8 @@ export function drawIceGiant(ctx: CanvasRenderingContext2D, c: Palette, time: nu
 }
 
 export function renderIceGiantCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  // Com a folha 3D carregada (ADR 0224) o gigante é o sprite; sem ela (carregando, falha de rede, testes em Node) vale o desenho por código abaixo.
+  if (renderIceGiantSprite(ctx, actor, CREATURE_PALETTE, MAX_HP, sx, sy, time)) return;
   const motion = creatureMotion(actor, "ice-giant", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawIceGiant(surface, colors, t, motion), 18);
 }

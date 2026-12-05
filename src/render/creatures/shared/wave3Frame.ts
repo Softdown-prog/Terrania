@@ -1,9 +1,10 @@
 import { monsterPose } from "../../monsterMotion.ts";
 import { CREATURE_CATALOG } from "../../../actors/CreatureCatalog.ts";
-import { clamp01, ellipse, hashString, mix, pill, rgba, softShadow, TAU } from "../../draw.ts";
+import { ellipse, hashString, rgba, softShadow } from "../../draw.ts";
 import type { RegionalCreatureVisual } from "../../regionalCreatures.ts";
 import type { Palette } from "./southGeometry.ts";
-import { GLOW, OUTLINE } from "./southGeometry.ts";
+import { GLOW } from "./southGeometry.ts";
+import { drawCastRing, drawHealthBar, drawHurtGlow } from "./creatureOverlays.ts";
 import { drawLit } from "../../lighting/litSprite.ts";
 import { visualGroup } from "../../lighting/visualKey.ts";
 import { facingKey, paintFacing } from "./facing.ts";
@@ -24,20 +25,8 @@ export function renderWave3Frame(ctx:CanvasRenderingContext2D,
       ellipse(lit,x-.4,y-.4,.42,.3,rgba(GLOW,.62));
     }
   });
-  if((actor.hurtTime??0)>0)
-    ellipse(ctx,0,-24,19,22,rgba(GLOW,clamp01((actor.hurtTime??0)/.3)*.22));
-  if((actor.casting??0)>0){
-    ctx.strokeStyle=rgba(c.accent,.44+clamp01(actor.casting??0)*.5);
-    ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-23,20,0,TAU);ctx.stroke();
-  }
+  drawHurtGlow(ctx,actor.hurtTime??0);
+  drawCastRing(ctx,c,actor.casting??0);
   ctx.restore();
-  const max=CREATURE_CATALOG[actor.kind].maxHp;
-  if(actor.hp<max){
-    const f=clamp01(actor.hp/max);
-    ctx.save();ctx.translate(sx,sy);
-    ctx.fillStyle=rgba(OUTLINE,.87);pill(ctx,-17,-66,34,6);ctx.fill();
-    ctx.fillStyle=mix("#cb5e44","#a6e08f",f);pill(ctx,-15,-64.7,30*f,3);ctx.fill();
-    ctx.strokeStyle=rgba(GLOW,.7);ctx.lineWidth=.7;ctx.strokeRect(-15,-64.7,30*f,1);
-    ctx.restore();
-  }
+  drawHealthBar(ctx,sx,sy,actor.hp,CREATURE_CATALOG[actor.kind].maxHp);
 }
