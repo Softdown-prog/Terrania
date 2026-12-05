@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS } from "../src/actors/CreatureCatalog.ts";
-import { CENTER_DUNGEON_KINDS, NORTH_COAST_KINDS, NORTH_BRUTE_KINDS, NORTH_GHOST_KINDS, NORTH_KNIGHT_KINDS, NORTH_COMMON_KINDS, NORTH_FOLK_KINDS } from "../src/monsters/catalog.ts";
+import { CENTER_DUNGEON_KINDS, NORTH_COAST_KINDS, NORTH_BRUTE_KINDS, NORTH_GHOST_KINDS, NORTH_KNIGHT_KINDS, NORTH_GIANT_KINDS, NORTH_COMMON_KINDS, NORTH_FOLK_KINDS } from "../src/monsters/catalog.ts";
 import { regionalSurfaceSpawns, caveMonsterKinds, rollCreatureLoot, RegionalMonster } from "../src/actors/RegionalMonster.ts";
 import { CaveRoom } from "../src/engine/rooms/CaveRoom.ts";
 import type { CaveEntrance, CaveTheme } from "../src/world/caves.ts";
@@ -10,9 +10,9 @@ import { Player } from "../src/actors/Player.ts";
 
 const themes = ["basalt","marsh","desert","glacial","coastal"] as const satisfies readonly CaveTheme[];
 
-test("bestiário: 58 espécies com ficha completa e loot válido", () => {
-  assert.equal(REGIONAL_CREATURE_KINDS.length,58);
-  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,58);
+test("bestiário: 59 espécies com ficha completa e loot válido", () => {
+  assert.equal(REGIONAL_CREATURE_KINDS.length,59);
+  assert.equal(new Set(REGIONAL_CREATURE_KINDS).size,59);
   for (const kind of REGIONAL_CREATURE_KINDS) {
     const def=CREATURE_CATALOG[kind];
     assert.ok(def.name.length>8);
@@ -29,6 +29,10 @@ test("bestiário: 58 espécies com ficha completa e loot válido", () => {
       // O povo comum do Norte (ADR 0189) é a porta de entrada da região: mais fraco que os primeiros bichos da segunda onda.
       assert.ok(def.maxHp>=25 && def.maxHp<=250,kind);
       assert.ok(def.contactDamage>=4 && def.contactDamage<=25,kind);
+    } else if ((NORTH_GIANT_KINDS as readonly string[]).includes(kind)) {
+      // Os gigantes do gelo (ADR 0222, 0223) são as maiores elites do lote L5: passam do teto das demais.
+      assert.ok(def.maxHp>=400 && def.maxHp<=520,kind);
+      assert.ok(def.contactDamage>=35 && def.contactDamage<=48,kind);
     } else {
       assert.ok(def.maxHp>=35 && def.maxHp<=450);
       assert.ok(def.contactDamage>=6 && def.contactDamage<=40);
@@ -46,7 +50,7 @@ test("bestiário: 58 espécies com ficha completa e loot válido", () => {
 });
 
 test("geografia: cinco habitats subterrâneos recebem só suas espécies", () => {
-  const expected: Record<typeof themes[number],number>={basalt:4,marsh:4,desert:13,glacial:8,coastal:4};
+  const expected: Record<typeof themes[number],number>={basalt:4,marsh:4,desert:13,glacial:9,coastal:4};
   for(const theme of themes){
     const kinds=caveMonsterKinds(theme);
     assert.equal(kinds.length,expected[theme],theme);

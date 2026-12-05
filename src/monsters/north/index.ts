@@ -21,6 +21,7 @@ import { iceElemental } from "./elementals/ice-elemental.ts";
 import { mountainGhost } from "./ghosts/mountain-ghost.ts";
 import { mistSpecter } from "./specters/mist-specter.ts";
 import { frozenKnight } from "./knights/frozen-knight.ts";
+import { iceGiant } from "./giants/ice-giant.ts";
 
 /** Região Norte: apenas agrega fichas, sem duplicar IA e render. */
 export const NORTH_MONSTERS = {
@@ -46,4 +47,5 @@ export const NORTH_MONSTERS = {
   "mountain-ghost": mountainGhost,
   "mist-specter": mistSpecter,
   "frozen-knight": frozenKnight,
+  "ice-giant": iceGiant,
 } as const satisfies Readonly<Record<string, CreatureDefinition>>;

@@ -286,6 +286,7 @@
 - [`docs/adr/0219-cavaleiro-congelado.md`](../../docs/adr/0219-cavaleiro-congelado.md)
 - [`docs/adr/0220-ruinas-geladas-do-norte.md`](../../docs/adr/0220-ruinas-geladas-do-norte.md)
 - [`docs/adr/0221-guardas-das-ruinas-geladas.md`](../../docs/adr/0221-guardas-das-ruinas-geladas.md)
+- [`docs/adr/0222-gigante-de-gelo.md`](../../docs/adr/0222-gigante-de-gelo.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

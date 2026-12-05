@@ -10,6 +10,7 @@ import { clayTrollRegeneration } from "../monsters/south/trolls/clay-troll.ts";
 import { iceTrollRegeneration } from "../monsters/north/trolls/ice-troll.ts";
 import { knightShield } from "../monsters/north/knights/frozen-knight.ts";
 import { MIST_SCREAM_RADIUS, MIST_SCREAM_STUN } from "../monsters/north/specters/mist-specter.ts";
+import { GIANT_STOMP_RADIUS, GIANT_STOMP_STUN } from "../monsters/north/giants/ice-giant.ts";
 import { GHOST_AWARE_DISTANCE, GHOST_CYCLE_SECONDS, ghostPhase, ghostReappearance } from "../monsters/north/ghosts/mountain-ghost.ts";
 import { ICE_SHATTER_DAMAGE, ICE_SHATTER_RADIUS } from "../monsters/north/elementals/ice-elemental.ts";
 import { CREATURE_CATALOG, REGIONAL_CREATURE_KINDS, SOUTH_COMMON_KINDS, SOUTH_SURFACE_KINDS,
@@ -262,6 +263,8 @@ export class RegionalMonster extends Slime {
     if (d.special === "ink") hero.applyStatus("blind",4);
     // O grito do Espectro do Nevoeiro (ADR 0218): a nuvem cega (status da ficha) e, de perto, o grito atordoa.
     if (d.special === "mist-scream" && Math.hypot(hero.x-this.x,hero.y-this.y)<MIST_SCREAM_RADIUS) hero.applyStatus("stun",MIST_SCREAM_STUN);
+    // O pisão do Gigante de Gelo (ADR 0222): o toque, e o bloco que cai perto, atordoam quem está dentro do raio.
+    if (d.special === "boulder-stomp" && Math.hypot(hero.x-this.x,hero.y-this.y)<GIANT_STOMP_RADIUS) hero.applyStatus("stun",GIANT_STOMP_STUN);
     if (d.special === "lava-burst") hero.applyStatus("burn",4);
   }
   /** O Escaravelho explode e o Elemental de Gelo se estilhaça, uma única vez, ao morrer. */

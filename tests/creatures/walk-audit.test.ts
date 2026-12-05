@@ -85,7 +85,7 @@ test("um obstáculo entre a criatura e o herói não a deixa empacada: toda esp�
 
 const saveAt = (x: number, y: number, over: Partial<OfflineSave> = {}): OfflineSave => ({ seed: SEED, x, y, hp: 100_000, kills: 0, defeated: [],
   experience: MAX_EXPERIENCE, inventory: { gel: 0, potion: 0, questRewardClaimed: false }, ...over });
-const SAMPLE_KINDS: readonly RegionalCreatureKind[] = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer", "snow-golem", "ice-troll", "blizzard-crow", "snow-hare", "arctic-fox", "brutal-walrus", "leopard-seal", "boreal-yeti", "glacial-wolf", "tundra-mammoth", "runic-polar-bear", "frost-spirit", "frost-banshee", "mountain-ghost", "mist-specter", "frozen-knight"];
+const SAMPLE_KINDS: readonly RegionalCreatureKind[] = ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer", "snow-golem", "ice-troll", "blizzard-crow", "snow-hare", "arctic-fox", "brutal-walrus", "leopard-seal", "boreal-yeti", "glacial-wolf", "tundra-mammoth", "runic-polar-bear", "frost-spirit", "frost-banshee", "mountain-ghost", "mist-specter", "frozen-knight", "ice-giant"];
 function realSpawns(): Map<string, RegionalMonster[]> {
   const found = new Map<string, RegionalMonster[]>();
   for (let cx = -330; cx <= 330; cx += 3) for (let cy = -330; cy <= -150; cy += 3)
@@ -196,7 +196,7 @@ function spawnWithRoomForHero(kind: RegionalCreatureKind): RegionalMonster {
 const spendTime = (sim: OfflineSimulation, seconds: number): void => { for (let i = 0; i < seconds * 10; i++) sim.advanceClock(.1); };
 
 test("o respawn é regular: o derrotado só volta depois do prazo e com o herói longe, em todo tipo de nascimento do Norte", () => {
-  for (const kind of ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer", "snow-golem", "ice-troll", "blizzard-crow", "brutal-walrus", "mountain-ghost", "mist-specter", "frozen-knight"] as const) {
+  for (const kind of ["eskimo-hunter", "eskimo-shaman", "snow-barbarian", "snow-berserker", "snow-archer", "snow-golem", "ice-troll", "blizzard-crow", "brutal-walrus", "mountain-ghost", "mist-specter", "frozen-knight", "ice-giant"] as const) {
     const spawned = spawnWithRoomForHero(kind);
     const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 64, spawned.y));
     sim.update(TICK, STILL, false, null);

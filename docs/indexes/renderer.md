@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (450)
+## Todos os arquivos deste módulo (451)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -156,6 +156,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/north/eskimos/eskimoShaman.ts`](../../src/render/creatures/north/eskimos/eskimoShaman.ts)
 - [`src/render/creatures/north/foxes/arcticFox.ts`](../../src/render/creatures/north/foxes/arcticFox.ts)
 - [`src/render/creatures/north/ghosts/mountainGhost.ts`](../../src/render/creatures/north/ghosts/mountainGhost.ts)
+- [`src/render/creatures/north/giants/iceGiant.ts`](../../src/render/creatures/north/giants/iceGiant.ts)
 - [`src/render/creatures/north/golems/snowGolem.ts`](../../src/render/creatures/north/golems/snowGolem.ts)
 - [`src/render/creatures/north/hares/snowHare.ts`](../../src/render/creatures/north/hares/snowHare.ts)
 - [`src/render/creatures/north/knights/frozenKnight.ts`](../../src/render/creatures/north/knights/frozenKnight.ts)

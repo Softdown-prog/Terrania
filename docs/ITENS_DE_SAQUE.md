@@ -155,6 +155,9 @@
 | Elmo Congelado | Cavaleiro Congelado | 50% | 1 (Ossuário) | só vender |
 | Escudo de Gelo Rachado | Cavaleiro Congelado | 25% | 1 (Ossuário) | só vender |
 | Lâmina Gélida | Cavaleiro Congelado | 15% | 2 (Ossuário) | só vender |
+| Bloco de Gelo Eterno | Gigante de Gelo | 50% | 2 (Ossuário) | só vender |
+| Colar de Presas Geladas | Gigante de Gelo | 25% | 2 (Ossuário) | só vender |
+| Lasca de Gelo Azul | Gigante de Gelo | 65% | 1 (Ossuário) | só vender |
 | Pelagem Branca Real | Urso Polar Rúnico | 60% | 1 (Ossuário) | só vender |
 | Garra de Cristal | Urso Polar Rúnico | 40% | 1 (Ossuário) | só vender |
 | Carne Gorda | Urso Polar Rúnico | 75% | 1 (Ossuário) | só vender |

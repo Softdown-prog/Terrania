@@ -36,6 +36,7 @@ import { iceElementalBehavior } from "./north/elementals/ice-elemental.ts";
 import { mountainGhostBehavior } from "./north/ghosts/mountain-ghost.ts";
 import { mistSpecterBehavior } from "./north/specters/mist-specter.ts";
 import { frozenKnightBehavior } from "./north/knights/frozen-knight.ts";
+import { iceGiantBehavior } from "./north/giants/ice-giant.ts";
 import { sandBeetleBehavior } from "./south/beetles/sand-beetle.ts";
 import { solarScarabBehavior } from "./south/beetles/solar-scarab.ts";
 import { mirageImpBehavior } from "./south/demons/mirage-imp.ts";
@@ -135,6 +136,7 @@ export const SPECIES_BEHAVIORS: Readonly<Record<RegionalCreatureKind, SpeciesBeh
   "mountain-ghost": mountainGhostBehavior,
   "mist-specter": mistSpecterBehavior,
   "frozen-knight": frozenKnightBehavior,
+  "ice-giant": iceGiantBehavior,
 });
 
 /** A direção e o ritmo mudam conforme a espécie, sem contornar colisões. */

@@ -38,6 +38,8 @@ export const NORTH_FOLK_KINDS = ["eskimo-hunter", "eskimo-shaman", "snow-barbari
 export const NORTH_GHOST_KINDS = ["mountain-ghost", "mist-specter"] as const;
 /** O guerreiro de armadura (lote L4, ADR 0219): o cavaleiro congelado, de escudo e imune a lentidão. */
 export const NORTH_KNIGHT_KINDS = ["frozen-knight"] as const;
+/** Os gigantes do gelo (lote L5, ADR 0222): o Gigante de Gelo, de blocos e pisão. O Dragão Jovem entra no próximo. */
+export const NORTH_GIANT_KINDS = ["ice-giant"] as const;
 /** Os brutamontes do gelo (lote 3, ADR 0213): lentos, de corpo duro. Moram na superfície; o troll e o elemental entram nos próximos. */
 export const NORTH_BRUTE_KINDS = ["snow-golem", "ice-troll", "ice-elemental"] as const;
 export const REGIONAL_CREATURE_KINDS = [
@@ -54,6 +56,7 @@ export const REGIONAL_CREATURE_KINDS = [
   ...NORTH_BRUTE_KINDS,
   ...NORTH_GHOST_KINDS,
   ...NORTH_KNIGHT_KINDS,
+  ...NORTH_GIANT_KINDS,
 ] as const;
 export type RegionalCreatureKind = typeof REGIONAL_CREATURE_KINDS[number];
 export type CreatureKind = "slime" | RegionalCreatureKind;
