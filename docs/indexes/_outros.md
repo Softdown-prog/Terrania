@@ -289,6 +289,7 @@
 - [`docs/adr/0222-gigante-de-gelo.md`](../../docs/adr/0222-gigante-de-gelo.md)
 - [`docs/adr/0223-dragao-de-gelo-jovem.md`](../../docs/adr/0223-dragao-de-gelo-jovem.md)
 - [`docs/adr/0224-piloto-3d-gigante-de-gelo.md`](../../docs/adr/0224-piloto-3d-gigante-de-gelo.md)
+- [`docs/adr/0225-monstros-em-3d-pre-renderizado.md`](../../docs/adr/0225-monstros-em-3d-pre-renderizado.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

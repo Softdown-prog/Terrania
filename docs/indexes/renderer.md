@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (456)
+## Todos os arquivos deste módulo (457)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -158,7 +158,6 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/north/foxes/arcticFox.ts`](../../src/render/creatures/north/foxes/arcticFox.ts)
 - [`src/render/creatures/north/ghosts/mountainGhost.ts`](../../src/render/creatures/north/ghosts/mountainGhost.ts)
 - [`src/render/creatures/north/giants/iceGiant.ts`](../../src/render/creatures/north/giants/iceGiant.ts)
-- [`src/render/creatures/north/giants/iceGiantSprite.ts`](../../src/render/creatures/north/giants/iceGiantSprite.ts)
 - [`src/render/creatures/north/golems/snowGolem.ts`](../../src/render/creatures/north/golems/snowGolem.ts)
 - [`src/render/creatures/north/hares/snowHare.ts`](../../src/render/creatures/north/hares/snowHare.ts)
 - [`src/render/creatures/north/knights/frozenKnight.ts`](../../src/render/creatures/north/knights/frozenKnight.ts)
@@ -180,6 +179,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/shared/anatomy/torso.ts`](../../src/render/creatures/shared/anatomy/torso.ts)
 - [`src/render/creatures/shared/creatureMotion.ts`](../../src/render/creatures/shared/creatureMotion.ts)
 - [`src/render/creatures/shared/creatureOverlays.ts`](../../src/render/creatures/shared/creatureOverlays.ts)
+- [`src/render/creatures/shared/creatureSprites.ts`](../../src/render/creatures/shared/creatureSprites.ts)
 - [`src/render/creatures/shared/facing.ts`](../../src/render/creatures/shared/facing.ts)
 - [`src/render/creatures/shared/regionalFrame.ts`](../../src/render/creatures/shared/regionalFrame.ts)
 - [`src/render/creatures/shared/regionalGeometry.ts`](../../src/render/creatures/shared/regionalGeometry.ts)
@@ -443,6 +443,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/spells/bolt.ts`](../../src/render/spells/bolt.ts)
 - [`src/render/spells/burst.ts`](../../src/render/spells/burst.ts)
 - [`src/render/spells/castPose.ts`](../../src/render/spells/castPose.ts)
+- [`src/render/sprites/spriteCell.ts`](../../src/render/sprites/spriteCell.ts)
 - [`src/render/sprites/spriteSheet.ts`](../../src/render/sprites/spriteSheet.ts)
 - [`src/render/staves.ts`](../../src/render/staves.ts)
 - [`src/render/staves/head.ts`](../../src/render/staves/head.ts)

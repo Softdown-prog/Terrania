@@ -1,6 +1,6 @@
 # ADR 0224 — Piloto 3D: o Gigante de Gelo como sprite pré-renderizado
 
-**Estado:** aceito como **piloto de uma só criatura**, a pedido do dono (2026-12-05: "tá muito cara de Paint"). Decide se o jogo passa a usar arte pré-renderizada em 3D; não converte mais nenhuma criatura.
+**Estado:** aceito como **piloto de uma só criatura**, a pedido do dono (2026-12-05: "tá muito cara de Paint"). Decide se o jogo passa a usar arte pré-renderizada em 3D; não converte mais nenhuma criatura. **O dono aprovou o caminho para os monstros: ver o ADR 0225** (formato único, registro de folhas, orçamento e ordem de conversão; o tamanho do gigante também foi corrigido lá).
 
 ## Contexto
 O desenho por código (formas e degradês no Canvas) tem um teto de qualidade: sem volume de verdade, sem luz e sombra vindas de um modelo. Mostrei ao dono um teste fora do jogo (modelo 3D do Gigante de Gelo, feito por código no Blender 5.3, ao lado do desenho atual) e ele aprovou o piloto dentro do jogo. Isto muda a premissa "tudo é arte procedural" (`docs/CONTRATO_ARTE_PROCEDURAL.md`): por isso há uma exceção fechada, descrita abaixo.

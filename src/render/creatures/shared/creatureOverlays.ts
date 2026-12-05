@@ -16,13 +16,13 @@ export const drawCastRing = (ctx: CanvasRenderingContext2D, c: Palette, casting:
   ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -23, 20, 0, TAU); ctx.stroke();
 };
 
-/** Barra de vida sobre a cabeça (só com a vida abaixo do máximo); origem nos pés da criatura, em y = -66. */
-export const drawHealthBar = (ctx: CanvasRenderingContext2D, sx: number, sy: number, hp: number, maxHp: number): void => {
+/** Barra de vida sobre a cabeça (só com a vida abaixo do máximo); origem nos pés da criatura, em y = -66 (`top`) a menos que o corpo seja mais alto. */
+export const drawHealthBar = (ctx: CanvasRenderingContext2D, sx: number, sy: number, hp: number, maxHp: number, top = -66): void => {
   if (hp >= maxHp) return;
   const f = clamp01(hp / maxHp);
   ctx.save(); ctx.translate(sx, sy);
-  ctx.fillStyle = rgba(OUTLINE, .87); pill(ctx, -17, -66, 34, 6); ctx.fill();
-  ctx.fillStyle = mix("#cb5e44", "#a6e08f", f); pill(ctx, -15, -64.7, 30 * f, 3); ctx.fill();
-  ctx.strokeStyle = rgba(GLOW, .7); ctx.lineWidth = .7; ctx.strokeRect(-15, -64.7, 30 * f, 1);
+  ctx.fillStyle = rgba(OUTLINE, .87); pill(ctx, -17, top, 34, 6); ctx.fill();
+  ctx.fillStyle = mix("#cb5e44", "#a6e08f", f); pill(ctx, -15, top + 1.3, 30 * f, 3); ctx.fill();
+  ctx.strokeStyle = rgba(GLOW, .7); ctx.lineWidth = .7; ctx.strokeRect(-15, top + 1.3, 30 * f, 1);
   ctx.restore();
 };

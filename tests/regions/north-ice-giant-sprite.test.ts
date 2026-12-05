@@ -1,16 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
 import { Player } from "../../src/actors/Player.ts";
 import { RegionalMonster } from "../../src/actors/RegionalMonster.ts";
 import { SIDE_BIAS, verticalHeading } from "../../src/actors/heading.ts";
-import { renderIceGiantCreature } from "../../src/render/creatures/north/giants/iceGiant.ts";
-import { ICE_GIANT_LAYOUT, ICE_GIANT_SHEET, MOVING_MIN, WALK_FRAMES, WINDUP_FULL, WINDUP_FULL_AT, WINDUP_MID, iceGiantCell } from "../../src/render/creatures/north/giants/iceGiantSprite.ts";
+import { renderRegionalCreature } from "../../src/render/regionalCreatures.ts";
+import { CREATURE_PALETTE, renderIceGiantCreature } from "../../src/render/creatures/north/giants/iceGiant.ts";
+import { CREATURE_SPRITES, renderSpriteCreature } from "../../src/render/creatures/shared/creatureSprites.ts";
+import { MOVING_MIN, WALK_FRAMES, WINDUP_FULL, WINDUP_FULL_AT, WINDUP_MID, spriteCell as iceGiantCell } from "../../src/render/sprites/spriteCell.ts";
 import { setSpriteSheetForTests } from "../../src/render/sprites/spriteSheet.ts";
 import { Recorder } from "../helpers/recordingContext.ts";
 
 /** Gigante de Gelo em 3D pré-renderizado (ADR 0224, piloto): a folha de 8 x 3 células, a escolha do quadro, a vista de quem anda e o desenho por código de reserva. */
-const SHEET = "public/creatures/ice-giant.png";
 const TICK = 1 / 60;
 const OPEN = { canMove: () => true, speedAt: () => 1 };
 const heroAt = (x: number, y: number): Player => { const p = new Player(); p.x = x; p.y = y; return p; };
@@ -85,7 +85,8 @@ test("o preparo do arremesso: braço no meio do caminho até 60%, braço no alto
   assert.equal(iceGiantCell({ phase: 0, moving: 0, bite: 1 }, 0, 1).row, 2);
 });
 
-const SHEET_URL = ICE_GIANT_SHEET;
+const GIANT = CREATURE_SPRITES["ice-giant"]!;
+const SHEET_URL = GIANT.sheet;
 const fakeSheet = { width: 1024, height: 384 };
 /** Um contexto que registra os `drawImage` e as escalas negativas, em cima do gravador de arte. */
 function spy(): { r: Recorder; images: number[][]; flips: number } {
@@ -98,18 +99,19 @@ function spy(): { r: Recorder; images: number[][]; flips: number } {
 }
 const actor = (over: Record<string, unknown> = {}) => ({ kind: "ice-giant" as const, hp: 470, id: "g", motionPhase: 0, moving: 0, ...over });
 
-test("com a folha carregada o gigante é UM drawImage da célula certa, 128 px da folha em 111,3 unidades do mundo, com os pés no ponto da célula", () => {
+test("com a folha carregada o gigante é UM drawImage da célula certa, 128 px da folha em 128 unidades do mundo (1 px por unidade), com os pés no ponto da célula", () => {
   setSpriteSheetForTests(SHEET_URL, fakeSheet);
   try {
     const s = spy() as unknown as { r: Recorder; images: number[][] };
     renderIceGiantCreature(s.r.ctx, actor({ vertical: -1 }), 0, 0, 1);
     assert.equal(s.images.length, 1, "um desenho só");
     const [sx, sy, sw, sh, dx, dy, dw, dh] = s.images[0]!;
-    const size = 128 / 1.15;
+    const size = 128;
     assert.deepEqual([sx, sy, sw, sh], [0, 128, 128, 128], "coluna 0, linha 1 (costas)");
-    assert.ok(Math.abs(dx! + 64 / 1.15) < 1e-9 && Math.abs(dy! + 112 / 1.15) < 1e-9, "os pés (64, 112) ficam na origem");
+    assert.ok(Math.abs(dx! + 64) < 1e-9 && Math.abs(dy! + 112) < 1e-9, "os pés (64, 112) ficam na origem");
     assert.ok(Math.abs(dw! - size) < 1e-9 && Math.abs(dh! - size) < 1e-9);
-    assert.deepEqual([ICE_GIANT_LAYOUT.cell, ICE_GIANT_LAYOUT.pxPerUnit, ICE_GIANT_LAYOUT.footX, ICE_GIANT_LAYOUT.footY], [128, 1.15, 64, 112]);
+    assert.deepEqual([GIANT.cell, GIANT.pxPerUnit, GIANT.footX, GIANT.footY, GIANT.barY, GIANT.shadowRadius], [128, 1, 64, 112, -86, 22]);
+    assert.equal(GIANT.sheet, "/creatures/ice-giant.png");
   } finally { setSpriteSheetForTests(SHEET_URL, null); }
 });
 
@@ -143,6 +145,44 @@ test("o sprite leva os mesmos avisos do desenho: barra de vida só com a vida ab
   } finally { setSpriteSheetForTests(SHEET_URL, null); }
 });
 
+test("a barra de vida do sprite sobe até a cabeça do gigante (y = barY) e a sombra tem o raio do registro; o desenho de reserva continua em y = -66", () => {
+  setSpriteSheetForTests(SHEET_URL, fakeSheet);
+  try {
+    const probe = (): { r: Recorder; moves: number[][]; arcs: number[][] } => {
+      const r = new Recorder(), ctx = r.ctx as unknown as { moveTo: (x: number, y: number) => void; arc: (...a: number[]) => void };
+      const moves: number[][] = [], arcs: number[][] = [], moveTo = ctx.moveTo.bind(ctx), arc = ctx.arc.bind(ctx);
+      ctx.moveTo = (x, y) => { moves.push([x, y]); moveTo(x, y); }; ctx.arc = (...a: number[]) => { arcs.push(a); (arc as (...b: number[]) => void)(...a); };
+      return { r, moves, arcs };
+    };
+    const hurt = probe(); renderIceGiantCreature(hurt.r.ctx, actor({ hp: 100 }), 0, 0, 1);
+    assert.ok(hurt.moves.some(([, y]) => y === GIANT.barY), "a barra começa em barY");
+    assert.ok(!hurt.moves.some(([, y]) => y === -66), "e não na altura do desenho por código");
+    assert.ok(hurt.arcs.some(a => a[2] === GIANT.shadowRadius), "a sombra tem o raio do registro");
+  } finally { setSpriteSheetForTests(SHEET_URL, null); }
+  setSpriteSheetForTests(SHEET_URL, null);
+  const r = new Recorder(), ctx = r.ctx as unknown as { moveTo: (x: number, y: number) => void };
+  const moves: number[][] = [], moveTo = ctx.moveTo.bind(ctx);
+  ctx.moveTo = (x, y) => { moves.push([x, y]); moveTo(x, y); };
+  renderIceGiantCreature(r.ctx, actor({ hp: 100 }), 0, 0, 1);
+  assert.ok(moves.some(([, y]) => y === -66), "o desenho de reserva usa a barra de sempre");
+});
+
+test("espécie sem folha no registro continua com o desenho dela, mesmo havendo folha carregada de outra", () => {
+  setSpriteSheetForTests(SHEET_URL, fakeSheet);
+  try {
+    assert.equal(CREATURE_SPRITES["frost-banshee"], undefined);
+    const s = spy() as unknown as { r: Recorder; images: number[][] };
+    renderRegionalCreature(s.r.ctx, { kind: "frost-banshee", hp: 100, id: "b", motionPhase: 0, moving: 0 }, 0, 0, 1);
+    assert.equal(s.images.length, 0, "a banshee não usa a folha do gigante");
+    assert.ok(s.r.metrics().paintOps >= 14, "e desenha o corpo dela");
+    const direct = spy() as unknown as { r: Recorder; images: number[][] };
+    assert.equal(renderSpriteCreature(direct.r.ctx, { kind: "frost-banshee", hp: 100 }, CREATURE_PALETTE, 0, 0, 1), false, "sem registro: devolve false e não pinta");
+    assert.equal(direct.images.length, 0);
+    assert.equal(renderSpriteCreature(direct.r.ctx, actor(), CREATURE_PALETTE, 0, 0, 1), true, "com registro e folha: pinta e devolve true");
+    assert.equal(direct.images.length, 1);
+  } finally { setSpriteSheetForTests(SHEET_URL, null); }
+});
+
 test("sem a folha (carregando, falha de rede, testes) o desenho por código aparece, igual ao de antes: nenhum drawImage e muitas camadas", () => {
   setSpriteSheetForTests(SHEET_URL, null);
   const s = spy() as unknown as { r: Recorder; images: number[][] };
@@ -150,12 +190,4 @@ test("sem a folha (carregando, falha de rede, testes) o desenho por código apar
   assert.equal(s.images.length, 0);
   const m = s.r.metrics();
   assert.ok(m.paintOps >= 14 && m.colors >= 8 && m.gradients >= 1 && m.strokes >= 2 && m.curves >= 30, "o contrato de arte continua valendo no desenho de reserva");
-});
-
-test("a folha 3D: PNG de 1024 x 384 (8 colunas x 3 linhas de 128 px), até 250 KB, e a pasta de sprites não passa de 2 MB", () => {
-  const png = readFileSync(SHEET);
-  assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], "assinatura PNG");
-  assert.equal(png.readUInt32BE(16), 8 * 128); assert.equal(png.readUInt32BE(20), 3 * 128);
-  assert.ok(statSync(SHEET).size <= 250 * 1024, `folha com ${(statSync(SHEET).size / 1024).toFixed(0)} KB`);
-  assert.ok(png.readUInt8(25) === 6, "RGBA (com transparência)");
 });
