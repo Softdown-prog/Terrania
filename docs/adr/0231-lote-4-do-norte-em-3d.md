@@ -1,6 +1,6 @@
 # ADR 0231 — Lote 4 do Norte em 3D: Golem de Neve, Fantasma da Montanha e Espectro do Nevoeiro
 
-**Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado).
+**Estado:** aprovado pelo dono e mesclado.
 
 ## Contexto
 Continua a conversão dos monstros para sprites 3D pré-renderizados por região (ADR 0224 a 0230). Os três deste lote eram desenhados sempre de frente, qualquer que fosse a direção; agora têm frente, costas e lado de verdade.

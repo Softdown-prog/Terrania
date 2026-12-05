@@ -4,6 +4,7 @@ import { Player } from "../../src/actors/Player.ts";
 import { RegionalMonster } from "../../src/actors/RegionalMonster.ts";
 import { SIDE_BIAS, verticalHeading } from "../../src/actors/heading.ts";
 import { renderRegionalCreature } from "../../src/render/regionalCreatures.ts";
+import { REGIONAL_CREATURE_KINDS } from "../../src/monsters/catalog.ts";
 import { CREATURE_PALETTE, renderIceGiantCreature } from "../../src/render/creatures/north/giants/iceGiant.ts";
 import { CREATURE_SPRITES, renderSpriteCreature } from "../../src/render/creatures/shared/creatureSprites.ts";
 import { MOVING_MIN, WALK_FRAMES, WINDUP_FULL, WINDUP_FULL_AT, WINDUP_MID, spriteCell as iceGiantCell } from "../../src/render/sprites/spriteCell.ts";
@@ -170,13 +171,16 @@ test("a barra de vida do sprite sobe até a cabeça do gigante (y = barY) e a so
 test("espécie sem folha no registro continua com o desenho dela, mesmo havendo folha carregada de outra", () => {
   setSpriteSheetForTests(SHEET_URL, fakeSheet);
   try {
-    assert.equal(CREATURE_SPRITES["frost-banshee"], undefined);
+    // Uma espécie que ainda não ganhou folha (os lotes do Norte já cobrem o Norte inteiro; usa a primeira das outras regiões).
+    const NO_SHEET = REGIONAL_CREATURE_KINDS.find(k => !(k in CREATURE_SPRITES));
+    assert.ok(NO_SHEET, "alguma espécie ainda sem folha para o teste");
+    assert.equal(CREATURE_SPRITES[NO_SHEET], undefined);
     const s = spy() as unknown as { r: Recorder; images: number[][] };
-    renderRegionalCreature(s.r.ctx, { kind: "frost-banshee", hp: 100, id: "b", motionPhase: 0, moving: 0 }, 0, 0, 1);
-    assert.equal(s.images.length, 0, "a banshee não usa a folha do gigante");
+    renderRegionalCreature(s.r.ctx, { kind: NO_SHEET, hp: 100, id: "b", motionPhase: 0, moving: 0 }, 0, 0, 1);
+    assert.equal(s.images.length, 0, "a espécie sem folha não usa a folha do gigante");
     assert.ok(s.r.metrics().paintOps >= 14, "e desenha o corpo dela");
     const direct = spy() as unknown as { r: Recorder; images: number[][] };
-    assert.equal(renderSpriteCreature(direct.r.ctx, { kind: "frost-banshee", hp: 100 }, CREATURE_PALETTE, 0, 0, 1), false, "sem registro: devolve false e não pinta");
+    assert.equal(renderSpriteCreature(direct.r.ctx, { kind: NO_SHEET, hp: 100 }, CREATURE_PALETTE, 0, 0, 1), false, "sem registro: devolve false e não pinta");
     assert.equal(direct.images.length, 0);
     assert.equal(renderSpriteCreature(direct.r.ctx, actor(), CREATURE_PALETTE, 0, 0, 1), true, "com registro e folha: pinta e devolve true");
     assert.equal(direct.images.length, 1);
