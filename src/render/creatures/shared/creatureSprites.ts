@@ -31,6 +31,8 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "brutal-walrus": { sheet: "/creatures/brutal-walrus.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 24, barY: -50 },
   "leopard-seal": { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50 },
   "ice-troll": { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80 },
+  // Leste: folha candidata CH Blender (ADR 0228).
+  "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 },
 };
 
 /** Pinta a criatura pela folha 3D; devolve `false` (sem pintar nada) se a espécie não tem folha ou ela ainda não chegou, para o chamador usar o desenho por código. */

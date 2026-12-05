@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (63)
+## Todos os arquivos deste módulo (66)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -21,6 +21,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/deploy-go-shadow.yml`](../../.github/workflows/deploy-go-shadow.yml)
 - [`.github/workflows/deploy-pages.yml`](../../.github/workflows/deploy-pages.yml)
 - [`.github/workflows/deploy-vps.yml`](../../.github/workflows/deploy-vps.yml)
+- [`.github/workflows/east-crab-sprite-validation.yml`](../../.github/workflows/east-crab-sprite-validation.yml)
 - [`.github/workflows/go-engine.yml`](../../.github/workflows/go-engine.yml)
 - [`.github/workflows/postgres-market.yml`](../../.github/workflows/postgres-market.yml)
 - [`.github/workflows/pre-main-suite.yml`](../../.github/workflows/pre-main-suite.yml)
@@ -48,6 +49,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/brutal_walrus.py`](../../scripts/sprites3d/brutal_walrus.py)
 - [`scripts/sprites3d/build_atlas.py`](../../scripts/sprites3d/build_atlas.py)
 - [`scripts/sprites3d/check_sheet.py`](../../scripts/sprites3d/check_sheet.py)
+- [`scripts/sprites3d/east/coral_crab.py`](../../scripts/sprites3d/east/coral_crab.py)
 - [`scripts/sprites3d/find-spawn.mts`](../../scripts/sprites3d/find-spawn.mts)
 - [`scripts/sprites3d/glacial_wolf.py`](../../scripts/sprites3d/glacial_wolf.py)
 - [`scripts/sprites3d/ice_giant.py`](../../scripts/sprites3d/ice_giant.py)
@@ -61,6 +63,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/recipes/blizzard-crow.recipe.json`](../../scripts/sprites3d/recipes/blizzard-crow.recipe.json)
 - [`scripts/sprites3d/recipes/boreal-yeti.recipe.json`](../../scripts/sprites3d/recipes/boreal-yeti.recipe.json)
 - [`scripts/sprites3d/recipes/brutal-walrus.recipe.json`](../../scripts/sprites3d/recipes/brutal-walrus.recipe.json)
+- [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
 - [`scripts/sprites3d/recipes/glacial-wolf.recipe.json`](../../scripts/sprites3d/recipes/glacial-wolf.recipe.json)
 - [`scripts/sprites3d/recipes/ice-giant.recipe.json`](../../scripts/sprites3d/recipes/ice-giant.recipe.json)
 - [`scripts/sprites3d/recipes/ice-troll.recipe.json`](../../scripts/sprites3d/recipes/ice-troll.recipe.json)

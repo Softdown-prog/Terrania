@@ -3,7 +3,7 @@
 **Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado).
 
 ## Contexto
-Continua a decisão de converter só os monstros para sprites 3D pré-renderizados, em lotes por região (ADR 0224 a 0228). Este lote traz os dois bichos da margem dos lagos e o troll.
+Continua a decisão de converter só os monstros para sprites 3D pré-renderizados, em lotes por região (ADR 0224 a 0230). Este lote traz os dois bichos da margem dos lagos e o troll.
 
 ## Decisão
 1. **Três folhas novas** (8 colunas x 3 linhas; 6 de caminhada, 2 de preparo; frente, costas e lado), feitas com o kit `scripts/sprites3d/kit.py`:

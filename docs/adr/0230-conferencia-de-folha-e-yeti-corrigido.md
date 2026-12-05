@@ -1,4 +1,4 @@
-# ADR 0228 — Conferência da folha pelo contrato do CH Blender e Yeti sem corte
+# ADR 0230 — Conferência da folha pelo contrato do CH Blender e Yeti sem corte
 
 **Estado:** implementado. O dono pediu (2026-12-05) que o trabalho nos sprites continue usando o CH Blender e deu acesso de escrita ao repositório.
 

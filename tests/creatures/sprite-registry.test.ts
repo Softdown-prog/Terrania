@@ -100,3 +100,8 @@ test("os lotes 1, 2 e 3 do Norte (ADR 0226, 0227 e 0229) estão registrados, com
   assert.deepEqual(CREATURE_SPRITES["leopard-seal"], { sheet: "/creatures/leopard-seal.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 114, shadowRadius: 26, barY: -50 });
   assert.deepEqual(CREATURE_SPRITES["ice-troll"], { sheet: "/creatures/ice-troll.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 130, shadowRadius: 24, barY: -80 });
 });
+
+
+test("Caranguejo de Coral Gigante (ADR 0228): folha real do CH Blender registrada com pivô e escala candidatos", () => {
+  assert.deepEqual(CREATURE_SPRITES["coral-crab"], { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 });
+});
