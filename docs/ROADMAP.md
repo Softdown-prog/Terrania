@@ -6,6 +6,10 @@
 >
 > **Status (2026-11-08):** o jogo é **solo e offline**; as salas online foram retiradas ([ADR 0012](adr/0012-retirada-do-multiplayer.md)). Os itens abaixo marcados `[x]` que citam *sala Node*, *snapshots* ou *online* registram o que existiu e foi removido; eles não descrevem o produto atual. Caminhada por tiles e combate por alvo seguem integrados à entrada do solo. O plano anterior foi preservado em [ROADMAP_ANTERIOR_20261104.md](ROADMAP_ANTERIOR_20261104.md).
 
+## Prioridade do dono: sprites 3D em quatro direções
+
+[ADR 0235](adr/0235-sprites-quatro-direcoes-reais.md): eliminar espelhamento oeste nas novas folhas 8×4, migrar todas as criaturas em lotes e revisar orçamento sem perda artística. Leitor preparado, produção V2 ainda pendente.
+
 ## Organização que acompanha cada etapa
 
 Cada microtarefa deve identificar seu módulo no [índice de arquitetura](INDEX.md), atualizar sua documentação se alterar comportamento ou contrato e passar por `npm run architecture:check`. O catálogo e os ADRs descrevem o histórico; não substituem revisão de gameplay, testes de carga ou restauração de dados.

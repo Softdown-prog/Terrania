@@ -300,6 +300,7 @@
 - [`docs/adr/0232-lote-5-do-norte-em-3d.md`](../../docs/adr/0232-lote-5-do-norte-em-3d.md)
 - [`docs/adr/0233-lote-6-do-norte-humanoides-em-3d.md`](../../docs/adr/0233-lote-6-do-norte-humanoides-em-3d.md)
 - [`docs/adr/0234-lote-7-do-norte-banshee-e-espirito-em-3d.md`](../../docs/adr/0234-lote-7-do-norte-banshee-e-espirito-em-3d.md)
+- [`docs/adr/0235-sprites-quatro-direcoes-reais.md`](../../docs/adr/0235-sprites-quatro-direcoes-reais.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

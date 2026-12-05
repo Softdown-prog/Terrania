@@ -6,6 +6,12 @@
 
 Estado: **feito** · **em andamento** · **a fazer** · **espera o dono** (falta uma decisão dele).
 
+## Prioridade atual — criaturas 3D em quatro direções
+
+| Frente | Estado | O que falta | Detalhe |
+| --- | --- | --- | --- |
+| **Sprites V2 sem espelhamento** | em andamento | Leitor 8×4 preparado; validar CI, versionar kit/receitas/empacotador, CH/Painel/MCP, medir orçamento, piloto real, refazer todas as folhas e retirar legado após revisão | [ADR 0235](adr/0235-sprites-quatro-direcoes-reais.md) |
+
 ## 1. As cidades
 
 | Frente | Estado | O que falta | Detalhe |

@@ -5,7 +5,9 @@ Decisão do dono em 2026-12-05 ([ADR 0225](adr/0225-monstros-em-3d-pre-renderiza
 ## 1. O que é e por quê
 O desenho por código tem um teto de qualidade (sem volume, sem luz de verdade; o dono achou que tinha "cara de Paint"). Cada monstro é modelado por código no Blender, renderizado com câmera e luz fixas e guardado numa **folha PNG**; o jogo só escolhe o quadro certo. O desenho por código **continua existindo** de reserva (folha carregando, falha de rede, testes em Node) e continua dentro de todos os pisos do contrato de arte.
 
-## 2. O formato (igual para todas as criaturas)
+## 2. O formato legado (V1, ainda em produção)
+
+**Decisão nova (ADR 0235):** [quatro direções reais](adr/0235-sprites-quatro-direcoes-reais.md), 8×4/32 quadros. O leitor já tem suporte explícito V2, sem espelhamento; folhas publicadas permanecem V1. Não iniciar novas conversões definitivas V1. Kit/receitas V2, limites finais e migração de todos os PNGs ainda pendentes. As instruções 8×3 abaixo são históricas até o kit V2 ser homologado.
 Folha `public/creatures/<espécie>.png`, **8 colunas × 3 linhas** de células quadradas (hoje 128 px):
 
 | | col 0–5 | col 6 | col 7 |

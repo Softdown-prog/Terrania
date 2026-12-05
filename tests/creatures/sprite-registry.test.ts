@@ -2,15 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { REGIONAL_CREATURE_KINDS } from "../../src/monsters/catalog.ts";
-import { CREATURE_SPRITES } from "../../src/render/creatures/shared/creatureSprites.ts";
-import { WALK_FRAMES, WINDUP_FULL } from "../../src/render/sprites/spriteCell.ts";
+import { CREATURE_SPRITES, paintCreatureSheet } from "../../src/render/creatures/shared/creatureSprites.ts";
+import { WALK_FRAMES, WINDUP_FULL, spriteCell, spriteRows, SPRITE_COLUMNS } from "../../src/render/sprites/spriteCell.ts";
 import { setSpriteSheetForTests } from "../../src/render/sprites/spriteSheet.ts";
 import { renderRegionalCreature } from "../../src/render/regionalCreatures.ts";
 import { CREATURE_CATALOG } from "../../src/actors/CreatureCatalog.ts";
 import { Recorder } from "../helpers/recordingContext.ts";
 
 /** Criaturas em 3D pré-renderizado (ADR 0225): toda espécie registrada tem folha 8 x 3 de células, leve, com os números do jogo coerentes com ela. */
-const COLUMNS = WINDUP_FULL + 1, ROWS = 3;
+const COLUMNS = SPRITE_COLUMNS, ROWS = 3;
 const MAX_SHEET_KB = 250;
 /** O peso de TODAS as folhas junto: o teto do download das criaturas em sprite (ADR 0225). Subir exige motivo no ADR. */
 const MAX_TOTAL_KB = 12 * 1024;
@@ -117,4 +117,60 @@ test("os lotes 1 a 7 do Norte (ADR 0226, 0227, 0229, 0231, 0232, 0233 e 0234) es
 
 test("Caranguejo de Coral Gigante (ADR 0228): folha real do CH Blender registrada com pivô e escala candidatos", () => {
   assert.deepEqual(CREATURE_SPRITES["coral-crab"], { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45 });
+});
+
+
+test("V2: quatro linhas, oeste independente em repouso, caminhada e preparo; V1 preservado", () => {
+  assert.equal(spriteRows(1), 3); assert.equal(spriteRows(2), 4);
+  for (const [vertical, facing, row] of [[1, -1, 0], [-1, -1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+    for (let col = 0; col < 8; col++) {
+      const motion = { phase: col < 6 ? (col + .1) * Math.PI / 3 : 0,
+        moving: col > 0 && col < 6 ? 1 : 0, bite: col === 6 ? .5 : col === 7 ? 1 : 0 };
+      assert.deepEqual(spriteCell(motion, vertical, facing, 2), { col, row, mirror: false });
+    }
+  }
+  const still = { phase: 0, moving: 0, bite: 0 };
+  assert.deepEqual(spriteCell(still, 0, -1), { col: 0, row: 2, mirror: true });
+  assert.deepEqual(spriteCell(still, 0, -1, 1), { col: 0, row: 2, mirror: true });
+  assert.deepEqual(spriteCell(still, undefined, -1, 2), { col: 0, row: 0, mirror: false });
+});
+
+test("V2: Canvas usa a linha oeste sem escala negativa e recusa folha de versão errada", () => {
+  const legacy = CREATURE_SPRITES["coral-crab"]!;
+  const v2 = { ...legacy, layoutVersion: 2 as const };
+  const c = { base: "#a06040", light: "#e0a070", dark: "#503040", accent: "#7ab79a", eye: "#fff1b6", extra: "#7ab79a" };
+  const actor = { kind: "coral-crab", hp: CREATURE_CATALOG["coral-crab"].maxHp, id: "test-v2",
+    vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI } as const;
+  const run = (spec: typeof legacy, height: number, width = 8 * spec.cell) => {
+    const recorder = new Recorder(), ctx = recorder.ctx;
+    const draws: number[][] = [], scales: number[][] = [];
+    const draw = ctx.drawImage.bind(ctx) as (...args: unknown[]) => void;
+    const scale = ctx.scale.bind(ctx);
+    ctx.drawImage = ((...args: unknown[]) => { draws.push(args.slice(1) as number[]); draw(...args); }) as typeof ctx.drawImage;
+    ctx.scale = (x,y) => { scales.push([x,y]); scale(x,y); };
+    const drawn = paintCreatureSheet(ctx, { width, height }, spec, actor, c, 0, 0, 1);
+    return { drawn, draws, scales };
+  };
+  const west = run(v2, 4 * v2.cell);
+  assert.equal(west.drawn, true);
+  assert.equal(west.draws.length, 1);
+  assert.deepEqual(west.draws[0]!.slice(0,4), [3*v2.cell, 3*v2.cell, v2.cell, v2.cell]);
+  assert.ok(west.scales.every(([x]) => x! > 0));
+  const old = run(legacy, 3 * legacy.cell);
+  assert.equal(old.drawn, true);
+  assert.deepEqual(old.draws[0]!.slice(0,4), [3*legacy.cell, 2*legacy.cell, legacy.cell, legacy.cell]);
+  assert.ok(old.scales.some(([x]) => x === -1));
+  for (const bad of [run(v2,3*v2.cell),run(legacy,4*legacy.cell),run(v2,4*v2.cell,7*v2.cell)]) {
+    assert.equal(bad.drawn,false);
+    assert.deepEqual(bad.draws,[]);
+    assert.deepEqual(bad.scales,[]);
+  }
+});
+
+test("folha incompatível no cache real retorna ao painter procedural", () => {
+  const spec = CREATURE_SPRITES["coral-crab"]!;
+  setSpriteSheetForTests(spec.sheet, { width: 8 * spec.cell, height: 4 * spec.cell });
+  try {
+    assert.equal(drawnImages("coral-crab", { vertical: 0, facing: -1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
 });
