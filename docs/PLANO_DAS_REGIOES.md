@@ -34,11 +34,11 @@ Hoje as regiões são cinco (centro, norte, sul, leste, oeste). Os **extremos** 
 
 **Hoje:** 4 criaturas elite (caranguejo, serpente, polvo, tritão), nenhuma cidade, nenhuma masmorra ([BESTIARIO_LESTE.md](BESTIARIO_LESTE.md) tem as 24 propostas).
 
-**Proposta de ecossistema:** um arquipélago com **quatro ilhas** ligadas por barco (o transporte do Leste, ver viagem):
+**Direção aprovada pelo dono (2026-12-05):** arquipélago ligado por transporte pago por NPC em docas, sem estradas no mar. A estrada do Centro termina na doca continental, com navio e condutor pirata/marinheiro. Cada ilha tem doca, navio e condutor com a mesma função: escolher destino, pagar e chegar diretamente à outra doca, inclusive a cidade sobre a tartaruga viva gigante. Não há navegação manual. Ver [ADR 0185](adr/0185-leste-arquipelago-e-transporte-maritimo.md). As quatro áreas e seus níveis abaixo são propostas de conteúdo:
 1. **Ilha da Tartaruga** (a cidade, nível 40 a 50): uma tartaruga gigante, mansa, em cujo casco se construiu a vila de pescadores; porto, hospedaria, estábulo marinho (o **Hipocampo**), pescador que dá a missão do Cavalo do Mar. Cidade segura.
 2. **Ilha dos Piratas** (nível 50 a 60): fortaleza de piratas hostis; navio encalhado como masmorra (2 andares), capitão como chefe, tesouro enterrado como missão.
 3. **Ilha dos Fantasmas** (nível 60 a 75): nevoeiro, navio-fantasma, cemitério marinho; criaturas espectrais; masmorra "Naufrágio" (3 andares), chefe: o Capitão Afogado.
-4. **Recifes e fundo do mar** (nível 45 a 70): cavernas submarinas (entrada por mergulho num ponto fixo da costa), polvos, tritões, serpentes; masmorra "Gruta das Marés" (3 andares), chefe: Rainha Tritão.
+4. **Recifes e fundo do mar** (nível 45 a 70): ilha com doca e acesso às grutas costeiras (mergulho manual não faz parte da primeira entrega), polvos, tritões, serpentes; masmorra "Gruta das Marés" (3 andares), chefe: Rainha Tritão.
 
 **Missões (proposta, 6):** o pescador e o Hipocampo (já descrita nas montarias); o mapa do tesouro do pirata; resgatar o filho do pescador do navio fantasma; limpar os recifes dos polvos; entregar cartas entre as ilhas (ensina o barco); a lenda da tartaruga (história, recompensa de roupa).
 
@@ -171,7 +171,7 @@ Hoje **só a do Cavalo de Batalha é jogável**; as outras nove têm roteiro em 
 1. **A escada de dificuldade** (`levelBandAt` e o aviso de perigo no mapa): pequeno, vale para tudo o que vem depois.
 2. **O Norte** (cidade, as cavernas de gelo, 6 missões): é a região mais perto de pronta (6 criaturas).
 3. **O Oeste** (cidade dos gigantes, torres, vagonete).
-4. **O Leste** (ilhas, barco, o maior trabalho: água precisa de colisão e travessia nova).
+4. **O Leste** (ilhas, docas e transporte por NPC). A ordem interna da branch dedicada está no ADR 0185; não depende da execução das outras regiões.
 5. **Os extremos**, de dentro para fora; o **Extremo Sul** primeiro (já tem a cidade do Sul como porta de entrada).
 6. **As missões das montarias**, uma por vez, à medida que a cidade de cada uma ficar pronta.
 7. **Os vilarejos do Centro** podem entrar a qualquer momento (são pequenos e independem das outras regiões).
@@ -180,7 +180,7 @@ Hoje **só a do Cavalo de Batalha é jogável**; as outras nove têm roteiro em 
 
 1. A **tabela de dificuldade** (seção 1) está boa, ou muda as faixas?
 2. Os **extremos**: aprova os temas (Abismo de Fogo no Sul, Coroa de Gelo no Norte, Mar Sem Fim no Leste, Trono dos Gigantes no Oeste, os quatro cantos misturando)?
-3. **Leste**: as quatro ilhas (Tartaruga, Piratas, Fantasmas, Recifes) estão boas? E o barco como transporte, com a ilha da Tartaruga como cidade?
+3. **Leste — direção aprovada:** arquipélago, cidade sobre tartaruga viva, doca continental e transporte pago por NPC entre docas (ADR 0185). Ainda definir grafo, tarifas marítimas, desbloqueios, recuperação sem moedas e detalhes do conteúdo.
 4. **Oeste**: a cidade dos gigantes "Pico-Alto" e as três torres, de acordo?
 5. A regra de que **o item da missão de montaria também pode ser comprado** (mais caro) para a missão nunca travar, de acordo?
 6. Por qual região começar depois da escada de dificuldade: **Norte** (a que sugiro) ou outra?

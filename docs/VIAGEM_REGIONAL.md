@@ -4,6 +4,8 @@
 
 > **Atualização (2026-12-04):** o motor da **viagem rápida entre cidades** já existe ([ADR 0181](adr/0181-viagem-rapida-motor-das-estacoes.md)): estações na Vila, em Concórdia e no Poço Negro, preço de 500 a 600 moedas pela distância, baldeação pela Vila, só para estação já visitada a pé. Os condutores (NPCs) e a tela de destinos também já existem ([ADR 0182](adr/0182-condutores-da-viagem-rapida.md), [ADR 0183](adr/0183-viagem-rapida-conversa-e-tela.md)); faltam o aviso de estação nova, a animação e as outras regiões. O resto deste texto continua sendo a proposta dos transportes por região.
 
+> **Decisão do Leste (2026-12-05):** [ADR 0185](adr/0185-leste-arquipelago-e-transporte-maritimo.md). A estrada continental termina na doca; não atravessa o oceano. Cada ilha tem doca, navio e condutor, inclusive a cidade sobre a tartaruga viva. A viagem é paga, direta entre docas, sem navegação manual. A primeira passagem marítima deve poder desbloquear uma ilha ainda não visitada a pé; a regra terrestre permanece. Preços marítimos, conexões e condições exatas ainda serão definidos. Esta decisão prevalece sobre as propostas antigas abaixo apenas para o Leste.
+
 ## O pedido
 Uma forma de o jogador **viajar mais fácil** pelo mundo, com um meio de transporte **por região**:
 - **Região central:** carroça.
