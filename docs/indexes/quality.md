@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (326)
+## Todos os arquivos deste módulo (327)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -46,6 +46,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/archer-gear.spec.ts`](../../tests/browser/archer-gear.spec.ts)
 - [`tests/browser/archer-inventory.spec.ts`](../../tests/browser/archer-inventory.spec.ts)
 - [`tests/browser/archer-shot.spec.ts`](../../tests/browser/archer-shot.spec.ts)
+- [`tests/browser/basalt-golem.spec.ts`](../../tests/browser/basalt-golem.spec.ts)
 - [`tests/browser/bulk-trade.spec.ts`](../../tests/browser/bulk-trade.spec.ts)
 - [`tests/browser/capital-academy.spec.ts`](../../tests/browser/capital-academy.spec.ts)
 - [`tests/browser/capital-archers.spec.ts`](../../tests/browser/capital-archers.spec.ts)
