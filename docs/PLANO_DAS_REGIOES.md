@@ -42,6 +42,83 @@ Hoje as regiões são cinco (centro, norte, sul, leste, oeste). Os **extremos** 
 
 **Missões (proposta, 6):** o pescador e o Hipocampo (já descrita nas montarias); o mapa do tesouro do pirata; resgatar o filho do pescador do navio fantasma; limpar os recifes dos polvos; entregar cartas entre as ilhas (ensina o barco); a lenda da tartaruga (história, recompensa de roupa).
 
+
+### Diagnóstico do terreno e da conectividade do Leste — tarefa 01 (2026-12-05)
+
+Base examinada: `cefdf0fb06209df7a764e831b80fdac24d4769ef`, mapa v2. Auditoria sem alteração de gameplay, da semente, da posição de entradas, dos saves ou de outras regiões.
+
+**O que o código garante:** `terrainProfiles.ts` inicia a influência costeira a 3.550 tiles no eixo X e completa sua transição a 11.500; o limite de colisão é 15.625 tiles por eixo. A classificação depende dos pesos regionais e do ruído. `terrain.ts` transforma partes do mar aberto em ilhas de areia, mas verifica `mainRoute` e `villageTrail` antes do mar: pode formar caminhos de terra sobre água que existiria sem essas regras. `isWalkable` recusa água, árvores e rochas; `SeedCollision.canMove` verifica ainda os quatro cantos do corpo de raio 7 px e os obstáculos do mundo. Não há estação de viagem rápida do Leste. O Farol Abandonado e as entradas costeiras são gerados em chão livre local, sem prova de ligação ao continente. `tests/regions.test.ts` já exige que os eixos cardeais sejam transitáveis no terreno; remover a estrada oceânica sem uma decisão e alternativa de transporte quebraria esse contrato.
+
+**Amostragem exploratória executada:** quatro seeds (0, 42, 842136 e 4294967295), seis janelas de 128 × 128 tiles para cada uma, total de 393.216 tiles. Coordenadas de origem das janelas: (10000,150), (10500,300), (11000,500), (11500,750), (12000,800), (12500,1000). Componentes de terra foram procurados com oito vizinhos, contando toda superfície não aquática, inclusive rocha, árvore e estrada; um componente encerrado dentro da janela, sem tocar seu contorno, está cercado por água nesse modelo conservador. A medição usou as funções de terreno extraídas do código TypeScript e executadas em JavaScript, com retornos neutros para as funções exclusivas da Vila, capital e Sul, fora das janelas examinadas. Não foi uma execução do checkout completo nem um teste do motor de colisão.
+
+| Seed | Maior componente de terra isolado encontrado (tiles) | Janela (X,Y) | Limites do componente (X min..max; Y min..max) |
+| ---: | ---: | --- | --- |
+| 0 | 680 | 12500,1000 | 12595..12624; 1043..1069 |
+| 42 | 168 | 11500,750 | 11546..11562; 860..872 |
+| 842136 | 962 | 12500,1000 | 12560..12604; 1010..1037 |
+| 4294967295 | 1715 | 11000,500 | 11022..11085; 559..591 |
+
+Em cada uma das quatro seeds, todos os 4.125 tiles amostrados no eixo Y=0, X=11500..15624, eram classificados como mar aberto pelo perfil do bioma, mas devolvidos como caminho por `getTile` (16.500 amostras no total). Isso comprova a prioridade da estrada no gerador, não uma rota integral livre de obstáculos. Os componentes isolados são exemplos, não um inventário completo das ilhas nem confirmação de que uma cidade cabe em qualquer um deles.
+
+**Reprodução no checkout (Node 24, sem dependências de interface):** executar da raiz. Este diagnóstico usa o gerador e a colisão reais, verifica a repetição da amostra e imprime os resultados; não estabelece um contrato para conservar a estrada artificial.
+
+```bash
+node --experimental-strip-types --input-type=module <<'JS'
+import { getTile, TILE_SIZE } from './src/world/terrain.ts';
+import { getBiomeAt } from './src/world/biomes.ts';
+import { SeedCollision } from './src/world/collision.ts';
+const seeds = [0, 42, 842136, 4294967295];
+const windows = [[10000,150],[10500,300],[11000,500],[11500,750],[12000,800],[12500,1000]];
+const origins = windows;
+const n = 128;
+for (const seed of seeds) {
+  const collision = new SeedCollision(seed);
+  const walk = (x,y) => collision.canMove((x+.5)*TILE_SIZE,(y+.5)*TILE_SIZE);
+  let sea = 0, road = 0, walkableRoad = 0;
+  for (let x=11500; x<15625; x++) {
+    if (getBiomeAt(x,0,seed) !== 'open-sea') continue;
+    sea++;
+    if (getTile(x,0,seed).ground === 'path') {
+      road++;
+      if (walk(x,0)) walkableRoad++;
+    }
+  }
+  console.log({seed, sea, road, walkableRoad});
+  for (const [x0,y0] of origins) {
+    const land = new Uint8Array(n*n);
+    for (let y=0;y<n;y++) for (let x=0;x<n;x++)
+      land[y*n+x] = getTile(x0+x,y0+y,seed).ground !== 'water' ? 1 : 0;
+    const enclosed = [];
+    for (let q=0;q<land.length;q++) {
+      if (land[q] !== 1) continue;
+      const pending = [q]; land[q]=2;
+      let count=0, walkable=0, edge=false;
+      let minX=n,minY=n,maxX=0,maxY=0;
+      while (pending.length) {
+        const k=pending.pop(), x=k%n, y=Math.floor(k/n);
+        count++;
+        if (walk(x0+x,y0+y)) walkable++;
+        minX=Math.min(minX,x); minY=Math.min(minY,y);
+        maxX=Math.max(maxX,x); maxY=Math.max(maxY,y);
+        if (x===0 || y===0 || x===n-1 || y===n-1) edge=true;
+        for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++) {
+          const a=x+dx,b=y+dy;
+          if(a<0||b<0||a>=n||b>=n) continue;
+          const next=b*n+a;
+          if(land[next]===1){land[next]=2;pending.push(next);}
+        }
+      }
+      if(!edge && count>=20) enclosed.push({count,walkable,
+        minX:x0+minX,minY:y0+minY,maxX:x0+maxX,maxY:y0+maxY});
+    }
+    console.log({seed,x0,y0,enclosed});
+  }
+}
+JS
+```
+
+**Limites e encaminhamento:** o ambiente de auditoria não conseguiu clonar o GitHub (DNS indisponível) e tinha Node 22, não o Node 24 exigido. O comando acima, a colisão completa, o bot de QA, a suíte e o navegador ainda não foram executados. Não declarar conectividade entre cidades nem aprovar posições de ilhas com esta amostra. Para o próximo lote (QA nível 100 regional), aproveitar essas coordenadas como janelas de investigação, selecionar pontos livres com a colisão real, provar as rotas com movimento real (não apenas destinos livres), registrar falhas e separar trechos terrestres de travessias ainda inexistentes. O QA deve conferir acesso e retorno das entradas costeiras, sementes extremas, e impedir que uma derrota seja mascarada. A travessia marítima, o destino do Hipocampo, a geometria das ilhas nomeadas e o futuro das estradas oceânicas são decisões de implementação posteriores; não adicionar pontes fictícias, desbloquear água globalmente nem mudar a geração nesta auditoria.
+
 ## 4. Oeste: a cidade dos gigantes e as torres
 
 **Hoje:** 4 criaturas elite (salamandra, draconato, golem de basalto, grifo); sem cidade ([BESTIARIO_OESTE.md](BESTIARIO_OESTE.md) tem 25 propostas).
