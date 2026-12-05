@@ -178,7 +178,6 @@
 - [`docs/adr/0102-tocas-e-atalhos-da-masmorra-das-raizes.md`](../../docs/adr/0102-tocas-e-atalhos-da-masmorra-das-raizes.md)
 - [`docs/adr/0103-baus-das-tocas.md`](../../docs/adr/0103-baus-das-tocas.md)
 - [`docs/adr/0104-a-raiz-velha.md`](../../docs/adr/0104-a-raiz-velha.md)
-- [`docs/adr/0105-pontos-de-coleta.md`](../../docs/adr/0105-pontos-de-coleta.md)
 - [`docs/adr/0106-vida-na-capital.md`](../../docs/adr/0106-vida-na-capital.md)
 - [`docs/adr/0107-transicao-suave-do-solo.md`](../../docs/adr/0107-transicao-suave-do-solo.md)
 - [`docs/adr/0108-moradores-da-capital.md`](../../docs/adr/0108-moradores-da-capital.md)

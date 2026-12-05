@@ -2,6 +2,14 @@
 
 A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somente ADRs retirados da pasta ativa após validação. O número não pode ser reutilizado; o texto original continua acessível no histórico do Git.
 
+## 0105
+
+**Pontos de coleta da Masmorra das Raízes.** Cada andar tem três pontos alcançáveis, a pelo menos 150 px da entrada, 110 px da escada e 120 px entre si. Os cogumelos rendem Esporos de Cogumelo. As raízes rendem Raiz Retorcida nos dois primeiros andares e Seiva Viva a partir do terceiro. A coleta ocorre a menos de 28 px se a pilha comportar o material, até 99 unidades, e registra o ponto no save. Ele brota no mesmo lugar após 300 segundos de jogo quando o herói está a pelo menos 140 px. O brilho dos tufos pulsa e seu desenho entra na fila ordenada por profundidade com baús, moedas e criaturas. As outras cavernas ficam fora desta decisão.
+
+**Evidência.** Na base `11f8b7ab67ed7133cf1ad5691a4b8cd677e40938`, passaram [12 unitários de coleta](../tests/cave-gathering.test.ts) e 2 casos direcionados de Playwright. Desktop e Android emulado colheram esporos, conferiram a bolsa e voltaram ao ponto após recarregar sem duplicação. No Android emulado, a entrada foi por toque e a caminhada por teclado. A renovação e as raízes foram confirmadas no motor. Os dois desenhos passaram no [contrato de arte](../tests/art-contract.test.ts) como peças `prop`. A ligação dos tufos à fila de profundidade foi conferida no teste de coleta e no renderer.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/11f8b7ab67ed7133cf1ad5691a4b8cd677e40938/docs/adr/0105-pontos-de-coleta.md).
+
 ## 0117
 
 **Flechas do Arqueiro, compra e escolha.** Junco custa 1 Terrania Gold por flecha e Ferro custa 3 e soma 3 ao dano do arco. A aljava guarda até 99 de cada tipo. Orlan vende pacotes de 10, com preço por flecha. Só o último pacote pode ser parcial, quando completa a aljava. Sem saldo para o pacote, a operação deixa carteira e aljava intactas. Só o Arqueiro vivo compra. O jogador pode escolher um tipo disponível. Quando o tipo em uso acaba, a aljava passa ao outro se houver munição. A compra em aljava vazia e a normalização do save também selecionam um tipo disponível.
