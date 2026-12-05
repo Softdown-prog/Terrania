@@ -4,6 +4,7 @@
  * cabeça; ferido, mostra cortes no peito e no rosto. Não decide acerto, dano nem empurrão.
  */
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import { OUTLINE } from "../../shared/southGeometry.ts";
@@ -154,6 +155,7 @@ export function drawSnowBarbarian(ctx: CanvasRenderingContext2D, c: Palette, tim
 }
 
 export function renderSnowBarbarianCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "snow-barbarian", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawSnowBarbarian(surface, colors, t, motion), 17);
 }

@@ -4,6 +4,7 @@
  * metade ou menos (`wound` ≥ 0,5: a fúria) os olhos ardem em vermelho, a boca se abre num grito, as veias saltam e sai vapor da cabeça. Não decide acerto, dano nem fúria.
  */
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import { OUTLINE } from "../../shared/southGeometry.ts";
@@ -152,6 +153,7 @@ export function drawSnowBerserker(ctx: CanvasRenderingContext2D, c: Palette, tim
 }
 
 export function renderSnowBerserkerCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "snow-berserker", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawSnowBerserker(surface, colors, t, motion), 16);
 }

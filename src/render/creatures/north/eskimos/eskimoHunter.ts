@@ -4,6 +4,7 @@
  * (`bite`), o braço recua e a lança se inclina para trás; ferido, mostra cortes na parca e no rosto. Não decide acerto, dano nem saque.
  */
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import { OUTLINE } from "../../shared/southGeometry.ts";
@@ -147,6 +148,7 @@ export function drawEskimoHunter(ctx: CanvasRenderingContext2D, c: Palette, time
 }
 
 export function renderEskimoHunterCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "eskimo-hunter", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawEskimoHunter(surface, colors, t, motion), 15);
 }
