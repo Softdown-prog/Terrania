@@ -1,6 +1,6 @@
 # ADR 0232 — Lote 5 do Norte em 3D: Dragão de Gelo Jovem e Elemental de Gelo
 
-**Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado).
+**Estado:** aprovado pelo dono e mesclado (PR #153, 2026-12-05).
 
 ## Contexto
 Continua a conversão dos monstros para sprites 3D pré-renderizados por região (ADR 0224 a 0231). Depois deste lote só restam no Norte os humanoides, que pedem um esqueleto bípede novo no kit.

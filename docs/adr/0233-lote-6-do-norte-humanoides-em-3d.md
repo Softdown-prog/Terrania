@@ -1,6 +1,6 @@
 # ADR 0233 — Lote 6 do Norte em 3D: os humanoides (esquimós, bárbaros e cavaleiro congelado)
 
-**Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado).
+**Estado:** aprovado pelo dono e mesclado (PR #153, 2026-12-05).
 
 ## Contexto
 Os lotes 1 a 5 cobriram os animais, os brutamontes, os espíritos, o gigante, o dragão e o elemental. Sobravam os personagens em forma de pessoa, que pediam um esqueleto bípede de pessoa no kit.

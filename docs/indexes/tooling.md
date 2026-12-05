@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (89)
+## Todos os arquivos deste módulo (93)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -54,6 +54,8 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/eskimo_hunter.py`](../../scripts/sprites3d/eskimo_hunter.py)
 - [`scripts/sprites3d/eskimo_shaman.py`](../../scripts/sprites3d/eskimo_shaman.py)
 - [`scripts/sprites3d/find-spawn.mts`](../../scripts/sprites3d/find-spawn.mts)
+- [`scripts/sprites3d/frost_banshee.py`](../../scripts/sprites3d/frost_banshee.py)
+- [`scripts/sprites3d/frost_spirit.py`](../../scripts/sprites3d/frost_spirit.py)
 - [`scripts/sprites3d/frozen_knight.py`](../../scripts/sprites3d/frozen_knight.py)
 - [`scripts/sprites3d/glacial_wolf.py`](../../scripts/sprites3d/glacial_wolf.py)
 - [`scripts/sprites3d/ice_dragon.py`](../../scripts/sprites3d/ice_dragon.py)
@@ -74,6 +76,8 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
 - [`scripts/sprites3d/recipes/eskimo-hunter.recipe.json`](../../scripts/sprites3d/recipes/eskimo-hunter.recipe.json)
 - [`scripts/sprites3d/recipes/eskimo-shaman.recipe.json`](../../scripts/sprites3d/recipes/eskimo-shaman.recipe.json)
+- [`scripts/sprites3d/recipes/frost-banshee.recipe.json`](../../scripts/sprites3d/recipes/frost-banshee.recipe.json)
+- [`scripts/sprites3d/recipes/frost-spirit.recipe.json`](../../scripts/sprites3d/recipes/frost-spirit.recipe.json)
 - [`scripts/sprites3d/recipes/frozen-knight.recipe.json`](../../scripts/sprites3d/recipes/frozen-knight.recipe.json)
 - [`scripts/sprites3d/recipes/glacial-wolf.recipe.json`](../../scripts/sprites3d/recipes/glacial-wolf.recipe.json)
 - [`scripts/sprites3d/recipes/ice-dragon.recipe.json`](../../scripts/sprites3d/recipes/ice-dragon.recipe.json)
