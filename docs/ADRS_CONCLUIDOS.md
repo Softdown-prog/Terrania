@@ -2,6 +2,14 @@
 
 A lista de trabalho é [PENDENCIAS.md](PENDENCIAS.md). Este registro lista somente ADRs retirados da pasta ativa após validação. O número não pode ser reutilizado; o texto original continua acessível no histórico do Git.
 
+## 0117
+
+**Flechas do Arqueiro, compra e escolha.** Junco custa 1 Terrania Gold por flecha e Ferro custa 3 e soma 3 ao dano do arco. A aljava guarda até 99 de cada tipo. Orlan vende pacotes de 10, com preço por flecha. Só o último pacote pode ser parcial, quando completa a aljava. Sem saldo para o pacote, a operação deixa carteira e aljava intactas. Só o Arqueiro vivo compra. O jogador pode escolher um tipo disponível. Quando o tipo em uso acaba, a aljava passa ao outro se houver munição. A compra em aljava vazia e a normalização do save também selecionam um tipo disponível.
+
+**Evidência.** Na base `4756f775eddf226e17fbb87e4bf904257bdce478`, passaram [8 unitários](../tests/archer-arrows.test.ts), incluindo dano, aljava com os dois tipos, escolha manual, troca automática, persistência de tipo e contagens, compra e mensagens. Passaram 14 casos de Playwright em desktop e Android emulado, oito oficiais e seis complementares. A matriz do motor conferiu 8.000 combinações de saldo, espaço e pedido. No Orlan, 3 flechas de Ferro completaram a pilha de 96 por 9 Terrania Gold, e com 8 a compra ficou bloqueada. Android físico ficou fora da validação.
+
+[ADR original no histórico](https://github.com/Softdown-prog/Terrania/blob/4756f775eddf226e17fbb87e4bf904257bdce478/docs/adr/0117-arqueiro-a3a-flechas-e-compra.md).
+
 ## 0134
 
 **Velocidade de caminhada por nível.** A velocidade base da vocação é multiplicada por `1 + 0,001 × (nível − 1)`, com nível efetivo entre 1 e 100. O bônus vai de 0 a 9,9% e vale na superfície e na caverna. A escala é derivada do nível na criação, no carregamento, no renascimento e na subida de nível, sem campo adicional no save. A montaria multiplica a velocidade resultante. A exibição do bônus na ficha e mudanças na velocidade dos monstros ficam fora desta decisão.
