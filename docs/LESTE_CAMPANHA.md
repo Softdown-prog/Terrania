@@ -19,7 +19,7 @@ As faixas propostas (40–50 na cidade, 50–75 nas ilhas hostis, 90–100 no ex
 | Lote | Missão | Gatilho | Objetivos | Recompensa / estado |
 | --- | --- | --- | --- | --- |
 | L1 | **O Eco das Marés** | Entrar em uma **Gruta das Marés** real | Descer ao 3º andar, Olho da Tempestade, e derrotar a Serpente Abissal como chefe | **Integrado nesta branch:** progresso salvo, diário e combate existente oferecem experiência e saque, sem pagamento adicional |
-| L1 | **A Luz do Farol** | Interagir com um `coast-beacon` existente | Examinar o farol, investigar 2 locais próximos, voltar ao farol | **A fazer:** interação, marcador de descoberta e estado persistente; nenhuma posição fixa inventada |
+| L1 | **A Luz dos Três Faróis** | Aproximar-se de um `coast-beacon` real e alcançável | Registrar três faróis diferentes na Costa das Ilhas (progresso salvo e diário) | **Integrado nesta branch:** sem NPC ou asset novo, sem pagamento extra; falta homologação em gameplay |
 | L1 | **Carapaças dos Recifes** | Acesso ao litoral (NPC futuro ou evento de exploração) | Derrotar caranguejos de coral e obter Fragmentos de Coral | **A fazer:** aceitação, contagem de saque e entrega segura; materiais existentes |
 | L2 | **Tinta nas Correntes** | Após O Eco das Marés | Caçar polvos abissais e recuperar Bolsas de Tinta Abissal nas praias e grutas | **A fazer:** objetivo de coleta, consumo atômico e recompensa ao entregar |
 | L2 | **Cartas Entre Ilhas** | Chegar ao futuro porto da Ilha da Tartaruga | Descobrir estações e entregar cartas por uma rota de barco | **A fazer:** porto/condutor, descoberta, viagem e NPCs; sem teleporte para coordenadas inexistentes |
@@ -41,7 +41,9 @@ As faixas propostas (40–50 na cidade, 50–75 nas ilhas hostis, 90–100 no ex
 
 - `src/dungeons/east/gruta-das-mares.ts`: ficha da masmorra com os dados atuais, agregada em `DUNGEONS`. O motor existente cria escadas, andares, encontros e chefe.
 - `src/engine/quests/east/expedition/`: estado, normalização e regras puras da expedição. Começa **somente quando o jogador entra numa caverna que realmente sorteou esta masmorra**; só marca o chefe ao receber a morte da instância `:boss` da mesma gruta.
-- `src/engine/quests/journal/east.ts`: as três etapas visíveis no diário; sem guia para coordenadas falsas.
+- `src/engine/quests/journal/east.ts` e `eastBeacons.ts`: as etapas de duas missões visíveis no diário; sem guia para coordenadas falsas.
+- `src/world/east/nearBeacon.ts` e `src/engine/quests/east/beacons/`: reconhecimento de marcos reais na superfície, estado e normalização dos três faróis.
+- [ADR 0243](adr/0243-leste-expedicao-farois-e-dependencias-visuais.md): contratos e **inventário explícito de lógica futura, mundo/NPC/asset ainda inexistentes**.
 - `OfflineSimulation`, `localSave`, `Game` e `CaveRewards`: integração do progresso na exploração e com o save. O saque e XP são os existentes; **não há prêmio monetário adicional**.
 
 ## Validação antes de mesclar
