@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (121)
+## Todos os arquivos deste módulo (123)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -42,6 +42,8 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/qa-bot.mjs`](../../scripts/qa-bot.mjs)
 - [`scripts/resolve-worker-target.mjs`](../../scripts/resolve-worker-target.mjs)
 - [`scripts/routes.json`](../../scripts/routes.json)
+- [`scripts/scenery3d/broadleaf.py`](../../scripts/scenery3d/broadleaf.py)
+- [`scripts/scenery3d/export_broadleaf.py`](../../scripts/scenery3d/export_broadleaf.py)
 - [`scripts/sprites3d/README.md`](../../scripts/sprites3d/README.md)
 - [`scripts/sprites3d/add_west.py`](../../scripts/sprites3d/add_west.py)
 - [`scripts/sprites3d/arctic_fox.py`](../../scripts/sprites3d/arctic_fox.py)
