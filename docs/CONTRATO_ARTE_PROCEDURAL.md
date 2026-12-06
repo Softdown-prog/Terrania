@@ -8,6 +8,12 @@ Em arte procedural, desenhos ricos costumam ter muitas linhas, mas **linhas não
 
 **Peça de referência:** [`src/render/reference/barrelReference.ts`](../src/render/reference/barrelReference.ts) (~110 linhas, comentadas por camada). Copie a **estrutura**, não os números. É auditada como qualquer peça do jogo.
 
+## Exceção de árvore verde 3D pré-renderizada (ADR 0243, 2026-12-06)
+
+O dono aprovou visualmente a árvore verde produzida pelo Blender e autorizou sua integração ao Terrania. **Somente** a copa verde comum (não pinheiros, gelo, edifícios, nem o resto do cenário) passa a preferir o PNG de `public/scenery/broadleaf-3d.png`. O caminho permanece centralizado no leitor existente `src/render/sprites/spriteSheet.ts`; a lista fechada de arquivos com permissão para carregar imagens **não é ampliada**. O renderizador preserva o `paintBroadleaf` e `paintTrunk` originais como fallback, mantém os pés no mesmo ponto, o vento, o espelhamento determinístico e as mesmas regras de colisão no mundo.
+
+O PNG é produzido por geometria Blender genuína com receita em `scripts/scenery3d/`, resolução 2× para 82×87 unidades do mundo, fundo transparente e teto de 80 KiB. Os testes verificam dimensões, contrato de fallback e que pinheiros não usam o novo sprite. A aprovação do A/B isolado não substitui smoke real no navegador desktop/Android nem autoriza trocar outros objetos sem revisão.
+
 ## As nove camadas (nesta ordem)
 
 1. **Sombra de contato** — `softShadow` antes de qualquer forma, para ancorar a peça no chão.
