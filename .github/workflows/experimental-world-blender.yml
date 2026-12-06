@@ -1,4 +1,4 @@
-name: Experimental world prerender (isolated)
+name: Experimental Terrania current-style 3D prerender
 
 on:
   push:
@@ -13,49 +13,58 @@ permissions:
   contents: read
 
 concurrency:
-  group: world-prerender-experiment-${{ github.ref }}
+  group: terrania-native-prerender-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  render-world-slice:
+  native-game-art-prerender:
     if: github.ref == 'refs/heads/experiment/world-terrain-blender-prerender-20261205'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
-      - name: Checkout isolated branch
+      - name: Checkout isolated prototype only
         uses: actions/checkout@v4
-      - name: Package actual Terrania screenshots as art references
-        run: |
-          mkdir -p /tmp/terrania-reference
-          cp docs/screenshots/jogo-alfa03.jpg /tmp/terrania-reference/
-          cp docs/screenshots/transicao-do-solo-antes-e-depois.png /tmp/terrania-reference/
-          cp docs/screenshots/viagem-pelo-mapa-andando.png /tmp/terrania-reference/
-          cp docs/screenshots/capital-com-vida.png /tmp/terrania-reference/
-          file /tmp/terrania-reference/*
-      - name: Upload actual screenshots for side-by-side visual matching
-        uses: actions/upload-artifact@v4
+      - name: Node.js 24 for Terrania native renderer
+        uses: actions/setup-node@v4
         with:
-          name: terrania-current-game-visual-references
-          path: /tmp/terrania-reference/
-          retention-days: 7
-      - name: Install Blender on hosted runner
+          node-version: '24'
+          cache: npm
+      - name: Install project tools without modifying production
+        run: npm ci --no-audit --no-fund
+      - name: Set up headless Chromium renderer
+        run: npx playwright install --with-deps chromium
+      - name: Export native Canvas terrain and object PNGs
+        run: node experiments/world-prerender/export_native_world.mjs /tmp/terrania-native
+      - name: Install Blender for offline experimental bake
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
           blender --version
-      - name: Render 3D scene to PNG without modifying runtime
+      - name: Build layered depth-aware 3D terrain using only current game artwork
         run: |
           mkdir -p /tmp/terrania-world-preview
-          blender -b -t 2 --python experiments/world-prerender/terrania_reference_slice.py -- /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
-      - name: Inspect PNG bytes and dimensions
+          blender -b -t 2 --python-exit-code 1 --python experiments/world-prerender/terrania_native_prerender.py -- /tmp/terrania-native /tmp/terrania-world-preview/terrania-current-style-prerender.png
+      - name: Verify PNG and source inventory
         run: |
-          file /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
-          sha256sum /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
-          du -h /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
-      - name: Upload image as isolated artifact
+          file /tmp/terrania-world-preview/terrania-current-style-prerender.png
+          sha256sum /tmp/terrania-world-preview/terrania-current-style-prerender.png
+          du -h /tmp/terrania-world-preview/terrania-current-style-prerender.png
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest=json.loads(Path('/tmp/terrania-native/manifest.json').read_text())
+          assert manifest['contract']=='TERRANIA_NATIVE_WORLD_SLICE_V1'
+          assert len(manifest['props'])>0
+          assert len(list(Path('/tmp/terrania-native').glob('prop-*.png')))==len(manifest['props'])
+          print('NATIVE_WORLD_VERIFIED props:',len(manifest['props']))
+          PY
+      - name: Upload real Blender PNG and render provenance
         uses: actions/upload-artifact@v4
         with:
-          name: terrania-faithful-current-visual-blender-experiment
-          path: /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
+          name: terrania-native-world-prerender-experiment
+          path: |
+            /tmp/terrania-world-preview/terrania-current-style-prerender.png
+            /tmp/terrania-native/terrain-from-game.png
+            /tmp/terrania-native/manifest.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
