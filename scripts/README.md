@@ -33,3 +33,7 @@ Gera PNGs sem edição e `captures.json` com hashes, seed/ID e posição do save
 fotografa o cavaleiro real, sem substituir o jogo. Referências medidas são
 guardadas por montaria em `mounts/references/`; fontes/receitas de autoria
 candidatas ficam no CH até o aceite. [Guia](../docs/MONTARIAS_3D.md).
+
+`node scripts/sprites3d/mounts/preview.mjs <proxy-CH> [saída]` compõe as oito
+vistas e quatro fases laterais com o herói procedural real. Confere hashes e
+bob, grava pranchas e recibo; não integra imagens ao render ativo.

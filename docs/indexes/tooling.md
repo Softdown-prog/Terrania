@@ -13,8 +13,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 - [`scripts/sprites3d/mounts/measure_reference.mjs`](../../scripts/sprites3d/mounts/measure_reference.mjs)
+- [`scripts/sprites3d/mounts/preview.mjs`](../../scripts/sprites3d/mounts/preview.mjs)
 
-## Todos os arquivos deste módulo (124)
+## Todos os arquivos deste módulo (125)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -76,6 +77,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mountain_ghost.py`](../../scripts/sprites3d/mountain_ghost.py)
 - [`scripts/sprites3d/mounts/layout.json`](../../scripts/sprites3d/mounts/layout.json)
 - [`scripts/sprites3d/mounts/measure_reference.mjs`](../../scripts/sprites3d/mounts/measure_reference.mjs)
+- [`scripts/sprites3d/mounts/preview.mjs`](../../scripts/sprites3d/mounts/preview.mjs)
 - [`scripts/sprites3d/mounts/references/warhorse.json`](../../scripts/sprites3d/mounts/references/warhorse.json)
 - [`scripts/sprites3d/preview.mjs`](../../scripts/sprites3d/preview.mjs)
 - [`scripts/sprites3d/recipes/arctic-fox.recipe.json`](../../scripts/sprites3d/recipes/arctic-fox.recipe.json)

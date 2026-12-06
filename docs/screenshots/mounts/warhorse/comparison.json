@@ -1,0 +1,52 @@
+{
+  "contract": "TERRANIA_MOUNT_COMPARISON_V1",
+  "status": "review-required-not-gameplay",
+  "sourceFingerprint": "842a5112ef05df7a915c775cfc36c66a24205cfe99122bf3acd91bb0f778c8ef",
+  "gameContractCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "proxySha256": "19651c5f87ce021699efcd478a472e73539e8891a4c6735c34879b0aea3264c2",
+  "walkProxySha256": "6c2fcc3e492ab447b260a6fa27101b8260366b1dcde5e20e28f2fcff4768aa8e",
+  "previewScriptSha256": "f1662054ce1a8324a84e0c03cdfa5f990bc0d0e1b42096ad089e7e1700ae6b4d",
+  "rendererBundleSha256": "f8328cabdee851eb742d1ef0a725cee3faed75c658a1caf85d1e5cf60375af3c",
+  "checks": {
+    "dimensions": [
+      1792,
+      224
+    ],
+    "deltaChecks": [
+      {
+        "frame": "side_0.png",
+        "seatDelta": 0,
+        "heroBob": 0,
+        "error": 0
+      },
+      {
+        "frame": "side_1.png",
+        "seatDelta": 0,
+        "heroBob": 0,
+        "error": 0
+      },
+      {
+        "frame": "side_4.png",
+        "seatDelta": -1.0999984741210938,
+        "heroBob": -1.1,
+        "error": 0.0000015258789063388178
+      },
+      {
+        "frame": "side_7.png",
+        "seatDelta": 0,
+        "heroBob": -1.3471114790620887e-16,
+        "error": 1.3471114790620887e-16
+      },
+      {
+        "frame": "side_10.png",
+        "seatDelta": -1.0999984741210938,
+        "heroBob": -1.1,
+        "error": 0.0000015258789063388178
+      }
+    ]
+  },
+  "screenshots": {
+    "comparison.png": "ced634f63f4f1ad17a2223054a87e651053224dc6676dfd3c224e94b882d9330",
+    "rider-walk.png": "e2aa8709804ceb4ffba8f804c5c10c4be3ca1ea8036680fee7e28bbbb9b83a1e"
+  }
+}
