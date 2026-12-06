@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (373)
+## Todos os arquivos deste módulo (374)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -222,6 +222,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/layering.test.ts`](../../tests/layering.test.ts)
 - [`tests/lighting.test.ts`](../../tests/lighting.test.ts)
 - [`tests/loot-icons.test.ts`](../../tests/loot-icons.test.ts)
+- [`tests/loot/loot-icon-atlas.test.ts`](../../tests/loot/loot-icon-atlas.test.ts)
 - [`tests/mage-cast.test.ts`](../../tests/mage-cast.test.ts)
 - [`tests/mage-combat.test.ts`](../../tests/mage-combat.test.ts)
 - [`tests/mage-gear-bonus.test.ts`](../../tests/mage-gear-bonus.test.ts)

@@ -1,3 +1,5 @@
+import { LOOT_ATLAS } from './loot-icon-atlas.ts';
+
 /**
  * Aparência procedural dos itens que os monstros deixam (ADR 0239). Só apresentação: nenhuma regra de jogo passa por aqui.
  *
@@ -167,4 +169,15 @@ export function lootLook(name: string): LootLook {
 /** As variáveis CSS (texto de estilo) que pintam o ícone. */
 export function lootTint(palette: LootPalette): string {
   return `--la: ${palette.a}; --lb: ${palette.b}; --lc: ${palette.c}`;
+}
+
+/** A chave do ícone 3D pré-renderizado (ADR 0242): forma + as três cores, a combinação que a folha `public/loot/loot-icons.png` guarda. */
+export function lootAtlasKey(look: LootLook): string {
+  return `${look.shape}|${look.palette.a}|${look.palette.b}|${look.palette.c}`;
+}
+
+/** A posição do ícone 3D na folha (índice de `LOOT_ATLAS.keys`), ou null quando essa combinação ainda não foi renderizada (o jogo desenha o SVG). */
+export function lootAtlasCell(look: LootLook): number | null {
+  const i = (LOOT_ATLAS.keys as readonly string[]).indexOf(lootAtlasKey(look));
+  return i < 0 ? null : i;
 }
