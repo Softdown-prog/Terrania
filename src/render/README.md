@@ -252,3 +252,10 @@ O compositor e o anel de preparo recebem `Pick<Palette, "accent">`, único campo
 da paleta que usam, aceitando também `ColorRamp` e `Ramp` sem campos artificiais.
 Regressões: `tests/creatures/west-sprites.test.ts` e
 `tests/browser/west-sprites.spec.ts`, além das auditorias comuns de sprites e caminhada.
+
+## Piloto de folhas dos heróis
+
+O [ADR 0260](../../docs/adr/0260-piloto-de-folhas-dos-herois.md) descreve a
+cobertura experimental do Mago V3, Druida V2 e Cavaleiro V2, incluindo a
+seleção do render procedural por equipamento e estado.
+
