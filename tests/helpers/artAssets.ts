@@ -21,6 +21,7 @@ import { renderTideHunterTritonCreature } from "../../src/render/creatures/east/
 import { renderMossSlimeCreature, drawMossSlime, CREATURE_PALETTE as MOSS_SLIME_PALETTE } from "../../src/render/creatures/center/slimes/mossSlime.ts";
 import { renderVineSnakeCreature, drawVineSnake, CREATURE_PALETTE as VINE_SNAKE_PALETTE } from "../../src/render/creatures/center/snakes/vineSnake.ts";
 import { renderRootBeetleCreature, drawRootBeetle, CREATURE_PALETTE as ROOT_BEETLE_PALETTE } from "../../src/render/creatures/center/beetles/rootBeetle.ts";
+import { drawApple, drawAppleTreeFruit } from "../../src/render/props/appleFruit.ts";
 import { drawLeg, legPose, type LegSpec } from "../../src/render/creatures/shared/anatomy/limbs.ts";
 import { furAlong, furFlow } from "../../src/render/creatures/shared/anatomy/fur.ts";
 import { CREATURE_PALETTE as WOLF_FUR_PALETTE } from "../../src/render/creatures/center/wolves/grayWolf.ts";
@@ -245,6 +246,8 @@ export const ASSETS: ArtAsset[] = [
   // As quatro peças que só o Mago veste, sozinhas, cada uma cumprindo o piso das peças pequenas (ADR 0067).
   { id: "mago: cabeça jovem de frente", tier: "prop", fn: "drawMageHead", draw: c => drawMageHead(c, mageCtx()) },
   { id: "mago: cabeça jovem de lado", tier: "prop", fn: "drawMageHead", draw: c => drawMageHead(c, mageCtx({ side: 1, faceX: 1, faceY: 0 })) },
+  { id: "macieira: maçã", tier: "prop", fn: "drawApple", draw: c => drawApple(c, 0, -8, 4.2) },
+  { id: "macieira: maçãs na copa", tier: "prop", fn: "drawAppleTreeFruit", draw: c => drawAppleTreeFruit(c, 0, 0, 1234, 5678, 0.5, false) },
   { id: "arqueiro: cabeça de frente", tier: "prop", fn: "drawArcherHead", draw: c => drawArcherHead(c, mageCtx()) },
   { id: "arqueiro: cabeça de lado", tier: "prop", fn: "drawArcherHead", draw: c => drawArcherHead(c, mageCtx({ side: 1, faceX: 1, faceY: 0 })) },
   { id: "arqueiro: cabeça de costas", tier: "prop", fn: "drawArcherHead", draw: c => drawArcherHead(c, mageCtx({ back: true, faceY: -1 })) },

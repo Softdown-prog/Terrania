@@ -1,3 +1,4 @@
+import { drawAppleTreeFruit } from "../render/props/appleFruit.ts";
 import { drawCaveChest } from "../render/caveChestArt.ts";
 import { drawCaveHerb } from "../render/caveHerbArt.ts";
 import { RegionalMonster } from "../actors/RegionalMonster.ts";
@@ -91,20 +92,6 @@ function drawCompanion(ctx: CanvasRenderingContext2D, companion: CompanionView, 
   }
 }
 
-/** Maçãs na copa de uma macieira que ainda não foi colhida (ADR 0184): pontinhos vermelhos com brilho, no tamanho da árvore. */
-function drawApples(ctx: CanvasRenderingContext2D, sx: number, sy: number, variant: number, faded: boolean): void {
-  const scale = 0.86 + variant * 0.24;
-  ctx.save();
-  if (faded) ctx.globalAlpha = 0.36;
-  for (const [dx, dy] of [[-19, -60], [13, -74], [3, -47], [-7, -89], [22, -52]] as const) {
-    const x = sx + dx * scale, y = sy + dy * scale;
-    ctx.fillStyle = '#9c1f1f'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#e04a3f'; ctx.beginPath(); ctx.arc(x - 0.6, y - 0.6, 2.6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,230,220,0.75)'; ctx.fillRect(Math.round(x - 1.6), Math.round(y - 1.8), 1, 1);
-  }
-  ctx.restore();
-}
-
 /** Shared by the game and honest, static world previews on the website. */
 export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRenderer,
   cameraX: number, cameraY: number, width: number, height: number,
@@ -132,7 +119,7 @@ export function drawWorldView(ctx: CanvasRenderingContext2D, world: WorldRendere
       Math.abs(player.x - prop.x) < (prop.kind === 'arch' ? 22 : 32) && player.y < prop.y && player.y > prop.y - 65;
     actors.push({ y: prop.y, draw: () => {
       renderScenery(ctx, prop, prop.x - left, prop.y - top, time, faded);
-      if (prop.fruitId && !fruitTaken?.(prop.fruitId)) drawApples(ctx, prop.x - left, prop.y - top, prop.variant, faded);
+      if (prop.fruitId && !fruitTaken?.(prop.fruitId)) drawAppleTreeFruit(ctx, prop.x - left, prop.y - top, prop.x, prop.y, prop.variant, faded);
     } });
   }
   // Each visible cell is checked once; entrances are genuine surface positions.
