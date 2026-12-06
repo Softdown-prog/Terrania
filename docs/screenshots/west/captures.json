@@ -1,0 +1,244 @@
+{
+  "contract": "TERRANIA_WEST_GAMEPLAY_CAPTURE_V1",
+  "status": "pass",
+  "reproduction": "npm run dev; node scripts/sprites3d/west/capture_game.mjs",
+  "environment": "Chromium; Android emula Pixel 5, sem benchmark de aparelho físico",
+  "imageEditing": "nenhuma; PNGs diretos do navegador; painéis fechados pela UI",
+  "captures": [
+    {
+      "profile": "desktop",
+      "kind": "basalt-golem",
+      "naturalId": "regional:842136:-240:-60:1",
+      "hero": {
+        "x": -122672,
+        "y": -30288
+      },
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "desktop/basalt-golem-game.png",
+          "sha256": "bce23d398c3ff36cfa868cc5b637c0218f99776010ca7049da3c03a29b9b364a",
+          "bytes": 859908
+        },
+        {
+          "file": "desktop/basalt-golem-combate.png",
+          "sha256": "91db569c12a55d5ddd78da7ad39b8c1231681c138842b812d6a5da4227d17472",
+          "bytes": 859498
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "kind": "cliff-draconid",
+      "naturalId": "regional:842136:-234:25:0",
+      "hero": {
+        "x": -119792,
+        "y": 13040
+      },
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "desktop/cliff-draconid-game.png",
+          "sha256": "1a02cac0807132d8cb192cba2d6b343f451cb2417891da2ca855b5a07283e0e3",
+          "bytes": 958928
+        },
+        {
+          "file": "desktop/cliff-draconid-combate.png",
+          "sha256": "79fae2829d6c2cbd158fbc55f1c3a725cb8443ecb77ce1177ef59dfa06e415d2",
+          "bytes": 957316
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "kind": "summit-griffin",
+      "naturalId": "regional:842136:-240:36:0",
+      "hero": {
+        "x": -122832,
+        "y": 18992
+      },
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "desktop/summit-griffin-game.png",
+          "sha256": "706381cb9c6da663316ecf04692d0df7e96f06b90113a74a1f54fe92bc94a12f",
+          "bytes": 840555
+        },
+        {
+          "file": "desktop/summit-griffin-combate.png",
+          "sha256": "d51da06a3e8d59bcfcfb3199e7f57f54ae4184df06864c65e0b94336d1ffb8e5",
+          "bytes": 849054
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "kind": "magma-salamander",
+      "naturalId": "regional:842136:-226:6:0",
+      "hero": {
+        "x": -115472,
+        "y": 3504
+      },
+      "columns": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "desktop/magma-salamander-game.png",
+          "sha256": "62de87f3ced6ae61bf6c39b8fc1e283f0f8efcc0e83b1e83d1279dfe481894b6",
+          "bytes": 1046822
+        },
+        {
+          "file": "desktop/magma-salamander-combate.png",
+          "sha256": "7e65afbee32933b71311a42888a7ebf0e284d50c5e1c439799db292ac7cae078",
+          "bytes": 1046810
+        }
+      ]
+    },
+    {
+      "profile": "android",
+      "kind": "basalt-golem",
+      "naturalId": "regional:842136:-240:-60:1",
+      "hero": {
+        "x": -122672,
+        "y": -30288
+      },
+      "columns": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "android/basalt-golem-game.png",
+          "sha256": "227db5f6cb10db298deefeb573e6670e91fd75ae31e8856e5d1bee941857658c",
+          "bytes": 923088
+        },
+        {
+          "file": "android/basalt-golem-combate.png",
+          "sha256": "ad38a6abe794f250fdd51129715f38fb993a57d2e902854d55b6f467bbea6f65",
+          "bytes": 918382
+        }
+      ]
+    },
+    {
+      "profile": "android",
+      "kind": "cliff-draconid",
+      "naturalId": "regional:842136:-234:25:0",
+      "hero": {
+        "x": -119792,
+        "y": 13040
+      },
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "android/cliff-draconid-game.png",
+          "sha256": "c11880f334229fad3341192c738652f91164713d77e535d490d40f513c471091",
+          "bytes": 1082826
+        },
+        {
+          "file": "android/cliff-draconid-combate.png",
+          "sha256": "a7ce046ebfd20dee562ba95687ec3577a2d00d48b614ab72b1c25a55e5e03f24",
+          "bytes": 1080151
+        }
+      ]
+    },
+    {
+      "profile": "android",
+      "kind": "summit-griffin",
+      "naturalId": "regional:842136:-240:36:0",
+      "hero": {
+        "x": -122832,
+        "y": 18992
+      },
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "android/summit-griffin-game.png",
+          "sha256": "0c2cb06f39f9c2b0e1ed9961a572ce30713d87975a9341b5009cffac21eead59",
+          "bytes": 849288
+        },
+        {
+          "file": "android/summit-griffin-combate.png",
+          "sha256": "f3f13ed7842073588a575739e0b11b9eb8263ecea19db4b046e2451d19cd429d",
+          "bytes": 847056
+        }
+      ]
+    },
+    {
+      "profile": "android",
+      "kind": "magma-salamander",
+      "naturalId": "regional:842136:-226:6:0",
+      "hero": {
+        "x": -115472,
+        "y": 3504
+      },
+      "columns": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        {
+          "file": "android/magma-salamander-game.png",
+          "sha256": "819414e533d78c9c4fd1d0782d3b74c14450f97be2948df114780ee56a75731b",
+          "bytes": 1160708
+        },
+        {
+          "file": "android/magma-salamander-combate.png",
+          "sha256": "10d8334a0f4fd314142274d2a8f219a04736c8b8d539a6a0658d7da1176a7a73",
+          "bytes": 1158605
+        }
+      ]
+    }
+  ]
+}

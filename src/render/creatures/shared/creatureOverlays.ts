@@ -10,7 +10,7 @@ export const drawHurtGlow = (ctx: CanvasRenderingContext2D, hurtTime: number): v
 };
 
 /** Anel de energia do preparo (`casting` de 0 a 1), na cor de destaque da paleta. */
-export const drawCastRing = (ctx: CanvasRenderingContext2D, c: Palette, casting: number): void => {
+export const drawCastRing = (ctx: CanvasRenderingContext2D, c: Pick<Palette, "accent">, casting: number): void => {
   if (casting <= 0) return;
   ctx.strokeStyle = rgba(c.accent, .44 + clamp01(casting) * .5);
   ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -23, 20, 0, TAU); ctx.stroke();

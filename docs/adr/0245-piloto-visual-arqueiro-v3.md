@@ -17,4 +17,4 @@ O manifesto, a receita, os metadados e o relatório de hashes originais ficam em
 - [Sequência 1× em Android emulado](../screenshots/archer-v3/android-superficie-caverna-1x.png)
 - [Recorte de `npm run art:preview`](../screenshots/archer-v3/reserva-procedural.png)
 
-A normalização de 70 px da silhueta em repouso, decidida pelo dono, usa o mesmo fator uniforme do ADR 0244 também nas duas folhas do Arqueiro, preservando pivô, máscara e dados originais. As capturas anteriores são históricas.
+A normalização de 70 px da silhueta em repouso, decidida pelo dono, usa o mesmo fator uniforme do ADR 0260 também nas duas folhas do Arqueiro, preservando pivô, máscara e dados originais. As capturas anteriores são históricas.
