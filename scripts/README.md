@@ -19,7 +19,7 @@
 `sprites3d/west/` guarda um modelo por criatura e `provenance/<espécie>.json` com
 fontes aprovadas e validação da exportação CH. Receitas carimbadas permanecem em
 `sprites3d/recipes/`, e o estúdio único é o de `sprites3d/studio/`.
-Reprodução e motivo da etapa paleta/compressão: [ADR 0239](../docs/adr/0239-oeste-sprites-3d-ch-blender.md).
+Reprodução e motivo da etapa paleta/compressão: [ADR 0241](../docs/adr/0241-oeste-sprites-3d-ch-blender.md).
 
 `node scripts/sprites3d/west/capture_game.mjs [saída]`, com `npm run dev` ativo,
 registra as quatro espécies ao lado do herói em desktop e emulação Pixel 5.
