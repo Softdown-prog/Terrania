@@ -1,0 +1,151 @@
+{
+  "heroId": "knight",
+  "action": "combat",
+  "blenderVersion": "5.3.0",
+  "samples": 64,
+  "renderSeconds": 300.4,
+  "pivot": {
+    "footX": 80,
+    "footY": 123
+  },
+  "pxPerUnit": 2.0,
+  "recipeContract": "TERRANIA_HERO_3D_EXPERIMENT_V1",
+  "trueColor": {
+    "file": "knight_combat.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 296561,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "53306768ec705257075e6422a7b163bfeb1a2270f5704075cefe6ff6ac1c465b",
+    "quantization": "none"
+  },
+  "palette256": {
+    "file": "knight_combat_palette256.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 197294,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "cfea090305621d92cb3fd6fd22c91ee4e056080e968905cfbc02501a4cf71b4d",
+    "quantization": "palette256"
+  },
+  "validationTrueColor": {
+    "status": "pass",
+    "file": "knight_combat.png",
+    "bytes": 296561,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "53306768ec705257075e6422a7b163bfeb1a2270f5704075cefe6ff6ac1c465b",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2865,
+      "silhouetteChange": 0.3302
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 32.0,
+        "idleHeightUnits": 44.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 32.0,
+        "idleHeightUnits": 38.5,
+        "footOffsetPxRange": [
+          0,
+          4
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 31.0,
+        "idleHeightUnits": 43.0,
+        "footOffsetPxRange": [
+          1,
+          5
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 31.0,
+        "idleHeightUnits": 40.0,
+        "footOffsetPxRange": [
+          4,
+          21
+        ]
+      }
+    },
+    "errors": []
+  },
+  "validationPalette256": {
+    "status": "pass",
+    "file": "knight_combat_palette256.png",
+    "bytes": 197294,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "cfea090305621d92cb3fd6fd22c91ee4e056080e968905cfbc02501a4cf71b4d",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2848,
+      "silhouetteChange": 0.3302
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 32.0,
+        "idleHeightUnits": 44.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 32.0,
+        "idleHeightUnits": 38.5,
+        "footOffsetPxRange": [
+          0,
+          4
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 31.0,
+        "idleHeightUnits": 43.0,
+        "footOffsetPxRange": [
+          1,
+          5
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 31.0,
+        "idleHeightUnits": 40.0,
+        "footOffsetPxRange": [
+          4,
+          21
+        ]
+      }
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,1032 @@
+{
+ "title": "Terrania color-mask pilot (EXPERIMENTAL, isolated, not integrated)",
+ "scope": "Mago V3, Druida V2, Cavaleiro V2 \u2014 base sheets untouched; masks only",
+ "ch_blender": {
+  "pinned_revision": "86d75f2d6bbaab00406bb39bf6c82c00ffaaa5b4",
+  "upstream_main_seen_at_fetch": "c448887 (no mask/hero file differences vs pinned)",
+  "blender": "5.3.0",
+  "container": "ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd",
+  "official_mask_contract": "CH_COLOR_MASK_V1 (tools/tycoon_photo_studio/ch_color_mask.py): R/G/B roles, alpha=coverage, unmasked black \u2014 authored for buildings; no hero/actor mask profile exists in CH Blender."
+ },
+ "repos": {
+  "Terrania-hero-3d": "exp/hero-3d-knight-mage @ 3940146 (mounted :ro)",
+  "Terrania-druid-3d": "exp/hero-3d-druid @ 0510f6b (mounted :ro)",
+  "game": "Terrania@fdcaca5 (cave background only)"
+ },
+ "automatic_ch_blender_output": [
+  "Blender 5.3.0 official container/runtime",
+  "Cycles unlit render of the untouched hero models/poses/camera (reused hero build code)"
+ ],
+ "manual_pilot_additions": [
+  "Material->zone tables (ZONES in mask_export.py)",
+  "Material swap to flat emission IDs in memory",
+  "NEAREST 480->160 packing + RGB/alpha snapping",
+  "1px edge rule: semi-transparent unmasked px touching a tint zone (and no opaque protected px) join the zone",
+  "Luminance-preserving recolor engine (build.py) and 2 contrast palettes",
+  "Audits & previews"
+ ],
+ "druid_masks": {
+  "locomotion": "reused existing druid_locomotion_mask.png V2",
+  "nature_magic": "new via repo render_action_sheet(mode=mask)",
+  "reactions": "new via same"
+ },
+ "zones": {
+  "mage": {
+   "R": "robe/tunic/lining",
+   "G": "cloak+hat",
+   "B": "gold+silver trim",
+   "unmasked": "skin,hair,eyes,mouth,crystal,orb,wood,iron,leather(only 3 CH channels)"
+  },
+  "knight": {
+   "R": "steel plates",
+   "G": "tunic+cape+pants",
+   "B": "gold+bronze trim (incl. shield rim)",
+   "unmasked": "skin,hair,eyes,gem,blade,leather,shield face/cross"
+  },
+  "druid": {
+   "R": "tunic_primary",
+   "G": "tunic_secondary",
+   "B": "cloak",
+   "Y": "belt",
+   "C": "gloves_boots",
+   "M": "ornaments_magic (gold emblem + gem) \u2014 present in mask, NOT tinted"
+  }
+ },
+ "sheets": [
+  {
+   "hero": "mage",
+   "action": "locomotion",
+   "base": "mage_locomotion.png",
+   "base_sha256": "3f3d187c0d3b751d9812d21930df7714f049d1d282867c19b0df9b938f6cfdf2",
+   "base_bytes": 304434,
+   "mask": "mage_locomotion_mask.png",
+   "mask_sha256": "694d5f16b66a8650d877a6504fb92cdf0750c9da1fe2649e26ec5069e7387075",
+   "mask_bytes": 20878,
+   "mask_origin": "pilot unlit render (Blender 5.3.0 official container), packed NEAREST 480->160",
+   "dims_base": [
+    1280,
+    640
+   ],
+   "dims_mask": [
+    1280,
+    640
+   ],
+   "cell": 160,
+   "cols": 8,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "robe_tunic_lining",
+    "G": "cloak_hat",
+    "B": "gold_silver_trim"
+   },
+   "lref": {
+    "R": 0.16531107937709352,
+    "G": 0.12481076968988264,
+    "B": 0.3684931993805082
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 177,
+   "min_iou": 0.9961,
+   "max_bbox_offset_px": 1,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 12491,
+    "mask_east_vs_flip_west_diff_px": 4386
+   },
+   "variants": {
+    "A": {
+     "file": "mage_locomotion_recolorA.png",
+     "sha256": "47b9384ddcc5f4cfb92da250d80d556e93158c3a15bf966e4bebfc8f5ebc716a",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 30633,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 49750,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 8070,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9932,
+      "G": 0.8923,
+      "B": 0.7294
+     },
+     "recolored_px": 88453
+    },
+    "B": {
+     "file": "mage_locomotion_recolorB.png",
+     "sha256": "7671c81e985c961b9bc25da1e81cda1f8d19d5eb1b62f03ac3b2639717f207a9",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 30633,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 49755,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 8508,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9467,
+      "G": 0.9162,
+      "B": 0.9897
+     },
+     "recolored_px": 88896
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 0.256,
+   "alpha_area_max_frame_jump_ratio": 0.125,
+   "extended_edge_px": 5561,
+   "result": "PASS",
+   "mask_files_bytes_check": 20878
+  },
+  {
+   "hero": "mage",
+   "action": "casting",
+   "base": "mage_casting.png",
+   "base_sha256": "932bb0ebae982c026baab94b76bf2cfebff02e5f342ad7f52c483e56e299c3b8",
+   "base_bytes": 324010,
+   "mask": "mage_casting_mask.png",
+   "mask_sha256": "03957dc52af6571c72030122b2500be3e19d3279b62bc78ac8f4be3cd64677f8",
+   "mask_bytes": 25267,
+   "mask_origin": "pilot unlit render (Blender 5.3.0 official container), packed NEAREST 480->160",
+   "dims_base": [
+    1280,
+    640
+   ],
+   "dims_mask": [
+    1280,
+    640
+   ],
+   "cell": 160,
+   "cols": 8,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "robe_tunic_lining",
+    "G": "cloak_hat",
+    "B": "gold_silver_trim"
+   },
+   "lref": {
+    "R": 0.1723441457933384,
+    "G": 0.12587129129666297,
+    "B": 0.366770181645552
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 142,
+   "min_iou": 0.996,
+   "max_bbox_offset_px": 1,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 16189,
+    "mask_east_vs_flip_west_diff_px": 7029
+   },
+   "variants": {
+    "A": {
+     "file": "mage_casting_recolorA.png",
+     "sha256": "b0fdac9d19bf7d6a13a8cbd7e5e614f944eeaf7d9674e597301974b1f0180aa5",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 30783,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 51190,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 8488,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9947,
+      "G": 0.8938,
+      "B": 0.7251
+     },
+     "recolored_px": 90461
+    },
+    "B": {
+     "file": "mage_casting_recolorB.png",
+     "sha256": "4fdd96ba0bf3ddf8fc6c296ab5e9224c46ccb9eecb22cc64cecf1ebe8e913bd9",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 30782,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 51196,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 9011,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9549,
+      "G": 0.9176,
+      "B": 0.9893
+     },
+     "recolored_px": 90989
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 0.37,
+   "alpha_area_max_frame_jump_ratio": 0.094,
+   "extended_edge_px": 5962,
+   "result": "PASS",
+   "mask_files_bytes_check": 25267
+  },
+  {
+   "hero": "druid",
+   "action": "locomotion",
+   "base": "druid_locomotion.png",
+   "base_sha256": "d1d2e64ed91fcbd3f979dd02332e6504cb8048a51bc058eb049590d5f7f95370",
+   "base_bytes": 254759,
+   "mask": "druid_locomotion_mask.png",
+   "mask_sha256": "055a6d0cbb80d0a862a3572d43b2fdf7b85ac003f205fe4a4eb10045b12a8e1e",
+   "mask_bytes": 17595,
+   "mask_origin": "druid repo pipeline (druid_color_masks.py), reused",
+   "dims_base": [
+    1280,
+    640
+   ],
+   "dims_mask": [
+    1280,
+    640
+   ],
+   "cell": 160,
+   "cols": 8,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "tunic_primary",
+    "G": "tunic_secondary",
+    "B": "cloak",
+    "Y": "belt",
+    "C": "gloves_boots"
+   },
+   "lref": {
+    "R": 0.24532188473756483,
+    "G": 0.1588323518335913,
+    "B": 0.1845687305604444,
+    "Y": 0.256993617223817,
+    "C": 0.1099132334732622
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 182,
+   "min_iou": 0.9906,
+   "max_bbox_offset_px": 1,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 13069,
+    "mask_east_vs_flip_west_diff_px": 5484
+   },
+   "variants": {
+    "A": {
+     "file": "druid_locomotion_recolorA.png",
+     "sha256": "5765d35a9924d90a60c664415f2c80c41d98500cc5392224c6665a6323273c0f",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0",
+      "Y": "#7a4cc2",
+      "C": "#e0b43a"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 4199,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 5432,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 18444,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "Y": {
+       "changed_px": 2048,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "C": {
+       "changed_px": 8239,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9974,
+      "G": 0.9412,
+      "B": 0.5608,
+      "Y": 0.9934,
+      "C": 0.7139
+     },
+     "recolored_px": 38362
+    },
+    "B": {
+     "file": "druid_locomotion_recolorB.png",
+     "sha256": "1ba6478eea324aea053e76e6f695c38588c73ef681428050d4822067cb5a590d",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0",
+      "Y": "#2fd1c0",
+      "C": "#4a2f8f"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 4199,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 5430,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 18734,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "Y": {
+       "changed_px": 2048,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "C": {
+       "changed_px": 8675,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9962,
+      "G": 0.9496,
+      "B": 0.9796,
+      "Y": 0.9154,
+      "C": 0.995
+     },
+     "recolored_px": 39086
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 0.437,
+   "alpha_area_max_frame_jump_ratio": 0.12,
+   "extended_edge_px": 2903,
+   "result": "PASS",
+   "mask_files_bytes_check": 17595
+  },
+  {
+   "hero": "druid",
+   "action": "nature_magic",
+   "base": "druid_nature_magic.png",
+   "base_sha256": "131013ea9123c31cf53cf349c2f16c1b26eff909f32000e3ce530de6eecb1ce2",
+   "base_bytes": 269453,
+   "mask": "druid_nature_magic_mask.png",
+   "mask_sha256": "27209b805d9f5b59e72ec7b558f3cc93e366b20cabf9716c5ff9246182ffbcb9",
+   "mask_bytes": 21325,
+   "mask_origin": "druid repo pipeline render_action_sheet(mode=mask), new",
+   "dims_base": [
+    1280,
+    640
+   ],
+   "dims_mask": [
+    1280,
+    640
+   ],
+   "cell": 160,
+   "cols": 8,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "tunic_primary",
+    "G": "tunic_secondary",
+    "B": "cloak",
+    "Y": "belt",
+    "C": "gloves_boots"
+   },
+   "lref": {
+    "R": 0.2588906883674511,
+    "G": 0.16096208171566767,
+    "B": 0.18472720574483642,
+    "Y": 0.35005684704571144,
+    "C": 0.11798343907239375
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 195,
+   "min_iou": 0.9925,
+   "max_bbox_offset_px": 0,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 16708,
+    "mask_east_vs_flip_west_diff_px": 7780
+   },
+   "variants": {
+    "A": {
+     "file": "druid_nature_magic_recolorA.png",
+     "sha256": "ab1c289db72dcb1731618f6d9e669d5c5680738ba54003829d7f48b84b7425db",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0",
+      "Y": "#7a4cc2",
+      "C": "#e0b43a"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 4823,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 5489,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 19389,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "Y": {
+       "changed_px": 2221,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "C": {
+       "changed_px": 8268,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.998,
+      "G": 0.9438,
+      "B": 0.5472,
+      "Y": 0.9914,
+      "C": 0.7278
+     },
+     "recolored_px": 40190
+    },
+    "B": {
+     "file": "druid_nature_magic_recolorB.png",
+     "sha256": "1c3e88d24318fb63f21f657de45fed00d1ab702da149988d9d590eb7c4e1d366",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0",
+      "Y": "#2fd1c0",
+      "C": "#4a2f8f"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 4823,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 5487,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 19754,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "Y": {
+       "changed_px": 2221,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "C": {
+       "changed_px": 8758,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9972,
+      "G": 0.9558,
+      "B": 0.9812,
+      "Y": 0.9527,
+      "C": 0.9948
+     },
+     "recolored_px": 41043
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 0.623,
+   "alpha_area_max_frame_jump_ratio": 0.211,
+   "extended_edge_px": 3334,
+   "result": "PASS",
+   "mask_files_bytes_check": 21325
+  },
+  {
+   "hero": "druid",
+   "action": "reactions",
+   "base": "druid_reactions.png",
+   "base_sha256": "51d5c10aacf4fba4ab5e4d29db6a5cfe585f840223351fa3c54fd86b72949691",
+   "base_bytes": 132042,
+   "mask": "druid_reactions_mask.png",
+   "mask_sha256": "f7480cb6b2f0f9a34c8462b0c5448ccb892da577dd06c5158f4de17f5dc56116",
+   "mask_bytes": 11454,
+   "mask_origin": "druid repo pipeline render_action_sheet(mode=mask), new",
+   "dims_base": [
+    640,
+    640
+   ],
+   "dims_mask": [
+    640,
+    640
+   ],
+   "cell": 160,
+   "cols": 4,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "tunic_primary",
+    "G": "tunic_secondary",
+    "B": "cloak",
+    "Y": "belt",
+    "C": "gloves_boots"
+   },
+   "lref": {
+    "R": 0.2820306132137763,
+    "G": 0.1603140252011497,
+    "B": 0.19864721441577016,
+    "Y": 0.30352758905518473,
+    "C": 0.11972252670482722
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 92,
+   "min_iou": 0.9927,
+   "max_bbox_offset_px": 1,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 12780,
+    "mask_east_vs_flip_west_diff_px": 8793
+   },
+   "variants": {
+    "A": {
+     "file": "druid_reactions_recolorA.png",
+     "sha256": "a9b19e7161adac4f9d0206e99b7877e922564bd7cbd0129e739d068abe09febe",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0",
+      "Y": "#7a4cc2",
+      "C": "#e0b43a"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 2189,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 2875,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 10501,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "Y": {
+       "changed_px": 900,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "C": {
+       "changed_px": 3707,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9992,
+      "G": 0.9425,
+      "B": 0.5189,
+      "Y": 0.9906,
+      "C": 0.7281
+     },
+     "recolored_px": 20172
+    },
+    "B": {
+     "file": "druid_reactions_recolorB.png",
+     "sha256": "9153b0bfa7d77b5bf37c7a7cd02be31cbb74b12dcf9795f06d4f45581b92a73b",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0",
+      "Y": "#2fd1c0",
+      "C": "#4a2f8f"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 2189,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 2874,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 10745,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "Y": {
+       "changed_px": 900,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "C": {
+       "changed_px": 3924,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9994,
+      "G": 0.9547,
+      "B": 0.9841,
+      "Y": 0.9288,
+      "C": 0.9942
+     },
+     "recolored_px": 20632
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 1.0,
+   "alpha_area_max_frame_jump_ratio": 0.204,
+   "extended_edge_px": 1584,
+   "result": "PASS",
+   "mask_files_bytes_check": 11454
+  },
+  {
+   "hero": "knight",
+   "action": "locomotion",
+   "base": "knight_locomotion.png",
+   "base_sha256": "5e1005c7b3cef7f395b3180085ca355ec6158d7fc429bdf20094c87a431f8304",
+   "base_bytes": 288345,
+   "mask": "knight_locomotion_mask.png",
+   "mask_sha256": "70d39c79813ae1214828a9dd61f8ecc099fa856b558649afc96352fc3d8cf1c3",
+   "mask_bytes": 22348,
+   "mask_origin": "pilot unlit render (Blender 5.3.0 official container), packed NEAREST 480->160",
+   "dims_base": [
+    1280,
+    640
+   ],
+   "dims_mask": [
+    1280,
+    640
+   ],
+   "cell": 160,
+   "cols": 8,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "steel_armor",
+    "G": "tunic_cape_pants",
+    "B": "gold_bronze_trim"
+   },
+   "lref": {
+    "R": 0.4165242003420512,
+    "G": 0.21500551331808374,
+    "B": 0.379265668611582
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 96,
+   "min_iou": 0.9964,
+   "max_bbox_offset_px": 1,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 17850,
+    "mask_east_vs_flip_west_diff_px": 8450
+   },
+   "variants": {
+    "A": {
+     "file": "knight_locomotion_recolorA.png",
+     "sha256": "639e48db671daceb150e38e7a723766279d0a945db252b4a7cf9ed2ae4144dd4",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 40943,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 31577,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 10713,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9985,
+      "G": 0.9748,
+      "B": 0.6795
+     },
+     "recolored_px": 83233
+    },
+    "B": {
+     "file": "knight_locomotion_recolorB.png",
+     "sha256": "1cdf5adb0634ad929436675995f4e0632b5fb10eb3e7db046d0bc73dfc96f6cb",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 40943,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 31577,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 11731,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9988,
+      "G": 0.9886,
+      "B": 0.9913
+     },
+     "recolored_px": 84251
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 0.321,
+   "alpha_area_max_frame_jump_ratio": 0.133,
+   "extended_edge_px": 5809,
+   "result": "PASS",
+   "mask_files_bytes_check": 22348
+  },
+  {
+   "hero": "knight",
+   "action": "combat",
+   "base": "knight_combat.png",
+   "base_sha256": "53306768ec705257075e6422a7b163bfeb1a2270f5704075cefe6ff6ac1c465b",
+   "base_bytes": 296561,
+   "mask": "knight_combat_mask.png",
+   "mask_sha256": "f85f4140b6c1e5c4f87e4d443c8bfe4bcb2d692f81861cfee1aff99f8ec64326",
+   "mask_bytes": 26018,
+   "mask_origin": "pilot unlit render (Blender 5.3.0 official container), packed NEAREST 480->160",
+   "dims_base": [
+    1280,
+    640
+   ],
+   "dims_mask": [
+    1280,
+    640
+   ],
+   "cell": 160,
+   "cols": 8,
+   "rows": 4,
+   "pivot": [
+    80,
+    123
+   ],
+   "zones": {
+    "R": "steel_armor",
+    "G": "tunic_cape_pants",
+    "B": "gold_bronze_trim"
+   },
+   "lref": {
+    "R": 0.41063124180751975,
+    "G": 0.22204219946413978,
+    "B": 0.3771148826476185
+   },
+   "nondiscrete_mask_px": 0,
+   "leak_a_gt0_total": 0,
+   "leak_a_lt16_total": 0,
+   "gap_total": 108,
+   "min_iou": 0.9947,
+   "max_bbox_offset_px": 1,
+   "not_mirrored": {
+    "base_east_vs_flip_west_diff_px": 17393,
+    "mask_east_vs_flip_west_diff_px": 9147
+   },
+   "variants": {
+    "A": {
+     "file": "knight_combat_recolorA.png",
+     "sha256": "feca7d71b0bf78f7010aa39095fd58b59c0748a0f94248fea817590879da5ae1",
+     "colors": {
+      "R": "#c0392b",
+      "G": "#2e9e5b",
+      "B": "#f0f0f0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 40352,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 32498,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 9676,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9987,
+      "G": 0.9779,
+      "B": 0.6847
+     },
+     "recolored_px": 82526
+    },
+    "B": {
+     "file": "knight_combat_recolorB.png",
+     "sha256": "848943c5cb993ba0303c4c1d7b8263269fc9150d750885de4fe1e2e7da1c28c8",
+     "colors": {
+      "R": "#2c8fd1",
+      "G": "#d4772a",
+      "B": "#d94fb0"
+     },
+     "alpha_bytes_changed": 0,
+     "changed_outside_tint_zones_px": 0,
+     "protected_px_changed": 0,
+     "isolated_zone_bleed": {
+      "R": {
+       "changed_px": 40352,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "G": {
+       "changed_px": 32498,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      },
+      "B": {
+       "changed_px": 10470,
+       "changed_outside_zone_px": 0,
+       "changed_in_other_zones_px": 0
+      }
+     },
+     "luminance_corr_by_zone": {
+      "R": 0.9987,
+      "G": 0.991,
+      "B": 0.9907
+     },
+     "recolored_px": 83320
+    }
+   },
+   "zone_area_max_frame_jump_ratio": 0.571,
+   "alpha_area_max_frame_jump_ratio": 0.166,
+   "extended_edge_px": 5583,
+   "result": "PASS",
+   "mask_files_bytes_check": 26018
+  }
+ ],
+ "checklist": {
+  "PASS": [
+   "base sheets/models/animations unchanged (repos :ro, git status clean)",
+   "dimensions 1280x640 (druid reactions 640x640), cell 160, pivot 80,123, frame order identical",
+   "mask discrete IDs (0 non-discrete px)",
+   "0 mask px outside base alpha (a>0) on all 7 sheets",
+   "0 alpha bytes changed; 0 px changed outside tinted zones; 0 px changed in protected zones; 0 cross-zone bleed (isolated-zone tests)",
+   "4 real directions, not mirrored",
+   "luminance preserved (see luminance_corr_by_zone)"
+  ],
+  "LIMITS": [
+   "mask covers ~92-195 opaque base px per sheet at 1px boundaries (gap_total); left untinted",
+   "Mage/Knight leather zone not masked (CH_COLOR_MASK_V1 has 3 channels); knight shield rim tinted via trim zone",
+   "Druid reactions mask generated + audited but not shown in preview",
+   "Zone-area/edge metrics are indicators; visual 1x/3x loop checked by eye",
+   "No game-runtime, validator or CI run; no integration"
+  ]
+ }
+}
