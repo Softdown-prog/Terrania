@@ -1,7 +1,7 @@
 {
   "contract": "TERRANIA_MOUNT_PREVIEW_REVIEW_V1",
   "assetId": "imperial-elk",
-  "status": "owner-approved-final-verified-and-gameplay-68-tests-passed",
+  "status": "owner-approved-final-verified-and-gameplay-76-tests-passed",
   "proxyRunId": 47680691944,
   "reviewedSourceCommit": "70a989da2c644a428d18998e49ffac7a29afaa5d",
   "sourceFingerprint": "f6eb843a8a2808ab932c79052c5e9ad9ea28e531b3a6826906e72308311c4aad",
@@ -90,5 +90,6 @@
   "authoringPullRequest": "https://github.com/Softdown-prog/Ch_blender/pull/12",
   "newHeroes": "Ainda nÃ£o recebidos; a prÃ©via usa o herÃ³i disponÃ­vel.",
   "ownerMessage": "Aprovo o visual",
-  "finalRunId": 47682521952
+  "finalRunId": 47682521952,
+  "gameMainReference": "28120c50"
 }

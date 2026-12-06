@@ -3,8 +3,9 @@
 Pedido explícito do dono em 2026-12-06: depois do Oeste, pré-renderizar **todas
 as dez montarias** pelo CH Blender. O [ADR 0245](adr/0245-montarias-3d-piloto-e-contrato.md)
 registra essa evolução da regra anterior, que reservava o Blender aos monstros.
-Herói, equipamento e construções continuam procedurais; a exceção da árvore
-verde publicada pela main em ADR 0243 foi preservada nesta integração.
+Este piloto preserva a pose procedural do herói montado e as construções.
+As folhas de herói a pé chegaram depois pela main (ADR 0260); sua compatibilidade
+é descrita abaixo. A árvore verde publicada na main em ADR 0243 foi preservada.
 
 ## Primeira entrega: Cavalo de Batalha
 
@@ -222,7 +223,8 @@ a sela nem interpretar essa transição como certificação de arte 3D montada.
 
 `tests/browser/mount-hero-compatibility.spec.ts` verifica as quatro classes no
 Alce, movimento e desmontar com o controle real, retorno ao PNG novo e captura
-desktop/Pixel 5. A nova rodada de 76 casos está em execução após a conciliação.
+desktop/Pixel 5. A nova rodada de **76/76 casos passou** após a conciliação;
+[16 capturas de transição e manifesto](screenshots/mounts/hero-compatibility/README.md).
 Poses 3D montadas exigirão autoria e revisão próprias nas oito direções,
 repouso e passada. As outras sete montarias aguardam conversão individual.
 
@@ -267,3 +269,12 @@ dependências aprovadas do Cavalo/Bode e acrescenta o Alce final. Preserva os
 novos heróis e o lote do pântano do Sul. Somente índices gerados precisaram
 de resolução de conflito; PNGs da main e fontes aceitas não foram alterados.
 Nenhum merge ou deploy foi executado nesta continuação.
+
+## Validação na base conciliada
+
+76/76 testes reais no navegador: 18 por montaria, 14 de Eron/estábulo e oito
+das quatro classes ao desmontar. São 118 capturas originais com hashes.
+Tipagem, build, arquitetura e orçamento passaram; JS 2891 KB bruto/826 KB
+comprimido. Os PNGs da main e os três atlas aprovados permaneceram íntegros.
+Resultado completo local e limites em
+[validation.json](screenshots/mounts/imperial-elk/validation.json).

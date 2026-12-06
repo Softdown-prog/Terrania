@@ -1,14 +1,17 @@
 # ADR 0245 — Montarias 3D: piloto e contrato de oito direções
 
 **Estado:** conversão autorizada pelo dono em 2026-12-06; prévia equina 002 e
-encaixe aceitos com “Ok vamos lá”; prévia caprina aceita com “Aprovo o visual”.
-Finais completos e íntegros, integração em revisão na branch
-`feat/mounts-3d-pilot`, empilhada na entrega do Oeste. Conferir os checks do
-head atual antes de integrar. Nenhuma dessas branches foi mesclada.
+encaixe aceitos com “Ok vamos lá”; prévias caprina e do Alce aceitas com
+“Aprovo o visual”. Finais completos e íntegros, integração em revisão na
+branch `feat/mounts-3d-elk-followup`, sobre a main `28120c50`, no PR #173.
+O #160 foi mesclado externamente na antiga base do Oeste; não levou as
+montarias à main. Conferir os checks do head atual antes de integrar.
+Nenhum merge ou deploy foi realizado nesta continuação.
 
 O pedido amplia às dez montarias a autorização de pré-renderização. A decisão
-anterior de manter montarias procedurais descreve o estado anterior; o herói e
-o equipamento continuam procedurais. Não altera engine, save, quests, habilidades,
+anterior de manter montarias procedurais descreve o estado anterior. O piloto
+preserva a pose montada procedural; as folhas novas de heróis a pé chegaram
+depois, conforme a conciliação abaixo. Não altera engine, save, quests, habilidades,
 domesticação, montarias disponíveis nem rede.
 
 O formato 8×4 dos monstros não preserva a animação montada: as dez montarias já

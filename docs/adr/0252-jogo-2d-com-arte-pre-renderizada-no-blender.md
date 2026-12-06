@@ -42,5 +42,7 @@ Montarias conservam **oito direções reais** e doze fases de passada mais
 repouso: atlas 13×8, 104 quadros. O 8×4 das criaturas não substitui esse contrato.
 Cavalo, Bode e Alce têm finais de 104 quadros e capturas desktop/Android
 na branch #160; 68 casos de navegador aprovados. Não são declarados publicados na main do jogo.
-Os novos heróis ainda não chegaram a esta revisão e exigirão seus próprios
-testes de encaixe e oclusão nas montarias. Sem mudança na ordem geral acima.
+Os pacotes novos de herói chegaram pela main `28120c50`, com folhas a pé.
+Durante a montaria, o seletor conserva a pose procedural; a volta ao sprite
+novo ao desmontar é testada nas quatro classes. Poses 3D montadas ainda
+exigirão autoria, encaixe e oclusão próprios. Sem mudança na ordem geral acima.
