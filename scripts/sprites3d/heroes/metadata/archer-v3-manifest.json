@@ -1,0 +1,733 @@
+{
+  "title": "Terrania — Arqueiro 3D V3 (experimental, isolado, sem integração)",
+  "status": "experimental-not-for-production",
+  "revisions": {
+    "ch_blender_pinned_commit": "86d75f2d6bbaab00406bb39bf6c82c00ffaaa5b4",
+    "ch_blender_container": "ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8e919ba10fc05262b64bcb01a2a34d6f24df7e75bf3ba63c28f09f9dd",
+    "blender_version": "5.3.0",
+    "terrania_reference_commit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+    "archer_experimental_branch": "exp/hero-3d-archer",
+    "archer_experimental_commit": "3c569157ecc718f5fe9f888ee053cdbc1591c7c2",
+    "archer_v2_baseline_commit": "e09c8a6"
+  },
+  "contract_transparency": {
+    "hero_contract_used": "TERRANIA_ARCHER_3D_EXPERIMENT_V1 (revision: v3_bow_quiver_readability) — lives in Terrania-archer-3d, matching Mage V3, Druid V2, Knight V2.",
+    "ch_blender_note": "Ch_blender@86d75f2 does not define a hero/actor profile or hero color-mask exporter (its tools/terrania only defines creature/studio calibration and tools/tycoon_photo_studio/ch_color_mask.py defines CH_COLOR_MASK_V1 for buildings). Therefore the official CH Blender 5.3.0 container executes the renders, while hero geometry/rigs/packing/mask-export/recolor/audits live outside Ch_blender."
+  },
+  "generated_by_ch_blender_container": [
+    "Official Blender 5.3.0 Cycles CPU AgX + OpenImageDenoise execution inside pinned ghcr.io/softdown-prog/ch_blender-terrania-probe@sha256:1070dfd8...",
+    "All 64 480x480 RGBA frames for locomotion (32) and shooting (32) + preflight 64-pose clearance check",
+    "All 64 480x480 1-sample Standard unlit material-ID frames for the discrete clothing masks"
+  ],
+  "done_outside_ch_blender": [
+    "Archer 3D model/materials/rig/animations & V3 bow/bowstring/quiver readability edits in Terrania-archer-3d (archer_model.py, archer.recipe.json)",
+    "Experimental hero contract packer & validator (render_archer_3d.py, shared/export.py, shared/validation.py: 1280x640, cell 160, pivot 80,123, 2.0 px/u, 4 real dirs without mirroring)",
+    "CH_COLOR_MASK_V1-style discrete RGB material-ID override & NEAREST 480->160 mask packer (mask_export_archer.py, build_archer.py) + 1px semi-transparent border extension + luminance-preserving recolor",
+    "Real Terrania Surface (WorldRenderer@fdcaca5) & Cave (CaveRoom@fdcaca5) + Procedural Archer 1x/3x comparison boards, shooting sequence strip, 4-dir GIF loops, and quantitative contrast/margin/jump audits"
+  ],
+  "geometry_and_frame_contract": {
+    "dimensions_px": [
+      1280,
+      640
+    ],
+    "grid": "8x4",
+    "cell_px": 160,
+    "px_per_unit": 2.0,
+    "pivot": {
+      "footX": 80,
+      "footY": 123
+    },
+    "rows_order": [
+      "south_front",
+      "north_back",
+      "east_right",
+      "west_left"
+    ],
+    "mirror_west": false,
+    "actions": {
+      "locomotion": {
+        "columns": 8,
+        "rows": 4,
+        "frames": [
+          "idle_rest",
+          "idle_breath",
+          "walk_0",
+          "walk_1",
+          "walk_2",
+          "walk_3",
+          "walk_4",
+          "walk_5"
+        ]
+      },
+      "shooting": {
+        "columns": 8,
+        "rows": 4,
+        "frames": [
+          "draw_reach",
+          "nock_aim",
+          "draw_half",
+          "draw_full",
+          "release",
+          "follow_through",
+          "return_idle",
+          "hurt_recoil"
+        ]
+      }
+    },
+    "game_arrow_note": "In-game projectile arrow remains separate; nocked arrow is visible only during draw (cols 1-3) and disappears on release (col 4)."
+  },
+  "preflight": {
+    "status": "pass",
+    "hero": "archer",
+    "checkedPoses": 64,
+    "minimumClearancePx": 66.735,
+    "worstPose": "shooting:east_right:1"
+  },
+  "sheets": {
+    "archer_locomotion": {
+      "true_color_png": {
+        "file": "sheets/archer_locomotion.png",
+        "bytes": 235501,
+        "decoded_rgba_bytes": 3276800,
+        "sha256": "611667448cbe46e292d821b9b8cd8f2bcf0bbad04bd23188cb56b11626b1bb5e",
+        "validation": "pass"
+      },
+      "palette256_variant_png": {
+        "file": "sheets/archer_locomotion_palette256.png",
+        "bytes": 159039,
+        "sha256": "9c04ee3cb1e9327de590a587977a544d5d551c9532bcf68797bbfbd08bf059d9",
+        "validation": "pass"
+      },
+      "render_seconds": 285.83,
+      "east_vs_flipped_west_idle": {
+        "visibleChange": 0.2245,
+        "silhouetteChange": 0.2647
+      },
+      "views": {
+        "south_front": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 26.0,
+          "idleHeightUnits": 36.0,
+          "footOffsetPxRange": [
+            2,
+            2
+          ]
+        },
+        "north_back": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 26.5,
+          "idleHeightUnits": 34.5,
+          "footOffsetPxRange": [
+            -1,
+            0
+          ]
+        },
+        "east_right": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 18.5,
+          "idleHeightUnits": 39.0,
+          "footOffsetPxRange": [
+            -1,
+            3
+          ]
+        },
+        "west_left": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 18.5,
+          "idleHeightUnits": 39.5,
+          "footOffsetPxRange": [
+            -1,
+            3
+          ]
+        }
+      },
+      "quality_v2_vs_v3": {
+        "v2": {
+          "min_transparent_margin_px_160": {
+            "left": 49,
+            "right": 49,
+            "top": 46,
+            "bottom": 33
+          },
+          "clipped_frames": 0,
+          "max_step_foot_jump_px_160": 4,
+          "max_walk_wrap_foot_jump_px_160": 4,
+          "max_step_centroid_dx_px_160": 2.09,
+          "max_step_centroid_dy_px_160": 2.8,
+          "contrast_1x": {
+            "surface_bg_lum": 0.0,
+            "cave_bg_lum": 0.0767,
+            "sprite_median_lum": 0.176,
+            "sprite_p85_highlight_lum": 0.3382,
+            "median_vs_cave_ratio": 1.78,
+            "p85_bow_quiver_vs_cave_ratio": 3.06,
+            "p85_bow_quiver_vs_surface_ratio": 7.76
+          },
+          "views": {
+            "south_front": {
+              "footY_min_max": [
+                124,
+                124
+              ],
+              "pivot_offset_range_px": [
+                1,
+                1
+              ],
+              "mean_area_px": 2220.1
+            },
+            "north_back": {
+              "footY_min_max": [
+                121,
+                122
+              ],
+              "pivot_offset_range_px": [
+                -2,
+                -1
+              ],
+              "mean_area_px": 2003.9
+            },
+            "east_right": {
+              "footY_min_max": [
+                121,
+                125
+              ],
+              "pivot_offset_range_px": [
+                -2,
+                2
+              ],
+              "mean_area_px": 1606.0
+            },
+            "west_left": {
+              "footY_min_max": [
+                121,
+                125
+              ],
+              "pivot_offset_range_px": [
+                -2,
+                2
+              ],
+              "mean_area_px": 1648.8
+            }
+          }
+        },
+        "v3": {
+          "min_transparent_margin_px_160": {
+            "left": 48,
+            "right": 48,
+            "top": 45,
+            "bottom": 33
+          },
+          "clipped_frames": 0,
+          "max_step_foot_jump_px_160": 4,
+          "max_walk_wrap_foot_jump_px_160": 4,
+          "max_step_centroid_dx_px_160": 2.33,
+          "max_step_centroid_dy_px_160": 2.97,
+          "contrast_1x": {
+            "surface_bg_lum": 0.0,
+            "cave_bg_lum": 0.0767,
+            "sprite_median_lum": 0.182,
+            "sprite_p85_highlight_lum": 0.3561,
+            "median_vs_cave_ratio": 1.83,
+            "p85_bow_quiver_vs_cave_ratio": 3.21,
+            "p85_bow_quiver_vs_surface_ratio": 8.12
+          },
+          "views": {
+            "south_front": {
+              "footY_min_max": [
+                124,
+                124
+              ],
+              "pivot_offset_range_px": [
+                1,
+                1
+              ],
+              "mean_area_px": 2344.5
+            },
+            "north_back": {
+              "footY_min_max": [
+                121,
+                122
+              ],
+              "pivot_offset_range_px": [
+                -2,
+                -1
+              ],
+              "mean_area_px": 2111.8
+            },
+            "east_right": {
+              "footY_min_max": [
+                121,
+                125
+              ],
+              "pivot_offset_range_px": [
+                -2,
+                2
+              ],
+              "mean_area_px": 1721.6
+            },
+            "west_left": {
+              "footY_min_max": [
+                121,
+                125
+              ],
+              "pivot_offset_range_px": [
+                -2,
+                2
+              ],
+              "mean_area_px": 1784.4
+            }
+          }
+        }
+      }
+    },
+    "archer_shooting": {
+      "true_color_png": {
+        "file": "sheets/archer_shooting.png",
+        "bytes": 257245,
+        "decoded_rgba_bytes": 3276800,
+        "sha256": "6888a98fb0d936935edede2db4e0abd015b0737c88dd309b80b3a1f7bc3caee8",
+        "validation": "pass"
+      },
+      "palette256_variant_png": {
+        "file": "sheets/archer_shooting_palette256.png",
+        "bytes": 185682,
+        "sha256": "7ea142b4040cea1354140d98edc5a4a44b76c7043c5050c2098dd7d2c7718fc2",
+        "validation": "pass"
+      },
+      "render_seconds": 281.38,
+      "east_vs_flipped_west_idle": {
+        "visibleChange": 0.2925,
+        "silhouetteChange": 0.3998
+      },
+      "views": {
+        "south_front": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 23.5,
+          "idleHeightUnits": 37.0,
+          "footOffsetPxRange": [
+            3,
+            4
+          ]
+        },
+        "north_back": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 23.5,
+          "idleHeightUnits": 37.0,
+          "footOffsetPxRange": [
+            0,
+            5
+          ]
+        },
+        "east_right": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 26.0,
+          "idleHeightUnits": 38.5,
+          "footOffsetPxRange": [
+            2,
+            5
+          ]
+        },
+        "west_left": {
+          "distinctFrames": 8,
+          "idleWidthUnits": 26.0,
+          "idleHeightUnits": 40.0,
+          "footOffsetPxRange": [
+            3,
+            5
+          ]
+        }
+      },
+      "quality_v2_vs_v3": {
+        "v2": {
+          "min_transparent_margin_px_160": {
+            "left": 22,
+            "right": 22,
+            "top": 39,
+            "bottom": 31
+          },
+          "clipped_frames": 0,
+          "max_step_foot_jump_px_160": 2,
+          "max_walk_wrap_foot_jump_px_160": null,
+          "max_step_centroid_dx_px_160": 2.84,
+          "max_step_centroid_dy_px_160": 1.68,
+          "contrast_1x": {
+            "surface_bg_lum": 0.0,
+            "cave_bg_lum": 0.0767,
+            "sprite_median_lum": 0.1782,
+            "sprite_p85_highlight_lum": 0.3772,
+            "median_vs_cave_ratio": 1.8,
+            "p85_bow_quiver_vs_cave_ratio": 3.37,
+            "p85_bow_quiver_vs_surface_ratio": 8.54
+          },
+          "views": {
+            "south_front": {
+              "footY_min_max": [
+                125,
+                126
+              ],
+              "pivot_offset_range_px": [
+                2,
+                3
+              ],
+              "mean_area_px": 1971.8
+            },
+            "north_back": {
+              "footY_min_max": [
+                122,
+                127
+              ],
+              "pivot_offset_range_px": [
+                -1,
+                4
+              ],
+              "mean_area_px": 1832.0
+            },
+            "east_right": {
+              "footY_min_max": [
+                124,
+                127
+              ],
+              "pivot_offset_range_px": [
+                1,
+                4
+              ],
+              "mean_area_px": 1864.5
+            },
+            "west_left": {
+              "footY_min_max": [
+                125,
+                127
+              ],
+              "pivot_offset_range_px": [
+                2,
+                4
+              ],
+              "mean_area_px": 1907.1
+            }
+          }
+        },
+        "v3": {
+          "min_transparent_margin_px_160": {
+            "left": 22,
+            "right": 22,
+            "top": 38,
+            "bottom": 31
+          },
+          "clipped_frames": 0,
+          "max_step_foot_jump_px_160": 2,
+          "max_walk_wrap_foot_jump_px_160": null,
+          "max_step_centroid_dx_px_160": 3.22,
+          "max_step_centroid_dy_px_160": 2.29,
+          "contrast_1x": {
+            "surface_bg_lum": 0.0,
+            "cave_bg_lum": 0.0767,
+            "sprite_median_lum": 0.1832,
+            "sprite_p85_highlight_lum": 0.3811,
+            "median_vs_cave_ratio": 1.84,
+            "p85_bow_quiver_vs_cave_ratio": 3.4,
+            "p85_bow_quiver_vs_surface_ratio": 8.62
+          },
+          "views": {
+            "south_front": {
+              "footY_min_max": [
+                125,
+                126
+              ],
+              "pivot_offset_range_px": [
+                2,
+                3
+              ],
+              "mean_area_px": 2055.5
+            },
+            "north_back": {
+              "footY_min_max": [
+                122,
+                127
+              ],
+              "pivot_offset_range_px": [
+                -1,
+                4
+              ],
+              "mean_area_px": 1920.8
+            },
+            "east_right": {
+              "footY_min_max": [
+                124,
+                127
+              ],
+              "pivot_offset_range_px": [
+                1,
+                4
+              ],
+              "mean_area_px": 2014.8
+            },
+            "west_left": {
+              "footY_min_max": [
+                125,
+                127
+              ],
+              "pivot_offset_range_px": [
+                2,
+                4
+              ],
+              "mean_area_px": 2071.1
+            }
+          }
+        }
+      }
+    }
+  },
+  "color_masks": {
+    "zones": {
+      "R": "ar_jerkin + ar_jerkin_dark (gibão)",
+      "G": "ar_sleeve + ar_pants (mangas e calça)",
+      "B": "ar_band (faixa da cabeça e fitas; ar_bow_charm explicitamente excluído)",
+      "unmasked": "arco, corda, pontas de chifre, charm do arco, aljava, flechas, pele, rosto, olhos, cabelo, couro, latão e aço"
+    },
+    "sheets": [
+      {
+        "hero": "archer",
+        "action": "locomotion",
+        "base": "archer_locomotion.png",
+        "base_sha256": "611667448cbe46e292d821b9b8cd8f2bcf0bbad04bd23188cb56b11626b1bb5e",
+        "base_bytes": 235501,
+        "mask": "archer_locomotion_mask.png",
+        "mask_sha256": "808883b23e7c833dfcfeea8cea783ce6e9e3777036b1dda7f12ee795c465bfe7",
+        "mask_bytes": 15879,
+        "mask_origin": "pilot unlit render, Blender 5.3.0 official container, packed NEAREST 480->160 (outside CH Blender)",
+        "dims_base": [
+          1280,
+          640
+        ],
+        "dims_mask": [
+          1280,
+          640
+        ],
+        "cell": 160,
+        "cols": 8,
+        "rows": 4,
+        "pivot": [
+          80,
+          123
+        ],
+        "zones": {
+          "R": "jerkin",
+          "G": "sleeves_pants",
+          "B": "headband"
+        },
+        "lref": {
+          "R": 0.17960896077568086,
+          "G": 0.2659432279029169,
+          "B": 0.21109820934947215
+        },
+        "nondiscrete_mask_px": 0,
+        "leak_a_gt0_total": 0,
+        "leak_a_lt16_total": 0,
+        "gap_total": 196,
+        "min_iou": 0.9918,
+        "max_bbox_offset_px": 1,
+        "not_mirrored": {
+          "base_east_vs_flip_west_diff_px": 12857,
+          "mask_east_vs_flip_west_diff_px": 5828
+        },
+        "variants": {
+          "A": {
+            "file": "archer_locomotion_recolorA.png",
+            "sha256": "50d46c103393135d903f9b552b853dae804ca8a1ae38eb94a714438084503a7a",
+            "colors": {
+              "R": "#c0392b",
+              "G": "#2e9e5b",
+              "B": "#f0f0f0"
+            },
+            "alpha_bytes_changed": 0,
+            "changed_outside_tint_zones_px": 0,
+            "protected_px_changed": 0,
+            "isolated_zone_bleed": {
+              "R": {
+                "changed_px": 9505,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "G": {
+                "changed_px": 5871,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "B": {
+                "changed_px": 4195,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              }
+            },
+            "luminance_corr_by_zone": {
+              "R": 0.9935,
+              "G": 0.9887,
+              "B": 0.5359
+            },
+            "recolored_px": 19571
+          },
+          "B": {
+            "file": "archer_locomotion_recolorB.png",
+            "sha256": "f5b4bcc40b79cb523d0da38856871c9a15f24f43e6add976aa9e86b57c8cf50d",
+            "colors": {
+              "R": "#2c8fd1",
+              "G": "#d4772a",
+              "B": "#d94fb0"
+            },
+            "alpha_bytes_changed": 0,
+            "changed_outside_tint_zones_px": 0,
+            "protected_px_changed": 0,
+            "isolated_zone_bleed": {
+              "R": {
+                "changed_px": 9505,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "G": {
+                "changed_px": 5871,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "B": {
+                "changed_px": 4353,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              }
+            },
+            "luminance_corr_by_zone": {
+              "R": 0.9648,
+              "G": 0.9964,
+              "B": 0.9849
+            },
+            "recolored_px": 19729
+          }
+        },
+        "zone_area_max_frame_jump_ratio": 0.157,
+        "alpha_area_max_frame_jump_ratio": 0.108,
+        "extended_edge_px": 1549
+      },
+      {
+        "hero": "archer",
+        "action": "shooting",
+        "base": "archer_shooting.png",
+        "base_sha256": "6888a98fb0d936935edede2db4e0abd015b0737c88dd309b80b3a1f7bc3caee8",
+        "base_bytes": 257245,
+        "mask": "archer_shooting_mask.png",
+        "mask_sha256": "1b3d5edfaf0fc4d43504715d0df9f6d3e278f2b926ab4c77d367ce6cc43f1a96",
+        "mask_bytes": 18764,
+        "mask_origin": "pilot unlit render, Blender 5.3.0 official container, packed NEAREST 480->160 (outside CH Blender)",
+        "dims_base": [
+          1280,
+          640
+        ],
+        "dims_mask": [
+          1280,
+          640
+        ],
+        "cell": 160,
+        "cols": 8,
+        "rows": 4,
+        "pivot": [
+          80,
+          123
+        ],
+        "zones": {
+          "R": "jerkin",
+          "G": "sleeves_pants",
+          "B": "headband"
+        },
+        "lref": {
+          "R": 0.14318094769363593,
+          "G": 0.19037513018243454,
+          "B": 0.21154252210341895
+        },
+        "nondiscrete_mask_px": 0,
+        "leak_a_gt0_total": 0,
+        "leak_a_lt16_total": 0,
+        "gap_total": 167,
+        "min_iou": 0.9918,
+        "max_bbox_offset_px": 1,
+        "not_mirrored": {
+          "base_east_vs_flip_west_diff_px": 20859,
+          "mask_east_vs_flip_west_diff_px": 10972
+        },
+        "variants": {
+          "A": {
+            "file": "archer_shooting_recolorA.png",
+            "sha256": "6d1926a1324b2e24955d04dbc934fb6bc7669cd88e0ac0871d366e31e865c10f",
+            "colors": {
+              "R": "#c0392b",
+              "G": "#2e9e5b",
+              "B": "#f0f0f0"
+            },
+            "alpha_bytes_changed": 0,
+            "changed_outside_tint_zones_px": 0,
+            "protected_px_changed": 0,
+            "isolated_zone_bleed": {
+              "R": {
+                "changed_px": 10086,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "G": {
+                "changed_px": 6136,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "B": {
+                "changed_px": 4200,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              }
+            },
+            "luminance_corr_by_zone": {
+              "R": 0.9885,
+              "G": 0.929,
+              "B": 0.533
+            },
+            "recolored_px": 20422
+          },
+          "B": {
+            "file": "archer_shooting_recolorB.png",
+            "sha256": "68c3eca22923a6af7afdb7b1302579d7e965c4aaf20a4b338f21ff05136847b2",
+            "colors": {
+              "R": "#2c8fd1",
+              "G": "#d4772a",
+              "B": "#d94fb0"
+            },
+            "alpha_bytes_changed": 0,
+            "changed_outside_tint_zones_px": 0,
+            "protected_px_changed": 0,
+            "isolated_zone_bleed": {
+              "R": {
+                "changed_px": 10086,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "G": {
+                "changed_px": 6136,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              },
+              "B": {
+                "changed_px": 4349,
+                "changed_outside_zone_px": 0,
+                "changed_in_other_zones_px": 0
+              }
+            },
+            "luminance_corr_by_zone": {
+              "R": 0.9284,
+              "G": 0.9757,
+              "B": 0.9845
+            },
+            "recolored_px": 20571
+          }
+        },
+        "zone_area_max_frame_jump_ratio": 0.408,
+        "alpha_area_max_frame_jump_ratio": 0.137,
+        "extended_edge_px": 1413
+      }
+    ]
+  },
+  "pack_sha256_file": "reports/pack_sha256.json"
+}

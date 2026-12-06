@@ -1,0 +1,379 @@
+{
+  "heroId": "archer",
+  "action": "shooting",
+  "recipeName": "archer.recipe.json",
+  "blenderVersion": "5.3.0",
+  "samples": 64,
+  "renderSeconds": 281.38,
+  "pivot": {
+    "footX": 80,
+    "footY": 123
+  },
+  "pxPerUnit": 2.0,
+  "recipeContract": "TERRANIA_ARCHER_3D_EXPERIMENT_V1",
+  "trueColor": {
+    "file": "archer_shooting.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 257245,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "6888a98fb0d936935edede2db4e0abd015b0737c88dd309b80b3a1f7bc3caee8",
+    "quantization": "none"
+  },
+  "palette256": {
+    "file": "archer_shooting_palette256.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 185682,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "7ea142b4040cea1354140d98edc5a4a44b76c7043c5050c2098dd7d2c7718fc2",
+    "quantization": "palette256"
+  },
+  "validationTrueColor": {
+    "status": "pass",
+    "file": "archer_shooting.png",
+    "bytes": 257245,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "6888a98fb0d936935edede2db4e0abd015b0737c88dd309b80b3a1f7bc3caee8",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2925,
+      "silhouetteChange": 0.3998
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 23.5,
+        "idleHeightUnits": 37.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 23.5,
+        "idleHeightUnits": 37.0,
+        "footOffsetPxRange": [
+          0,
+          5
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 38.5,
+        "footOffsetPxRange": [
+          2,
+          5
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 40.0,
+        "footOffsetPxRange": [
+          3,
+          5
+        ]
+      }
+    },
+    "errors": []
+  },
+  "validationPalette256": {
+    "status": "pass",
+    "file": "archer_shooting_palette256.png",
+    "bytes": 185682,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "7ea142b4040cea1354140d98edc5a4a44b76c7043c5050c2098dd7d2c7718fc2",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2922,
+      "silhouetteChange": 0.3998
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 23.5,
+        "idleHeightUnits": 37.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 23.5,
+        "idleHeightUnits": 37.0,
+        "footOffsetPxRange": [
+          0,
+          5
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 38.5,
+        "footOffsetPxRange": [
+          2,
+          5
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 40.0,
+        "footOffsetPxRange": [
+          3,
+          5
+        ]
+      }
+    },
+    "errors": []
+  },
+  "cell128Comparison": null,
+  "frames": [
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 0,
+      "frame": "draw_reach",
+      "sha256": "9162b677c9973725"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 1,
+      "frame": "nock_aim",
+      "sha256": "ab40784926307e98"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 2,
+      "frame": "draw_half",
+      "sha256": "d93bc5f4639f2dda"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 3,
+      "frame": "draw_full",
+      "sha256": "bc0327291dba5f43"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 4,
+      "frame": "release",
+      "sha256": "fbda61c92bd01373"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 5,
+      "frame": "follow_through",
+      "sha256": "fddf3777748a1ffd"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 6,
+      "frame": "return_idle",
+      "sha256": "ea8b515e295ef686"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 7,
+      "frame": "hurt_recoil",
+      "sha256": "3342b27b807b7b01"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 0,
+      "frame": "draw_reach",
+      "sha256": "ccfcc677c2df9f7f"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 1,
+      "frame": "nock_aim",
+      "sha256": "333f826b60434eaa"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 2,
+      "frame": "draw_half",
+      "sha256": "ba8a7f66cd8bf5c7"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 3,
+      "frame": "draw_full",
+      "sha256": "dd28c25be08ff99c"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 4,
+      "frame": "release",
+      "sha256": "0d998fd975cedceb"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 5,
+      "frame": "follow_through",
+      "sha256": "ee95c7916c9cf224"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 6,
+      "frame": "return_idle",
+      "sha256": "ecf81aa24154bdad"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 7,
+      "frame": "hurt_recoil",
+      "sha256": "6a496746e6bce40d"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 0,
+      "frame": "draw_reach",
+      "sha256": "c44d8c1cf7e54adb"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 1,
+      "frame": "nock_aim",
+      "sha256": "2b3417785fcc907e"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 2,
+      "frame": "draw_half",
+      "sha256": "01fdf81e63518074"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 3,
+      "frame": "draw_full",
+      "sha256": "55155395645eeb5f"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 4,
+      "frame": "release",
+      "sha256": "6e641394abe6c331"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 5,
+      "frame": "follow_through",
+      "sha256": "d9323748c4a7e2fa"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 6,
+      "frame": "return_idle",
+      "sha256": "66883f8d685570d5"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 7,
+      "frame": "hurt_recoil",
+      "sha256": "ecf0ede9f1bfd834"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 0,
+      "frame": "draw_reach",
+      "sha256": "149985467b0c37a6"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 1,
+      "frame": "nock_aim",
+      "sha256": "e72cfd51fa2ae6fc"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 2,
+      "frame": "draw_half",
+      "sha256": "cc2a5dd375c3c8b5"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 3,
+      "frame": "draw_full",
+      "sha256": "87bd558ee38256f0"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 4,
+      "frame": "release",
+      "sha256": "f9f9ffa7e9e67f58"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 5,
+      "frame": "follow_through",
+      "sha256": "204976297cdb3586"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 6,
+      "frame": "return_idle",
+      "sha256": "79fd2aaa0c28fef7"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 7,
+      "frame": "hurt_recoil",
+      "sha256": "4b062cca91e5f040"
+    }
+  ]
+}

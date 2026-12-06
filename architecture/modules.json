@@ -48,16 +48,20 @@
       "status": "active",
       "roots": [
         "src/render",
-        "src/ui"
+        "src/ui",
+        "public/hero-sprites"
       ],
       "entrypoints": [
         "src/render/WorldRenderer.ts",
+        "src/render/actors.ts",
         "src/ui/CanvasScene.ts",
         "src/ui/GameUi.ts",
         "src/render/cave.ts",
         "src/render/caveDetails.ts",
         "src/render/mounts.ts",
-        "src/render/regionalCreatures.ts"
+        "src/render/regionalCreatures.ts",
+        "tests/hero/hero-sprites.test.ts",
+        "tests/hero/archer-v3.test.ts"
       ],
       "doc": "src/render/README.md",
       "description": "Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada."
