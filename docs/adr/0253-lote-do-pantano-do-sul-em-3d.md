@@ -25,3 +25,13 @@ Modelos em `scripts/sprites3d/poison_scout_toad.py`, `mire_hydra.py` e `rotten_m
 
 - Captura real de gameplay (desktop e Android, ao lado do herói; escala, andar, direções, ataque) dos três: só as folhas e a montagem de vistas foram conferidas. A escala (`pxPerUnit`) foi estimada pelo tamanho do desenho antigo, sem medir na prévia.
 - Passagem pelo CH Blender: este lote foi renderizado localmente; o CH não foi usado (o empacotador dele não usa paleta reduzida e passaria do limite no ent e na hidra).
+
+## Revisão do desenho (2026-12-06)
+
+O dono apontou que não havia desenho prévio dessas criaturas e que a primeira versão ficou fraca. Revisadas as três, sem mudar o tamanho de cada uma no jogo:
+
+- **Sapo Batedor Venenoso:** pele mais clara e variada, verrugas laranja maiores, manchas escuras no dorso, patas e dedos mais grossos.
+- **Hidra de Lodo:** cabeças maiores com chifres, pescoços mais grossos com espinhos e abertos para os lados e em alturas diferentes (as três cabeças se leem de frente e de lado), patas com joelho e pés largos, pústulas tóxicas nas costas. O palco do Blender subiu de 11 para 12,5 e o `pxPerUnit` caiu de 1,9 para 1,67, para o tamanho no jogo ficar igual (`cell / ppu / (box * 10)` constante); `footY` 126 e `barY` -60.
+- **Ent Apodrecido:** casca bem mais clara, tronco mais fundo (de lado deixa de parecer um graveto), sulcos finos, pés menos pontiagudos. Paleta de 96 cores para caber nos 250 KB.
+
+Continua valendo o que não foi verificado: sem captura real no jogo ao lado do herói e escala estimada, não medida.

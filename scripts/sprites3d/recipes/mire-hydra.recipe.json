@@ -176,8 +176,8 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/mire-hydra.png",
-    "bytes": 184360,
-    "sha256": "d38518e9e76e58bc84db9ae67edacc21358f6b933c339cebe04029a924e83e6a",
+    "bytes": 185423,
+    "sha256": "2cdc0e6b0bc1f2b6aa8b5fcffa26e6cac5f425d9d70a4bd3d67d65f493373e3f",
     "width": 1536,
     "height": 768,
     "bpy": "5.3.0"
