@@ -37,9 +37,9 @@
     "shell": {
       "kind": "plain",
       "color": [
-        0.17,
-        0.1,
-        0.06
+        0.22,
+        0.09,
+        0.035
       ],
       "rough": 0.35,
       "spec": 0.6,
@@ -51,9 +51,9 @@
     "shellh": {
       "kind": "plain",
       "color": [
-        0.3,
+        0.46,
         0.2,
-        0.12
+        0.07
       ],
       "rough": 0.4,
       "spec": 0.5,
@@ -65,9 +65,9 @@
     "pron": {
       "kind": "plain",
       "color": [
-        0.2,
-        0.13,
-        0.08
+        0.26,
+        0.11,
+        0.045
       ],
       "rough": 0.4,
       "spec": 0.5,
@@ -117,9 +117,9 @@
     "legl": {
       "kind": "plain",
       "color": [
-        0.28,
-        0.2,
-        0.12
+        0.34,
+        0.18,
+        0.08
       ],
       "rough": 0.5,
       "spec": 0.3
@@ -147,9 +147,9 @@
     "moss": {
       "kind": "plain",
       "color": [
-        0.2,
-        0.33,
-        0.1
+        0.17,
+        0.42,
+        0.06
       ],
       "rough": 0.9,
       "spec": 0.1,
@@ -196,8 +196,8 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/root-beetle.png",
-    "bytes": 116628,
-    "sha256": "1f55fa2eacd95e60fb0aa26b0722afa0622c7107f964dfa3df5eee60b1132998",
+    "bytes": 121190,
+    "sha256": "39a4aa346a8afea8cd18f5047e5f6f014ba7462f77a57bc7656f120be1dc8133",
     "width": 1024,
     "height": 512,
     "bpy": "5.3.0"

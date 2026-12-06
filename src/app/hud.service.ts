@@ -51,6 +51,8 @@ export interface BackpackItemView {
   readonly name: string;
   readonly description: string;
   readonly icon: ItemIconId;
+  /** O nome do item de monstro, quando ele é desenhado por `app-loot-icon` (ADR 0239) em vez de `icon`. */
+  readonly loot?: string;
   /** A ficha de cor do conjunto, nas roupas do Mago (ADR 0080). */
   readonly iconSet?: MageSetTheme | null;
   readonly quantity: number;
@@ -300,7 +302,7 @@ export class HudService implements GameUi {
       const rare=southRareLootByName(name);
       result.push({id:'creature-material:'+name,kind:'material',name,
         icon:rare?.id ?? 'material', quantity,
-        ...(rare ? {rarity:'rare' as const} : {}),
+        ...(rare ? {rarity:'rare' as const} : {loot:name}),
         description:rare ? 'ITEM RARO · Região Sul. '+rare.description :
           'Material obtido de uma criatura regional. Guardado na bolsa.'});
     }

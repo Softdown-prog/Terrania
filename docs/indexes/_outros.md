@@ -304,6 +304,8 @@
 - [`docs/adr/0236-lote-1-do-centro-em-3d.md`](../../docs/adr/0236-lote-1-do-centro-em-3d.md)
 - [`docs/adr/0237-direcao-oeste-de-verdade-nas-criaturas-3d.md`](../../docs/adr/0237-direcao-oeste-de-verdade-nas-criaturas-3d.md)
 - [`docs/adr/0238-lote-2-do-centro-em-3d.md`](../../docs/adr/0238-lote-2-do-centro-em-3d.md)
+- [`docs/adr/0239-aparencia-procedural-dos-itens-de-monstro.md`](../../docs/adr/0239-aparencia-procedural-dos-itens-de-monstro.md)
+- [`docs/adr/0240-macas-melhores-e-cores-mais-ricas-nas-criaturas-do-centro.md`](../../docs/adr/0240-macas-melhores-e-cores-mais-ricas-nas-criaturas-do-centro.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)

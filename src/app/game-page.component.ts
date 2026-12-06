@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { mountGame } from '../game/PhaserGame.ts';
 import { HudService } from './hud.service.ts';
 import { ItemIconComponent } from './item-icon.component.ts';
+import { LootIconComponent } from './loot-icon.component.ts';
 import { OnlinePlayersComponent } from './online-players.component.ts';
 import { startPlayPresence } from './play-presence.ts';
 import { heartbeatEndpoint } from '../net/presence.ts';
@@ -17,7 +18,7 @@ import { getRegionDifficulty } from '../world/regionDifficulty.ts';
 import { TILE_SIZE, getTile } from '../world/terrain.ts';
 
 @Component({ selector: 'app-game-page', templateUrl: './game-page.html', styleUrls: ['./styles/game-core.css', './styles/quest-panel.css', './styles/dialogs-and-controls.css', './styles/responsive.css', './styles/inventory.css', './styles/trade-quantity.css', './styles/game-overlays.css', './styles/battle-list.css', './styles/world-atlas.css', './styles/mounts.css', './styles/hero-select.css'],
-  imports: [RouterLink, OnlinePlayersComponent, ItemIconComponent], providers: [HudService], changeDetection: ChangeDetectionStrategy.OnPush })
+  imports: [RouterLink, OnlinePlayersComponent, ItemIconComponent, LootIconComponent], providers: [HudService], changeDetection: ChangeDetectionStrategy.OnPush })
 export class GamePageComponent implements AfterViewInit {
   readonly hud = inject(HudService);
   readonly notice = signal('');
