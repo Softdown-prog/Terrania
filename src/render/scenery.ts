@@ -311,7 +311,10 @@ export function renderScenery(
     // Fallback mantém a arte antiga intacta enquanto carrega ou se falhar.
     const model = !pine ? loadSpriteSheet(BROADLEAF_3D_ASSET) : null;
     if (model && model.width === 164 && model.height === 174) {
-      softShadow(ctx, 0, 2, 19, 5, 0.25);
+      // Sombra estática em cache (RES=2): não recria gradiente a cada árvore/frame.
+      const contact = sprite("broadleaf-3d-contact", 48, 22, 24, 14,
+        c => softShadow(c, 0, 2, 19, 5, 0.25));
+      if (contact) blit(contact, ctx); else softShadow(ctx, 0, 2, 19, 5, 0.25);
       ctx.save();
       ctx.translate(0, -22); ctx.transform(1, 0, k * 0.6, 1, 0, 0); ctx.translate(0, 22);
       // PNG supersampled 2×: 82×87 unidades como a copa antiga, pés em y≈3.

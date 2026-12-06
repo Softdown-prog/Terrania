@@ -10,7 +10,7 @@ O protótipo de árvore foi criado com geometria Blender real, nove volumes de c
 
 1. Preservar todas as regras do motor, spawn, colisões, sementes e interações; mudar apenas o desenho de `tree` comum em `src/render/scenery.ts`.
 2. Carregar o arquivo `public/scenery/broadleaf-3d.png` pelo leitor já existente `src/render/sprites/spriteSheet.ts`, sem ampliar `PRERENDERED_SPRITE_FILES` do contrato. PNG inclui tronco e copa, desenhados **uma só vez**.
-3. Rasterizar a 164×174 pixels com transparência e desenhar a 82×87 unidades, pés em (0, 3), preservando escala por variante, espelhamento por `hash2` e pequena oscilação pelo tempo do jogo.
+3. Rasterizar a 164×174 pixels com transparência e desenhar a 82×87 unidades, pés em (0, 3), preservando escala por variante, espelhamento por `hash2` e pequena oscilação pelo tempo do jogo. A sombra de contato fica num sprite Canvas com cache 2× e é blitada, evitando gradiente novo por árvore a cada quadro.
 4. Enquanto o PNG carrega, falha ou tem dimensões incompatíveis, desenhar a árvore procedural antiga, intacta. `pine` e `winter` permanecem procedurais em todos os casos.
 5. Guardar a receita Blender e o exportador em `scripts/scenery3d/`, inclusive teto de 80 KiB; o original é o verdadeiro render, não uma imagem sintetizada por IA. Não gerar Blender no navegador nem por frame.
 6. Exigir `architecture:check`, `typecheck`, `npm test`, `build`, cobertura do caminho prerender/fallback e inspeção do jogo no Chromium desktop e Android emulado antes do merge.
