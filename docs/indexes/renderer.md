@@ -2,7 +2,7 @@
 
 > Gerado automaticamente a partir de `architecture/modules.json`. Estado: **active** · Camada: **presentation**
 
-Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada.
+Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2 do CH Blender e reserva procedural.
 
 **Documentação de manutenção:** [`src/render/README.md`](../../src/render/README.md)
 

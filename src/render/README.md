@@ -241,3 +241,14 @@ ADR 0235: `spriteCell` seleciona 8×3 V1 ou 8×4 V2 explícito; `paintCreatureSh
 
 
 **Árvore verde 3D (ADR 0243; autorização do dono 2026-12-06):** o tronco e a copa verde comum vêm de uma imagem estática RGBA pré-renderizada no Blender, armazenada em `public/scenery/broadleaf-3d.png` com 164×174 px (2× o tamanho em jogo). `scenery.ts` delega ao módulo dedicado `props/broadleaf3D.ts`, que usa o carregador de imagens existente, conserva espelhamento, vento, escala e altura dos pés, e volta à árvore Canvas original se a imagem não chegou ou é inválida. A árvore de neve e os pinheiros permanecem procedurais. Nenhuma lógica de mundo/colisão foi alterada. Receita e exportador reproduzíveis: `scripts/scenery3d/`. Teste de regressão: `tests/render/scenery/broadleaf3d.test.ts`.
+
+## Sprites 3D do Oeste
+
+As quatro espécies de `creatures/west/` chamam `renderSpriteCreature` antes do
+desenho procedural preservado. Registro explícito V2 em `shared/creatureSprites.ts`:
+quatro linhas reais, oeste sem espelhamento. Modelos/receitas/proveniência do CH
+ficam em `scripts/sprites3d/`; [ADR 0244](../../docs/adr/0244-oeste-sprites-3d-ch-blender.md).
+O compositor e o anel de preparo recebem `Pick<Palette, "accent">`, único campo
+da paleta que usam, aceitando também `ColorRamp` e `Ramp` sem campos artificiais.
+Regressões: `tests/creatures/west-sprites.test.ts` e
+`tests/browser/west-sprites.spec.ts`, além das auditorias comuns de sprites e caminhada.

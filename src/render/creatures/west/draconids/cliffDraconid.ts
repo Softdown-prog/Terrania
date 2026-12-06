@@ -1,3 +1,4 @@
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 /** Draconídeo dos Penhascos: membranas articuladas, armadura e sopro de brasa. */
 import type { ColorRamp } from "../../shared/regionalGeometry.ts";
 import { organic, shard, headEyes, curvedLeg, carapaceDetail, OUTLINE } from "../../shared/regionalGeometry.ts";
@@ -109,6 +110,7 @@ export const drawDraconid=(ctx:CanvasRenderingContext2D,c:ColorRamp,
 const CREATURE_PALETTE: ColorRamp = {"base":"#66646a","light":"#b0a499","dark":"#292d3b","accent":"#e38b4f","eye":"#f7bb4d"};
 export function renderCliffDraconidCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderRegionalFrame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>drawDraconid(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }
