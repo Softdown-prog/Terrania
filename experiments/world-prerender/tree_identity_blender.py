@@ -50,13 +50,13 @@ rings = 14
 segments = 24
 verts = []
 faces = []
-trunk_height = 1.88
+trunk_height = 1.28
 for ring in range(rings + 1):
     t = ring / rings
     z = t * trunk_height
     bend_x = .045 * math.sin(t * 2.3)
     bend_y = .035 * math.sin(t * 1.8)
-    radius = (.18 * (1.0 - .25*t)) + (.06 * (1-t)**8)
+    radius = (.125 * (1.0 - .25*t)) + (.04 * (1-t)**8)
     for seg in range(segments):
         a = math.tau * seg / segments
         r = radius * (1 + .035 * math.sin(a * 7 + t * 3))
@@ -80,9 +80,9 @@ for k in range(11):
     vertices = []
     for step in range(15):
         t = step / 14
-        z = .12 + t * 1.48
+        z = .08 + t * 1.03
         a = angle + t * .14
-        rad = .185 * (1-.25 * (z / trunk_height)) + .008
+        rad = .13 * (1-.25 * (z / trunk_height)) + .006
         vertices.append((rad*math.cos(a)+.045*math.sin(2.3*z/trunk_height),
                          rad*math.sin(a), z))
     cu=bpy.data.curves.new("veio de casca",type="CURVE")
@@ -101,12 +101,16 @@ for k in range(11):
 # is around a fixed offset above the foot. We reconstruct as shaded volumes.
 # Columns: screen center X, projected vertical position, width, depth, Z.
 lobes = [
-    (4,-26,25,.12,2.05),
-    (-17,-34,18,.02,2.26),
-    (15,-42,20,-.07,2.46),
-    (-3,-52,21,.17,2.77),
-    (-18,-49,13,.04,2.64),
-    (7,-61,14,-.05,2.98),
+    # First lobe is the shadowed lower foliage skirt hiding the short trunk.
+    (4,-26,25,-.47,.97),
+    (-17,-34,18,-.21,1.43),
+    (15,-42,20,-.13,1.75),
+    (-3,-52,21,.06,2.17),
+    (-18,-49,13,-.10,2.10),
+    (7,-61,14,-.03,2.62),
+    (-13,-30,18,-.37,1.15),
+    (16,-30,18,-.31,1.31),
+    (-1,-43,22,-.16,1.78),
 ]
 canopies=[]
 for idx,(px,py,pr,dy,z) in enumerate(lobes):
@@ -126,7 +130,7 @@ for idx,(px,py,pr,dy,z) in enumerate(lobes):
         wave+=.022*math.sin(angle*13.0-vz*8.0+idx)
         w=1+wave
         v.co=(vx*rad*w,vy*ry*w,vz*rz*(1+.035*math.sin(vx*8+idx)))
-    ob.data.materials.append(leaf_mats[(idx%3)+1])
+    ob.data.materials.append(leaf_mats[3 if idx in (3, 5) else 2 if idx in (1, 4, 8) else 1])
     for face in ob.data.polygons:face.use_smooth=True
     canopies.append((idx,Vector((x,dy,z)),Vector((rad,ry,rz))))
 
@@ -135,19 +139,19 @@ for idx,(px,py,pr,dy,z) in enumerate(lobes):
 leaf_vertices=[]
 leaf_faces=[]
 leaf_mat_ids=[]
-for i in range(720):
+for i in range(1008):
     idx,base,radii=canopies[i%len(canopies)]
     phi=rng.uniform(0,math.tau)
     vertical=rng.uniform(-.77,.97)
     hor=math.sqrt(max(0,1-vertical**2))
     normal=Vector((hor*math.cos(phi), hor*math.sin(phi), vertical))
     # Prefer upper and lateral faces where leaves are observable.
-    p=base+Vector((normal.x*radii.x,normal.y*radii.y,normal.z*radii.z))
+    p=base+Vector((normal.x*radii.x*.98,normal.y*radii.y*.98,normal.z*radii.z*.98))
     outward=Vector((normal.x,normal.y,normal.z*.7)).normalized()
     a=Vector((-.75*outward.y,.75*outward.x,.5)).normalized()
     b=outward.cross(a).normalized()
-    blade_len=rng.uniform(.09,.175)
-    blade_w=rng.uniform(.025,.060)
+    blade_len=rng.uniform(.035,.085)
+    blade_w=rng.uniform(.025,.049)
     tip=p+outward*blade_len + b*blade_len*.48
     mid=p+outward*blade_len*.52+b*blade_len*.2
     center=len(leaf_vertices)
@@ -161,7 +165,7 @@ for i in range(720):
     if rng.random()<.18: midx=5 if intensity>.24 else 6
     leaf_mat_ids.extend([midx]*4)
 
-leaf_mesh=bpy.data.meshes.new("720 folhas 3D curvadas")
+leaf_mesh=bpy.data.meshes.new("1008 folhas 3D pequenas e suaves")
 leaf_mesh.from_pydata(leaf_vertices,[],leaf_faces)
 leaf_mesh.update()
 leaf_obj=bpy.data.objects.new("folhas modeladas individualmente",leaf_mesh)
@@ -216,4 +220,4 @@ output=Path(args[0]) if args else Path("/tmp/terrania-broadleaf-3d.png")
 output.parent.mkdir(parents=True,exist_ok=True)
 scene.render.filepath=str(output)
 bpy.ops.render.render(write_still=True)
-print("BROADLEAF_GEOMETRY_EXPORT",str(output),"lobes",len(lobes),"3D_leaflets",720)
+print("BROADLEAF_GEOMETRY_EXPORT",str(output),"lobes",len(lobes),"3D_leaflets",1008)
