@@ -1,4 +1,4 @@
-name: Experimental Terrania current-style 3D prerender
+name: Experimental Terrania broadleaf genuine 3D comparison
 
 on:
   push:
@@ -13,58 +13,66 @@ permissions:
   contents: read
 
 concurrency:
-  group: terrania-native-prerender-${{ github.ref }}
+  group: terrania-broadleaf-3d-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  native-game-art-prerender:
+  single-broadleaf-model:
     if: github.ref == 'refs/heads/experiment/world-terrain-blender-prerender-20261205'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
-      - name: Checkout isolated prototype only
+      - name: Checkout isolated experiment
         uses: actions/checkout@v4
-      - name: Node.js 24 for Terrania native renderer
+      - name: Node 24 as required by Terrania
         uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-      - name: Install project tools without modifying production
+      - name: Install source renderer dependencies
         run: npm ci --no-audit --no-fund
-      - name: Set up headless Chromium renderer
+      - name: Install Chromium to export real Canvas reference
         run: npx playwright install --with-deps chromium
-      - name: Export native Canvas terrain and object PNGs
-        run: node experiments/world-prerender/export_native_world.mjs /tmp/terrania-native
-      - name: Install Blender for offline experimental bake
+      - name: Export real Terrania broadleaf from game renderer
+        run: |
+          node experiments/world-prerender/export_native_world.mjs /tmp/terrania-native
+          test -s /tmp/terrania-native/original-broadleaf.png
+          test -s /tmp/terrania-native/broadleaf-reference.json
+      - name: Install Blender for isolated true 3D pilot
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
           blender --version
-      - name: Build layered depth-aware 3D terrain using only current game artwork
+      - name: Render genuine 3D broadleaf candidate
         run: |
-          mkdir -p /tmp/terrania-world-preview
-          blender -b -t 2 --python-exit-code 1 --python experiments/world-prerender/terrania_native_prerender.py -- /tmp/terrania-native /tmp/terrania-world-preview/terrania-current-style-prerender.png
-      - name: Verify PNG and source inventory
+          mkdir -p /tmp/terrania-tree-preview
+          blender -b -t 2 --python-exit-code 1 --python experiments/world-prerender/tree_identity_blender.py -- /tmp/terrania-tree-preview/terrania-broadleaf-3d.png
+      - name: Compose artist-facing side by side and native pixel-scale comparison
         run: |
-          file /tmp/terrania-world-preview/terrania-current-style-prerender.png
-          sha256sum /tmp/terrania-world-preview/terrania-current-style-prerender.png
-          du -h /tmp/terrania-world-preview/terrania-current-style-prerender.png
+          python3 -m venv /tmp/terrania-tree-venv
+          /tmp/terrania-tree-venv/bin/pip install 'Pillow==11.3.0'
+          /tmp/terrania-tree-venv/bin/python experiments/world-prerender/tree_comparison.py /tmp/terrania-native /tmp/terrania-tree-preview/terrania-broadleaf-3d.png /tmp/terrania-tree-preview
+      - name: Check PNGs and provenance
+        run: |
+          file /tmp/terrania-tree-preview/*.png
+          sha256sum /tmp/terrania-tree-preview/*.png
+          du -h /tmp/terrania-tree-preview/*.png
           python3 - <<'PY'
           import json
           from pathlib import Path
-          manifest=json.loads(Path('/tmp/terrania-native/manifest.json').read_text())
-          assert manifest['contract']=='TERRANIA_NATIVE_WORLD_SLICE_V1'
-          assert len(manifest['props'])>0
-          assert len(list(Path('/tmp/terrania-native').glob('prop-*.png')))==len(manifest['props'])
-          print('NATIVE_WORLD_VERIFIED props:',len(manifest['props']))
+          p=Path('/tmp/terrania-native/broadleaf-reference.json')
+          m=json.loads(p.read_text())
+          assert m['contract']=='TERRANIA_BROADLEAF_REFERENCE_V1'
+          assert 0 <= m['variant'] <= 0.9
+          assert Path('/tmp/terrania-tree-preview/terrania-broadleaf-comparacao.png').stat().st_size>12000
+          print('Native reference and real 3D pilot present:',m['id'],m['variant'])
           PY
-      - name: Upload real Blender PNG and render provenance
+      - name: Upload isolated preview PNGs without game integration
         uses: actions/upload-artifact@v4
         with:
-          name: terrania-native-world-prerender-experiment
+          name: terrania-broadleaf-genuine-3d-artistic-pilot
           path: |
-            /tmp/terrania-world-preview/terrania-current-style-prerender.png
-            /tmp/terrania-native/terrain-from-game.png
-            /tmp/terrania-native/manifest.json
+            /tmp/terrania-tree-preview/*.png
+            /tmp/terrania-native/broadleaf-reference.json
           if-no-files-found: error
           retention-days: 14
