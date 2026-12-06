@@ -63,6 +63,13 @@ test("o arco desenhado: madeira, corda, couro, borla e pontas da ficha; a corda 
   assert.deepEqual([BOW_HALF, BOW_BELLY, BOW_TIP_X, BOW_FULL_DRAW], [13.5, 3.6, -2.6, 7.5]);
 });
 
+test("a reserva procedural apaga a flecha encaixada a partir da soltura sem apagar o arco", () => {
+  const nocked = spy(c => drawBow(c, "hunting", 1, t => t));
+  const released = spy(c => drawBow(c, "hunting", 1, t => t, false));
+  assert.ok(released.calls.fill! < nocked.calls.fill!);
+  assert.ok(usesColor(released, V.limb.mid) && usesColor(released, V.string));
+});
+
 test("o desenho do arco passa as cores pelo tom do quadro (dano e golpe), e a ponta e o fundo da flecha encaixada seguem onde mandam", () => {
   const toned = spy(c => drawBow(c, "hunting", 1, () => "#abcdef"));
   assert.ok(usesColor(toned, "#abcdef")); for (const hex of [V.limb.mid, V.string, V.wrap, V.charm]) assert.equal(toned.raw.some(c => c.toLowerCase() === hex), false, hex + " passou sem o tom");
@@ -93,7 +100,7 @@ test("a fiação: o desenho do herói monta o arco, ergue a mão livre até a co
   const actors = readFileSync("src/render/actors.ts", "utf8"), pose = readFileSync("src/render/heroPose.ts", "utf8"), data = readFileSync("src/engine/character/weapons/bows/hunting.ts", "utf8");
   assert.match(actors, /const bow = bowman \? bowMount\(player, staffSway, cast\) : null;/);
   assert.match(actors, /const held: \{ readonly hand: number; readonly gripX: number; readonly gripY: number \} = bow \?\? \(look \? staffMount\(player, staffSway, cast\) : frame\);/);
-  assert.match(actors, /if \(bow\) renderBow\(ctx, bow, player\.equippedBow \?\? DEFAULT_BOW, tone\);/);
+  assert.match(actors, /if \(bow\) renderBow\(ctx, bow, player\.equippedBow \?\? DEFAULT_BOW, tone, bowBeforeRelease\(player\.attackTime, windup\)\);/);
   assert.match(actors, /return bow && s === -bow\.hand && bow\.raise > 0 && !rp \? \[x \+ \(bow\.pullX - x\) \* bow\.raise, y \+ \(bow\.pullY - y\) \* bow\.raise\] : \[x, y\];/);
   assert.match(actors, /const shooting = player\.heroClass === "archer" && player\.attackBow \? player\.attackBow : null;/);
   assert.match(actors, /ctx\.scale\(mount\.belly, 1\);/);

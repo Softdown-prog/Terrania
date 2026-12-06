@@ -13,7 +13,7 @@ from PIL import Image
 CELL = int(sys.argv[3]) if len(sys.argv) > 3 else 128
 PALETTE_ARG = sys.argv[4] if len(sys.argv) > 4 else ""
 PALETTE = PALETTE_ARG == "palette" or PALETTE_ARG.startswith("palette=")
-PALETTE_COLORS = int(PALETTE_ARG.split("=", 1)[1]) if PALETTE_ARG.startswith("palette=") else 256   # `palette=160`: menos cores para a folha caber em 250 KB (Ent Ancião, ADR 0241)
+PALETTE_COLORS = int(PALETTE_ARG.split("=", 1)[1]) if PALETTE_ARG.startswith("palette=") else 256   # `palette=160`: menos cores para a folha caber em 250 KB (Ent Ancião, ADR 0250)
 ROWS = ("front", "back", "side", "west")   # a 4ª linha é o oeste de verdade (ADR 0237)
 COLUMNS = 8
 

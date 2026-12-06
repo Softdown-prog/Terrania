@@ -41,7 +41,7 @@ O jogo escolhe a linha 3 quando a criatura anda para a esquerda (`spriteCell(...
 1. **Norte:** as 24 espécies já feitas, começando pelas que mais aparecem (Lebre da Neve, Raposa Ártica, Corvo da Nevasca), depois as vistosas (Yeti, Mamute, Urso Polar, Lobo Glacial); o **L6** (Gigante Ancião, Dragão Boreal) já nasce em 3D.
 2. **Centro, Sul, Oeste e Leste**, nessa ordem.
 3. **Kit compartilhado do Blender** (`scripts/sprites3d/kit.py`, nascido no lote 1): câmera, luz, `fur_mat`, `feather_mat`, `merge`, `locks`, `report`. O esqueleto de **pessoa** já existe (`scripts/sprites3d/biped.py`, lote 6: `biped()`, `walk()`, `aim()` e os pontos `GRIP` para armas); ainda faltam esqueletos prontos de serpente e blob: acrescente ao kit quando um modelo precisar, em vez de copiar código para o script da criatura.
-Feito até agora: **Gigante de Gelo** (piloto, ADR 0224) o **lote 1 do Norte: Lebre da Neve, Raposa Ártica e Corvo da Nevasca** (ADR 0226) e o **lote 2: Yeti Boreal, Mamute Blindado da Tundra, Urso Polar Rúnico e Lobo de Cristal Glacial** (ADR 0227) e o **lote 3: Morsa Brutal, Foca-Leopardo e Troll do Gelo** (ADR 0229, mesclado) e o **lote 4: Golem de Neve, Fantasma da Montanha e Espectro do Nevoeiro** (ADR 0231, mesclado) e o **lote 5: Dragão de Gelo Jovem e Elemental de Gelo** (ADR 0232, mesclado) e o **lote 6: os humanoides — Caçador e Xamã Esquimó, Bárbaro da Neve, Berserker, Arqueiro Bárbaro e Cavaleiro Congelado** (ADR 0233, mesclado, sobre o esqueleto de pessoa `scripts/sprites3d/biped.py`) e o **lote 7: Banshee da Geada e Espírito da Geada** (ADR 0234, mesclado), que fecha o Norte, e o **Centro, lote 1: Lobo Cinzento, Javali e Rato Gigante** (ADR 0236, mesclado) e o **Centro, lote 2: Morcego de Caverna, Aranha das Raízes, Cobra-Cipó e Besouro de Raiz** (ADR 0238, mesclado) e o **Centro, lote 3: Slime de Musgo, Cogumelo Andante, Raiz-Viva e Ent Ancião** (ADR 0241; aguardando aprovação). **Oeste de verdade (ADR 0237):** as 28 folhas ganharam a 4ª linha num lote só.
+Feito até agora: **Gigante de Gelo** (piloto, ADR 0224) o **lote 1 do Norte: Lebre da Neve, Raposa Ártica e Corvo da Nevasca** (ADR 0226) e o **lote 2: Yeti Boreal, Mamute Blindado da Tundra, Urso Polar Rúnico e Lobo de Cristal Glacial** (ADR 0227) e o **lote 3: Morsa Brutal, Foca-Leopardo e Troll do Gelo** (ADR 0229, mesclado) e o **lote 4: Golem de Neve, Fantasma da Montanha e Espectro do Nevoeiro** (ADR 0231, mesclado) e o **lote 5: Dragão de Gelo Jovem e Elemental de Gelo** (ADR 0232, mesclado) e o **lote 6: os humanoides — Caçador e Xamã Esquimó, Bárbaro da Neve, Berserker, Arqueiro Bárbaro e Cavaleiro Congelado** (ADR 0233, mesclado, sobre o esqueleto de pessoa `scripts/sprites3d/biped.py`) e o **lote 7: Banshee da Geada e Espírito da Geada** (ADR 0234, mesclado), que fecha o Norte, e o **Centro, lote 1: Lobo Cinzento, Javali e Rato Gigante** (ADR 0236, mesclado) e o **Centro, lote 2: Morcego de Caverna, Aranha das Raízes, Cobra-Cipó e Besouro de Raiz** (ADR 0238, mesclado) e o **Centro, lote 3: Slime de Musgo, Cogumelo Andante, Raiz-Viva e Ent Ancião** (ADR 0250; aguardando aprovação). **Oeste de verdade (ADR 0237):** as 28 folhas ganharam a 4ª linha num lote só.
 
 ## 4b. Receitas (como cada monstro foi feito, para qualquer modelo seguir)
 O dono pediu (2026-12-05) que cada monstro guarde **a receita de como chegou ali**, não só o arquivo final, para que Claude, Codex ou uma pessoa refaçam ou criem o próximo sem partir do zero. É a mesma ideia do CH Blender (receitas, presets de estúdio e fingerprint): aqui em formato próprio, pequeno e testado.
@@ -75,5 +75,24 @@ Por autorização do dono em 2026-12-05, o Leste pode avançar em paralelo ao No
 
 **Cores do Centro (ADR 0240):** as sete folhas 3D do Centro foram renderizadas de novo com tons mais escuros e saturados (as cores das receitas são lineares; as antigas apareciam claras e sem contraste). Modelo, pose e registro não mudaram.
 
-## Ícones 3D dos itens de monstro (ADR 0242)
+## Ícones 3D dos itens de monstro (ADR 0251)
 Os itens que os monstros deixam também são 3D pré-renderizados: `scripts/sprites3d/loot_icons.py` (44 formas em Blender, mesmo kit, câmera e luz das criaturas) pinta cada forma com a paleta do jogo e `build_loot_atlas.py` junta os 115 ícones em `public/loot/loot-icons.png` (células de 64 px) e na tabela `src/app/loot-icon-atlas.ts`. O SVG do ADR 0239 fica de reserva. Item novo: `dump-loot-looks.mts` -> `loot_icons.py` -> `build_loot_atlas.py` (o teste `tests/loot/loot-icon-atlas.test.ts` avisa).
+
+## Oeste pelo CH Blender (ADR 0244)
+
+Golem de Basalto, Draconato das Escarpas, Grifo das Cumeadas e Salamandra de Magma
+usam folhas V2 de quatro direções reais na branch `feat/west-creatures-3d`.
+Prévias com cores/detalhes refinados aprovadas pelo dono em 2026-12-05.
+Fontes individuais em `scripts/sprites3d/west/`, receitas carimbadas na pasta
+canônica e relatórios em `west/provenance/`. Ver [ADR 0244](adr/0244-oeste-sprites-3d-ch-blender.md)
+para hashes, aceite, exportação após falha de orçamento do PNG bruto e limites.
+O exportador usa a paleta canônica de 256 cores e compressão PNG sem perda
+adicional; não altera escala, resolução, amostras, câmera ou luz. No Golem, trata
+apenas ringing quase transparente fora da caixa alpha do render, com regressão.
+Reprodução: gerar quadros pelo modelo/receita e kit; usar o exportador CH descrito
+no ADR para obter os bytes finais, em vez de carimbar a folha bruta acima do teto.
+O painter procedural continua sendo a reserva de carregamento/falha de rede.
+Validação do Oeste: 32/32 casos de navegador (desktop/Pixel 5), quatro direções
+por espécie, caminhada e ambos os preparos naturais. [Capturas reais ao lado do
+herói e hashes](screenshots/west/README.md); reprodução com o servidor local:
+`node scripts/sprites3d/west/capture_game.mjs`.

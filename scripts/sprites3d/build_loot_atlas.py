@@ -1,4 +1,4 @@
-"""Junta os ícones 3D dos itens de monstro numa folha só e gera a tabela que o jogo lê (ADR 0242).
+"""Junta os ícones 3D dos itens de monstro numa folha só e gera a tabela que o jogo lê (ADR 0251).
 
 Uso: python scripts/sprites3d/build_loot_atlas.py <pasta dos ícones (icon_N.png + looks.index.json)> <saída.png> [lado da célula, padrão 64] [palette] [--ts src/app/loot-icon-atlas.ts]
 Mesmo empacotamento das criaturas (`build_atlas.py`): pré-multiplica antes de reduzir (sem halo claro), LANCZOS, e `palette` reduz a 256 cores (continua RGBA).
@@ -42,7 +42,7 @@ def main() -> None:
     sheet.save(out, optimize=True)
     if ts_out:
         body = ",\n  ".join(json.dumps(k) for k in keys)
-        open(ts_out, "w", encoding="utf-8").write(f'''// GERADO por scripts/sprites3d/build_loot_atlas.py (ADR 0242). Não edite à mão: refaça os ícones e rode o script.
+        open(ts_out, "w", encoding="utf-8").write(f'''// GERADO por scripts/sprites3d/build_loot_atlas.py (ADR 0251). Não edite à mão: refaça os ícones e rode o script.
 /** Folha dos ícones 3D dos itens de monstro: `cell` px por célula, `cols` colunas; a posição de cada ícone é o índice em `keys`. */
 export const LOOT_ATLAS = {{
   src: "/loot/loot-icons.png",

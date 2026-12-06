@@ -1,4 +1,4 @@
-"""Slime de Musgo em 3D (ADR 0241, lote 3 do Centro). Números (escala, materiais, registro) em recipes/moss-slime.recipe.json.
+"""Slime de Musgo em 3D (ADR 0250, lote 3 do Centro). Números (escala, materiais, registro) em recipes/moss-slime.recipe.json.
 
     python scripts/sprites3d/moss_slime.py -- /tmp/slime 384 48 all
     python scripts/sprites3d/build_atlas.py /tmp/slime public/creatures/moss-slime.png 128 palette

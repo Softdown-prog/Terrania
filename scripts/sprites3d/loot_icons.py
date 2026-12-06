@@ -1,4 +1,4 @@
-"""Ícones 3D pré-renderizados dos itens que os monstros deixam (ADR 0242).
+"""Ícones 3D pré-renderizados dos itens que os monstros deixam (ADR 0251).
 
 Cada item do jogo é uma FORMA (44) pintada com uma PALETA de três tons (principal `a`, sombra `b`, brilho `c`): é a mesma regra de `src/app/loot-icons.ts` (ADR 0239).
 Aqui cada forma vira um modelo 3D de verdade (Blender por código, mesma luz e mesma câmera de 28 graus das criaturas) e cada combinação forma + paleta que o jogo usa é um ícone.

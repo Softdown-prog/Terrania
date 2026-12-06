@@ -1,4 +1,4 @@
-// Gera scripts/sprites3d/loot/looks.json: as combinações forma + paleta que o jogo usa nos itens de monstro (ADR 0242).
+// Gera scripts/sprites3d/loot/looks.json: as combinações forma + paleta que o jogo usa nos itens de monstro (ADR 0251).
 // Uso: node --experimental-strip-types scripts/sprites3d/dump-loot-looks.mts > scripts/sprites3d/loot/looks.json
 import { CREATURE_CATALOG } from "../../src/actors/CreatureCatalog.ts";
 import { lootLook } from "../../src/app/loot-icons.ts";

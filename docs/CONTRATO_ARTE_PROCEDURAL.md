@@ -14,6 +14,10 @@ O dono aprovou visualmente a árvore verde produzida pelo Blender e autorizou su
 
 O PNG é produzido por geometria Blender genuína com receita em `scripts/scenery3d/`, resolução 2× para 82×87 unidades do mundo, fundo transparente e teto de 80 KiB. Os testes verificam dimensões, contrato de fallback e que pinheiros não usam o novo sprite. A aprovação do A/B isolado não substitui smoke real no navegador desktop/Android nem autoriza trocar outros objetos sem revisão.
 
+## Piloto de revisão do Arqueiro V3
+
+O [ADR 0245](adr/0245-piloto-visual-arqueiro-v3.md) registra a autorização experimental para o Arqueiro na branch de revisão do piloto de heróis. As duas folhas passam pelo leitor existente e o desenho procedural do Arqueiro continua registrado e sujeito aos mesmos pisos. A lista fechada de carregadores permanece intacta.
+
 ## As nove camadas (nesta ordem)
 
 1. **Sombra de contato** — `softShadow` antes de qualquer forma, para ancorar a peça no chão.

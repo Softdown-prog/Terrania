@@ -1,4 +1,4 @@
-# ADR 0241 — Lote 3 do Centro em 3D: Slime de Musgo, Cogumelo Andante, Raiz-Viva e Ent Ancião
+# ADR 0250 — Lote 3 do Centro em 3D: Slime de Musgo, Cogumelo Andante, Raiz-Viva e Ent Ancião
 
 **Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado). Terceiro lote da região Central; os lotes 1 (ADR 0236) e 2 (ADR 0238) já estão mesclados.
 

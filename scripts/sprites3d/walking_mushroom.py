@@ -1,4 +1,4 @@
-"""Cogumelo Andante em 3D (ADR 0241, lote 3 do Centro). Números (escala, materiais, registro) em recipes/walking-mushroom.recipe.json.
+"""Cogumelo Andante em 3D (ADR 0250, lote 3 do Centro). Números (escala, materiais, registro) em recipes/walking-mushroom.recipe.json.
 
     python scripts/sprites3d/walking_mushroom.py -- /tmp/cogumelo 384 48 all
     python scripts/sprites3d/build_atlas.py /tmp/cogumelo public/creatures/walking-mushroom.png 160 palette
