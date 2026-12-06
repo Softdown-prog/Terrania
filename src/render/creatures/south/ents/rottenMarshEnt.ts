@@ -29,8 +29,12 @@ export const ent = (ctx:CanvasRenderingContext2D,c:Ramp,t:number):void => {
 /** Paleta e renderizador próprios desta espécie. */
 import { renderWave2Frame } from "../../shared/wave2Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import type { Palette } from "../../shared/southGeometry.ts";
 const CREATURE_PALETTE: Ramp = {"base":"#625d49","dark":"#2e463b","light":"#a29b70","accent":"#61a782","eyes":"#7ff7e1"};
+const SPRITE_PALETTE: Palette = {base:"#625d49",light:"#a29b70",dark:"#2e463b",accent:"#61a782",eye:"#7ff7e1",extra:"#c4d98a"};
 export function renderRottenMarshEntCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, SPRITE_PALETTE, sx, sy, time)) return;
   renderWave2Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,ent);
 }
