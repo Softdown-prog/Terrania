@@ -7,7 +7,7 @@ import { drawFrostRock, drawIceBlock, ICE_SHEET } from "./north/rocks/index.ts";
 import { drawWinterPine, drawWinterTrunk, WINTER_PINE_VARIANTS } from "./north/trees/index.ts";
 import { drawSandstoneRock } from "./south/rocks/index.ts";
 import { blit, clearSpriteCache, sprite } from "./props/spriteCache.ts";
-import { BROADLEAF_3D_ASSET, loadSpriteSheet } from "./sprites/spriteSheet.ts";
+import { drawBlenderBroadleaf } from "./props/broadleaf3D.ts";
 import { regionPainterFor } from "./props/registry.ts";
 import type { Scenery } from "./props/types.ts";
 
@@ -306,21 +306,8 @@ export function renderScenery(
     const k = wind * 0.03 + 0.008;
     ctx.scale(scale * flip, scale);
     // No gelo do Norte o pinheiro é o nevado, em quatro variações pela posição (ADR 0201).
-    // ADR 0243: só a árvore verde usa o render 3D aprovado. O PNG inclui
-    // tronco e copa; desenhar o tronco procedural também os duplicaria.
-    // Fallback mantém a arte antiga intacta enquanto carrega ou se falhar.
-    const model = !pine ? loadSpriteSheet(BROADLEAF_3D_ASSET) : null;
-    if (model && model.width === 164 && model.height === 174) {
-      // Sombra estática em cache (RES=2): não recria gradiente a cada árvore/frame.
-      const contact = sprite("broadleaf-3d-contact", 48, 22, 24, 14,
-        c => softShadow(c, 0, 2, 19, 5, 0.25));
-      if (contact) blit(contact, ctx); else softShadow(ctx, 0, 2, 19, 5, 0.25);
-      ctx.save();
-      ctx.translate(0, -22); ctx.transform(1, 0, k * 0.6, 1, 0, 0); ctx.translate(0, 22);
-      // PNG supersampled 2×: 82×87 unidades como a copa antiga, pés em y≈3.
-      ctx.drawImage(model as CanvasImageSource, -41, -84, 82, 87);
-      ctx.restore();
-    } else {
+    // A árvore 3D fica em seu próprio módulo. O fallback procedural permanece aqui.
+    if (pine || !drawBlenderBroadleaf(ctx, k)) {
       // Pinheiros e árvores de neve continuam 100% procedurais.
       const winter = pine && prop.snow === true, wb = bucket((prop.variant - 0.9) / 0.1, WINTER_PINE_VARIANTS);
       const trunk = winter ? sprite("trunk-winter", 50, 46, 25, 40, drawWinterTrunk) : sprite("trunk" + (pine ? "p" : "b"), 50, 46, 25, 40, (c) => paintTrunk(c, pine));
