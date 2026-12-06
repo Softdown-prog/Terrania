@@ -337,6 +337,21 @@
       ],
       "doc": "scripts/README.md",
       "description": "Build, verificação, testes automatizados, deploys e índice; operações de produção são fluxos distintos."
+    },
+    {
+      "id": "qa-autonomous",
+      "name": "Executor autônomo de QA (piloto)",
+      "layer": "tooling",
+      "status": "experimental",
+      "roots": [
+        "qa-autonomous"
+      ],
+      "entrypoints": [
+        "qa-autonomous/cli.mjs",
+        "qa-autonomous/runner.mjs"
+      ],
+      "doc": "qa-autonomous/README.md",
+      "description": "Contêiner isolado para missões de QA; piloto com o Cavaleiro nível 100, sem fila persistente nem VPS."
     }
   ]
 }

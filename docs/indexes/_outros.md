@@ -310,6 +310,7 @@
 - [`docs/adr/0250-lote-3-do-centro-em-3d.md`](../../docs/adr/0250-lote-3-do-centro-em-3d.md)
 - [`docs/adr/0251-icones-3d-dos-itens-de-monstro.md`](../../docs/adr/0251-icones-3d-dos-itens-de-monstro.md)
 - [`docs/adr/0252-jogo-2d-com-arte-pre-renderizada-no-blender.md`](../../docs/adr/0252-jogo-2d-com-arte-pre-renderizada-no-blender.md)
+- [`docs/adr/0253-qa-autonomo-container-isolado.md`](../../docs/adr/0253-qa-autonomo-container-isolado.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/arcos-do-arqueiro-desenho.png`](../../docs/screenshots/arcos-do-arqueiro-desenho.png)
