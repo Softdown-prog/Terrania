@@ -46,16 +46,16 @@ jobs:
       - name: Render 3D scene to PNG without modifying runtime
         run: |
           mkdir -p /tmp/terrania-world-preview
-          blender -b -t 2 --python experiments/world-prerender/green_slice.py -- /tmp/terrania-world-preview/terrania-green-slice.png
+          blender -b -t 2 --python experiments/world-prerender/terrania_reference_slice.py -- /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
       - name: Inspect PNG bytes and dimensions
         run: |
-          file /tmp/terrania-world-preview/terrania-green-slice.png
-          sha256sum /tmp/terrania-world-preview/terrania-green-slice.png
-          du -h /tmp/terrania-world-preview/terrania-green-slice.png
+          file /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
+          sha256sum /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
+          du -h /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
       - name: Upload image as isolated artifact
         uses: actions/upload-artifact@v4
         with:
-          name: terrania-green-slice-blender-experiment
-          path: /tmp/terrania-world-preview/terrania-green-slice.png
+          name: terrania-faithful-current-visual-blender-experiment
+          path: /tmp/terrania-world-preview/terrania-faithful-reference-prerender.png
           if-no-files-found: error
           retention-days: 7
