@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (377)
+## Todos os arquivos deste módulo (380)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -46,6 +46,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/archer-gear.spec.ts`](../../tests/browser/archer-gear.spec.ts)
 - [`tests/browser/archer-inventory.spec.ts`](../../tests/browser/archer-inventory.spec.ts)
 - [`tests/browser/archer-shot.spec.ts`](../../tests/browser/archer-shot.spec.ts)
+- [`tests/browser/archer-v3.spec.ts`](../../tests/browser/archer-v3.spec.ts)
 - [`tests/browser/basalt-golem.spec.ts`](../../tests/browser/basalt-golem.spec.ts)
 - [`tests/browser/bulk-trade.spec.ts`](../../tests/browser/bulk-trade.spec.ts)
 - [`tests/browser/capital-academy.spec.ts`](../../tests/browser/capital-academy.spec.ts)
@@ -106,6 +107,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/south-stable.spec.ts`](../../tests/browser/south-stable.spec.ts)
 - [`tests/browser/south-well-quest.spec.ts`](../../tests/browser/south-well-quest.spec.ts)
 - [`tests/browser/summit-griffin.spec.ts`](../../tests/browser/summit-griffin.spec.ts)
+- [`tests/browser/support/archer-sheets.ts`](../../tests/browser/support/archer-sheets.ts)
 - [`tests/browser/support/returning-player.ts`](../../tests/browser/support/returning-player.ts)
 - [`tests/browser/tower-interior.spec.ts`](../../tests/browser/tower-interior.spec.ts)
 - [`tests/browser/warhorse-guide.spec.ts`](../../tests/browser/warhorse-guide.spec.ts)
@@ -209,6 +211,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/hero-mage-body.test.ts`](../../tests/hero-mage-body.test.ts)
 - [`tests/hero-pose.test.ts`](../../tests/hero-pose.test.ts)
 - [`tests/hero-select.test.ts`](../../tests/hero-select.test.ts)
+- [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/interactions.test.ts`](../../tests/interactions.test.ts)
 - [`tests/interior.test.ts`](../../tests/interior.test.ts)

@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (136)
+## Todos os arquivos deste módulo (141)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -69,6 +69,10 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/gray_wolf.py`](../../scripts/sprites3d/gray_wolf.py)
 - [`scripts/sprites3d/heroes/README.txt`](../../scripts/sprites3d/heroes/README.txt)
 - [`scripts/sprites3d/heroes/SHA256SUMS`](../../scripts/sprites3d/heroes/SHA256SUMS)
+- [`scripts/sprites3d/heroes/metadata/archer-v3-manifest.json`](../../scripts/sprites3d/heroes/metadata/archer-v3-manifest.json)
+- [`scripts/sprites3d/heroes/metadata/archer-v3-pack-sha256.json`](../../scripts/sprites3d/heroes/metadata/archer-v3-pack-sha256.json)
+- [`scripts/sprites3d/heroes/metadata/archer_locomotion.meta.json`](../../scripts/sprites3d/heroes/metadata/archer_locomotion.meta.json)
+- [`scripts/sprites3d/heroes/metadata/archer_shooting.meta.json`](../../scripts/sprites3d/heroes/metadata/archer_shooting.meta.json)
 - [`scripts/sprites3d/heroes/metadata/druid_locomotion.meta.json`](../../scripts/sprites3d/heroes/metadata/druid_locomotion.meta.json)
 - [`scripts/sprites3d/heroes/metadata/druid_nature_magic.meta.json`](../../scripts/sprites3d/heroes/metadata/druid_nature_magic.meta.json)
 - [`scripts/sprites3d/heroes/metadata/druid_reactions.meta.json`](../../scripts/sprites3d/heroes/metadata/druid_reactions.meta.json)
@@ -77,6 +81,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/heroes/metadata/mage_casting.meta.json`](../../scripts/sprites3d/heroes/metadata/mage_casting.meta.json)
 - [`scripts/sprites3d/heroes/metadata/mage_locomotion.meta.json`](../../scripts/sprites3d/heroes/metadata/mage_locomotion.meta.json)
 - [`scripts/sprites3d/heroes/metadata/mask-pilot-manifest.json`](../../scripts/sprites3d/heroes/metadata/mask-pilot-manifest.json)
+- [`scripts/sprites3d/heroes/recipes/archer.recipe.json`](../../scripts/sprites3d/heroes/recipes/archer.recipe.json)
 - [`scripts/sprites3d/heroes/recipes/druid.recipe.json`](../../scripts/sprites3d/heroes/recipes/druid.recipe.json)
 - [`scripts/sprites3d/heroes/recipes/knight.recipe.json`](../../scripts/sprites3d/heroes/recipes/knight.recipe.json)
 - [`scripts/sprites3d/heroes/recipes/mage.recipe.json`](../../scripts/sprites3d/heroes/recipes/mage.recipe.json)

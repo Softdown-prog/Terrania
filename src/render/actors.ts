@@ -9,6 +9,7 @@ import { drawMageStaff } from "./staves.ts";
 import { drawCrook } from "./crooks/crook.ts";
 import { DEFAULT_CROOK, type CrookId } from "../engine/character/Crooks.ts";
 import { attackBody, bowMount, staffMount, swordMount, swingTrail, type BowMountFrame, type StaffMountFrame, type SwordMountFrame } from "./heroPose.ts";
+import { bowBeforeRelease } from "./bows/release.ts";
 import { drawBow } from "./bows/bow.ts";
 import { BOWS, DEFAULT_BOW, type BowId } from "../engine/character/Bows.ts";
 import { blink, gait, smoothTo } from "./animation.ts";
@@ -93,9 +94,9 @@ function renderCrook(ctx: CanvasRenderingContext2D, mount: StaffMountFrame, croo
 }
 
 /** O arco do Arqueiro na mão (ADR 0116): na origem da empunhadura, girado e espelhado para o lado da barriga. */
-function renderBow(ctx: CanvasRenderingContext2D, mount: BowMountFrame, bow: BowId, tone: (c: string) => string): void {
+function renderBow(ctx: CanvasRenderingContext2D, mount: BowMountFrame, bow: BowId, tone: (c: string) => string, nocked: boolean): void {
   ctx.save(); ctx.translate(mount.ox, mount.oy); ctx.rotate(mount.rot); ctx.scale(mount.belly, 1);
-  drawBow(ctx, bow, mount.draw, tone);
+  drawBow(ctx, bow, mount.draw, tone, nocked);
   ctx.restore();
 }
 
@@ -218,7 +219,7 @@ export function renderHero(
   const bow = bowman ? bowMount(player, staffSway, cast) : null;
   const held: { readonly hand: number; readonly gripX: number; readonly gripY: number } = bow ?? (look ? staffMount(player, staffSway, cast) : frame);
   const drawHeld = (): void => {
-    if (bow) renderBow(ctx, bow, player.equippedBow ?? DEFAULT_BOW, tone);
+    if (bow) renderBow(ctx, bow, player.equippedBow ?? DEFAULT_BOW, tone, bowBeforeRelease(player.attackTime, windup));
     else if (look) { if (player.heroClass === "druid") renderCrook(ctx, staffMount(player, staffSway, cast), player.equippedCrook ?? DEFAULT_CROOK, tone, t, cast.charge); else renderStaff(ctx, staffMount(player, staffSway, cast), player.equippedStaff ?? DEFAULT_STAFF, tone, t, cast.charge); }
     else renderWeapon(ctx, frame, player, tone, atk.impact, t);
   };

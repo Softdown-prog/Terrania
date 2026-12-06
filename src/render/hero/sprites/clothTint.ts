@@ -7,8 +7,8 @@ const BLUE_CLOTH: RGB = [83, 131, 180];
 function clothColor(hero: SpriteHero, r: number, g: number, b: number): RGB | undefined {
   if (hero === "knight") return r === 0 && g === 255 && b === 0 ? BLUE_CLOTH : undefined;
   if (r === 255 && g === 0 && b === 0) return [158, 100, 141];
-  if (hero === "mage" && r === 0 && g === 255 && b === 0) return BLUE_CLOTH;
-  if (hero === "druid" && r === 0 && g === 0 && b === 255) return BLUE_CLOTH;
+  if ((hero === "mage" || hero === "archer") && r === 0 && g === 255 && b === 0) return BLUE_CLOTH;
+  if ((hero === "druid" || hero === "archer") && r === 0 && g === 0 && b === 255) return BLUE_CLOTH;
   return undefined;
 }
 
