@@ -22,6 +22,7 @@ import { drawMageBook } from "./hero/mage/gear/book.ts";
 import { drawMagePendant } from "./hero/mage/gear/pendant.ts";
 import { drawMageRing } from "./hero/mage/gear/ring.ts";
 import type { LegWear } from "./hero/mage/gear/legwear.ts";
+import { paintSheetHero } from "./hero/sprites/paintHero.ts";
 import { riderPose } from "./hero/ride.ts";
 import { isAxialView, stepRide, type MountRide } from "./creatures/shared/anatomy/gait.ts";
 
@@ -29,8 +30,8 @@ export type HeroVisual = Pick<
   Player,
   "faceX" | "faceY" | "walkTime" | "attackTime"
 > &
-  Partial<Pick<Player, "vx" | "vy" | "hurtTime" | "attackWeapon" | "attackStaff" | "attackBow" | "attackWindup">> &
-  { id?: string; gear?: GearState | undefined; equippedWeapon?: WeaponId | undefined;
+  Partial<Pick<Player, "vx" | "vy" | "hp" | "hurtTime" | "attackWeapon" | "attackStaff" | "attackBow" | "attackWindup">> &
+  { id?: string; experimentalClothTint?: boolean; gear?: GearState | undefined; equippedWeapon?: WeaponId | undefined;
     /** Vocação do herói (ADR 0067): sem ela, é o Cavaleiro. */ heroClass?: HeroClassId | undefined;
     /** O cajado que o Mago segura (ADR 0068); sem ele, o de Aprendiz. */ equippedStaff?: StaffId | undefined;
     /** O arco que o Arqueiro segura (ADR 0116); sem ele, o de Caça. */ equippedBow?: BowId | undefined;
@@ -236,6 +237,11 @@ export function renderHero(
   );
   const lift = Math.max(g.a.lift, g.b.lift);
   if (!rd) softShadow(ctx, 1, 3.5, 12.5 - lift * 0.5 + Math.abs(atk.lunge) * 2, 4.6, 0.36); // montado, a sombra é a da montaria
+  if (paintSheetHero(ctx, player, g.moving, t)) {
+    if (!look) renderTrail(ctx, player, frame);
+    ctx.restore();
+    return;
+  }
   ctx.translate(0, g.bob + breath * 0.45);
   ctx.lineJoin = "round";
 

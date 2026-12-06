@@ -238,3 +238,9 @@ Dois estilos visuais (ADR 0032): o comum (`cave.ts` + `caveDetails.ts`) e a **Gr
 ## Folhas de criaturas V2
 
 ADR 0235: `spriteCell` seleciona 8×3 V1 ou 8×4 V2 explícito; `paintCreatureSheet` exige dimensões do registro e recusa incompatibilidade, preservando fallback procedural. Oeste V2 usa linha 3 sem espelhar. Nenhum asset publicado mudou; kit/receitas e orçamento pendentes.
+
+## Piloto de folhas dos heróis
+
+O [ADR 0243](../../docs/adr/0243-piloto-de-folhas-dos-herois.md) descreve a
+cobertura experimental do Mago V3, Druida V2 e Cavaleiro V2, incluindo a
+seleção do render procedural por equipamento e estado.

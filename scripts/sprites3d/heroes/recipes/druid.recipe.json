@@ -1,0 +1,95 @@
+{
+  "contract": "TERRANIA_DRUID_3D_EXPERIMENT_V1",
+  "status": "experimental-not-for-production",
+  "heroId": "druid",
+  "displayName": "Druida (Druid)",
+  "referenceTerraniaCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "referenceChBlenderCommit": "86d75f2d6bbaab00406bb39bf6c82c00ffaaa5b4",
+  "styleNote": "Guardião da natureza de Terrania (ADR 0129 + docs/DRUIDA.md): proporções médias mais esguias que o Cavaleiro, rosto sereno com pintura de folhas verdes, olhos âmbar, cabelo trançado comprido, coroa de cipó com flor, túnica verde-floresta e couro terra, manto curto com gola de pelo, cipó cruzando o peito, cinto de corda com cabaça e bolsa de ervas, e bordão mágico independente de madeira viva com forquilha de folhas e gota de seiva.",
+  "studio": {
+    "projection": "orthographic",
+    "elevationDegrees": 28.0,
+    "box": 8.1,
+    "targetZ": 2.45,
+    "views": ["south_front", "north_back", "east_right", "west_left"],
+    "mirrorWest": false
+  },
+  "render": {
+    "blenderVersion": "5.3.0",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "viewTransform": "AgX",
+    "denoiser": "OPENIMAGEDENOISE",
+    "cell": 160,
+    "compareCell128": 128,
+    "supersample": 3,
+    "resolution": 480,
+    "samples": 64,
+    "threads": 2,
+    "seed": 11
+  },
+  "scale": {
+    "pxPerUnit": 2.0,
+    "footX": 80,
+    "footY": 123,
+    "compare128PxPerUnit": 1.6,
+    "compare128FootX": 64,
+    "compare128FootY": 98,
+    "proceduralHeightUnits": 37.5,
+    "targetHeightUnits": 39.5
+  },
+  "colorMaskRegions": {
+    "1": { "id": "tunic_primary", "rgb": [255, 0, 0], "label": "Túnica principal" },
+    "2": { "id": "tunic_secondary", "rgb": [0, 255, 0], "label": "Túnica secundária / couro" },
+    "3": { "id": "cloak", "rgb": [0, 0, 255], "label": "Manto / capa curta" },
+    "4": { "id": "belt", "rgb": [255, 255, 0], "label": "Faixa / cinto" },
+    "5": { "id": "gloves_boots", "rgb": [0, 255, 255], "label": "Luvas e botas" },
+    "6": { "id": "ornaments_magic", "rgb": [255, 0, 255], "label": "Ornamentos mágicos" }
+  },
+  "palettes": {
+    "forest_guardian": {
+      "label": "Guardião da Floresta (Inicial)",
+      "tunic_primary": "#c8a878",
+      "tunic_secondary": "#946b42",
+      "cloak": "#3d834a",
+      "belt": "#dfc484",
+      "gloves_boots": "#658f48",
+      "ornaments_magic": "#5cd472"
+    },
+    "autumn_grove": {
+      "label": "Bosque de Outono",
+      "tunic_primary": "#9c5928",
+      "tunic_secondary": "#5c3b28",
+      "cloak": "#7c2d23",
+      "belt": "#d4b06a",
+      "gloves_boots": "#5e4326",
+      "ornaments_magic": "#e6b44c"
+    },
+    "boreal_winter": {
+      "label": "Bosque Boreal (Inverno)",
+      "tunic_primary": "#2e646e",
+      "tunic_secondary": "#5a6370",
+      "cloak": "#243b54",
+      "belt": "#cfd4dc",
+      "gloves_boots": "#3c4b58",
+      "ornaments_magic": "#6ae3ec"
+    }
+  },
+  "actions": {
+    "locomotion": {
+      "columns": 8,
+      "rows": 4,
+      "frames": ["idle_rest", "idle_breath", "walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5"]
+    },
+    "nature_magic": {
+      "columns": 8,
+      "rows": 4,
+      "frames": ["cast_prep", "heal_invoke", "heal_pulse", "offense_windup", "offense_cast", "aoe_channel_start", "aoe_channel_peak", "return_idle"]
+    },
+    "reactions": {
+      "columns": 4,
+      "rows": 4,
+      "frames": ["hurt_recoil", "hurt_recover", "defeat_fall", "defeat_ground"]
+    }
+  }
+}
