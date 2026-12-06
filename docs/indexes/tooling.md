@@ -12,7 +12,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 
-## Todos os arquivos deste módulo (117)
+## Todos os arquivos deste módulo (121)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -50,8 +50,10 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/boreal_yeti.py`](../../scripts/sprites3d/boreal_yeti.py)
 - [`scripts/sprites3d/brutal_walrus.py`](../../scripts/sprites3d/brutal_walrus.py)
 - [`scripts/sprites3d/build_atlas.py`](../../scripts/sprites3d/build_atlas.py)
+- [`scripts/sprites3d/build_loot_atlas.py`](../../scripts/sprites3d/build_loot_atlas.py)
 - [`scripts/sprites3d/cave_bat.py`](../../scripts/sprites3d/cave_bat.py)
 - [`scripts/sprites3d/check_sheet.py`](../../scripts/sprites3d/check_sheet.py)
+- [`scripts/sprites3d/dump-loot-looks.mts`](../../scripts/sprites3d/dump-loot-looks.mts)
 - [`scripts/sprites3d/east/coral_crab.py`](../../scripts/sprites3d/east/coral_crab.py)
 - [`scripts/sprites3d/elder_cave_ent.py`](../../scripts/sprites3d/elder_cave_ent.py)
 - [`scripts/sprites3d/eskimo_hunter.py`](../../scripts/sprites3d/eskimo_hunter.py)
@@ -70,6 +72,8 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/kit.py`](../../scripts/sprites3d/kit.py)
 - [`scripts/sprites3d/leopard_seal.py`](../../scripts/sprites3d/leopard_seal.py)
 - [`scripts/sprites3d/living_root.py`](../../scripts/sprites3d/living_root.py)
+- [`scripts/sprites3d/loot/looks.json`](../../scripts/sprites3d/loot/looks.json)
+- [`scripts/sprites3d/loot_icons.py`](../../scripts/sprites3d/loot_icons.py)
 - [`scripts/sprites3d/measure-old.mjs`](../../scripts/sprites3d/measure-old.mjs)
 - [`scripts/sprites3d/measure_frames.py`](../../scripts/sprites3d/measure_frames.py)
 - [`scripts/sprites3d/mist_specter.py`](../../scripts/sprites3d/mist_specter.py)

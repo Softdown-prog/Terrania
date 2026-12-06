@@ -1,15 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { lootLook, lootTint } from './loot-icons.ts';
+import { lootAtlasCell, lootLook, lootTint } from './loot-icons.ts';
+import { LOOT_ATLAS } from './loot-icon-atlas.ts';
 
 /**
  * Ícone procedural de item de monstro (ADR 0239): uma forma em SVG pintada com três tons que chegam por variáveis CSS (`--la` principal, `--lb`
  * sombra, `--lc` brilho). Quadro 32 × 32, contorno escuro comum, sem gradientes nem ids internos. A forma e as cores saem do nome (`loot-icons.ts`).
+ *
+ * Quando a combinação forma + paleta tem ícone 3D pré-renderizado (ADR 0242, folha `public/loot/loot-icons.png`), o ícone 3D é mostrado no lugar do SVG;
+ * o SVG fica de reserva para nomes novos ainda sem render.
  */
 @Component({
   selector: 'app-loot-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'item-icon loot-icon', 'aria-hidden': 'true', '[attr.data-loot]': 'look().shape', '[style]': 'tint()' },
   template: `
+    @if (cell() !== null) {
+      <span class="l3d" [style.background-position]="pos()"></span>
+    } @else {
     <svg viewBox="0 0 32 32" focusable="false" stroke="#20150f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
       @switch (look().shape) {
         @case ('fang') {
@@ -283,8 +290,10 @@ import { lootLook, lootTint } from './loot-icons.ts';
           <path d="M16 11Q15 6 19 5Q19 8 17 11" fill="none" data-s="b" stroke-width="1.2"/>
         }
       }
-    </svg>`,
+    </svg>
+    }`,
   styles: [
+    `.l3d { display: block; width: 100%; height: 100%; background-image: url(${LOOT_ATLAS.src}); background-repeat: no-repeat; background-size: ${LOOT_ATLAS.cols * 100}% ${LOOT_ATLAS.rows * 100}%; }`,
     ':host { display: inline-block; width: 1em; height: 1em; line-height: 0; } svg { width: 100%; height: 100%; overflow: visible; }',
     '[data-f="a"] { fill: var(--la); } [data-f="b"] { fill: var(--lb); } [data-f="c"] { fill: var(--lc); }',
     '[data-s="a"] { stroke: var(--la); } [data-s="b"] { stroke: var(--lb); } [data-s="c"] { stroke: var(--lc); }',
@@ -295,4 +304,11 @@ export class LootIconComponent {
   readonly name = input.required<string>();
   protected readonly look = computed(() => lootLook(this.name()));
   protected readonly tint = computed(() => lootTint(this.look().palette));
+  /** Posição do ícone 3D na folha, ou null quando essa combinação ainda não foi renderizada. */
+  protected readonly cell = computed(() => lootAtlasCell(this.look()));
+  protected readonly pos = computed(() => {
+    const c = this.cell() ?? 0;
+    const col = c % LOOT_ATLAS.cols, row = Math.floor(c / LOOT_ATLAS.cols);
+    return `${(col / (LOOT_ATLAS.cols - 1)) * 100}% ${LOOT_ATLAS.rows > 1 ? (row / (LOOT_ATLAS.rows - 1)) * 100 : 0}%`;
+  });
 }

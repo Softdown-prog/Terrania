@@ -74,3 +74,6 @@ O dono pediu (2026-12-05) que cada monstro guarde **a receita de como chegou ali
 Por autorização do dono em 2026-12-05, o Leste pode avançar em paralelo ao Norte, diretamente na main conforme autorização posterior do dono. Primeiro caranguejo de coral gigante: [ADR 0228](adr/0228-leste-caranguejo-sprite-3d.md), modelo individual em `scripts/sprites3d/east/`, receita e PNG nos caminhos canônicos. Folha real CH Blender, sem alterar o painter de reserva. A escala/visual em jogo ainda precisam de aceite; não considerar a conversão concluída até os checks e a captura real.
 
 **Cores do Centro (ADR 0240):** as sete folhas 3D do Centro foram renderizadas de novo com tons mais escuros e saturados (as cores das receitas são lineares; as antigas apareciam claras e sem contraste). Modelo, pose e registro não mudaram.
+
+## Ícones 3D dos itens de monstro (ADR 0242)
+Os itens que os monstros deixam também são 3D pré-renderizados: `scripts/sprites3d/loot_icons.py` (44 formas em Blender, mesmo kit, câmera e luz das criaturas) pinta cada forma com a paleta do jogo e `build_loot_atlas.py` junta os 115 ícones em `public/loot/loot-icons.png` (células de 64 px) e na tabela `src/app/loot-icon-atlas.ts`. O SVG do ADR 0239 fica de reserva. Item novo: `dump-loot-looks.mts` -> `loot_icons.py` -> `build_loot_atlas.py` (o teste `tests/loot/loot-icon-atlas.test.ts` avisa).
