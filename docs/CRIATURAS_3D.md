@@ -74,3 +74,22 @@ O dono pediu (2026-12-05) que cada monstro guarde **a receita de como chegou ali
 Por autorização do dono em 2026-12-05, o Leste pode avançar em paralelo ao Norte, diretamente na main conforme autorização posterior do dono. Primeiro caranguejo de coral gigante: [ADR 0228](adr/0228-leste-caranguejo-sprite-3d.md), modelo individual em `scripts/sprites3d/east/`, receita e PNG nos caminhos canônicos. Folha real CH Blender, sem alterar o painter de reserva. A escala/visual em jogo ainda precisam de aceite; não considerar a conversão concluída até os checks e a captura real.
 
 **Cores do Centro (ADR 0240):** as sete folhas 3D do Centro foram renderizadas de novo com tons mais escuros e saturados (as cores das receitas são lineares; as antigas apareciam claras e sem contraste). Modelo, pose e registro não mudaram.
+
+## Oeste pelo CH Blender (ADR 0241)
+
+Golem de Basalto, Draconato das Escarpas, Grifo das Cumeadas e Salamandra de Magma
+usam folhas V2 de quatro direções reais na branch `feat/west-creatures-3d`.
+Prévias com cores/detalhes refinados aprovadas pelo dono em 2026-12-05.
+Fontes individuais em `scripts/sprites3d/west/`, receitas carimbadas na pasta
+canônica e relatórios em `west/provenance/`. Ver [ADR 0241](adr/0241-oeste-sprites-3d-ch-blender.md)
+para hashes, aceite, exportação após falha de orçamento do PNG bruto e limites.
+O exportador usa a paleta canônica de 256 cores e compressão PNG sem perda
+adicional; não altera escala, resolução, amostras, câmera ou luz. No Golem, trata
+apenas ringing quase transparente fora da caixa alpha do render, com regressão.
+Reprodução: gerar quadros pelo modelo/receita e kit; usar o exportador CH descrito
+no ADR para obter os bytes finais, em vez de carimbar a folha bruta acima do teto.
+O painter procedural continua sendo a reserva de carregamento/falha de rede.
+Validação do Oeste: 32/32 casos de navegador (desktop/Pixel 5), quatro direções
+por espécie, caminhada e ambos os preparos naturais. [Capturas reais ao lado do
+herói e hashes](screenshots/west/README.md); reprodução com o servidor local:
+`node scripts/sprites3d/west/capture_game.mjs`.

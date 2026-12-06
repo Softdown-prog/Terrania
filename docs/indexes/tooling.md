@@ -2,7 +2,7 @@
 
 > Gerado automaticamente a partir de `architecture/modules.json`. Estado: **active** · Camada: **tooling**
 
-Build, verificação, testes automatizados, deploys e índice; operações de produção são fluxos distintos.
+Build, verificação, testes automatizados, deploys e índice; receitas 3D por região em scripts/sprites3d, com proveniência do Oeste em west/provenance. Operações de produção são fluxos distintos.
 
 **Documentação de manutenção:** [`scripts/README.md`](../../scripts/README.md)
 
@@ -11,8 +11,9 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/verify-build.mjs`](../../scripts/verify-build.mjs)
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
+- [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (108)
+## Todos os arquivos deste módulo (121)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -74,10 +75,12 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/mountain_ghost.py`](../../scripts/sprites3d/mountain_ghost.py)
 - [`scripts/sprites3d/preview.mjs`](../../scripts/sprites3d/preview.mjs)
 - [`scripts/sprites3d/recipes/arctic-fox.recipe.json`](../../scripts/sprites3d/recipes/arctic-fox.recipe.json)
+- [`scripts/sprites3d/recipes/basalt-golem.recipe.json`](../../scripts/sprites3d/recipes/basalt-golem.recipe.json)
 - [`scripts/sprites3d/recipes/blizzard-crow.recipe.json`](../../scripts/sprites3d/recipes/blizzard-crow.recipe.json)
 - [`scripts/sprites3d/recipes/boreal-yeti.recipe.json`](../../scripts/sprites3d/recipes/boreal-yeti.recipe.json)
 - [`scripts/sprites3d/recipes/brutal-walrus.recipe.json`](../../scripts/sprites3d/recipes/brutal-walrus.recipe.json)
 - [`scripts/sprites3d/recipes/cave-bat.recipe.json`](../../scripts/sprites3d/recipes/cave-bat.recipe.json)
+- [`scripts/sprites3d/recipes/cliff-draconid.recipe.json`](../../scripts/sprites3d/recipes/cliff-draconid.recipe.json)
 - [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
 - [`scripts/sprites3d/recipes/eskimo-hunter.recipe.json`](../../scripts/sprites3d/recipes/eskimo-hunter.recipe.json)
 - [`scripts/sprites3d/recipes/eskimo-shaman.recipe.json`](../../scripts/sprites3d/recipes/eskimo-shaman.recipe.json)
@@ -92,6 +95,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/recipes/ice-giant.recipe.json`](../../scripts/sprites3d/recipes/ice-giant.recipe.json)
 - [`scripts/sprites3d/recipes/ice-troll.recipe.json`](../../scripts/sprites3d/recipes/ice-troll.recipe.json)
 - [`scripts/sprites3d/recipes/leopard-seal.recipe.json`](../../scripts/sprites3d/recipes/leopard-seal.recipe.json)
+- [`scripts/sprites3d/recipes/magma-salamander.recipe.json`](../../scripts/sprites3d/recipes/magma-salamander.recipe.json)
 - [`scripts/sprites3d/recipes/mist-specter.recipe.json`](../../scripts/sprites3d/recipes/mist-specter.recipe.json)
 - [`scripts/sprites3d/recipes/mountain-ghost.recipe.json`](../../scripts/sprites3d/recipes/mountain-ghost.recipe.json)
 - [`scripts/sprites3d/recipes/root-beetle.recipe.json`](../../scripts/sprites3d/recipes/root-beetle.recipe.json)
@@ -102,6 +106,7 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/recipes/snow-berserker.recipe.json`](../../scripts/sprites3d/recipes/snow-berserker.recipe.json)
 - [`scripts/sprites3d/recipes/snow-golem.recipe.json`](../../scripts/sprites3d/recipes/snow-golem.recipe.json)
 - [`scripts/sprites3d/recipes/snow-hare.recipe.json`](../../scripts/sprites3d/recipes/snow-hare.recipe.json)
+- [`scripts/sprites3d/recipes/summit-griffin.recipe.json`](../../scripts/sprites3d/recipes/summit-griffin.recipe.json)
 - [`scripts/sprites3d/recipes/tundra-mammoth.recipe.json`](../../scripts/sprites3d/recipes/tundra-mammoth.recipe.json)
 - [`scripts/sprites3d/recipes/vine-snake.recipe.json`](../../scripts/sprites3d/recipes/vine-snake.recipe.json)
 - [`scripts/sprites3d/recipes/wild-boar.recipe.json`](../../scripts/sprites3d/recipes/wild-boar.recipe.json)
@@ -118,6 +123,15 @@ Build, verificação, testes automatizados, deploys e índice; operações de pr
 - [`scripts/sprites3d/studio/terrania_creature_studio_v1.json`](../../scripts/sprites3d/studio/terrania_creature_studio_v1.json)
 - [`scripts/sprites3d/tundra_mammoth.py`](../../scripts/sprites3d/tundra_mammoth.py)
 - [`scripts/sprites3d/vine_snake.py`](../../scripts/sprites3d/vine_snake.py)
+- [`scripts/sprites3d/west/basalt_golem.py`](../../scripts/sprites3d/west/basalt_golem.py)
+- [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
+- [`scripts/sprites3d/west/cliff_draconid.py`](../../scripts/sprites3d/west/cliff_draconid.py)
+- [`scripts/sprites3d/west/magma_salamander.py`](../../scripts/sprites3d/west/magma_salamander.py)
+- [`scripts/sprites3d/west/provenance/basalt-golem.json`](../../scripts/sprites3d/west/provenance/basalt-golem.json)
+- [`scripts/sprites3d/west/provenance/cliff-draconid.json`](../../scripts/sprites3d/west/provenance/cliff-draconid.json)
+- [`scripts/sprites3d/west/provenance/magma-salamander.json`](../../scripts/sprites3d/west/provenance/magma-salamander.json)
+- [`scripts/sprites3d/west/provenance/summit-griffin.json`](../../scripts/sprites3d/west/provenance/summit-griffin.json)
+- [`scripts/sprites3d/west/summit_griffin.py`](../../scripts/sprites3d/west/summit_griffin.py)
 - [`scripts/sprites3d/wild_boar.py`](../../scripts/sprites3d/wild_boar.py)
 - [`scripts/verify-build.mjs`](../../scripts/verify-build.mjs)
 - [`scripts/verify-live-theme.mjs`](../../scripts/verify-live-theme.mjs)
