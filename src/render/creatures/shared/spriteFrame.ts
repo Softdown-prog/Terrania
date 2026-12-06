@@ -25,7 +25,7 @@ export interface SpriteLayout {
  * Pinta uma criatura de sprite com o mesmo acabamento das desenhadas: sombra, gingado do passo, clarão do golpe, anel do preparo e barra de vida.
  * A luz já vem assada no 3D, então não passa pela luz comum de `drawLit`. Uma célula, um `drawImage`.
  */
-export const paintSpriteFrame = (ctx: CanvasRenderingContext2D, image: SpriteImage, layout: SpriteLayout, cell: SpriteCell, c: Palette,
+export const paintSpriteFrame = (ctx: CanvasRenderingContext2D, image: SpriteImage, layout: SpriteLayout, cell: SpriteCell, c: Pick<Palette, "accent">,
   actor: RegionalCreatureVisual, sx: number, sy: number, time: number): void => {
   ctx.save(); ctx.translate(sx, sy);
   softShadow(ctx, 0, 3, layout.shadowRadius, 5, .3);

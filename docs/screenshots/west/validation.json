@@ -1,0 +1,17 @@
+{
+  "contract": "TERRANIA_WEST_BROWSER_AUDIT_V1",
+  "result": "32 passed",
+  "test": "tests/browser/west-sprites.spec.ts",
+  "logSha256": "caf85af755257a5d72faac17d8a52ab38de04bb08606ac5ce1f54eca47f57ccf",
+  "matrix": "4 espécies × 4 direções × 2 perfis (desktop e Pixel 5)",
+  "checks": [
+    "nascimentos naturais",
+    "caminhada com quadros distintos na linha esperada",
+    "sem espelhamento nas quatro direções",
+    "colunas 6 e 7 em ataques naturais por espécie/perfil",
+    "sem pageerror"
+  ],
+  "artPreview": "npm run art:preview -- artifacts/west/art-preview: aprovado",
+  "cleanCaptures": "captures.json; execução independente reproduzível, painéis fechados pela UI",
+  "limitation": "Android é emulação Chromium, sem benchmark de aparelho físico"
+}

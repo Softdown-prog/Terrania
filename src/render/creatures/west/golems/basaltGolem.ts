@@ -1,3 +1,4 @@
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 /** Golem de Basalto: lajes encaixadas, punhos pesados e runas nas fissuras.
  * O render reage à simulação; impacto, dano e loot continuam no motor. */
 import type { ColorRamp } from "../../shared/regionalGeometry.ts";
@@ -114,6 +115,7 @@ export const drawBasaltGolem=(ctx:CanvasRenderingContext2D,c:ColorRamp,
 const CREATURE_PALETTE: ColorRamp = {"base":"#716f6b","light":"#b4a79a","dark":"#343944","accent":"#729267","eye":"#ffbf59"};
 export function renderBasaltGolemCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderRegionalFrame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>drawBasaltGolem(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }

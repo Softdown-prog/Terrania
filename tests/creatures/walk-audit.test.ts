@@ -12,6 +12,7 @@ import { MAX_EXPERIENCE } from "../../src/engine/character/Experience.ts";
 import { canWalkOnSeed, SeedCollision } from "../../src/world/collision.ts";
 import { clearPath } from "../../src/engine/movement/TapNavigator.ts";
 import { respawnSecondsForId } from "../../src/engine/combat/respawn.ts";
+import { WEST_MONSTERS } from "../../src/monsters/west/index.ts";
 
 /**
  * Auditoria do caminhar (pedido do dono): **toda** criatura nova passa por aqui sem precisar de teste próprio. O dono já viu a regressão três vezes: criaturas que andam de
@@ -292,4 +293,49 @@ test("Caranguejo de Coral Gigante: nascimento natural no Leste, caminhada e resp
   for (let i = 0; i < 5; i++) sim.update(TICK, STILL, false, null);
   const back = sim.slimes.get(spawned.id);
   assert.ok(back && back.hp === 240 && Math.hypot(back.homeX - spawned.x, back.homeY - spawned.y) < 1, "voltou com vida cheia no nascimento original");
+});
+
+/** Nascimentos reais da semente de QA, localizados por find-spawn.mts antes da conversão 3D do Oeste. */
+const WEST_SAMPLES = {
+  "basalt-golem": { x: -373936, y: -57360 },
+  "cliff-draconid": { x: -354256, y: -57616 },
+  "summit-griffin": { x: -371696, y: -57680 },
+  "magma-salamander": { x: -368112, y: -57424 },
+} as const;
+
+test("Oeste: todas as espécies têm amostra natural, andam de frente e reaparecem no prazo e local corretos", () => {
+  assert.deepEqual(Object.keys(WEST_SAMPLES).sort(), Object.keys(WEST_MONSTERS).sort(), "a auditoria cobre o catálogo oeste inteiro");
+  for (const kind of Object.keys(WEST_SAMPLES) as (keyof typeof WEST_SAMPLES)[]) {
+    const at = WEST_SAMPLES[kind];
+    const spawned = regionalSurfaceSpawns(Math.floor(at.x / 512), Math.floor(at.y / 512), SEED)
+      .find(m => m.kind === kind && m.x === at.x && m.y === at.y);
+    assert.ok(spawned, `${kind}: amostra precisa continuar sendo nascimento natural`);
+    const sim = new OfflineSimulation(SEED, saveAt(spawned.x + 230, spawned.y));
+    sim.update(TICK, STILL, false, null);
+    const mob = sim.slimes.get(spawned.id);
+    assert.ok(mob, `${kind}: nasceu no mundo perto do herói`);
+    const x0 = mob.x, y0 = mob.y;
+    for (let i = 0; i < 360; i++) sim.update(TICK, STILL, false, null);
+    assert.ok(Math.hypot(mob.x - x0, mob.y - y0) > 12, `${kind}: saiu do lugar com colisões reais`);
+    assert.ok(mob.x > x0 && mob.facing === 1, `${kind}: anda e olha na direção do herói`);
+    sim.slimes.delete(spawned.id); sim.defeated.add(spawned.id); sim.noteDefeat(spawned.id, kind);
+    const seconds = respawnSecondsForId(spawned.id, kind);
+    assert.ok(seconds !== null && seconds >= 60 && seconds <= 600, `${kind}: prazo válido`);
+    sim.player.x = spawned.x + 64; sim.player.y = spawned.y;
+    spendTime(sim, seconds - 5);
+    for (let i = 0; i < 120; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), true, `${kind}: não volta antes do prazo`);
+    spendTime(sim, 10);
+    for (let i = 0; i < 120; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), true, `${kind}: não volta diante do herói`);
+    sim.player.x = spawned.x + 900; sim.player.y = spawned.y;
+    for (let i = 0; i < 700; i++) sim.update(TICK, STILL, false, null);
+    assert.equal(sim.defeated.has(spawned.id), false, `${kind}: volta quando o herói se afasta`);
+    sim.player.x = spawned.x + 70; sim.player.y = spawned.y;
+    for (let i = 0; i < 5; i++) sim.update(TICK, STILL, false, null);
+    const back = sim.slimes.get(spawned.id);
+    assert.ok(back && back.hp === WEST_MONSTERS[kind].maxHp &&
+      Math.hypot(back.homeX - spawned.x, back.homeY - spawned.y) < 1,
+    `${kind}: reaparece com vida cheia no ponto original`);
+  }
 });
