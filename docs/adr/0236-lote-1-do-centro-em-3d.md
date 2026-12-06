@@ -1,6 +1,6 @@
 # ADR 0236 — Lote 1 do Centro em 3D: Lobo Cinzento, Javali e Rato Gigante
 
-**Estado:** implementado, aguardando a aprovação do dono (regra do ADR 0224: cada lote é mostrado antes de ser mesclado). Primeiro lote da região Central; o Norte inteiro já está em 3D (ADR 0234).
+**Estado:** mesclado (aprovado pelo dono; regra do ADR 0224: cada lote é mostrado antes de ser mesclado). Primeiro lote da região Central; o Norte inteiro já está em 3D (ADR 0234).
 
 ## Contexto
 O dono pediu a "região central" depois do Norte. O Centro tem 11 espécies mais o slime base. Este lote pega as três que andam de quatro patas, porque reaproveitam o esqueleto de quadrúpede do kit (`quad_legs`, `trot_pose`) já testado com as feras do Norte.

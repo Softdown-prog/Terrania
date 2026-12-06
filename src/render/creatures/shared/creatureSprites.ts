@@ -56,6 +56,11 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "gray-wolf": { sheet: "/creatures/gray-wolf.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 },
   "wild-boar": { sheet: "/creatures/wild-boar.png", cell: 160, pxPerUnit: 1.42, footX: 80, footY: 113, shadowRadius: 24, barY: -50, layoutVersion: 2 },
   "giant-rat": { sheet: "/creatures/giant-rat.png", cell: 112, pxPerUnit: 1.4, footX: 56, footY: 94, shadowRadius: 17, barY: -52, layoutVersion: 2 },
+  // Lote 2 do Centro (ADR 0238): morcego de caverna (voa), aranha das raízes, cobra-cipó e besouro de raiz.
+  "cave-bat": { sheet: "/creatures/cave-bat.png", cell: 128, pxPerUnit: 1.8, footX: 64, footY: 115, shadowRadius: 16, barY: -62, layoutVersion: 2 },
+  "root-spider": { sheet: "/creatures/root-spider.png", cell: 128, pxPerUnit: 1.4, footX: 64, footY: 92, shadowRadius: 20, barY: -50, layoutVersion: 2 },
+  "vine-snake": { sheet: "/creatures/vine-snake.png", cell: 160, pxPerUnit: 1.55, footX: 80, footY: 101, shadowRadius: 26, barY: -44, layoutVersion: 2 },
+  "root-beetle": { sheet: "/creatures/root-beetle.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 85, shadowRadius: 21, barY: -48, layoutVersion: 2 },
   // Leste: folha candidata CH Blender (ADR 0228).
   "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 },
 };
