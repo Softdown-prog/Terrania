@@ -99,3 +99,7 @@ apenas ringing quase transparente fora da caixa alpha do render, com regressão.
 Reprodução: gerar quadros pelo modelo/receita e kit; usar o exportador CH descrito
 no ADR para obter os bytes finais, em vez de carimbar a folha bruta acima do teto.
 O painter procedural continua sendo a reserva de carregamento/falha de rede.
+Validação do Oeste: 32/32 casos de navegador (desktop/Pixel 5), quatro direções
+por espécie, caminhada e ambos os preparos naturais. [Capturas reais ao lado do
+herói e hashes](screenshots/west/README.md); reprodução com o servidor local:
+`node scripts/sprites3d/west/capture_game.mjs`.

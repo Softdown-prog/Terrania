@@ -11,8 +11,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/verify-build.mjs`](../../scripts/verify-build.mjs)
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
+- [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (120)
+## Todos os arquivos deste módulo (121)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -123,6 +124,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/tundra_mammoth.py`](../../scripts/sprites3d/tundra_mammoth.py)
 - [`scripts/sprites3d/vine_snake.py`](../../scripts/sprites3d/vine_snake.py)
 - [`scripts/sprites3d/west/basalt_golem.py`](../../scripts/sprites3d/west/basalt_golem.py)
+- [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 - [`scripts/sprites3d/west/cliff_draconid.py`](../../scripts/sprites3d/west/cliff_draconid.py)
 - [`scripts/sprites3d/west/magma_salamander.py`](../../scripts/sprites3d/west/magma_salamander.py)
 - [`scripts/sprites3d/west/provenance/basalt-golem.json`](../../scripts/sprites3d/west/provenance/basalt-golem.json)
