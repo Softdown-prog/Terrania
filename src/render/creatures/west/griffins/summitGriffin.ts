@@ -1,3 +1,4 @@
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 /** Anatomia e movimentos próprios da espécie: não é uma ficha de atributos. */
 import type { Ramp } from "../../shared/wave2Geometry.ts";
 import { mass, eye, joint, crystal, etched, EDGE } from "../../shared/wave2Geometry.ts";
@@ -27,5 +28,6 @@ import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Ramp = {"base":"#88909e","dark":"#414957","light":"#d2d6d6","accent":"#d5a24c","eyes":"#ffc866"};
 export function renderSummitGriffinCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderWave2Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,griffin);
 }

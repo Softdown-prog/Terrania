@@ -63,11 +63,16 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "root-beetle": { sheet: "/creatures/root-beetle.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 85, shadowRadius: 21, barY: -48, layoutVersion: 2 },
   // Leste: folha candidata CH Blender (ADR 0228).
   "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 },
+  // Oeste completo (ADR 0239): quatro vistas reais produzidas no CH Blender.
+  "basalt-golem": { sheet: "/creatures/basalt-golem.png", cell: 240, pxPerUnit: 1.5, footX: 120, footY: 168, shadowRadius: 24, barY: -75, layoutVersion: 2 },
+  "cliff-draconid": { sheet: "/creatures/cliff-draconid.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 138, shadowRadius: 24, barY: -75, layoutVersion: 2 },
+  "summit-griffin": { sheet: "/creatures/summit-griffin.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 132, shadowRadius: 26, barY: -65, layoutVersion: 2 },
+  "magma-salamander": { sheet: "/creatures/magma-salamander.png", cell: 192, pxPerUnit: 1.65, footX: 96, footY: 125, shadowRadius: 25, barY: -50, layoutVersion: 2 },
 };
 
 /** Desenha somente uma folha compatível com o registro; nunca adivinhar a versão pelas dimensões. */
 export const paintCreatureSheet = (ctx: CanvasRenderingContext2D, image: SpriteImage, spec: CreatureSpriteSpec,
-  actor: RegionalCreatureVisual, c: Palette, sx: number, sy: number, time: number): boolean => {
+  actor: RegionalCreatureVisual, c: Pick<Palette, "accent">, sx: number, sy: number, time: number): boolean => {
   const version = spec.layoutVersion ?? 1;
   if (image.width !== SPRITE_COLUMNS * spec.cell || image.height !== spriteRows(version) * spec.cell) return false;
   const motion = creatureMotion(actor, actor.kind, CREATURE_CATALOG[actor.kind].maxHp);
@@ -76,7 +81,7 @@ export const paintCreatureSheet = (ctx: CanvasRenderingContext2D, image: SpriteI
 };
 
 /** Pinta a criatura pela folha 3D; devolve false se não registrada, carregando ou incompatível, para manter o desenho por código. */
-export const renderSpriteCreature = (ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, c: Palette, sx: number, sy: number, time: number): boolean => {
+export const renderSpriteCreature = (ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, c: Pick<Palette, "accent">, sx: number, sy: number, time: number): boolean => {
   const spec = CREATURE_SPRITES[actor.kind];
   if (!spec) return false;
   const image = loadSpriteSheet(spec.sheet);

@@ -238,3 +238,14 @@ Dois estilos visuais (ADR 0032): o comum (`cave.ts` + `caveDetails.ts`) e a **Gr
 ## Folhas de criaturas V2
 
 ADR 0235: `spriteCell` seleciona 8×3 V1 ou 8×4 V2 explícito; `paintCreatureSheet` exige dimensões do registro e recusa incompatibilidade, preservando fallback procedural. Oeste V2 usa linha 3 sem espelhar. Nenhum asset publicado mudou; kit/receitas e orçamento pendentes.
+
+## Sprites 3D do Oeste
+
+As quatro espécies de `creatures/west/` chamam `renderSpriteCreature` antes do
+desenho procedural preservado. Registro explícito V2 em `shared/creatureSprites.ts`:
+quatro linhas reais, oeste sem espelhamento. Modelos/receitas/proveniência do CH
+ficam em `scripts/sprites3d/`; [ADR 0239](../../docs/adr/0239-oeste-sprites-3d-ch-blender.md).
+O compositor e o anel de preparo recebem `Pick<Palette, "accent">`, único campo
+da paleta que usam, aceitando também `ColorRamp` e `Ramp` sem campos artificiais.
+Regressões: `tests/creatures/west-sprites.test.ts` e
+`tests/browser/west-sprites.spec.ts`, além das auditorias comuns de sprites e caminhada.
