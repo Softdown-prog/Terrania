@@ -1,4 +1,4 @@
-"""Peças de madeira e raiz para as criaturas de árvore (ADR 0241: Raiz-Viva e Ent Ancião): membro de dois ossos por cinemática inversa, tubo de casca com sulcos e nós.
+"""Peças de madeira e raiz para as criaturas de árvore (ADR 0250: Raiz-Viva e Ent Ancião): membro de dois ossos por cinemática inversa, tubo de casca com sulcos e nós.
 As peças que mudam a cada quadro (pernas, braços, chicotes) são criadas de novo a cada pose e presas ao `rig` SEM compensar o giro atual (lição do ADR 0238).
 
 Uso: `from wood import *` depois de `from kit import *`."""

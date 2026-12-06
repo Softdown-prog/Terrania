@@ -61,7 +61,7 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "root-spider": { sheet: "/creatures/root-spider.png", cell: 128, pxPerUnit: 1.4, footX: 64, footY: 92, shadowRadius: 20, barY: -50, layoutVersion: 2 },
   "vine-snake": { sheet: "/creatures/vine-snake.png", cell: 160, pxPerUnit: 1.55, footX: 80, footY: 101, shadowRadius: 26, barY: -44, layoutVersion: 2 },
   "root-beetle": { sheet: "/creatures/root-beetle.png", cell: 128, pxPerUnit: 1.5, footX: 64, footY: 85, shadowRadius: 21, barY: -48, layoutVersion: 2 },
-  // Lote 3 do Centro (ADR 0241): slime de musgo (pulinhos), cogumelo andante, raiz-viva (elite, seis raízes) e ent ancião (chefe da Masmorra das Raízes).
+  // Lote 3 do Centro (ADR 0250): slime de musgo (pulinhos), cogumelo andante, raiz-viva (elite, seis raízes) e ent ancião (chefe da Masmorra das Raízes).
   "moss-slime": { sheet: "/creatures/moss-slime.png", cell: 128, pxPerUnit: 2.3, footX: 64, footY: 94, shadowRadius: 20, barY: -40, layoutVersion: 2 },
   "walking-mushroom": { sheet: "/creatures/walking-mushroom.png", cell: 160, pxPerUnit: 2.15, footX: 80, footY: 126, shadowRadius: 18, barY: -58, layoutVersion: 2 },
   "living-root": { sheet: "/creatures/living-root.png", cell: 160, pxPerUnit: 2, footX: 80, footY: 118, shadowRadius: 24, barY: -53, layoutVersion: 2 },

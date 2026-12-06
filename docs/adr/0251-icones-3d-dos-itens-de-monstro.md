@@ -1,4 +1,4 @@
-# ADR 0242 — Ícones 3D pré-renderizados dos itens de monstro
+# ADR 0251 — Ícones 3D pré-renderizados dos itens de monstro
 
 **Estado:** implementado; pedido do dono em 2026-12-06 ("passa esses itens para 3D pré-renderizado no CH Blender").
 
