@@ -6,6 +6,8 @@ import { warhorseEntry } from "./warhorse.ts";
 import { rootsEntry } from "./roots.ts";
 import { wellEntry } from "./well.ts";
 import { eastExpeditionEntry } from "./east.ts";
+import { eastBeaconsEntry } from "./eastBeacons.ts";
+import { emptyEastBeacons, type EastBeaconsState } from "../east/beacons/index.ts";
 import { emptyEastExpedition, type EastExpeditionState } from "../east/expedition/index.ts";
 import type { JournalEntry, JournalPlace, JournalStatus } from "./types.ts";
 
@@ -25,6 +27,8 @@ export interface JournalSources {
   readonly roots: RootsQuestState;
   /** Sem estado persistido, a expedição do Leste aparece como disponível. */
   readonly eastExpedition?: EastExpeditionState;
+  /** Os faróis costeiros reconhecidos até agora. */
+  readonly eastBeacons?: EastBeaconsState;
   /** A entrada da Masmorra das Raízes mais perto do herói, se se sabe, para o guia da Raiz Velha. */
   readonly rootsDungeon?: { readonly x: number; readonly y: number };
 }
@@ -39,6 +43,7 @@ export function buildJournal(sources: JournalSources): readonly JournalEntry[] {
     warhorseEntry(sources.mounts, sources.level),
     wellEntry(sources.well),
     eastExpeditionEntry(sources.eastExpedition ?? emptyEastExpedition()),
+    eastBeaconsEntry(sources.eastBeacons ?? emptyEastBeacons()),
   ];
   return entries.map((entry, index) => ({ entry, index })).sort((a, b) => ORDER[a.entry.status] - ORDER[b.entry.status] || a.index - b.index).map(({ entry }) => entry);
 }
