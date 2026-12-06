@@ -1,0 +1,13 @@
+{
+  "command": "npm run art:preview -- artifacts/mounts/art-preview-elk",
+  "source": "artifacts/mounts/art-preview-elk/pecas.png",
+  "sourceSha256": "e7ce7e0b975ef2be4a8230b4307cbfe8803560f4d9b308c307cf798d200cb453",
+  "crop": [
+    0,
+    6300,
+    1380,
+    7200
+  ],
+  "sha256": "230afce48eebef81bbb246fc27f7bade1d4a4ca0cc17931a6b4ec8512a1123a7",
+  "scope": "Recorte das montarias procedurais de reserva; atlas final e encaixe verificados nas capturas de gameplay separadas."
+}

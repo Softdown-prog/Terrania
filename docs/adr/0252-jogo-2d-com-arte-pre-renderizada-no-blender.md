@@ -31,3 +31,16 @@ Ainda desenhado por código: terreno, árvores e pedras, prédios, torres, ruín
 - ADR 0243 está repetido nas PRs abertas #161 e #162. Os ADR 0241 (Oeste, #157) e 0242 (montarias, #160) ficaram com essas PRs; os deste lote foram renumerados para 0250 e 0251.
 - `creatureSprites.ts` muda em #157 também: quem mesclar depois mantém os dois lotes e repete arquitetura, tipagem, build e CI.
 - CH Blender: o workflow de ícones (`terrania-loot-icons.yml`) está na main; o de criaturas só passa na checagem de movimento com a passada nova, e Raiz-Viva e Ent Ancião estouram o limite de 350 KB porque o empacotador do CH não usa paleta reduzida. A branch `claude/terrania-center-lote3-handoffs` do Ch_blender ficou sem mesclar de propósito.
+
+## Compatibilidade com as entregas paralelas de montarias
+
+Oeste e montarias foram conciliados nas branches #157/#160 como ADRs **0244**
+e **0245**, preservando os novos 0250/0251 e esta decisão. A árvore verde 3D
+já publicada na main usa ADR 0243; os demais cenários seguem a migração gradual.
+
+Montarias conservam **oito direções reais** e doze fases de passada mais
+repouso: atlas 13×8, 104 quadros. O 8×4 das criaturas não substitui esse contrato.
+Cavalo, Bode e Alce têm finais de 104 quadros e capturas desktop/Android
+na branch #160; 68 casos de navegador aprovados. Não são declarados publicados na main do jogo.
+Os novos heróis ainda não chegaram a esta revisão e exigirão seus próprios
+testes de encaixe e oclusão nas montarias. Sem mudança na ordem geral acima.

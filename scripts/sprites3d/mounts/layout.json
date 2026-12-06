@@ -1,0 +1,17 @@
+{
+  "contract": "TERRANIA_MOUNT_LAYOUT_V1",
+  "status": "candidate-pilot-not-approved",
+  "columns": 13,
+  "walkFrames": 12,
+  "idleColumn": 0,
+  "views": [
+    { "name": "front", "yawDegrees": 0 },
+    { "name": "back", "yawDegrees": 180 },
+    { "name": "side", "yawDegrees": 90 },
+    { "name": "west", "yawDegrees": -90 },
+    { "name": "frontSide", "yawDegrees": 45 },
+    { "name": "frontWest", "yawDegrees": -45 },
+    { "name": "backSide", "yawDegrees": 135 },
+    { "name": "backWest", "yawDegrees": -135 }
+  ]
+}
