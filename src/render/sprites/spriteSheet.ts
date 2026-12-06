@@ -6,6 +6,9 @@
 /** O que o desenho precisa saber da imagem: o tamanho e que o Canvas sabe pintá-la. */
 export interface SpriteImage { readonly width: number; readonly height: number }
 
+/** ADR 0243: única árvore do cenário 3D aprovada; carregada pelo mesmo loader permitido às criaturas. */
+export const BROADLEAF_3D_ASSET = "/scenery/broadleaf-3d.png";
+
 const sheets = new Map<string, SpriteImage | null>();
 const loading = new Set<string>();
 

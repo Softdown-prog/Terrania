@@ -18,7 +18,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 
-## Todos os arquivos deste módulo (475)
+## Todos os arquivos deste módulo (476)
 
 - [`public/hero-sprites/masks/druid_locomotion_mask.png`](../../public/hero-sprites/masks/druid_locomotion_mask.png)
 - [`public/hero-sprites/masks/druid_nature_magic_mask.png`](../../public/hero-sprites/masks/druid_nature_magic_mask.png)
@@ -331,6 +331,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/north/trees/winterPine.ts`](../../src/render/north/trees/winterPine.ts)
 - [`src/render/npcs.ts`](../../src/render/npcs.ts)
 - [`src/render/props/appleFruit.ts`](../../src/render/props/appleFruit.ts)
+- [`src/render/props/broadleaf3D.ts`](../../src/render/props/broadleaf3D.ts)
 - [`src/render/props/registry.ts`](../../src/render/props/registry.ts)
 - [`src/render/props/spriteCache.ts`](../../src/render/props/spriteCache.ts)
 - [`src/render/props/types.ts`](../../src/render/props/types.ts)
