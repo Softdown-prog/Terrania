@@ -32,8 +32,15 @@ Gera PNGs sem edição e `captures.json` com hashes, seed/ID e posição do save
 + doze fases, oito giros reais). `measure_reference.mjs` mede os painters e
 fotografa o cavaleiro real, sem substituir o jogo. Referências medidas são
 guardadas por montaria em `mounts/references/`; fontes/receitas de autoria
-candidatas ficam no CH até o aceite. [Guia](../docs/MONTARIAS_3D.md).
+candidatas ficam no CH até o aceite. Depois da admissão, modelos, receitas,
+soquetes e proveniência da montaria ficam nessa árvore própria, separados
+das receitas de monstros. [Guia](../docs/MONTARIAS_3D.md).
 
 `node scripts/sprites3d/mounts/preview.mjs <proxy-CH> [saída]` compõe as oito
 vistas e quatro fases laterais com o herói procedural real. Confere hashes e
 bob, grava pranchas e recibo; não integra imagens ao render ativo.
+
+`python scripts/sprites3d/mounts/stamp_recipe.py <id> 5.3.0` carimba atlas
+RGBA 13×8 em `public/mounts/`, com bytes, dimensões, memória decodificada e
+SHA-256. `tests/mounts/sprite-recipes.test.ts` trava catálogo/receita/PNG,
+fontes aceitas, orçamento individual e as 104 poses reais.

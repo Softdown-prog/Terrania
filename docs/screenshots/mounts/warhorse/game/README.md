@@ -1,0 +1,21 @@
+# Cavalo de Batalha — revisão no jogo
+
+Capturas originais de `tests/browser/mount-sprites.spec.ts`, após conciliar a
+branch com main `a68b053a`. **32/32 casos passaram**, incluindo os 14 casos
+existentes de Eron/estábulo em `mounts.spec.ts`. Não são montagens do renderer.
+
+`desktop/` usa teclado; `android/` usa Pixel 5 emulado com toque CDP no joystick.
+Cada perfil tem oito direções em caminhada e repouso, além da vista lateral em
+paisagem. `manifest.json` registra dimensões, bytes, SHA-256, cenário e limites.
+As imagens integrais foram copiadas sem edição. Inspeção das oito vistas nos
+dois perfis confirmou escala, encaixe, parada e orientação; não há flip do corpo.
+
+O teste observa o `drawImage` real da folha: linhas/colunas, variação de passada,
+coluna zero após parar, uma requisição e reserva em falha de rede. O fixture é
+um save válido montado; movimento e ações passam pelos controles reais.
+
+`procedural-art-preview.png` veio de `npm run art:preview`, preservando o
+acabamento dos painters de reserva. A composição mantém o herói depois do
+animal; não implementa máscara de profundidade. A aceleração corrige o bob do
+sprite inteiro até 1,1 unidade, com doze poses completas das pernas. Emulação
+não certifica memória ou desempenho em aparelho físico.

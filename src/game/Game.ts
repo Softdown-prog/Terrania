@@ -2,6 +2,7 @@ import { Input } from "../input/Input.ts";
 import { WorldRenderer } from "../render/WorldRenderer.ts";
 import { Camera } from "../render/Camera.ts";
 import { Effects } from "../render/Effects.ts";
+import { clearMountSpriteSheets } from "../render/sprites/spriteSheet.ts";
 import {
   OfflineSimulation,
   type OfflineSave,
@@ -526,5 +527,6 @@ export class Game {
     this.hud.setBattleCreatures([], null);
     this.world.clear();
     this.effects.reset();
+    clearMountSpriteSheets();
   }
 }

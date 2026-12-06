@@ -9,9 +9,11 @@ posições nem criaturas entre jogadores. O catálogo canônico está em
 
 **Evolução solicitada pelo dono em 2026-12-06:** pré-renderizar as dez montarias
 pelo CH Blender, começando pelo Cavalo de Batalha para validar o método. O
-[guia de montarias 3D](MONTARIAS_3D.md) e o [ADR 0242](adr/0242-montarias-3d-piloto-e-contrato.md)
-descrevem o piloto candidato. O render ativo abaixo continua procedural até
-aprovação visual e integração; regras, quests e disponibilidade não mudam.
+[guia de montarias 3D](MONTARIAS_3D.md) e o [ADR 0244](adr/0244-montarias-3d-piloto-e-contrato.md)
+descrevem o piloto. A prévia equina 002 foi aceita; o Cavalo de Batalha passa
+a atlas próprio 13×8 quando carregado, com o painter procedural de reserva.
+As nove seguintes continuam procedurais até suas prévias e integração;
+regras, quests e disponibilidade não mudam.
 
 A folha 5×2 fornecida pelo criador representa, em ordem: Cavalo de Batalha,
 Bode Montanhês Gigante, Alce Imperial, Leão do Fogo, Lagarto das Areias,

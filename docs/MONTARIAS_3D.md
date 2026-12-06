@@ -1,7 +1,7 @@
-# Montarias 3D — piloto candidato
+# Montarias 3D — piloto do Cavalo de Batalha
 
 Pedido explícito do dono em 2026-12-06: depois do Oeste, pré-renderizar **todas
-as dez montarias** pelo CH Blender. O [ADR 0242](adr/0242-montarias-3d-piloto-e-contrato.md)
+as dez montarias** pelo CH Blender. O [ADR 0244](adr/0244-montarias-3d-piloto-e-contrato.md)
 registra essa evolução da regra anterior, que reservava o Blender aos monstros.
 Herói, equipamento, cenário e construções continuam procedurais.
 
@@ -11,8 +11,10 @@ O piloto valida aparência, nitidez, escala e o encaixe do herói antes de copia
 o método para as outras nove espécies. Módulo dono: `renderer` ativo, entrada
 `src/render/mounts.ts`, consumidores cena da superfície, cavalo selvagem,
 acompanhamento da missão e miniaturas. Receita/modelo candidatos ficam no CH;
-o seletor puro proposto está em `src/render/sprites/mountSpriteCell.ts`.
-Ele ainda não é chamado pelo painter do jogo. Nenhuma folha foi registrada.
+o seletor está em `src/render/sprites/mountSpriteCell.ts`. A prévia equina 002
+foi aceita pelo dono com “Ok vamos lá”. O painter tenta o atlas pelo loader
+central e conserva a anatomia procedural se ele não estiver pronto/compatível.
+Os metadados de cada montaria ficam em `creatures/mounts/sprites/<id>.ts`.
 
 O jogo já tem oito orientações e quantiza a passada em doze fases. Portanto,
 não se usa o atlas 8×4 dos monstros para uma montaria. Plano candidato:
@@ -98,10 +100,11 @@ não existe máscara de profundidade admitida no jogo nesta fatia.
 | Diagonais de costas | 67 → 65,5 | Altura 71 → 80 |
 
 A sela fica em −47,0203, contra −47 na referência. Esses números não substituem
-a aprovação de aparência e proporções por vista. A aprovação do dono continua
-**pendente**; final a 64 amostras, atlas completo, orçamento e integração com
-capturas desktop/Android serão a próxima fatia. As outras nove ainda não foram
-convertidas.
+a aprovação de aparência e proporções por vista. O dono aceitou esta prévia
+após ver as pranchas; o registro em `mounts/approvals/warhorse.preview-002.json`
+prende o aceite aos dois PNGs, ao fingerprint, ao commit e ao run revistos.
+O recibo original da prévia permanece histórico, sem reescrever seu estado
+antes do aceite. As outras nove ainda não foram convertidas.
 
 Reprodução, após baixar o artefato `mount-pilot-warhorse` desse run:
 
@@ -113,3 +116,67 @@ O Chromium pode ser informado por `CHROMIUM_PATH`. A ferramenta recusa PNGs ou
 soquetes com hashes divergentes e bob fora da tolerância; os hashes das pranchas
 e do bundle real do renderer ficam em `comparison.json`. O recibo independente
 `provenance.json` e o relatório original `proxy-report.json` acompanham as imagens.
+
+## Final e integração
+
+O primeiro final (`47609372007`) salvou 75 frames antes do timeout de 1200 s;
+continua falho, não foi publicado e não é cache. O executor em partes divide
+o mesmo cavalo em quatro pares de vistas/26 frames, a 64 amostras e 672×672,
+com no máximo dois containers simultâneos. Cada um mede as 104 poses e confere
+os insumos aceitos antes de renderizar. O coletor exige todas as partes, sem
+misturar fontes, execução ou amostras, e confere os 104 PNGs por hash antes
+de gerar o atlas completo. Checkpoint parcial não autoriza promoção.
+
+Receita, modelo, IK, geometria, soquetes e proveniência publicados no jogo
+ficam na árvore própria `scripts/sprites3d/mounts/`, separados dos monstros.
+Carimbo: `python scripts/sprites3d/mounts/stamp_recipe.py warhorse 5.3.0`.
+A receita preserva a autoria aceita e acrescenta `authoring` e `outputs`;
+seu `status` original registra a fase em que foi escrita, não substitui o
+aceite separado. O estúdio continua sendo o único de `scripts/sprites3d/studio/`.
+
+`renderMount` prefere a folha compatível. O cavaleiro usa o assento 3D somente
+quando essa mesma folha está pronta; caso contrário, mantém os offsets do
+painter antigo. A luz vem do Blender, sem novo passe de `drawLit`. O loader
+faz carga sob demanda, duas cargas em voo e LRU próprio de dois atlas, com
+liberação/invalidação dos callbacks ao destruir o jogo. Falha de rede ou
+dimensões erradas não repetem requisição por frame.
+
+O bob gravado a `moving=1` é corrigido para a amplitude atual e aplicado uma
+única vez ao herói. A passada tem doze poses completas e repouso próprio;
+não se reconstrói amplitude contínua das pernas na aceleração/desaceleração.
+A correção vertical do sprite inteiro chega a 1,1 unidade; contato dos cascos,
+postura e parada devem ser vistos no jogo. Limites de PNG/RGBA e motivo no
+[ADR 0244](adr/0244-montarias-3d-piloto-e-contrato.md), com orçamento por espécie.
+
+Regressões: `sprite-cell`, `sprite-render`, `sprite-loader` e `sprite-recipes`
+em `tests/mounts/`. No navegador, `tests/browser/mount-sprites.spec.ts` observa
+os `drawImage` reais do herói montado: oito giros, caminhada com quadros
+distintos, parada na coluna zero, ausência de flip, download único e falha de
+rede com reserva. Desktop usa teclado; Pixel 5 usa toque CDP no joystick,
+incluindo captura em paisagem. `mounts.spec.ts` conserva as ações reais de Eron.
+O fixture é um save montado válido, sem injetar ou substituir o motor. Emulação
+Pixel 5 não certifica desempenho ou memória de um aparelho físico.
+
+## Resultado do piloto no jogo
+
+Final real: [run 47611899001](https://github.com/Softdown-prog/Ch_blender/actions/runs/47611899001),
+quatro partes e coletor aprovados. Folha RGBA 2912×1792, **1842137 bytes**,
+20873216 bytes decodificados; 104 renders a 64 amostras, doze fases distintas
+por direção. Hash e origem ficam na receita carimbada e na proveniência.
+
+Após conciliação com main `a68b053a`, **32/32 testes de navegador passaram**
+(desktop e Pixel 5 emulado), incluindo os 14 casos existentes do estábulo.
+[34 capturas reais, manifesto e limitações](screenshots/mounts/warhorse/game/README.md).
+Typecheck, build de produção e orçamento JS passaram. Na suíte local Windows,
+3259 de 3266 testes passaram; as sete falhas existentes envolvem separadores de
+caminho, CRLF, symlink e execução de npm. Não foram alterados contratos para
+mascará-las; o resultado Linux deve ser conferido no CI da revisão.
+
+## Segunda montaria: Bode Montanhês Gigante
+
+O dono aprovou a prévia com “Aprovo o visual”.
+[Comparação, receita de reprodução e origem](screenshots/mounts/mountain-goat/README.md).
+O final de 104 quadros foi submetido separadamente no CH, sem registrar a
+prévia de doze quadros como folha final do jogo. O arquivo de referência fica
+em `mounts/references/mountain-goat.json`; a autoria mantém os próprios arquivos
+no CH. As demais oito montarias ainda aguardam conversão individual.
