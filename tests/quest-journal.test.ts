@@ -107,14 +107,14 @@ test("os percentuais da Água Escura continuam os de sempre (os do resumo do pai
 
 const sources = (over: Partial<JournalSources> = {}): JournalSources => ({ trainingKills: 0, clearingRewardClaimed: false, mounts: new MountStable().view(0), level: 1, well: well(), roots: emptyRootsQuest(), ...over });
 
-test("o diário junta cinco missões: em andamento primeiro, depois disponíveis e concluídas", () => {
+test("o diário junta seis missões: em andamento primeiro, depois disponíveis e concluídas", () => {
   const start = buildJournal(sources());
-  assert.deepEqual(start.map(entry => [entry.id, entry.status]), [["clearing", "active"], ["roots", "available"], ["warhorse", "available"], ["well", "available"], ["east-expedition", "available"]]);
+  assert.deepEqual(start.map(entry => [entry.id, entry.status]), [["clearing", "active"], ["roots", "available"], ["warhorse", "available"], ["well", "available"], ["east-expedition", "available"], ["east-beacons", "available"]]);
   const mid = buildJournal(sources({ trainingKills: 5, clearingRewardClaimed: true, well: well({ heard: ["south-gorrak"] }) }));
-  assert.deepEqual(mid.map(entry => [entry.id, entry.status]), [["well", "active"], ["roots", "available"], ["warhorse", "available"], ["east-expedition", "available"], ["clearing", "completed"]], "a Água Escura subiu: em andamento vem antes");
-  assert.equal(new Set(mid.map(entry => entry.id)).size, 5, "ids únicos");
+  assert.deepEqual(mid.map(entry => [entry.id, entry.status]), [["well", "active"], ["roots", "available"], ["warhorse", "available"], ["east-expedition", "available"], ["east-beacons", "available"], ["clearing", "completed"]], "a Água Escura subiu: em andamento vem antes");
+  assert.equal(new Set(mid.map(entry => entry.id)).size, 6, "ids únicos");
   const all = buildJournal(sources({ trainingKills: 5, clearingRewardClaimed: true, well: well({ reported: true, heard: ["south-gorrak", "south-khemet", "south-sylrael"], inspected: true, analyzed: true }) }));
-  assert.deepEqual(all.map(entry => entry.id), ["roots", "warhorse", "east-expedition", "clearing", "well"], "disponíveis, depois as concluídas na ordem do jogo");
+  assert.deepEqual(all.map(entry => entry.id), ["roots", "warhorse", "east-expedition", "east-beacons", "clearing", "well"], "disponíveis, depois as concluídas na ordem do jogo");
 });
 
 test("o painel da tela acompanha só missão em andamento: a escolhida, senão a primeira; concluída sai do painel", () => {
