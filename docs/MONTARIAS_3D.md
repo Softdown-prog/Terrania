@@ -209,13 +209,22 @@ atualizados. Os nove testes de CSS/layout/controle e o build/bundle passaram.
 
 ## Heróis novos e próximas montarias
 
-O dono informou que chegarão novos heróis jogáveis para revisão em outro fluxo.
-Eles **ainda não foram recebidos nem certificados** por estes testes; o save de
-gameplay desta entrega usa o Cavaleiro disponível (`heroClass: "knight"`).
-Quando chegarem, testar cada aparência nas montarias: sela, mãos nas rédeas,
-pernas/estribos e sobreposição em oito direções, repouso e caminhada, desktop e
-Android. Não aplicar o aceite visual atual automaticamente aos novos heróis.
-As demais sete montarias ainda aguardam conversão individual.
+Na primeira rodada, os novos heróis ainda não estavam disponíveis; as 68
+capturas anteriores usavam o Cavaleiro procedural. Durante a continuação, os
+pacotes de Cavaleiro, Mago, Arqueiro e Druida chegaram à main `28120c50`
+(ADR 0260 e piloto do Arqueiro). Foram preservados na conciliação.
+
+Essas folhas são de heróis a pé e não incluem poses montadas. O seletor
+`hero/sprites/heroFrame.ts` recusa `ride`; `renderHero` conserva a pose
+procedural sentada, com mãos, pernas e bob existentes. Ao desmontar, a folha
+nova volta se o equipamento for compatível. Não colocar a figura em pé sobre
+a sela nem interpretar essa transição como certificação de arte 3D montada.
+
+`tests/browser/mount-hero-compatibility.spec.ts` verifica as quatro classes no
+Alce, movimento e desmontar com o controle real, retorno ao PNG novo e captura
+desktop/Pixel 5. A nova rodada de 76 casos está em execução após a conciliação.
+Poses 3D montadas exigirão autoria e revisão próprias nas oito direções,
+repouso e passada. As outras sete montarias aguardam conversão individual.
 
 ## Terceira montaria: Alce Imperial
 
@@ -240,8 +249,7 @@ PNG em `public/mounts/imperial-elk.png`; célula 256 a 2 px/unidade, assento
 e 14 de Eron/estábulo. [34 capturas originais do Alce](screenshots/mounts/imperial-elk/game/README.md)
 e outras 68 de cavalo/bode, com manifestos e hashes. O fixture usa os requisitos
 reais do catálogo (Alce tier 2), teclado desktop e joystick por toque no Pixel 5.
-Os seis casos de paisagem verificam painel fora do herói e controles. Os novos
-heróis continuam pendentes; a emulação não certifica aparelho físico.
+Os seis casos de paisagem verificam painel fora do herói e controles. A rodada é anterior aos pacotes novos; a emulação não certifica aparelho físico.
 
 O CH #8 foi mesclado na antiga base do Oeste após essa base já ter entrado na
 main; por isso os executores de montarias não chegaram à main do CH por aquele
@@ -249,3 +257,13 @@ caminho. O [CH #12](https://github.com/Softdown-prog/Ch_blender/pull/12), sobre
 `8e2ad04`, reúne as dependências preservadas e a prévia do Alce. Nenhum merge
 foi realizado por esta continuação. Os ADRs 0250/0251/0252 da main do Terrania
 `6f74dfaa` foram preservados; Oeste permanece 0244 e montarias 0245.
+
+## Continuação após mudanças concorrentes
+
+O PR #160 foi mesclado externamente na antiga branch do Oeste depois que o
+Oeste já estava na main. Por isso as montarias continuavam ausentes da main.
+A branch `feat/mounts-3d-elk-followup`, baseada em `28120c50`, reapresenta as
+dependências aprovadas do Cavalo/Bode e acrescenta o Alce final. Preserva os
+novos heróis e o lote do pântano do Sul. Somente índices gerados precisaram
+de resolução de conflito; PNGs da main e fontes aceitas não foram alterados.
+Nenhum merge ou deploy foi executado nesta continuação.

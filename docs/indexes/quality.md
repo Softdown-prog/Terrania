@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (392)
+## Todos os arquivos deste módulo (393)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -93,6 +93,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/map-size.spec.ts`](../../tests/browser/map-size.spec.ts)
 - [`tests/browser/mount-elk-sprites.spec.ts`](../../tests/browser/mount-elk-sprites.spec.ts)
 - [`tests/browser/mount-goat-sprites.spec.ts`](../../tests/browser/mount-goat-sprites.spec.ts)
+- [`tests/browser/mount-hero-compatibility.spec.ts`](../../tests/browser/mount-hero-compatibility.spec.ts)
 - [`tests/browser/mount-sprites.spec.ts`](../../tests/browser/mount-sprites.spec.ts)
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/browser/quest-journal.spec.ts`](../../tests/browser/quest-journal.spec.ts)

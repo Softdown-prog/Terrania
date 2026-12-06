@@ -116,3 +116,18 @@ e pixels foram conferidos antes do registro; falha mantém o painter antigo.
 68 casos de navegador passaram nas três montarias e estábulo, com controles
 reais e seis verificações de paisagem; 102 capturas originais com hashes.
 Herói disponível: Cavaleiro. Novos heróis permanecem sem certificação.
+
+## Conciliação posterior com os heróis da main
+
+Os pacotes de quatro heróis chegaram à main `28120c50` durante esta tarefa.
+Seus PNGs, metadados e seletor foram preservados. Não incluem poses montadas:
+o guard `ride` mantém o desenho procedural sentado; ao desmontar, volta a folha
+de 70 px com equipamento compatível. Essa transição exige teste real por
+classe; não homologa novas poses 3D na sela. O orçamento visual dos heróis
+continua o da entrega original, sem alteração de escala para acomodar o Alce.
+
+O #160 foi mesclado externamente na antiga base do Oeste e não levou as
+montarias à main. A continuação parte da main em nova branch, sem alterar
+as branches já mescladas ou refazer merges. A colisão histórica com o arquivo
+`0245-piloto-visual-arqueiro-v3.md` da main foi preservada para coordenação;
+esta decisão de montarias continua identificada pelo caminho completo.
