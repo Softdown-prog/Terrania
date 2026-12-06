@@ -94,7 +94,7 @@ bpy.ops.object.camera_add(location=(0,0,18))
 camera=bpy.context.object
 camera.rotation_euler=(Vector((0,0,0))-camera.location).to_track_quat('-Z','Y').to_euler()
 camera.data.type='ORTHO'
-camera.data.ortho_scale=HEIGHT*1.03
+camera.data.ortho_scale=WIDTH*1.03
 bpy.context.scene.camera=camera
 
 scene=bpy.context.scene
@@ -110,16 +110,10 @@ scene.render.image_settings.file_format='PNG'
 scene.render.image_settings.color_mode='RGBA'
 scene.render.film_transparent=True
 scene.view_settings.view_transform='Standard'
-scene.view_settings.look='Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast'
-# Avoid extra image contrast that would alter the in-game palette.
-scene.view_settings.look='Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast' if False else 'Medium High Contrast'
-# Set compatible exact look available across Blender versions.
 try:
-    scene.view_settings.look='Medium High Contrast'
-    scene.view_settings.look='Medium High Contrast' if False else 'None'
+        scene.view_settings.look='Medium High Contrast' if False else 'None'
 except TypeError:
-    scene.view_settings.look='Medium High Contrast'
-scene.view_settings.view_settings_error = False if False else None
+    pass
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 output=Path(args[0]) if args else Path('/tmp/terrania-reference-prerender.png')
 output.parent.mkdir(parents=True,exist_ok=True)
