@@ -68,7 +68,7 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "elder-cave-ent": { sheet: "/creatures/elder-cave-ent.png", cell: 192, pxPerUnit: 2.2, footX: 96, footY: 162, shadowRadius: 26, barY: -73, layoutVersion: 2 },
   // Leste: folha candidata CH Blender (ADR 0228).
   "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 },
-  // Oeste completo (ADR 0241): quatro vistas reais produzidas no CH Blender.
+  // Oeste completo (ADR 0243): quatro vistas reais produzidas no CH Blender.
   "basalt-golem": { sheet: "/creatures/basalt-golem.png", cell: 240, pxPerUnit: 1.5, footX: 120, footY: 168, shadowRadius: 24, barY: -75, layoutVersion: 2 },
   "cliff-draconid": { sheet: "/creatures/cliff-draconid.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 138, shadowRadius: 24, barY: -75, layoutVersion: 2 },
   "summit-griffin": { sheet: "/creatures/summit-griffin.png", cell: 192, pxPerUnit: 1.5, footX: 96, footY: 132, shadowRadius: 26, barY: -65, layoutVersion: 2 },

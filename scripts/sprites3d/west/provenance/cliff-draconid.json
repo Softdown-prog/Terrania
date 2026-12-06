@@ -273,5 +273,6 @@
     "side": 8,
     "west": 8
   },
-  "visualSha256": "5f5560084de77c3cfb36424026bb5a868612335a093436144af36fc8670b7b6f"
+  "visualSha256": "5f5560084de77c3cfb36424026bb5a868612335a093436144af36fc8670b7b6f",
+  "integrationAdr": "0243"
 }
