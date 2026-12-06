@@ -60,11 +60,11 @@ const files = (dir: string): string[] => readdirSync(dir).flatMap(name => {
 const stripComments = (code: string): string => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
 const renderFiles = [...files("src/render"), "src/ui/CanvasScene.ts"];
 /**
- * Exceção fechada à regra "100 % procedural" (ADR 0224 e 0225, aprovada pelo dono em 2026-12-05): só os arquivos que carregam uma folha de sprites 3D pré-renderizada
+ * Exceção fechada à regra "100 % procedural" (ADR 0224, 0225 e 0254; a inclusão de `npcSprites.ts` foi aprovada pelo dono em 2026-12-06): só os arquivos que carregam uma folha de sprites 3D pré-renderizada
  * podem citar imagem e caminho de `.png`. Continuam valendo para eles o aleatório e o relógio proibidos, o contrato de camadas do desenho de reserva e o peso máximo
  * da folha (`tests/regions/north-ice-giant-sprite.test.ts`). Arquivo novo aqui exige ADR e revisão do dono.
  */
-const PRERENDERED_SPRITE_FILES = ["src/render/sprites/spriteSheet.ts", "src/render/creatures/shared/creatureSprites.ts"];
+const PRERENDERED_SPRITE_FILES = ["src/render/sprites/spriteSheet.ts", "src/render/creatures/shared/creatureSprites.ts", "src/render/sprites/npcSprites.ts"];
 
 test("arte: o render é determinístico e 100 % procedural (sem aleatório, relógio, imagens nem rede)", () => {
   const banned: [RegExp, string][] = [
@@ -83,7 +83,7 @@ test("arte: o render é determinístico e 100 % procedural (sem aleatório, rel�
 });
 
 test("arte: a exceção de sprites pré-renderizados é uma lista fechada de arquivos que existem", () => {
-  assert.deepEqual(PRERENDERED_SPRITE_FILES, ["src/render/sprites/spriteSheet.ts", "src/render/creatures/shared/creatureSprites.ts"]);
+  assert.deepEqual(PRERENDERED_SPRITE_FILES, ["src/render/sprites/spriteSheet.ts", "src/render/creatures/shared/creatureSprites.ts", "src/render/sprites/npcSprites.ts"]);
   for (const file of PRERENDERED_SPRITE_FILES) assert.ok(renderFiles.includes(file), file);
 });
 
