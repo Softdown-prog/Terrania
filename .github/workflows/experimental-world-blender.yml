@@ -24,6 +24,20 @@ jobs:
     steps:
       - name: Checkout isolated branch
         uses: actions/checkout@v4
+      - name: Package actual Terrania screenshots as art references
+        run: |
+          mkdir -p /tmp/terrania-reference
+          cp docs/screenshots/jogo-alfa03.jpg /tmp/terrania-reference/
+          cp docs/screenshots/transicao-do-solo-antes-e-depois.png /tmp/terrania-reference/
+          cp docs/screenshots/viagem-pelo-mapa-andando.png /tmp/terrania-reference/
+          cp docs/screenshots/capital-com-vida.png /tmp/terrania-reference/
+          file /tmp/terrania-reference/*
+      - name: Upload actual screenshots for side-by-side visual matching
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-current-game-visual-references
+          path: /tmp/terrania-reference/
+          retention-days: 7
       - name: Install Blender on hosted runner
         run: |
           sudo apt-get update -qq
