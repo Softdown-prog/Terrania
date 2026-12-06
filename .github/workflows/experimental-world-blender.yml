@@ -1,0 +1,47 @@
+name: Experimental world prerender (isolated)
+
+on:
+  push:
+    branches:
+      - experiment/world-terrain-blender-prerender-20261205
+    paths:
+      - experiments/world-prerender/**
+      - .github/workflows/experimental-world-blender.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: world-prerender-experiment-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-world-slice:
+    if: github.ref == 'refs/heads/experiment/world-terrain-blender-prerender-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+      - name: Install Blender on hosted runner
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+          blender --version
+      - name: Render 3D scene to PNG without modifying runtime
+        run: |
+          mkdir -p /tmp/terrania-world-preview
+          blender -b -t 2 --python experiments/world-prerender/green_slice.py -- /tmp/terrania-world-preview/terrania-green-slice.png
+      - name: Inspect PNG bytes and dimensions
+        run: |
+          file /tmp/terrania-world-preview/terrania-green-slice.png
+          sha256sum /tmp/terrania-world-preview/terrania-green-slice.png
+          du -h /tmp/terrania-world-preview/terrania-green-slice.png
+      - name: Upload image as isolated artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: terrania-green-slice-blender-experiment
+          path: /tmp/terrania-world-preview/terrania-green-slice.png
+          if-no-files-found: error
+          retention-days: 7
