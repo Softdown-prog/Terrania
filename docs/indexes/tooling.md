@@ -12,8 +12,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
+- [`scripts/sprites3d/mounts/measure_reference.mjs`](../../scripts/sprites3d/mounts/measure_reference.mjs)
 
-## Todos os arquivos deste módulo (136)
+## Todos os arquivos deste módulo (139)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -82,6 +83,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mist_specter.py`](../../scripts/sprites3d/mist_specter.py)
 - [`scripts/sprites3d/moss_slime.py`](../../scripts/sprites3d/moss_slime.py)
 - [`scripts/sprites3d/mountain_ghost.py`](../../scripts/sprites3d/mountain_ghost.py)
+- [`scripts/sprites3d/mounts/layout.json`](../../scripts/sprites3d/mounts/layout.json)
+- [`scripts/sprites3d/mounts/measure_reference.mjs`](../../scripts/sprites3d/mounts/measure_reference.mjs)
+- [`scripts/sprites3d/mounts/references/warhorse.json`](../../scripts/sprites3d/mounts/references/warhorse.json)
 - [`scripts/sprites3d/preview.mjs`](../../scripts/sprites3d/preview.mjs)
 - [`scripts/sprites3d/recipes/arctic-fox.recipe.json`](../../scripts/sprites3d/recipes/arctic-fox.recipe.json)
 - [`scripts/sprites3d/recipes/basalt-golem.recipe.json`](../../scripts/sprites3d/recipes/basalt-golem.recipe.json)
