@@ -1,7 +1,8 @@
-# ADR 0239 — Conversão candidata dos monstros do Oeste pelo CH Blender
+# ADR 0239 — Monstros do Oeste em sprites 3D pelo CH Blender
 
-**Estado:** trabalho solicitado pelo dono; modelos e prévias candidatos,
-integração das folhas condicionada à revisão visual e aos testes no jogo.
+**Estado:** prévias refinadas aprovadas pelo dono ("Ok perfeito", 2026-12-05);
+folhas integradas na branch `feat/west-creatures-3d`, sujeitas aos checks da PR.
+Não autoriza merge, deploy ou alteração de VPS.
 
 ## Escopo e motivo
 
@@ -38,17 +39,58 @@ O final exige registro explícito de revisão ligado ao SHA da prévia e ao
 fingerprint de fontes, receita, kit e validadores. Mudança nas fontes invalida o
 aceite. A publicação do PNG no jogo não é automática.
 
-## Validação e integração pendentes
+## Exportação e rastreabilidade
+
+O [run final 47594552188](https://github.com/Softdown-prog/Ch_blender/actions/runs/47594552188)
+terminou os 32 renders por espécie, mas seus jobs reprovaram no orçamento do PNG
+bruto. Essa falha permanece registrada. O exportador separado do CH,
+`export_candidate_v2.py`, confere fontes/fingerprint, aprovação, log completo,
+32 arquivos RGBA e preflight. Aplica `palette` do empacotador canônico (256 cores,
+sem dithering) e oxipng 10.2.1, preservando exatamente os pixels após essa etapa.
+Dimensões, amostras, modelo, materiais, câmera e luz são mantidos. Sem aumentar
+orçamentos: Golem 163489 bytes; Draconato 119847; Grifo 81405; Salamandra 70996.
+
+No Golem, Lanczos criou um halo de até 5/255 no extremo do preparo, apesar da
+folga geométrica de 7,77 pixels no render de 720 px. O exportador remove somente
+resíduos fora da caixa alpha original acrescida de 1 pixel na resolução final.
+Rejeita alpha acima de 8/255 nessa área; não corta geometria para passar o teste.
+Esse guard tem regressão própria no CH.
+
+Cada `scripts/sprites3d/west/provenance/<espécie>.json` usa o contrato explícito
+`CH_TERRANIA_EXPORTED_SHEET_V2`: resultado original, run, fontes, hashes dos
+quadros, aceite, paleta, erro médio RGBA e hash do PNG importado. As poses são
+reconstruídas do executor aprovado e do log completo; não se alega que o job
+original emitiu seu relatório final. Modelos são cópias das fontes aprovadas.
+O ADR da receita de autoria era 0238, remapeado para 0239 só na exportação para
+preservar o ADR concorrente do Centro. Materiais e geometria não mudam.
+
+## Validação e integração
 
 `tests/creatures/walk-audit.test.ts` agora cobre nascimentos naturais das quatro
 espécies do Oeste: movimento com colisões, orientação, prazo de respawn,
 distância do herói, vida cheia e ponto original. A lista é comparada ao catálogo
 oeste para não omitir uma espécie.
 
-Após o aceite das prévias: renderizar os 32 quadros de cada espécie, verificar
-integridade, recorte, variação e limites; copiar modelo/receita/PNG para os
-caminhos canônicos do Terrania e carimbar; registrar `layoutVersion: 2` e ligar
-`renderSpriteCreature` no painter existente, preservando a reserva procedural.
-Conferir as quatro vistas, caminhada e preparo ao lado do herói no jogo,
-desktop e Android; executar arquitetura, tipagem, suíte completa, build e
-orçamento. Só então a conversão poderá ser declarada integrada e aceita.
+As quatro espécies usam `layoutVersion: 2`, receitas carimbadas e
+`renderSpriteCreature` antes do painter procedural preservado. A composição
+recebe apenas `accent`, único campo necessário ao anel de preparo, aceitando as
+três famílias de paletas. O teste `west-sprites.test.ts` falhou com cinco testes
+antes da integração e confere catálogo, origem aprovada, 32 quadros e PNG final.
+Testes gerais conferem receita, carimbo, recorte, fallback e oeste sem flip.
+`tests/browser/west-sprites.spec.ts` observa `drawImage` reais em nascimentos
+naturais: caminhada nas quatro linhas, transformação sem espelhamento e capturas
+junto ao herói em desktop e Android. Não injeta monstros.
+
+## Estado das verificações no envio
+
+138/138 testes de criaturas e 102/102 testes Python do CH passaram. Tipagem,
+arquitetura, build e orçamento de bundle passaram. A suíte completa no Windows
+teve 3220 aprovados e sete falhas de portabilidade já observadas antes desta
+integração (caminhos/CRLF, permissão de symlink e descoberta de `npm`). Não há
+declaração de suíte completa verde; conferir também o CI Linux da PR.
+
+Uma captura real do Golem junto ao herói foi inspecionada. A rodada completa de
+capturas desktop/Android e de preparo no jogo permanece pendente. As primeiras
+tentativas tiveram 404 de assets novos no servidor de desenvolvimento e, depois,
+um problema de avanço do relógio no teste; o teste foi ajustado, mas ainda precisa
+ser reexecutado. A PR permanece rascunho até concluir essa validação visual.

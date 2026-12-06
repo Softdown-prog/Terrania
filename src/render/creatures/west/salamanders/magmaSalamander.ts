@@ -1,3 +1,4 @@
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 /** Salamandra de Magma: cauda flexível, crosta rachada e calor de conjuração. */
 import type { Ramp } from "../../shared/wave2Geometry.ts";
 import { mass, eye, joint, crystal, etched, EDGE } from "../../shared/wave2Geometry.ts";
@@ -60,6 +61,7 @@ export const salamander = (ctx:CanvasRenderingContext2D,c:Ramp,t:number,
 const CREATURE_PALETTE: Ramp = {"base":"#5b413a","dark":"#292f38","light":"#a47558","accent":"#ff6a26","eyes":"#ffbd65"};
 export function renderMagmaSalamanderCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderWave2Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>salamander(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }

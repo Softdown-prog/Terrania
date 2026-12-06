@@ -87,3 +87,18 @@ O final depende da revisão visual vinculada aos hashes; depois vêm folhas de
 32 quadros, carimbo, registro, capturas reais desktop/Android e checks completos.
 Enquanto essas etapas estiverem pendentes, o Oeste continua com seus painters
 procedurais no jogo. Testes de caminhada/respawn já cobrem o catálogo oeste inteiro.
+
+## Oeste pelo CH Blender (ADR 0239)
+
+Golem de Basalto, Draconato das Escarpas, Grifo das Cumeadas e Salamandra de Magma
+usam folhas V2 de quatro direções reais na branch `feat/west-creatures-3d`.
+Prévias com cores/detalhes refinados aprovadas pelo dono em 2026-12-05.
+Fontes individuais em `scripts/sprites3d/west/`, receitas carimbadas na pasta
+canônica e relatórios em `west/provenance/`. Ver [ADR 0239](adr/0239-oeste-sprites-3d-ch-blender.md)
+para hashes, aceite, exportação após falha de orçamento do PNG bruto e limites.
+O exportador usa a paleta canônica de 256 cores e compressão PNG sem perda
+adicional; não altera escala, resolução, amostras, câmera ou luz. No Golem, trata
+apenas ringing quase transparente fora da caixa alpha do render, com regressão.
+Reprodução: gerar quadros pelo modelo/receita e kit; usar o exportador CH descrito
+no ADR para obter os bytes finais, em vez de carimbar a folha bruta acima do teto.
+O painter procedural continua sendo a reserva de carregamento/falha de rede.
