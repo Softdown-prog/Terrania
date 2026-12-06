@@ -16,7 +16,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/preview.mjs`](../../scripts/sprites3d/mounts/preview.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (159)
+## Todos os arquivos deste módulo (161)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -85,6 +85,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mist_specter.py`](../../scripts/sprites3d/mist_specter.py)
 - [`scripts/sprites3d/moss_slime.py`](../../scripts/sprites3d/moss_slime.py)
 - [`scripts/sprites3d/mountain_ghost.py`](../../scripts/sprites3d/mountain_ghost.py)
+- [`scripts/sprites3d/mounts/approvals/imperial-elk.preview-001.json`](../../scripts/sprites3d/mounts/approvals/imperial-elk.preview-001.json)
 - [`scripts/sprites3d/mounts/approvals/mountain-goat.preview-001.json`](../../scripts/sprites3d/mounts/approvals/mountain-goat.preview-001.json)
 - [`scripts/sprites3d/mounts/approvals/warhorse.preview-002.json`](../../scripts/sprites3d/mounts/approvals/warhorse.preview-002.json)
 - [`scripts/sprites3d/mounts/budgets/mountain-goat.json`](../../scripts/sprites3d/mounts/budgets/mountain-goat.json)
@@ -102,6 +103,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/provenance/warhorse.json`](../../scripts/sprites3d/mounts/provenance/warhorse.json)
 - [`scripts/sprites3d/mounts/recipes/mountain-goat.recipe.json`](../../scripts/sprites3d/mounts/recipes/mountain-goat.recipe.json)
 - [`scripts/sprites3d/mounts/recipes/warhorse.recipe.json`](../../scripts/sprites3d/mounts/recipes/warhorse.recipe.json)
+- [`scripts/sprites3d/mounts/references/imperial-elk.json`](../../scripts/sprites3d/mounts/references/imperial-elk.json)
 - [`scripts/sprites3d/mounts/references/mountain-goat.json`](../../scripts/sprites3d/mounts/references/mountain-goat.json)
 - [`scripts/sprites3d/mounts/references/warhorse.json`](../../scripts/sprites3d/mounts/references/warhorse.json)
 - [`scripts/sprites3d/mounts/review_board.mjs`](../../scripts/sprites3d/mounts/review_board.mjs)

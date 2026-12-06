@@ -216,3 +216,24 @@ Quando chegarem, testar cada aparência nas montarias: sela, mãos nas rédeas,
 pernas/estribos e sobreposição em oito direções, repouso e caminhada, desktop e
 Android. Não aplicar o aceite visual atual automaticamente aos novos heróis.
 As demais oito montarias ainda aguardam conversão individual.
+
+## Terceira montaria: prévia do Alce Imperial
+
+[Prévia e comparação do Alce Imperial](screenshots/mounts/imperial-elk/README.md):
+run `47680691944`, 104 poses medidas e doze renders a 16 amostras. Anatomia e
+galhada próprias, na escala do painter: largura lateral 83,5 → 84 unidades e
+assento −51 → −51,00003. Foram conferidos 27 insumos contra os commits fixados,
+hashes dos doze frames, geometria e soquetes. Os cinco testes novos de anatomia
+passaram, com 47 testes puros de montarias e 108 testes gerais do CH aprovados.
+
+O dono aprovou o visual e encaixe do Alce com “Aprovo o visual”; recibo preso
+aos PNGs, fingerprint e pranchas. O final foi autorizado. Ainda não há atlas
+final, PNG em `public/mounts/` nem registro do Alce nesta fatia. As outras oito
+montarias, incluindo o Alce em prévia, continuam com sua reserva procedural.
+
+O CH #8 foi mesclado na antiga base do Oeste após essa base já ter entrado na
+main; por isso os executores de montarias não chegaram à main do CH por aquele
+caminho. O [CH #12](https://github.com/Softdown-prog/Ch_blender/pull/12), sobre
+`8e2ad04`, reúne as dependências preservadas e a prévia do Alce. Nenhum merge
+foi realizado por esta continuação. Os ADRs 0250/0251/0252 da main do Terrania
+`6f74dfaa` foram preservados; Oeste permanece 0244 e montarias 0245.
