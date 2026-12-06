@@ -7,6 +7,7 @@ import { drawFrostRock, drawIceBlock, ICE_SHEET } from "./north/rocks/index.ts";
 import { drawWinterPine, drawWinterTrunk, WINTER_PINE_VARIANTS } from "./north/trees/index.ts";
 import { drawSandstoneRock } from "./south/rocks/index.ts";
 import { blit, clearSpriteCache, sprite } from "./props/spriteCache.ts";
+import { drawBlenderBroadleaf } from "./props/broadleaf3D.ts";
 import { regionPainterFor } from "./props/registry.ts";
 import type { Scenery } from "./props/types.ts";
 
@@ -305,18 +306,22 @@ export function renderScenery(
     const k = wind * 0.03 + 0.008;
     ctx.scale(scale * flip, scale);
     // No gelo do Norte o pinheiro é o nevado, em quatro variações pela posição (ADR 0201).
-    const winter = pine && prop.snow === true, wb = bucket((prop.variant - 0.9) / 0.1, WINTER_PINE_VARIANTS);
-    const trunk = winter ? sprite("trunk-winter", 50, 46, 25, 40, drawWinterTrunk) : sprite("trunk" + (pine ? "p" : "b"), 50, 46, 25, 40, (c) => paintTrunk(c, pine));
-    const crown = winter ? sprite("crown-winter" + wb, 120, 140, 60, 108, (c) => drawWinterPine(c, wb)) : sprite("crown" + b, 120, 140, 60, 108, (c) => pine ? paintPine(c, b) : paintBroadleaf(c, b));
-    if (trunk && crown) {
-      ctx.save(); ctx.transform(1, 0, k * 0.35, 1, 0, 0); blit(trunk, ctx); ctx.restore();
-      ctx.save();
-      ctx.translate(-k * 0.35 * 22, 0);
-      ctx.translate(0, -22); ctx.transform(1, 0, k, 1, 0, 0); ctx.translate(0, 22);
-      blit(crown, ctx);
-      ctx.restore();
-    } else {
-      const c2 = ctx; if (winter) { drawWinterTrunk(c2); drawWinterPine(c2, wb); } else { paintTrunk(c2, pine); if (pine) paintPine(c2, b); else paintBroadleaf(c2, b); }
+    // A árvore 3D fica em seu próprio módulo. O fallback procedural permanece aqui.
+    if (pine || !drawBlenderBroadleaf(ctx, k)) {
+      // Pinheiros e árvores de neve continuam 100% procedurais.
+      const winter = pine && prop.snow === true, wb = bucket((prop.variant - 0.9) / 0.1, WINTER_PINE_VARIANTS);
+      const trunk = winter ? sprite("trunk-winter", 50, 46, 25, 40, drawWinterTrunk) : sprite("trunk" + (pine ? "p" : "b"), 50, 46, 25, 40, (c) => paintTrunk(c, pine));
+      const crown = winter ? sprite("crown-winter" + wb, 120, 140, 60, 108, (c) => drawWinterPine(c, wb)) : sprite("crown" + b, 120, 140, 60, 108, (c) => pine ? paintPine(c, b) : paintBroadleaf(c, b));
+      if (trunk && crown) {
+        ctx.save(); ctx.transform(1, 0, k * 0.35, 1, 0, 0); blit(trunk, ctx); ctx.restore();
+        ctx.save();
+        ctx.translate(-k * 0.35 * 22, 0);
+        ctx.translate(0, -22); ctx.transform(1, 0, k, 1, 0, 0); ctx.translate(0, 22);
+        blit(crown, ctx);
+        ctx.restore();
+      } else {
+        const c2 = ctx; if (winter) { drawWinterTrunk(c2); drawWinterPine(c2, wb); } else { paintTrunk(c2, pine); if (pine) paintPine(c2, b); else paintBroadleaf(c2, b); }
+      }
     }
   } else if (prop.kind === "house") {
     const v = Math.abs(Math.floor(prop.variant)) % 3;

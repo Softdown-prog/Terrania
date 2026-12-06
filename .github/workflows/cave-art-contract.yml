@@ -52,6 +52,7 @@ jobs:
       - name: Produce six-biome and registered-assets evidence
         if: always()
         run: npm run art:preview
+# Fotografa o mundo do jogo com save existente, sem modal de escolha do herói.
       - name: Capturar a partida Angular real (desktop e Android simulados)
         run: |
           set -e
@@ -71,6 +72,7 @@ jobs:
           fi
           node --input-type=module <<'NODE'
           import { chromium, devices } from '@playwright/test';
+          import { RETURNING_PLAYER_STATE } from './tests/browser/support/returning-player.ts';
           import { mkdirSync } from 'node:fs';
           const folder = 'test-results/art-preview';
           mkdirSync(folder, { recursive: true });
@@ -81,13 +83,24 @@ jobs:
               {name:'android',opts:{...devices['Pixel 5']}},
             ];
             for (const profile of profiles) {
-              const context=await browser.newContext(profile.opts);
+              // A evidência deve mostrar a partida real, não o diálogo de escolha inicial.
+              const context=await browser.newContext({...profile.opts, storageState: RETURNING_PLAYER_STATE});
               const page=await context.newPage();
               try {
                 await page.goto('http://127.0.0.1:5173/jogar/?modo=solo',
                   {waitUntil:'domcontentloaded',timeout:60000});
                 await page.locator('canvas#game').waitFor({state:'visible',timeout:60000});
                 await page.locator('#coords').waitFor({state:'attached',timeout:15000});
+                await page.locator('canvas#game').waitFor({state:'visible',timeout:15000});
+                const imageSize = await page.evaluate(async () => {
+                  const asset = new Image();
+                  asset.src = '/scenery/broadleaf-3d.png';
+                  await asset.decode();
+                  return [asset.naturalWidth, asset.naturalHeight];
+                });
+                if (imageSize[0] !== 164 || imageSize[1] !== 174) {
+                  throw new Error('Árvore Blender indisponível na partida real: ' + imageSize);
+                }
                 await page.waitForTimeout(1300);
                 await page.screenshot({path:folder+'/jogo-'+profile.name+'-real.png',
                   animations:'disabled'});
