@@ -1,8 +1,8 @@
 # Cavalo de Batalha — revisão no jogo
 
 Capturas originais de `tests/browser/mount-sprites.spec.ts`, após conciliar a
-branch com main `a68b053a`. **32/32 casos passaram**, incluindo os 14 casos
-existentes de Eron/estábulo em `mounts.spec.ts`. Não são montagens do renderer.
+branch com main `675b3f4c`. **50/50 casos passaram**: 18 do Cavalo, 18 do Bode
+e os 14 casos existentes de Eron/estábulo em `mounts.spec.ts`. Não são montagens do renderer.
 
 `desktop/` usa teclado; `android/` usa Pixel 5 emulado com toque CDP no joystick.
 Cada perfil tem oito direções em caminhada e repouso, além da vista lateral em

@@ -15,7 +15,7 @@ interface Recipe {
   registry:{cell:number;pxPerUnit:number;footX:number;footY:number;shadowRadius:number};
   render:{resolution:number;samples:number};model:{script:string};
   outputs:{sheet:string;bytes:number;sha256:string;width:number;height:number;decodedRGBABytes:number;bpy:string};
-  authoring:{sourceCommit:string;sourceRecipeSha256:string;sourceAdr:string;gameAdr:string;sourceFiles:Record<string,string>};
+  authoring:{sourceCommit:string;sourceRecipeSha256:string;sourceAdr:string;gameAdr:string;approval:string;sourceFiles:Record<string,string>};
 }
 interface Report {
   contract:string;status:string;assetId:string;blender:string;samples:number;preflightPoses:number;renderedFrames:number;
@@ -59,7 +59,8 @@ for(const [id,spec] of Object.entries(MOUNT_SPRITES)) {
   test(`${id}: folha provém de 104 renders a 64 amostras com aceite preso às fontes`,()=>{
     const report=JSON.parse(text(`${folder}/provenance/${id}.json`)) as Report;
     const r=JSON.parse(text(`${folder}/recipes/${id}.recipe.json`)) as Recipe;
-    const approval=JSON.parse(text(`${folder}/approvals/${id}.preview-002.json`)) as Approval;
+    assert.match(r.authoring.approval,new RegExp(`^${folder}/approvals/${id}\\.preview-[0-9]{3}\\.json$`));
+    const approval=JSON.parse(text(r.authoring.approval)) as Approval;
     const png=readFileSync(`public/mounts/${id}.png`);
     assert.equal(report.contract,"CH_TERRANIA_MOUNT_FINAL_V1");assert.equal(report.status,"rendered");
     assert.equal(report.assetId,id);assert.equal(report.blender,"5.3.0");assert.equal(report.samples,64);
@@ -72,7 +73,7 @@ for(const [id,spec] of Object.entries(MOUNT_SPRITES)) {
     assert.equal(approval.proxyReviewed,true);assert.ok(approval.ownerMessage.trim());
     assert.equal(approval.sourceFingerprint,report.sourceFingerprint);
     assert.equal(approval.approvedProxySha256,report.reviewedProxySha256);
-    assert.equal(sha(text(`${folder}/approvals/${id}.preview-002.json`)),report.approvalSha256);
+    assert.equal(sha(text(r.authoring.approval)),report.approvalSha256);
     assert.equal(sha(text(`${folder}/geometry/${id}.json`)),report.geometrySha256);
     assert.equal(sha(text(`${folder}/sockets/${id}.json`)),report.riderSocketsSha256);
     for(const [path,expected] of Object.entries(r.authoring.sourceFiles))assert.equal(sha(text(path)),expected,path);

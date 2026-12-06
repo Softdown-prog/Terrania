@@ -3,7 +3,8 @@
 Pedido explícito do dono em 2026-12-06: depois do Oeste, pré-renderizar **todas
 as dez montarias** pelo CH Blender. O [ADR 0245](adr/0245-montarias-3d-piloto-e-contrato.md)
 registra essa evolução da regra anterior, que reservava o Blender aos monstros.
-Herói, equipamento, cenário e construções continuam procedurais.
+Herói, equipamento e construções continuam procedurais; a exceção da árvore
+verde publicada pela main em ADR 0243 foi preservada nesta integração.
 
 ## Primeira entrega: Cavalo de Batalha
 
@@ -61,8 +62,8 @@ permanecem preservados. Sem merge, deploy, VPS ou instalação de worker.
 Todas pertencem ao escopo solicitado: Cavalo de Batalha, Bode Montanhês Gigante,
 Alce Imperial, Leão do Fogo, Lagarto das Areias, Urso-das-Cavernas, Unicórnio de
 Prata, Grifo-Sombrio, Escaravelho de Carga e Hipocampo das Marés. Cada uma recebe
-modelo, receita, prévia e evidência próprios. As nove seguintes aguardam o método
-do piloto; não são declaradas convertidas só por constarem no catálogo.
+modelo, receita, prévia e evidência próprios. Cada seguinte avança pelo método
+do piloto; não é declarada convertida só por constar no catálogo.
 
 ## Verificação desta fatia
 
@@ -104,7 +105,7 @@ a aprovação de aparência e proporções por vista. O dono aceitou esta prévi
 após ver as pranchas; o registro em `mounts/approvals/warhorse.preview-002.json`
 prende o aceite aos dois PNGs, ao fingerprint, ao commit e ao run revistos.
 O recibo original da prévia permanece histórico, sem reescrever seu estado
-antes do aceite. As outras nove ainda não foram convertidas.
+antes do aceite. Na ocasião da prévia equina, as outras nove ainda não estavam convertidas.
 
 Reprodução, após baixar o artefato `mount-pilot-warhorse` desse run:
 
@@ -176,7 +177,35 @@ mascará-las; o resultado Linux deve ser conferido no CI da revisão.
 
 O dono aprovou a prévia com “Aprovo o visual”.
 [Comparação, receita de reprodução e origem](screenshots/mounts/mountain-goat/README.md).
-O final de 104 quadros foi submetido separadamente no CH, sem registrar a
-prévia de doze quadros como folha final do jogo. O arquivo de referência fica
-em `mounts/references/mountain-goat.json`; a autoria mantém os próprios arquivos
-no CH. As demais oito montarias ainda aguardam conversão individual.
+O final [47674579106](https://github.com/Softdown-prog/Ch_blender/actions/runs/47674579106)
+passou nas quatro partes e no coletor: 104 quadros a 64 amostras, doze fases
+distintas por vista, RGBA 2496×1536, **1359381 bytes PNG**, 15335424 bytes
+decodificados. Conferidos independentemente insumos contra os blobs dos commits,
+104 hashes de quadros, quatro relatórios de partes, anatomia, soquetes e pixels.
+A prévia de doze quadros não foi usada como folha final.
+
+Referência em `mounts/references/mountain-goat.json`; receita, modelos próprios,
+IK, aceite, geometria e proveniência acompanham o atlas. O Bode usa célula 192,
+2 px/unidade e assento de −38,000017 unidades, igual à referência dentro da
+tolerância geométrica. Seu orçamento está em `mounts/budgets/mountain-goat.json`.
+Os 17 testes específicos de montarias e os quatro da árvore passaram, além dos
+142 de receitas/registro/Oeste/ícones. A suíte Windows atual terminou com
+3267/3274 aprovados e as mesmas sete falhas de portabilidade já registradas.
+
+**50/50 casos de navegador passaram** após a integração de cavalo, bode e árvore:
+18 por montaria e os 14 existentes de Eron/estábulo. Os dois perfis cobrem oito
+direções, repouso, caminhada, reserva em falha e paisagem; teclado no desktop e
+toque CDP no Pixel 5. [Capturas do bode e manifesto](screenshots/mounts/mountain-goat/game/README.md).
+As 68 capturas das duas montarias foram inspecionadas e têm hashes versionados.
+Typecheck, arquitetura, build e bundle passaram; CI do novo head deve ser
+conferido no PR antes de integrar. Nenhum merge ou deploy realizado.
+
+## Heróis novos e próximas montarias
+
+O dono informou que chegarão novos heróis jogáveis para revisão em outro fluxo.
+Eles **ainda não foram recebidos nem certificados** por estes testes; o save de
+gameplay desta entrega usa o Cavaleiro disponível (`heroClass: "knight"`).
+Quando chegarem, testar cada aparência nas montarias: sela, mãos nas rédeas,
+pernas/estribos e sobreposição em oito direções, repouso e caminhada, desktop e
+Android. Não aplicar o aceite visual atual automaticamente aos novos heróis.
+As demais oito montarias ainda aguardam conversão individual.

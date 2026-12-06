@@ -258,7 +258,8 @@
       "scripts/sprites3d/mounts/kit/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab"
     },
     "sourceAdr": "0242",
-    "gameAdr": "0245"
+    "gameAdr": "0245",
+    "approval": "scripts/sprites3d/mounts/approvals/warhorse.preview-002.json"
   },
   "outputs": {
     "sheet": "public/mounts/warhorse.png",

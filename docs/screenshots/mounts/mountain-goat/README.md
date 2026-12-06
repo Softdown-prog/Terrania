@@ -18,5 +18,7 @@ próprios. Largura lateral 64 unidades, contra 64,5 na referência; assento em
 Reproduzir a prancha com `node scripts/sprites3d/mounts/review_board.mjs
 <artefato>/proxy <nova-pasta>`. O comando usa o renderer verdadeiro e recusa
 hashes divergentes. O final aprovado está no
-[run 47674579106](https://github.com/Softdown-prog/Ch_blender/actions/runs/47674579106);
-admissão do PNG e captura no jogo permanecem condicionadas ao resultado final.
+[run 47674579106](https://github.com/Softdown-prog/Ch_blender/actions/runs/47674579106)
+e terminou com sucesso: 104 quadros a 64 amostras. O PNG foi conferido e
+integrado; [34 capturas reais e 50/50 casos de navegador](game/README.md)
+documentam a revisão junto ao Cavaleiro disponível. Heróis novos ainda não recebidos.

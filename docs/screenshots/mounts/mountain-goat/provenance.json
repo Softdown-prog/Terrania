@@ -8,7 +8,7 @@
   "verifiedFrames": 12,
   "verification": "Hashes dos 25 insumos conferidos contra os blobs dos commits fixados; quadros, PNGs, geometria, soquetes e aceite conferidos independentemente.",
   "ownerMessage": "Aprovo o visual",
-  "status": "owner-approved-preview-final-render-in-progress",
+  "status": "owner-approved-final-verified-and-gameplay-50-tests-passed",
   "finalRunId": 47674579106,
   "images": {
     "comparison.png": "1c8878ce0d79e2dd436f723217ec3eef8c404942d932e362ef0a9913be08ec68",

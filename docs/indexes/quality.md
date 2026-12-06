@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (382)
+## Todos os arquivos deste módulo (385)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -79,6 +79,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/druid-crooks.spec.ts`](../../tests/browser/druid-crooks.spec.ts)
 - [`tests/browser/druid-gear.spec.ts`](../../tests/browser/druid-gear.spec.ts)
 - [`tests/browser/druid-inventory.spec.ts`](../../tests/browser/druid-inventory.spec.ts)
+- [`tests/browser/helpers/mountSpriteSuite.ts`](../../tests/browser/helpers/mountSpriteSuite.ts)
 - [`tests/browser/hero-select.spec.ts`](../../tests/browser/hero-select.spec.ts)
 - [`tests/browser/journey.spec.ts`](../../tests/browser/journey.spec.ts)
 - [`tests/browser/mage-cast.spec.ts`](../../tests/browser/mage-cast.spec.ts)
@@ -88,6 +89,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mage-staves.spec.ts`](../../tests/browser/mage-staves.spec.ts)
 - [`tests/browser/mana-bar.spec.ts`](../../tests/browser/mana-bar.spec.ts)
 - [`tests/browser/map-size.spec.ts`](../../tests/browser/map-size.spec.ts)
+- [`tests/browser/mount-goat-sprites.spec.ts`](../../tests/browser/mount-goat-sprites.spec.ts)
 - [`tests/browser/mount-sprites.spec.ts`](../../tests/browser/mount-sprites.spec.ts)
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/browser/quest-journal.spec.ts`](../../tests/browser/quest-journal.spec.ts)
@@ -257,6 +259,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/mounts/dark-griffin-diagonal.test.ts`](../../tests/mounts/dark-griffin-diagonal.test.ts)
 - [`tests/mounts/fire-lion-diagonal.test.ts`](../../tests/mounts/fire-lion-diagonal.test.ts)
 - [`tests/mounts/fire-lion-head.test.ts`](../../tests/mounts/fire-lion-head.test.ts)
+- [`tests/mounts/goat-sprite.test.ts`](../../tests/mounts/goat-sprite.test.ts)
 - [`tests/mounts/griffin-head.test.ts`](../../tests/mounts/griffin-head.test.ts)
 - [`tests/mounts/griffin-wing.test.ts`](../../tests/mounts/griffin-wing.test.ts)
 - [`tests/mounts/hippocampus-head.test.ts`](../../tests/mounts/hippocampus-head.test.ts)

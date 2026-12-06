@@ -1,9 +1,10 @@
 # ADR 0245 — Montarias 3D: piloto e contrato de oito direções
 
 **Estado:** conversão autorizada pelo dono em 2026-12-06; prévia equina 002 e
-encaixe aceitos com “Ok vamos lá”. Integração exige validação no jogo.
-Branch dedicada `feat/mounts-3d-pilot`, empilhada na entrega do Oeste, pronta
-para revisão com os checks concluídos. Nenhuma dessas branches foi mesclada.
+encaixe aceitos com “Ok vamos lá”; prévia caprina aceita com “Aprovo o visual”.
+Finais completos e íntegros, integração em revisão na branch
+`feat/mounts-3d-pilot`, empilhada na entrega do Oeste. Conferir os checks do
+head atual antes de integrar. Nenhuma dessas branches foi mesclada.
 
 O pedido amplia às dez montarias a autorização de pré-renderização. A decisão
 anterior de manter montarias procedurais descreve o estado anterior; o herói e
@@ -12,7 +13,7 @@ domesticação, montarias disponíveis nem rede.
 
 O formato 8×4 dos monstros não preserva a animação montada: as dez montarias já
 têm oito orientações (incluindo diagonais) e o cavaleiro usa doze fases de passada.
-Adota-se um plano candidato 13×8, repouso próprio mais doze fases, com oito giros
+Adota-se o plano 13×8, repouso próprio mais doze fases, com oito giros
 reais e sem espelhamento. Testes ligam o plano de render ao seletor puro do jogo.
 
 O Cavalo de Batalha é o piloto para conferir escala, câmera/luz do kit único,
@@ -66,18 +67,27 @@ próprio; a amplitude das pernas em movimento parcial não é reconstruída
 continuamente. A correção vertical do corpo completo é de até 1,1 unidade;
 o contato dos cascos e a transição são revisados nas capturas reais.
 
-## Número reservado após a conciliação
-
-A main a68b053a publicou os ícones de monstro sob ADR 0242 e o Centro sob
-0241. Esta decisão de montarias passa a 0244; o Oeste usa 0243. A receita de
-autoria do cavalo aceita no CH continua byte a byte com seu metadado histórico
-0242. Na cópia carimbada do jogo, `adr` aponta para 0244 e `authoring.sourceAdr`
-guarda 0242; ao conferir o hash da autoria, o teste recompõe esse campo original.
-Nenhuma geometria, material, pose, PNG, aceite ou hash aprovado foi alterado.
-
-## Conciliação com main 675b3f4c
+## Compatibilidade da autoria aceita e da main
 
 A árvore verde já publicada usa 0243. O Oeste fica em 0244 e esta decisão
 em 0245. Autoria histórica equina 0242 e caprina 0244 permanece imutável no CH;
 a cópia carimbada aponta ao ADR atual por `authoring.gameAdr`, preservando o
 metadado original em `authoring.sourceAdr`. Não há mudança de render ou PNG.
+
+## Admissão do Bode Montanhês Gigante
+
+Run `47674579106`: quatro partes e coletor aprovados, 104 quadros a 64
+amostras, 576×576 por quadro, célula final 192 a 2 px/unidade. Folha RGBA
+2496×1536, 1359381 bytes PNG e 15335424 bytes decodificados, preservando
+pelagem, chifres, materiais e cores aceitos. Doze fases distintas por vista.
+
+`budgets/mountain-goat.json` conserva o teto PNG do piloto (3000000 bytes) e
+limita RGBA a 15335424 bytes, sem elevar limites de monstros, JS ou chunks.
+O par cavalo+bode soma 36208640 bytes RGBA teóricos nas referências de imagens;
+não é medida de RSS/GPU. O loader conserva o teto de duas imagens e a reserva.
+Os insumos, frames, quatro recibos, anatomia, assento e atlas foram verificados
+independentemente antes de registrar o Bode no jogo.
+
+Heróis novos informados pelo dono ainda não foram recebidos. Os testes atuais
+não os certificam: a revisão deve incluir cada aparência nas oito direções,
+repouso e caminhada, verificando sela, mãos, pernas e sobreposição.

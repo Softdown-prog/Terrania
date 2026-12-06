@@ -2,7 +2,7 @@
 
 > Gerado automaticamente a partir de `architecture/modules.json`. Estado: **active** · Camada: **presentation**
 
-Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; piloto equino usa atlas 13×8, com reserva procedural e loader central.
+Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo e bode usam atlas 13×8, com reserva procedural e loader central.
 
 **Documentação de manutenção:** [`src/render/README.md`](../../src/render/README.md)
 
@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (464)
+## Todos os arquivos deste módulo (465)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -140,6 +140,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/silverUnicornAxial.ts`](../../src/render/creatures/mounts/silverUnicornAxial.ts)
 - [`src/render/creatures/mounts/silverUnicornDiagonal.ts`](../../src/render/creatures/mounts/silverUnicornDiagonal.ts)
 - [`src/render/creatures/mounts/sprites/index.ts`](../../src/render/creatures/mounts/sprites/index.ts)
+- [`src/render/creatures/mounts/sprites/mountainGoat.ts`](../../src/render/creatures/mounts/sprites/mountainGoat.ts)
 - [`src/render/creatures/mounts/sprites/warhorse.ts`](../../src/render/creatures/mounts/sprites/warhorse.ts)
 - [`src/render/creatures/mounts/tidalHippocampus.ts`](../../src/render/creatures/mounts/tidalHippocampus.ts)
 - [`src/render/creatures/mounts/tidalHippocampusAxial.ts`](../../src/render/creatures/mounts/tidalHippocampusAxial.ts)
