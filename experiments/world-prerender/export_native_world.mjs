@@ -69,6 +69,16 @@ try {
  const manifest={contract:'TERRANIA_NATIVE_WORLD_SLICE_V1',seed:result.seed,center:[result.centerX,result.centerY],width:result.W,height:result.H,
   note:'Art extracted from real renderer; no actors, fake trees or screenshot source. Experimental Blender only.',
   props:result.images.map(({pngBase64,...entry})=>({...entry,file:entry.id+'.png'}))};
+ // Fixed native reference from this very export; never use hand-drawn mockups.
+ const broadleaf=result.images.find(item=>item.kind==='tree' && item.variant<0.9 && item.bbox[2]>=60);
+ if(!broadleaf)throw new Error('No complete broadleaf reference found in native game slice');
+ save('original-broadleaf.png',broadleaf.pngBase64);
+ writeFileSync(join(out,'broadleaf-reference.json'),JSON.stringify({
+   contract:'TERRANIA_BROADLEAF_REFERENCE_V1',source:'src/render/scenery.ts',
+   id:broadleaf.id,variant:broadleaf.variant,bbox:broadleaf.bbox,
+   seed:result.seed,worldX:broadleaf.x,worldY:broadleaf.y,
+ },null,2));
+ console.log('TERRANIA_NATIVE_BROADLEAF',JSON.stringify({id:broadleaf.id,variant:broadleaf.variant,bbox:broadleaf.bbox}));
  for(const item of result.images)save(item.id+'.png',item.pngBase64);
  writeFileSync(join(out,'manifest.json'),JSON.stringify(manifest,null,2));
  console.log('TERRANIA_NATIVE_EXPORTED',JSON.stringify({size:[result.W,result.H],objects:manifest.props.length,kind_counts:manifest.props.reduce((a,x)=>(a[x.kind]=(a[x.kind]||0)+1,a),{})}));
