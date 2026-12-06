@@ -169,8 +169,8 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/poison-scout-toad.png",
-    "bytes": 145821,
-    "sha256": "3e51bd6f124b0fe1bc9ea270129816db4a6b1f7ce51505af053d88177c6d4cc2",
+    "bytes": 157088,
+    "sha256": "9375cb73d48d2036a3737e081fb98e212aa0af73429436648c11ce425b3a533d",
     "width": 1024,
     "height": 512,
     "bpy": "5.3.0"

@@ -19,7 +19,7 @@
     "resolution": 576,
     "samples": 64,
     "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
-    "palette": 128
+    "palette": 96
   },
   "registry": {
     "cell": 192,
@@ -243,8 +243,8 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/rotten-marsh-ent.png",
-    "bytes": 246347,
-    "sha256": "b7134edeff253a86d5e34db267e36d94d25abec778ef79a3cad3f05c11db3a19",
+    "bytes": 175746,
+    "sha256": "2bf1758c5365d113434e00ba6afd3b7da2922d28e9681c8e810dc14cae86c00d",
     "width": 1536,
     "height": 768,
     "bpy": "5.3.0"

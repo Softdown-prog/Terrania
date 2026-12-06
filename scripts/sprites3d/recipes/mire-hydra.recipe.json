@@ -12,7 +12,7 @@
     "pose": "quatro patas curtas em passo, três pescoços balançando em fases diferentes; preparo = cabeça do meio recua e abre a boca, as laterais abaixam"
   },
   "stage": {
-    "box": 11.0,
+    "box": 12.5,
     "targetZ": 2.2
   },
   "render": {
@@ -23,11 +23,11 @@
   },
   "registry": {
     "cell": 192,
-    "pxPerUnit": 1.9,
+    "pxPerUnit": 1.67,
     "footX": 96,
-    "footY": 130,
+    "footY": 126,
     "shadowRadius": 32,
-    "barY": -56
+    "barY": -60
   },
   "scale": {
     "oldDrawingWidthUnits": 72,
