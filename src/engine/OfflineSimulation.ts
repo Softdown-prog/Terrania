@@ -32,6 +32,8 @@ import { foodMana, hasNutrition, type FoodId, type FoodUseResult, type Nutrition
 import { WellInvestigation, wellQuestStarted, type WellQuestState } from "./quests/south/well/index.ts";
 import { RootsQuest, rootsQuestStarted, type RootsQuestState } from "./quests/center/roots/index.ts";
 import { EastExpedition, eastExpeditionStarted, type EastExpeditionState } from "./quests/east/expedition/index.ts";
+import { EastBeacons, eastBeaconsStarted, type EastBeaconsState } from "./quests/east/beacons/index.ts";
+import { nearEastBeacon } from "../world/east/nearBeacon.ts";
 import { Bank, type BankState } from "./character/center/bank/index.ts";
 import { type StaffId } from "./character/Staves.ts";
 import { CASTERS, type CasterId } from "./character/Casters.ts";
@@ -73,6 +75,8 @@ export interface OfflineSave {
   rootsQuest?: RootsQuestState;
   /** Expedição da Gruta das Marés: ausente antes de entrar. */
   eastExpedition?: EastExpeditionState;
+  /** Rota dos três faróis (ainda não visitada em saves antigos). */
+  eastBeacons?: EastBeaconsState;
   /** Banco da Casa da Moeda (ADR 0063); ausente enquanto não há saldo. */
   bank?: BankState;
   /** Onde o herói renasce (ADR 0064); ausente = a Vila da Travessia. */
@@ -116,6 +120,8 @@ export class OfflineSimulation {
   readonly roots: RootsQuest;
   /** Primeira missão exploratória do Leste. */
   readonly eastExpedition: EastExpedition;
+  /** Cartografia costeira sem dependência de NPCs ou sprites novos. */
+  readonly eastBeacons: EastBeacons;
   /** Banco da Casa da Moeda da capital (ADR 0063). */
   readonly bank: Bank;
   /** Onde o herói renasce depois de cair: a Vila, ou o Templo da capital se o consagrou (ADR 0064). */
@@ -143,6 +149,8 @@ export class OfflineSimulation {
   private nextRespawnScan = 0;
   /** O tile onde o herói colheu fruta pela última vez (a colheita só roda ao mudar de tile) e as maçãs ainda não avisadas na tela (ADR 0184). */
   private fruitTile = "";
+  /** Só testa marcos costeiros quando o herói entra em um tile diferente. */
+  private beaconTile = "";
   private applesToReport = 0;
 
   /** `startingClass`: a vocação escolhida ao criar este mundo; um save do mesmo mundo manda mais (a vocação nunca muda). */
@@ -157,6 +165,7 @@ export class OfflineSimulation {
     this.well = new WellInvestigation(saved?.seed === seed ? saved.wellQuest : undefined);
     this.roots = new RootsQuest(saved?.seed === seed ? saved.rootsQuest : undefined);
     this.eastExpedition = new EastExpedition(saved?.seed === seed ? saved.eastExpedition : undefined);
+    this.eastBeacons = new EastBeacons(saved?.seed === seed ? saved.eastBeacons : undefined);
     this.mounts = new MountStable(saved?.seed === seed ? saved.mounts : undefined);
     if (saved && saved.seed === seed) {
       // Um save antigo pode ficar sobre um obstáculo novo. Se o terreno, os marcos e a cidade estão livres e só a
@@ -328,6 +337,14 @@ export class OfflineSimulation {
       markTaken: id => { this.defeated.add(id); this.noteDefeat(id); },
     }, this.player.x, this.player.y);
   }
+  /** Aproximar-se de faróis diferentes registra a rota sem mudar o terreno. */
+  private discoverEastBeacon(): boolean {
+    const tile = Math.floor(this.player.x / TILE_SIZE) + "," + Math.floor(this.player.y / TILE_SIZE);
+    if (tile === this.beaconTile || this.eastBeacons.view.discovered.length >= 3) return false;
+    this.beaconTile = tile;
+    const mark = nearEastBeacon(this.player.x, this.player.y, this.seed);
+    return mark ? this.eastBeacons.discover(mark.id) : false;
+  }
   /** Quem volta neste instante: o prazo passou. */
   private due(id: string): boolean {
     const at = this.respawnAt.get(id);
@@ -432,6 +449,7 @@ export class OfflineSimulation {
     discoverNear(this.stations, this.player.x, this.player.y); // chegar perto de uma estação a deixa conhecida (ADR 0181)
     this.clock += dt;
     this.collectFruit();
+    const discoveredBeacon = this.discoverEastBeacon();
     // A cada 5 s, se alguém já pode voltar, o povoamento do entorno é refeito (só aí o morto reaparece).
     if (this.respawnAt.size > 0 && this.clock >= this.nextRespawnScan) {
       this.nextRespawnScan = this.clock + 5;
@@ -502,7 +520,7 @@ export class OfflineSimulation {
     // O jogador recolhe automaticamente o gel e as moedas ao se aproximar (a mesma regra da caverna).
     if (collectDrops(this.drops, this.player, this.inventory)) changed = true;
     // Derrota por veneno, queimadura ou espinhos também é progresso: salvar na hora.
-    return changed || this.awaitingRespawn;
+    return changed || this.awaitingRespawn || discoveredBeacon;
   }
   snapshot(): OfflineSave {
     return {
@@ -523,6 +541,7 @@ export class OfflineSimulation {
       ...(wellQuestStarted(this.well.view) ? { wellQuest: this.well.snapshot() } : {}),
       ...(rootsQuestStarted(this.roots.view) ? { rootsQuest: this.roots.snapshot() } : {}),
       ...(eastExpeditionStarted(this.eastExpedition.view) ? { eastExpedition: this.eastExpedition.snapshot() } : {}),
+      ...(eastBeaconsStarted(this.eastBeacons.view) ? { eastBeacons: this.eastBeacons.snapshot() } : {}),
       ...(this.bank.used ? { bank: this.bank.snapshot() } : {}),
       ...(this.respawnPoint !== DEFAULT_RESPAWN_POINT ? { respawnPoint: this.respawnPoint } : {}),
       ...(worthSaving(normalizeStations([...this.stations])) ? { stations: normalizeStations([...this.stations]) } : {}),
