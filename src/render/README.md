@@ -83,7 +83,17 @@ para cada seed uma célula transitável com rocha adjacente. Assim a revisão
 enxerga relevo, material e formas regionais, não apenas o piso plano da saída.
 
 ### Arte das montarias
-`mounts.ts` contém silhuetas procedurais diferentes para as dez montarias, além do cercado da vila. `renderMount` e `renderStableFence` estão em `tests/helpers/artAssets.ts` como `creature` e `structure`; sem imagens externas ou novas exceções ao contrato.
+`mounts.ts` contém as silhuetas procedurais preservadas das dez montarias, além do cercado da vila. `renderMount` e `renderStableFence` estão em `tests/helpers/artAssets.ts` como `creature` e `structure`; os pisos continuam valendo para a reserva.
+
+Pedido do dono em 2026-12-06: evolução para montarias pré-renderizadas.
+`sprites/mountSpriteCell.ts` escolhe oito direções e doze fases com repouso
+separado. O piloto equino aceito entra por `sprites/mountSprite.ts`, antes da
+reserva; metadados individuais em `creatures/mounts/sprites/`. Um `drawImage`,
+sem espelhar ou reaplicar a luz do estúdio. Assento 3D só com atlas compatível;
+o fallback conserva os offsets anteriores. O loader central limita o cache
+de montarias a dois atlas, trata falha sem repetir download por frame e libera
+as referências ao sair da partida. Critérios e limites no
+[ADR 0245](../../docs/adr/0245-montarias-3d-piloto-e-contrato.md).
 
 **Ruínas e lago negro do Sul (ADR 0017):** `south/ruins/` (um arquivo por peça) desenha as mesmas peças que a colisão usa (`world/southRuins.ts`), em duas camadas de profundidade (`back` e `front`) cacheadas por `scenery.ts`. O lago negro é desenhado em `terrain.ts` (paleta, margem de lama, juncos secos) e animado em `WorldRenderer.ts` com ondas e fio roxo no lugar da espuma branca.
 

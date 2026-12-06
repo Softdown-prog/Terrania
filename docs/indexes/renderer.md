@@ -2,7 +2,7 @@
 
 > Gerado automaticamente a partir de `architecture/modules.json`. Estado: **active** · Camada: **presentation**
 
-Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2 do CH Blender e reserva procedural.
+Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo e bode usam atlas 13×8, com reserva procedural e loader central.
 
 **Documentação de manutenção:** [`src/render/README.md`](../../src/render/README.md)
 
@@ -16,7 +16,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/mounts.ts`](../../src/render/mounts.ts)
 - [`src/render/regionalCreatures.ts`](../../src/render/regionalCreatures.ts)
 
-## Todos os arquivos deste módulo (459)
+## Todos os arquivos deste módulo (465)
 
 - [`src/render/Camera.ts`](../../src/render/Camera.ts)
 - [`src/render/Effects.ts`](../../src/render/Effects.ts)
@@ -139,6 +139,9 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/silverUnicorn.ts`](../../src/render/creatures/mounts/silverUnicorn.ts)
 - [`src/render/creatures/mounts/silverUnicornAxial.ts`](../../src/render/creatures/mounts/silverUnicornAxial.ts)
 - [`src/render/creatures/mounts/silverUnicornDiagonal.ts`](../../src/render/creatures/mounts/silverUnicornDiagonal.ts)
+- [`src/render/creatures/mounts/sprites/index.ts`](../../src/render/creatures/mounts/sprites/index.ts)
+- [`src/render/creatures/mounts/sprites/mountainGoat.ts`](../../src/render/creatures/mounts/sprites/mountainGoat.ts)
+- [`src/render/creatures/mounts/sprites/warhorse.ts`](../../src/render/creatures/mounts/sprites/warhorse.ts)
 - [`src/render/creatures/mounts/tidalHippocampus.ts`](../../src/render/creatures/mounts/tidalHippocampus.ts)
 - [`src/render/creatures/mounts/tidalHippocampusAxial.ts`](../../src/render/creatures/mounts/tidalHippocampusAxial.ts)
 - [`src/render/creatures/mounts/tidalHippocampusDiagonal.ts`](../../src/render/creatures/mounts/tidalHippocampusDiagonal.ts)
@@ -445,6 +448,9 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/spells/bolt.ts`](../../src/render/spells/bolt.ts)
 - [`src/render/spells/burst.ts`](../../src/render/spells/burst.ts)
 - [`src/render/spells/castPose.ts`](../../src/render/spells/castPose.ts)
+- [`src/render/sprites/mountSprite.ts`](../../src/render/sprites/mountSprite.ts)
+- [`src/render/sprites/mountSpriteCell.ts`](../../src/render/sprites/mountSpriteCell.ts)
+- [`src/render/sprites/mountSpriteSpec.ts`](../../src/render/sprites/mountSpriteSpec.ts)
 - [`src/render/sprites/spriteCell.ts`](../../src/render/sprites/spriteCell.ts)
 - [`src/render/sprites/spriteSheet.ts`](../../src/render/sprites/spriteSheet.ts)
 - [`src/render/staves.ts`](../../src/render/staves.ts)

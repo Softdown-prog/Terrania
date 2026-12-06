@@ -31,6 +31,12 @@ O HUD recebe o progresso calculado da missão da Aela e as falas prontas para ex
 ### Painel de Cavalaria
 O NPC Eron apresenta o cercado e o primeiro resgate; `HudService` só envia ações ao `GameUi`. As regras de gastos, requisitos e recompensas pertencem a `MountStable`; o HUD não altera inventário sozinho. Usar toque de 44px no Android.
 
+Em paisagem com até 500px de altura, o painel de montaria ativa fica no rodapé,
+no intervalo entre joystick e ataque. A posição antiga em `top:120px` encobria
+o herói montado. A regressão em `tests/browser/helpers/mountSpriteSuite.ts`
+verifica a área central e os controles nos dois perfis,
+com cavalo e bode; a primeira execução falhou antes do ajuste de `mounts.css`.
+
 ### CSS da tela do jogo
 
 A tela Angular usa `styleUrls` para carregar os arquivos de `src/app/styles/`

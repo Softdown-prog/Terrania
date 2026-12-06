@@ -1,0 +1,18 @@
+{
+  "contract": "TERRANIA_MOUNT_PREVIEW_REVIEW_V1",
+  "assetId": "mountain-goat",
+  "proxyRunId": 47671249415,
+  "reviewedSourceCommit": "651da10a8e0185188953f158e8a86ca29747be04",
+  "sourceFingerprint": "21a55cea11d80420322db111100ee41c8e4c9831b31c607cde68468f08cec620",
+  "verifiedInputs": 25,
+  "verifiedFrames": 12,
+  "verification": "Hashes dos 25 insumos conferidos contra os blobs dos commits fixados; quadros, PNGs, geometria, soquetes e aceite conferidos independentemente.",
+  "ownerMessage": "Aprovo o visual",
+  "status": "owner-approved-final-verified-and-gameplay-50-tests-passed",
+  "finalRunId": 47674579106,
+  "images": {
+    "comparison.png": "1c8878ce0d79e2dd436f723217ec3eef8c404942d932e362ef0a9913be08ec68",
+    "rider-walk.png": "65ec82440f181642349a3561d8f2a93fce1d3b92f67e780d366bcacbbeb627f5",
+    "comparison.json": "2f861cb51314e2ec65faef336d441916f99c75dbb7c45914a72451be60a4294c"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "contract": "TERRANIA_MOUNT_GAME_REVIEW_V1",
+  "assetId": "mountain-goat",
+  "result": "50 passed, 0 failed, 0 skipped",
+  "scope": "18 casos desta espécie + 18 da outra montaria + 14 de Eron/estábulo; teste com o herói knight disponível.",
+  "mainReference": "675b3f4c",
+  "testFiles": [
+    "tests/browser/mount-sprites.spec.ts",
+    "tests/browser/mount-goat-sprites.spec.ts",
+    "tests/browser/mounts.spec.ts"
+  ],
+  "sharedTestSuite": "tests/browser/helpers/mountSpriteSuite.ts",
+  "profiles": {
+    "desktop": "Desktop Chrome, teclado real",
+    "android": "Pixel 5 emulado, toque CDP no joystick"
+  },
+  "seed": 842136,
+  "atlasSha256": "827ad5625224489738fb3242224d9f54925a8a1b24a9604cf41b69fb2fed0dfd",
+  "controls": "Oito direções, passada distinta, parada na coluna zero, sem flip, uma requisição, reserva em falha de rede, controles reais e paisagem.",
+  "screenshots": {
+    "android/mountain-goat-backWest-idle.png": {
+      "sha256": "3e16c2e8910e505ff75de1e0c578e083a585de2f9b1a3023da98ff530fda2543",
+      "bytes": 1344540,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-backWest-walk.png": {
+      "sha256": "166a3cba1d6f9a06588b7c5902615fbb6021684cb150d00db685c4e18b53f3d3",
+      "bytes": 1363029,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-backWest-idle.png": {
+      "sha256": "d0578a6486d2582eeadecead27d15171860fa1e613c63e8ae2108542c28d3433",
+      "bytes": 1175240,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-backWest-walk.png": {
+      "sha256": "e877480461a99ab7f53902dd0876ed661359fb9fac3894dfdd1eef3b69f66e42",
+      "bytes": 1201563,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-side-idle.png": {
+      "sha256": "ea9941e75fc51acb4c3a9740f73b0cc6061fca7c83e7e8a4c567601deeda551e",
+      "bytes": 1388638,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-side-landscape.png": {
+      "sha256": "27dd519eb89f8bae5733ba222cb528ad047510a57b89c3380a4d60b3f45a449b",
+      "bytes": 1612344,
+      "size": [
+        2340,
+        1081
+      ]
+    },
+    "android/mountain-goat-side-walk.png": {
+      "sha256": "1f41851936cb3829b0fe82c548caea2e07c9ac66efc34efd1885c8653712dde3",
+      "bytes": 1377082,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-side-idle.png": {
+      "sha256": "59c981762947efd0225020fb2ec17421c61590d50d332bde5cde46cc08bebde2",
+      "bytes": 1189490,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-side-landscape.png": {
+      "sha256": "f1b803aa24821b9b646728e68917abbd037dcae8a356ea917e5ae707c7f48805",
+      "bytes": 357609,
+      "size": [
+        851,
+        393
+      ]
+    },
+    "desktop/mountain-goat-side-walk.png": {
+      "sha256": "10448571a964bf03cb4e8806e3fabdc60a256d4bb49bc83d7139c958262f4401",
+      "bytes": 1201320,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-west-idle.png": {
+      "sha256": "6e452269339fee400438f00072a2ed77f11921c321f379c7a0fadfaddc613fc6",
+      "bytes": 1357208,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-west-walk.png": {
+      "sha256": "ba0a9ecf197d29754ddc8982bcedf2b72d553f4a986b623a342c498d738712fb",
+      "bytes": 1366136,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-west-idle.png": {
+      "sha256": "253fe9a8863e80fe8a82bf9f11405d098e86b5231d03b62dc530801791066b0a",
+      "bytes": 1180079,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-west-walk.png": {
+      "sha256": "3a058cecf951fd78c7a38f6b3ed89d5aadf10db96071af4890ac01a8fd264a94",
+      "bytes": 1199880,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-backSide-idle.png": {
+      "sha256": "4f3e65aad97f44f1bd197b6fa32f0c65b5671bc2754f9fc5dce6b623be6c0557",
+      "bytes": 1385317,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-backSide-walk.png": {
+      "sha256": "200153388602f1276e07487e9925388afed05d54c062bd0ecfe1a53b68483fb3",
+      "bytes": 1368363,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-backSide-idle.png": {
+      "sha256": "88fb69309691d776323a172ca125c1c3893b9c5f217f4e792d28c46db0e81660",
+      "bytes": 1180325,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-backSide-walk.png": {
+      "sha256": "71de1cfccfe441cc49d214bb489f8bac60204addbcff36c0e4ed95990a8ae969",
+      "bytes": 1198853,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-frontWest-idle.png": {
+      "sha256": "e5d420abf824777963e73657c48d832275d1eb243bbcef3fce46a0cb93e92bd9",
+      "bytes": 1347907,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-frontWest-walk.png": {
+      "sha256": "ac231c7c7a4617a25cd1aca7d8906d6a386ec747ba0f6b73e3d1d691eb8de25c",
+      "bytes": 1359607,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-frontWest-idle.png": {
+      "sha256": "1915e55c4d5acf545e44914b1a01d0b68f8f8929143ff6c545952d8fd0c98d72",
+      "bytes": 1180136,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-frontWest-walk.png": {
+      "sha256": "c882a2f1a3672b9eb2328e7eb4d8acd540de235cbeae28d306b952ee111da547",
+      "bytes": 1197550,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-front-idle.png": {
+      "sha256": "5c8bd1fc661c409d193a2975fbba5580303b3b54210b06298a824f4698029783",
+      "bytes": 1359598,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-front-walk.png": {
+      "sha256": "eec411843b31951005df20dacfb8305f02654a557be25e88eab546162458593e",
+      "bytes": 1357752,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-front-idle.png": {
+      "sha256": "73b3fc25a5d8af14a2b4772e6d4b9eedf537e605173cc4d9e3226e9cd4b16109",
+      "bytes": 1183474,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-front-walk.png": {
+      "sha256": "5d7e3b0d945ce5706f115304615fe43db668dda5d4b73221e35760519c0f3dfb",
+      "bytes": 1201808,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-frontSide-idle.png": {
+      "sha256": "0d754fce9d72b5d5bb39fb700907686eca07321290ca7b3cf74e606a30bc8821",
+      "bytes": 1393138,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-frontSide-walk.png": {
+      "sha256": "2254b73e8497fcd9f7c8b4dba80b9c4da06d4a3dc9ee6e2e39af49d0e821f0bd",
+      "bytes": 1373803,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-frontSide-idle.png": {
+      "sha256": "940df8016a8f2b137983992829414f3cb2f570dd896df10041d4d75a431c13c6",
+      "bytes": 1191130,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-frontSide-walk.png": {
+      "sha256": "b75cb16ee655fea3a355e0914fc8b10b9ae22df39a3f0e6503813fecdecb9b48",
+      "bytes": 1203581,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mountain-goat-back-idle.png": {
+      "sha256": "22f254407166e19a9d856ddc18d6a1821384817f41dd93a8756498d595df598e",
+      "bytes": 1371838,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mountain-goat-back-walk.png": {
+      "sha256": "71bb04404d0dc19056cf025d81957a8865525535979eff5d84f9c0b155875b07",
+      "bytes": 1358492,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mountain-goat-back-idle.png": {
+      "sha256": "b8bbf489438b43ac3089f373fc3e1283e0c1dbd7f49c22024e56e902673b13f5",
+      "bytes": 1175955,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mountain-goat-back-walk.png": {
+      "sha256": "1a6b2f207a073c6a9ca674806f9dce5e707761af4bcb09971787103685da1537",
+      "bytes": 1196177,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  },
+  "newHeroes": "Ainda não recebidos. Cada herói novo deve passar por revisão de sela, mãos, pernas e sobreposição nas oito direções, em caminhada e repouso.",
+  "limitations": "Emulação não certifica aparelho físico. Herói composto depois da montaria, sem máscara de profundidade. Pernas em fases completas, bob corrigido até 1,1 unidade.",
+  "landscapeRegression": {
+    "result": "4/4 repetições direcionadas passaram após a correção do HUD; rodada original de 50 casos preservada",
+    "before": "O novo assert de sobreposição falhou com o painel antigo em top:120px.",
+    "after": "Painel no rodapé em paisagem com altura até 500px, fora do herói, joystick e ataque.",
+    "viewportCSS": [
+      851,
+      393
+    ],
+    "module": "angular-site",
+    "css": "src/app/styles/mounts.css"
+  }
+}

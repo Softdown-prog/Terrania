@@ -1,0 +1,311 @@
+{
+  "contract": "TERRANIA_MOUNT_GAME_REVIEW_V1",
+  "assetId": "warhorse",
+  "result": "50 passed, 0 failed, 0 skipped",
+  "scope": "18 casos desta espécie + 18 da outra montaria + 14 de Eron/estábulo; teste com o herói knight disponível.",
+  "mainReference": "675b3f4c",
+  "testFiles": [
+    "tests/browser/mount-sprites.spec.ts",
+    "tests/browser/mount-goat-sprites.spec.ts",
+    "tests/browser/mounts.spec.ts"
+  ],
+  "sharedTestSuite": "tests/browser/helpers/mountSpriteSuite.ts",
+  "profiles": {
+    "desktop": "Desktop Chrome, teclado real",
+    "android": "Pixel 5 emulado, toque CDP no joystick"
+  },
+  "seed": 842136,
+  "atlasSha256": "511d6de16366a7085028aac39c5a295291b09ced2c8d7baa04fedd15da4d9c80",
+  "controls": "Oito direções, passada distinta, parada na coluna zero, sem flip, uma requisição, reserva em falha de rede, controles reais e paisagem.",
+  "screenshots": {
+    "android/warhorse-backSide-idle.png": {
+      "sha256": "fe2630ddbb785d45cec90e186d5a7a1dd99ca399f8902138ceb7ee446c9eee23",
+      "bytes": 1385036,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-backSide-walk.png": {
+      "sha256": "e6eeaa536bf7ebb3691f9011f2f8890c1cdd06a7d50065ba85dacd2cfb92a371",
+      "bytes": 1371394,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-backSide-idle.png": {
+      "sha256": "64b1bccbedb601f6c3bea7a5a89dbdcbcb9e4b745b2f3f1cad01666f8aadef9b",
+      "bytes": 1182107,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-backSide-walk.png": {
+      "sha256": "361f59677548dc03655207bbc7c1784c61e1465600279e0eb3c7a68e4eb2a869",
+      "bytes": 1202140,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-backWest-idle.png": {
+      "sha256": "451ac81ae4fb2bb3935ea32dc4a3f255683a17987e869c0ab707137efddd18d8",
+      "bytes": 1350584,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-backWest-walk.png": {
+      "sha256": "f3bc4f5475e0906b6f317705c6b7796f850a9a1902287427f10df500458ca6c1",
+      "bytes": 1372361,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-backWest-idle.png": {
+      "sha256": "de444fa26f539ef368adabaa5de41c8a8785f7e30a92f8bfc5ce770c2a241a0d",
+      "bytes": 1178389,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-backWest-walk.png": {
+      "sha256": "ab85039f163c2614e40290b6596e8cda1b283d742a9b584440a86529199fe18e",
+      "bytes": 1205759,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-back-idle.png": {
+      "sha256": "3bf453cc5171607e183881ea17e8a0d2ec30fcdc0bf0bbf2bd079d9f58b03562",
+      "bytes": 1370222,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-back-walk.png": {
+      "sha256": "79842741c6ea97f05a88acbedebda88557afddaa9db5abb79ba646ba24766241",
+      "bytes": 1365498,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-back-idle.png": {
+      "sha256": "055ec0333345e4e0672953ba704c7cc51eb7cde1e5f6ceb796acf3bbb1a573a2",
+      "bytes": 1177544,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-back-walk.png": {
+      "sha256": "a4e3e193a78aa2efba16e5549e92b378407ffee813fbc0cad91685231d1c1a6b",
+      "bytes": 1204860,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-front-idle.png": {
+      "sha256": "ddf0e223978cb4e10e30192b632f920835a590fb03a7348f4dbc3747bbf94eec",
+      "bytes": 1359723,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-front-walk.png": {
+      "sha256": "e6c77c9f6bf33b662293bf9fa6410849fb38117d1fb3cb37876fab5caeb757b9",
+      "bytes": 1366468,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-front-idle.png": {
+      "sha256": "73493f4b18189b9d6b8241b3d9b857724897f32afc458e8385fd45ede29ba289",
+      "bytes": 1184715,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-front-walk.png": {
+      "sha256": "e2f12598f0a93efeedaa91f72abbd7b6f23973d96ebe3fb5f7cc238992e4ee35",
+      "bytes": 1200341,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-frontWest-idle.png": {
+      "sha256": "bcc1e6bddb7a56069d78473dcc141e800faca538c13f65b5c07b5500b7a44e2c",
+      "bytes": 1349924,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-frontWest-walk.png": {
+      "sha256": "df9824ab64879f2e2b008a18d3c6ab6e10695f7d1245b1309d98e20f888beec9",
+      "bytes": 1373107,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-frontWest-idle.png": {
+      "sha256": "98f806480d7c922748db06b35a6e812b4077cde750d74da3a9375c4b958ea5ce",
+      "bytes": 1181722,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-frontWest-walk.png": {
+      "sha256": "d88ca7d586d15341dd8c3d878dd2417c014fd937abfab4c9b4d474783e697f67",
+      "bytes": 1202305,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-frontSide-idle.png": {
+      "sha256": "08cf3c175d1b95957cdb95762cfec4329e07b3ed4bce9f02253198a4df5621dc",
+      "bytes": 1395558,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-frontSide-walk.png": {
+      "sha256": "318d3c7cdc67e540f19e64f1df49102beac51c12c0b84c0f5c01d9809aa2c45b",
+      "bytes": 1377189,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-frontSide-idle.png": {
+      "sha256": "bfe57437e80277e5884e6282c553f0cbac244694abc710d2b7f5551e068a0ced",
+      "bytes": 1192449,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-frontSide-walk.png": {
+      "sha256": "3a64dccd92394cd72265c9a58676fb336e98425e05008d484d89573255cc2a37",
+      "bytes": 1207292,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-side-idle.png": {
+      "sha256": "0b801d0a382983afbbe18a1329f15b56be37593757b9546993dd624685120c44",
+      "bytes": 1388981,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-side-landscape.png": {
+      "sha256": "524c6bf4ac27f6db0a1ddfd8420350ab539cd9e31118e3a25a5ea46adf2b636b",
+      "bytes": 1624114,
+      "size": [
+        2340,
+        1081
+      ]
+    },
+    "android/warhorse-side-walk.png": {
+      "sha256": "ecea2a5783f48a8be9305c2caac5bcda20a259b29e2392177ef50a1351532321",
+      "bytes": 1373414,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-side-idle.png": {
+      "sha256": "909491141bfecc35f369954ea227fca530ded2089808e224cba7a87c67e50a95",
+      "bytes": 1190995,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-side-landscape.png": {
+      "sha256": "00f3d7c96377d1712b83c40cfd4a83eb6e9629305d287ed6eaa59dc0a2cbde15",
+      "bytes": 359887,
+      "size": [
+        851,
+        393
+      ]
+    },
+    "desktop/warhorse-side-walk.png": {
+      "sha256": "985d6c2bdaff1201b5f09f9ddbd29702351d017e106e6df573eeb3c8020a688f",
+      "bytes": 1201982,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/warhorse-west-idle.png": {
+      "sha256": "c536ecbc3a1094a5d5bad53d06ff886a72b1913edc24b575bb11ebbef8ef9750",
+      "bytes": 1361502,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/warhorse-west-walk.png": {
+      "sha256": "d4b165c7337fd4be656dd848159df19297c146ab92c8dcdbbbd4074d30fe60cb",
+      "bytes": 1377336,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/warhorse-west-idle.png": {
+      "sha256": "357069e7985a3ee0bed502357f6ae3068c342baaaeb182d861b1660d32d13fb1",
+      "bytes": 1181801,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/warhorse-west-walk.png": {
+      "sha256": "0ae80f79b5acbabe55490b8bd1d0d57d42fc948a9e7824d3bbde1e6aa49cbcb9",
+      "bytes": 1207416,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  },
+  "newHeroes": "Ainda não recebidos. Cada herói novo deve passar por revisão de sela, mãos, pernas e sobreposição nas oito direções, em caminhada e repouso.",
+  "limitations": "Emulação não certifica aparelho físico. Herói composto depois da montaria, sem máscara de profundidade. Pernas em fases completas, bob corrigido até 1,1 unidade.",
+  "artPreview": {
+    "file": "procedural-art-preview.png",
+    "sha256": "e7ce7e0b975ef2be4a8230b4307cbfe8803560f4d9b308c307cf798d200cb453"
+  },
+  "landscapeRegression": {
+    "result": "4/4 repetições direcionadas passaram após a correção do HUD; rodada original de 50 casos preservada",
+    "before": "O novo assert de sobreposição falhou com o painel antigo em top:120px.",
+    "after": "Painel no rodapé em paisagem com altura até 500px, fora do herói, joystick e ataque.",
+    "viewportCSS": [
+      851,
+      393
+    ],
+    "module": "angular-site",
+    "css": "src/app/styles/mounts.css"
+  }
+}

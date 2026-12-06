@@ -1,0 +1,98 @@
+# ADR 0245 — Montarias 3D: piloto e contrato de oito direções
+
+**Estado:** conversão autorizada pelo dono em 2026-12-06; prévia equina 002 e
+encaixe aceitos com “Ok vamos lá”; prévia caprina aceita com “Aprovo o visual”.
+Finais completos e íntegros, integração em revisão na branch
+`feat/mounts-3d-pilot`, empilhada na entrega do Oeste. Conferir os checks do
+head atual antes de integrar. Nenhuma dessas branches foi mesclada.
+
+O pedido amplia às dez montarias a autorização de pré-renderização. A decisão
+anterior de manter montarias procedurais descreve o estado anterior; o herói e
+o equipamento continuam procedurais. Não altera engine, save, quests, habilidades,
+domesticação, montarias disponíveis nem rede.
+
+O formato 8×4 dos monstros não preserva a animação montada: as dez montarias já
+têm oito orientações (incluindo diagonais) e o cavaleiro usa doze fases de passada.
+Adota-se o plano 13×8, repouso próprio mais doze fases, com oito giros
+reais e sem espelhamento. Testes ligam o plano de render ao seletor puro do jogo.
+
+O Cavalo de Batalha é o piloto para conferir escala, câmera/luz do kit único,
+soquete do assento, estribos, rédeas e a composição com `renderHero`. Modelagem
+derivada de receita de quadrúpede existente; fonte e receita individuais. Medidas
+do painter real guardadas por montaria. Não confundir prévia de 16 amostras com
+folha final de 64 amostras, nem prancha estática com gameplay.
+
+O preflight mede 104 poses; a prévia inicial renderiza oito repousos e quatro
+fases laterais. O orçamento definitivo exige medida do piloto e justificativa
+antes de admissão. Preservar pisos e reserva procedural; não ampliar a lista de
+exceções de imagens. O loader central continuará responsável pelos PNGs.
+
+Depois da aprovação visual, validar o passo, repouso, aceleração/parada, bob e
+encaixe do herói em desktop/Android e carimbar a receita. As outras nove usam
+o método homologado, com aceites individuais. Nenhuma promove automaticamente.
+Guia e estado em [MONTARIAS_3D.md](../MONTARIAS_3D.md). Sem merge/deploy autorizado.
+
+## Execução e admissão do piloto
+
+O final integral do CH, run `47609372007`, atingiu 1200 s após salvar 75 dos
+104 frames. A falha foi preservada; esses frames sem checkpoint de produtor
+não foram promovidos ou tratados como cache. O mesmo final passa a quatro
+partes de duas vistas/26 frames, no máximo duas em paralelo. Cada container
+mantém dois CPUs, 1536 MiB e 1200 s; não se reduzem as 64 amostras, a célula
+224, os 2 px/unidade, as cores ou as fases. O custo total das quatro partes
+é maior que uma janela de 1200 s; o limite continua sendo por container,
+com até quatro CPUs/3072 MiB entre os dois workers simultâneos.
+
+O coletor só empacota depois de validar as quatro partes completas: mesmos
+insumos aceitos e código, 104 nomes/poses sem repetição, hashes, geometria e
+soquetes. Checkpoint de parte não é folha e não autoriza publicação.
+
+Admissão própria em `scripts/sprites3d/mounts/budgets/warhorse.json`: PNG até
+3.000.000 bytes e RGBA decodificado até 20.873.216 bytes (2912×1792×4), um
+`drawImage` por animal. O atlas contém 104 células, contra 32 dos monstros;
+essa verba preserva RGBA e os detalhes aceitos, sem quantização de cores.
+Os limites de monstros, JS e chunks não mudam. O peso efetivo é registrado
+no carimbo e na proveniência antes da admissão, não inferido do teto.
+
+O loader central carrega apenas espécies desenhadas, com LRU próprio de dois
+atlas e até duas cargas simultâneas. São no máximo 41.746.432 bytes de RGBA
+dos dois atlas equinos nas referências retidas; isso não mede o pico físico
+de memória da GPU/browser. Ao sair do jogo, libera referências e invalida
+callbacks antigos. Falha ou dimensões incompatíveis mantêm o painter e seu
+assento antigos, sem repetir requisição a cada quadro.
+
+Na passada, corrige-se somente a diferença entre o bob gravado a `moving=1`
+e o bob atual do cavaleiro. Pernas têm doze poses de passada e repouso
+próprio; a amplitude das pernas em movimento parcial não é reconstruída
+continuamente. A correção vertical do corpo completo é de até 1,1 unidade;
+o contato dos cascos e a transição são revisados nas capturas reais.
+
+## Compatibilidade da autoria aceita e da main
+
+A árvore verde já publicada usa 0243. O Oeste fica em 0244 e esta decisão
+em 0245. Autoria histórica equina 0242 e caprina 0244 permanece imutável no CH;
+a cópia carimbada aponta ao ADR atual por `authoring.gameAdr`, preservando o
+metadado original em `authoring.sourceAdr`. Não há mudança de render ou PNG.
+
+## Admissão do Bode Montanhês Gigante
+
+Run `47674579106`: quatro partes e coletor aprovados, 104 quadros a 64
+amostras, 576×576 por quadro, célula final 192 a 2 px/unidade. Folha RGBA
+2496×1536, 1359381 bytes PNG e 15335424 bytes decodificados, preservando
+pelagem, chifres, materiais e cores aceitos. Doze fases distintas por vista.
+
+`budgets/mountain-goat.json` conserva o teto PNG do piloto (3000000 bytes) e
+limita RGBA a 15335424 bytes, sem elevar limites de monstros, JS ou chunks.
+O par cavalo+bode soma 36208640 bytes RGBA teóricos nas referências de imagens;
+não é medida de RSS/GPU. O loader conserva o teto de duas imagens e a reserva.
+Os insumos, frames, quatro recibos, anatomia, assento e atlas foram verificados
+independentemente antes de registrar o Bode no jogo.
+
+Heróis novos informados pelo dono ainda não foram recebidos. Os testes atuais
+não os certificam: a revisão deve incluir cada aparência nas oito direções,
+repouso e caminhada, verificando sela, mãos, pernas e sobreposição.
+
+O HUD da montaria em paisagem baixa fica no rodapé entre os controles, sem
+encobrir o personagem. A captura revelou a sobreposição antes ignorada pelo
+teste; a regressão de retângulos falhou antes do CSS e passou nos quatro
+casos cavalo/bode e desktop/Android. Nenhuma regra do motor foi alterada.

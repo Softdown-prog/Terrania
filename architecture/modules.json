@@ -60,7 +60,7 @@
         "src/render/regionalCreatures.ts"
       ],
       "doc": "src/render/README.md",
-      "description": "Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2 do CH Blender e reserva procedural."
+      "description": "Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo e bode usam atlas 13×8, com reserva procedural e loader central."
     },
     {
       "id": "simulation",
@@ -334,7 +334,10 @@
         "scripts/verify-build.mjs",
         ".github/workflows/ci.yml",
         "scripts/mcp/server.mjs",
-        "scripts/sprites3d/west/capture_game.mjs"
+        "scripts/sprites3d/west/capture_game.mjs",
+        "scripts/sprites3d/mounts/measure_reference.mjs",
+        "scripts/sprites3d/mounts/preview.mjs",
+        "scripts/sprites3d/mounts/stamp_recipe.py"
       ],
       "doc": "scripts/README.md",
       "description": "Build, verificação, testes automatizados, deploys e índice; receitas 3D por região em scripts/sprites3d, com proveniência do Oeste em west/provenance. Operações de produção são fluxos distintos."
