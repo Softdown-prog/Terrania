@@ -74,3 +74,13 @@ O dono pediu (2026-12-05) que cada monstro guarde **a receita de como chegou ali
 Por autorização do dono em 2026-12-05, o Leste pode avançar em paralelo ao Norte, diretamente na main conforme autorização posterior do dono. Primeiro caranguejo de coral gigante: [ADR 0228](adr/0228-leste-caranguejo-sprite-3d.md), modelo individual em `scripts/sprites3d/east/`, receita e PNG nos caminhos canônicos. Folha real CH Blender, sem alterar o painter de reserva. A escala/visual em jogo ainda precisam de aceite; não considerar a conversão concluída até os checks e a captura real.
 
 **Cores do Centro (ADR 0240):** as sete folhas 3D do Centro foram renderizadas de novo com tons mais escuros e saturados (as cores das receitas são lineares; as antigas apareciam claras e sem contraste). Modelo, pose e registro não mudaram.
+
+## Conversão do Oeste pelo CH Blender — candidatos
+
+Pedido do dono: converter as quatro espécies do Oeste e integrá-las ao jogo.
+[ADR 0239](adr/0239-oeste-sprites-3d-ch-blender.md) registra modelos/receitas
+individuais, medidas, prévias das quatro direções e o executor candidato V2.
+O final depende da revisão visual vinculada aos hashes; depois vêm folhas de
+32 quadros, carimbo, registro, capturas reais desktop/Android e checks completos.
+Enquanto essas etapas estiverem pendentes, o Oeste continua com seus painters
+procedurais no jogo. Testes de caminhada/respawn já cobrem o catálogo oeste inteiro.
