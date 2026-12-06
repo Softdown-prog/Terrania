@@ -1,4 +1,4 @@
-# ADR 0239 — Monstros do Oeste em sprites 3D pelo CH Blender
+# ADR 0241 — Monstros do Oeste em sprites 3D pelo CH Blender
 
 **Estado:** prévias refinadas aprovadas pelo dono ("Ok perfeito", 2026-12-05);
 folhas integradas na branch `feat/west-creatures-3d`, sujeitas aos checks da PR.
@@ -61,8 +61,9 @@ Cada `scripts/sprites3d/west/provenance/<espécie>.json` usa o contrato explíci
 quadros, aceite, paleta, erro médio RGBA e hash do PNG importado. As poses são
 reconstruídas do executor aprovado e do log completo; não se alega que o job
 original emitiu seu relatório final. Modelos são cópias das fontes aprovadas.
-O ADR da receita de autoria era 0238, remapeado para 0239 só na exportação para
-preservar o ADR concorrente do Centro. Materiais e geometria não mudam.
+O ADR da receita de autoria era 0238, remapeado para 0241 só na exportação para
+preservar as decisões concorrentes de itens (0239) e cores do Centro (0240).
+Materiais e geometria não mudam.
 
 ## Validação e integração
 
@@ -103,3 +104,12 @@ de benchmark em aparelho físico. O CI Linux do primeiro envio passou na suíte
 unitária completa, arquitetura, tipagem, build, bundle e auditoria de arte; a
 suíte geral de navegador ainda estava em execução. A PR permanece rascunho
 enquanto os checks remotos do último commit estiverem pendentes.
+
+Antes da entrega final, a branch foi atualizada sobre a `main`
+`d9ac7155d9dff3166f495b3dc96e556127243d10`, preservando os ícones, maçãs e
+folhas recoloridas do Centro. A documentação do Oeste passou a ADR 0241 para
+não disputar os números 0239/0240 já publicados. As quatro folhas do Oeste e
+seus modelos aprovados mantiveram os mesmos bytes; só referências de documentação
+e o campo administrativo `adr` das receitas foram remapeados. Na nova base,
+134 regressões de sprites/receitas e dos recursos concorrentes passaram, junto
+com arquitetura e build.

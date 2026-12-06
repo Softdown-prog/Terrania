@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "magma-salamander",
   "region": "west",
-  "adr": "0239",
+  "adr": "0241",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/west/magma_salamander.py",
@@ -115,7 +115,7 @@
     "Calibração por alpha real da prévia: largura lateral alvo do golem 77,5 u e da salamandra 84 u, sem diminuir amostras nem a nitidez por unidade.",
     "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
     "Inspeção da prévia: afastar o veio luminoso do fundo escuro para ele não ficar encoberto; variação mineral/fuligem vem de ruído de material definido nesta receita.",
-    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0239 para preservar a decisão concorrente do Centro."
+    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0241 para preservar a decisão concorrente do Centro."
   ],
   "layoutVersion": 2,
   "artRevision": 2,

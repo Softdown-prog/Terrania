@@ -78,23 +78,13 @@ Por autorização do dono em 2026-12-05, o Leste pode avançar em paralelo ao No
 ## Ícones 3D dos itens de monstro (ADR 0251)
 Os itens que os monstros deixam também são 3D pré-renderizados: `scripts/sprites3d/loot_icons.py` (44 formas em Blender, mesmo kit, câmera e luz das criaturas) pinta cada forma com a paleta do jogo e `build_loot_atlas.py` junta os 115 ícones em `public/loot/loot-icons.png` (células de 64 px) e na tabela `src/app/loot-icon-atlas.ts`. O SVG do ADR 0239 fica de reserva. Item novo: `dump-loot-looks.mts` -> `loot_icons.py` -> `build_loot_atlas.py` (o teste `tests/loot/loot-icon-atlas.test.ts` avisa).
 
-## Conversão do Oeste pelo CH Blender — candidatos
-
-Pedido do dono: converter as quatro espécies do Oeste e integrá-las ao jogo.
-[ADR 0239](adr/0239-oeste-sprites-3d-ch-blender.md) registra modelos/receitas
-individuais, medidas, prévias das quatro direções e o executor candidato V2.
-O final depende da revisão visual vinculada aos hashes; depois vêm folhas de
-32 quadros, carimbo, registro, capturas reais desktop/Android e checks completos.
-Enquanto essas etapas estiverem pendentes, o Oeste continua com seus painters
-procedurais no jogo. Testes de caminhada/respawn já cobrem o catálogo oeste inteiro.
-
-## Oeste pelo CH Blender (ADR 0239)
+## Oeste pelo CH Blender (ADR 0241)
 
 Golem de Basalto, Draconato das Escarpas, Grifo das Cumeadas e Salamandra de Magma
 usam folhas V2 de quatro direções reais na branch `feat/west-creatures-3d`.
 Prévias com cores/detalhes refinados aprovadas pelo dono em 2026-12-05.
 Fontes individuais em `scripts/sprites3d/west/`, receitas carimbadas na pasta
-canônica e relatórios em `west/provenance/`. Ver [ADR 0239](adr/0239-oeste-sprites-3d-ch-blender.md)
+canônica e relatórios em `west/provenance/`. Ver [ADR 0241](adr/0241-oeste-sprites-3d-ch-blender.md)
 para hashes, aceite, exportação após falha de orçamento do PNG bruto e limites.
 O exportador usa a paleta canônica de 256 cores e compressão PNG sem perda
 adicional; não altera escala, resolução, amostras, câmera ou luz. No Golem, trata

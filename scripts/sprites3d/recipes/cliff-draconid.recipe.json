@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "cliff-draconid",
   "region": "west",
-  "adr": "0239",
+  "adr": "0241",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/west/cliff_draconid.py",
@@ -170,7 +170,7 @@
     "Prévia candidata: escala e acabamento ainda exigem revisão visual do dono.",
     "Comparação real com o painter e o herói: proporções XYZ calibradas antes do aceite; sem alterar câmera ou luz.",
     "Dono aprovou a base e pediu mais cor e detalhe: revisão 2 diferencia materiais, relevo, olhos e fissuras; geometria e paleta novas precisam de nova prévia, sem alterar estúdio ou escala.",
-    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0239 para preservar a decisão concorrente do Centro."
+    "Prévia refinada aprovada pelo dono: “Ok perfeito”. Folha V2 final: 32 renders, 64 amostras; paleta canônica 256 cores e oxipng sem alteração adicional dos pixels. ADR do Terrania remapeado de 0238 para 0241 para preservar a decisão concorrente do Centro."
   ],
   "layoutVersion": 2,
   "artRevision": 2,
