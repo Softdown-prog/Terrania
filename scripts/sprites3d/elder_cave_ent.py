@@ -91,6 +91,11 @@ build(R)
 LEGS, ARMS = [], []
 
 
+def gait(x):
+    """Onda do passo com 2º harmônico: com sin puro os quadros 1/2 e 4/5 saem idênticos (só 3 poses distintas nos 6 quadros)."""
+    return math.sin(x) + .3 * math.sin(2 * x)
+
+
 def pose(ph, wind=0.0):
     clear(LEGS); clear(ARMS)
     standing = (ph == 0.0 and wind == 0.0)
@@ -103,12 +108,12 @@ def pose(ph, wind=0.0):
     jaw.scale = (1 + wind * .4, 1 + wind * .7, 1 + wind * 2.8)
     B = body.matrix_basis
     for s_ in (-1, 1):
-        stp = 0.0 if standing else math.sin(ph + (0 if s_ > 0 else math.pi))
+        stp = 0.0 if standing else gait(ph + (0 if s_ > 0 else math.pi))
         stomp = wind if s_ < 0 else 0.0                                    # a perna de perto (esquerda do desenho) sobe para o pisão
         F = (s_ * .62, -(0.0 if standing else stp * .5) - stomp * .15, .05 + max(0.0, stp) * .45 + stomp * .9)
         H = tuple(B @ Vector((s_ * .5, 0, HIP_Z)))
         limb(rig, LEGS, f'L{s_}', H, F, 1.0, 1.1, (.46, .34, .3), BARK, BARKL, claw=HOOF, bend=(0, -1, 0), claw_n=2, claw_len=2.2)
-        sw = 0.0 if standing else math.sin(ph + (math.pi if s_ > 0 else 0))
+        sw = 0.0 if standing else gait(ph + (math.pi if s_ > 0 else 0))
         raise_ = wind
         Hs = tuple(B @ Vector((s_ * 1.02, 0, CHEST_Z + .95)))
         hand = (s_ * (1.6 - raise_ * .55), -.15 - sw * .5 - raise_ * .5, CHEST_Z - .95 + raise_ * 2.8 + max(0.0, sw) * .05)

@@ -17,8 +17,9 @@
   },
   "render": {
     "resolution": 480,
-    "samples": 48,
-    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": true
   },
   "registry": {
     "cell": 160,
@@ -221,8 +222,8 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/walking-mushroom.png",
-    "bytes": 170505,
-    "sha256": "734c5e0b28fdeb51cdf67fd4e318a1bfdecf6ced781763ca9e101367bb4995a3",
+    "bytes": 169564,
+    "sha256": "da2b7bf1745afd1f5356271ccda9f982da4276becc60e2e528d4f3a72608405d",
     "width": 1280,
     "height": 640,
     "bpy": "5.3.0"

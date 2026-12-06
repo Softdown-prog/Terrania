@@ -66,7 +66,7 @@ build(R)
 
 
 def pose(ph, wind=0.0):
-    hop = math.sin(ph)                                              # +1 = no ar (esticado), -1 = pousando (achatado)
+    hop = (math.sin(ph) + .25 * math.sin(2 * ph)) / 1.08            # +1 = no ar (esticado), -1 = pousando (achatado); o 2º harmônico faz os 6 quadros serem todos diferentes (o CH exige >= 4 distintos)
     sz = 1 + hop * .16 - wind * .26
     sxy = 1 - hop * .09 + wind * .1
     body.scale = (sxy, sxy, sz)

@@ -17,8 +17,9 @@
   },
   "render": {
     "resolution": 384,
-    "samples": 48,
-    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)",
+    "palette": true
   },
   "registry": {
     "cell": 128,
@@ -188,8 +189,8 @@
   "lessons": [],
   "outputs": {
     "sheet": "public/creatures/moss-slime.png",
-    "bytes": 135713,
-    "sha256": "b72d2492f5ee903115f19f48ed773cf72e1f0f6c82ef3d5c11062fed83d63a52",
+    "bytes": 175093,
+    "sha256": "9011d1511a12f0be0422eaee772b9f5aeaa6233d2d06b2fde634f3a697ed7f26",
     "width": 1024,
     "height": 512,
     "bpy": "5.3.0"
