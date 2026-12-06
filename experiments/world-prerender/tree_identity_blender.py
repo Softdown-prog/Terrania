@@ -135,12 +135,69 @@ for idx,(px,py,pr,dy,z) in enumerate(lobes):
     for face in ob.data.polygons:face.use_smooth=True
     canopies.append((idx,Vector((x,dy,z)),Vector((rad,ry,rz))))
 
+
+# Model shallow rounded leaf clusters directly on the visible side of each
+# canopy volume. These are raised 3D meshes, not textures or camera billboards:
+# the tiny sharp edge leaflets alone made the old model look like nine balloons.
+# Each cluster is a softly domed, asymmetrical oval with 12 curved outline points.
+tuft_vertices=[]
+tuft_faces=[]
+tuft_materials=[]
+for i in range(234):
+    idx,base,radii=canopies[i % len(canopies)]
+    # The camera is on -Y/+Z; keep enough clusters on its visible surface.
+    direction=Vector((rng.uniform(-1,1), rng.uniform(-1.35,.13),
+                      rng.uniform(-.46,1.00))).normalized()
+    p=base+Vector((direction.x*radii.x*.99,
+                   direction.y*radii.y*.99,
+                   direction.z*radii.z*.99))
+    reference=Vector((1,0,0)) if abs(direction.x)<.88 else Vector((0,0,1))
+    across=(reference-direction*reference.dot(direction)).normalized()
+    along=direction.cross(across).normalized()
+    orientation=rng.uniform(0,math.tau)
+    u=across*math.cos(orientation)+along*math.sin(orientation)
+    v=direction.cross(u).normalized()
+    half_width=rng.uniform(.082,.154)
+    half_height=half_width*rng.uniform(.64,.86)
+    center=len(tuft_vertices)
+    tuft_vertices.append(p+direction*.052)
+    for j in range(12):
+        theta=j*math.tau/12
+        organic=1+.075*math.sin(theta*3+i*1.17)+.035*math.sin(theta*5-i*.41)
+        rim=p+u*(half_width*math.cos(theta)*organic)
+        rim+=v*(half_height*math.sin(theta)*organic)
+        rim+=direction*.008
+        tuft_vertices.append(rim)
+    for j in range(12):
+        tuft_faces.append((center,center+1+j,center+1+(j+1)%12))
+    # As in the native Canvas sprite, the upper-left crown catches light while
+    # the deep lower/inner patches stay emerald or almost black-green.
+    exposure=direction.z*.60-direction.x*.31+(.12 if idx in (3,4,5) else 0)
+    pick=rng.random()
+    if exposure>.29:
+        shade=5 if pick<.25 else 4 if pick<.69 else 3 if pick<.89 else 2
+    elif exposure>-.12:
+        shade=4 if pick<.14 else 3 if pick<.45 else 2 if pick<.81 else 6
+    else:
+        shade=3 if pick<.14 else 2 if pick<.50 else 1 if pick<.79 else 6
+    tuft_materials.extend([shade]*12)
+
+tuft_mesh=bpy.data.meshes.new("234 tufos foliares arredondados")
+tuft_mesh.from_pydata(tuft_vertices,[],tuft_faces)
+tuft_mesh.update()
+tuft_obj=bpy.data.objects.new("folhas agrupadas em tufos 3D",tuft_mesh)
+bpy.context.collection.objects.link(tuft_obj)
+for mat in leaf_mats:tuft_mesh.materials.append(mat)
+for polygon,shade in zip(tuft_mesh.polygons,tuft_materials):
+    polygon.material_index=shade
+    polygon.use_smooth=True
+
 # Single joined leaf mesh: hundreds of *real triangular leaflets* (not PNGs,
 # spheres or billboards). Each blade bends out from the canopy surface.
 leaf_vertices=[]
 leaf_faces=[]
 leaf_mat_ids=[]
-for i in range(1008):
+for i in range(504):
     idx,base,radii=canopies[i%len(canopies)]
     phi=rng.uniform(0,math.tau)
     vertical=rng.uniform(-.77,.97)
@@ -168,7 +225,7 @@ for i in range(1008):
     if rng.random()<.18: midx=5 if intensity>.24 else 6
     leaf_mat_ids.extend([midx]*4)
 
-leaf_mesh=bpy.data.meshes.new("1008 folhas 3D pequenas e suaves")
+leaf_mesh=bpy.data.meshes.new("504 folhas 3D pequenas e suaves")
 leaf_mesh.from_pydata(leaf_vertices,[],leaf_faces)
 leaf_mesh.update()
 leaf_obj=bpy.data.objects.new("folhas modeladas individualmente",leaf_mesh)
@@ -223,4 +280,4 @@ output=Path(args[0]) if args else Path("/tmp/terrania-broadleaf-3d.png")
 output.parent.mkdir(parents=True,exist_ok=True)
 scene.render.filepath=str(output)
 bpy.ops.render.render(write_still=True)
-print("BROADLEAF_GEOMETRY_EXPORT",str(output),"lobes",len(lobes),"3D_leaflets",1008)
+print("BROADLEAF_GEOMETRY_EXPORT",str(output),"lobes",len(lobes),"3D_leaflets",504,"foliar_tufts",234)
