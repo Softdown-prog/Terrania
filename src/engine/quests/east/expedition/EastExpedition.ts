@@ -25,9 +25,10 @@ export class EastExpedition {
 
   /** Conta apenas a serpente que aparece como chefe desta masmorra, uma única vez. */
   noteDefeat(kind: string, isBoss: boolean, dungeonId: string | null): boolean {
+    const finalFloor = grutaDasMares.floors.at(-1);
     if (!this.state.deepestFloor || this.state.bossDefeated ||
         dungeonId !== grutaDasMares.id || !isBoss ||
-        kind !== grutaDasMares.floors[grutaDasMares.floors.length - 1]!.boss) return false;
+        !finalFloor || !("boss" in finalFloor) || kind !== finalFloor.boss) return false;
     this.state = { ...this.state, bossDefeated: true };
     return true;
   }
