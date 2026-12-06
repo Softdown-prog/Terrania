@@ -17,6 +17,9 @@ const headings = [
 
 for (const entry of cases) for (const heading of headings) {
   test(`${entry.kind}: caminhada natural usa a vista ${heading.view} da folha 3D`, async ({ page }, info) => {
+    // O relógio avança quadros reais de Canvas; CPUs sem GPU precisam do mesmo
+    // orçamento usado na auditoria desktop/Android, sem alterar a simulação.
+    test.setTimeout(90_000);
     const seed = 842136;
     const id = `regional:${seed}:${entry.cx}:${entry.cy}:${entry.slot}`;
     const mob = regionalSurfaceSpawns(entry.cx, entry.cy, seed).find(actor => actor.id === id);
@@ -49,14 +52,14 @@ for (const entry of cases) for (const heading of headings) {
     await expect.poll(async () => {
       await page.clock.runFor(32);
       return page.locator("canvas#game").count();
-    }, { message: "o jogo inicia enquanto o relógio de teste avança" }).toBe(1);
+    }, { timeout: 40_000, message: "o jogo inicia enquanto o relógio de teste avança" }).toBe(1);
     await expect.poll(async () => {
       await page.clock.runFor(48);
       return page.evaluate(row => {
         const draws = (window as unknown as { westSpriteDraws: { row: number; col: number }[] }).westSpriteDraws;
         return new Set(draws.filter(draw => draw.row === row && draw.col < 6).map(draw => draw.col)).size;
       }, heading.row);
-    }, { message: "a criatura caminha com quadros diferentes da direção esperada" }).toBeGreaterThan(1);
+    }, { timeout: 40_000, message: "a criatura caminha com quadros diferentes da direção esperada" }).toBeGreaterThan(1);
     const tip = page.getByRole("button", { name: "Fechar dica" });
     if (await tip.count()) await tip.click();
     await page.screenshot({ path: info.outputPath(`${entry.kind}-${heading.view}.png`) });
@@ -67,7 +70,7 @@ for (const entry of cases) for (const heading of headings) {
           const draws = (window as unknown as { westSpriteDraws: { col: number }[] }).westSpriteDraws;
           return new Set(draws.filter(draw => draw.col >= 6).map(draw => draw.col)).size;
         });
-      }, { intervals: [50], message: "o ataque natural usa os dois quadros de preparo" }).toBe(2);
+      }, { timeout: 40_000, intervals: [50], message: "o ataque natural usa os dois quadros de preparo" }).toBe(2);
       await page.screenshot({ path: info.outputPath(`${entry.kind}-preparo.png`) });
     }
     const draws = await page.evaluate(() => (window as unknown as {
