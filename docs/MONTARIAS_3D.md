@@ -69,3 +69,47 @@ as oito direções sem flip, voltas/negativos/NaN e igualdade do plano Blender c
 o seletor. O teste foi executado vermelho antes do módulo e passou com ele.
 No CH, testes de IK verificam comprimentos constantes, flexão anterior/jarrete
 oposta e rejeição de alvo inalcançável, além do plano de poses e pivô canônico.
+
+## Prévia candidata 002 — evidência para revisão
+
+Render real do CH no [run 47606148502](https://github.com/Softdown-prog/Ch_blender/actions/runs/47606148502),
+fonte `e35dbe325d9874191a2001c628e2887acb7b7a73`. Os hashes dos insumos foram
+conferidos contra os blobs dos commits fixados, além dos PNGs, geometria e
+soquetes. A primeira prévia revelou joelhos deslocados duas vezes pela origem
+aplicada do Blender; foi descartada. A segunda acrescenta regressão real que
+rejeita esse erro e verifica os centros das quatro juntas nas 104 poses.
+Os seis testes Python do piloto passam; a prévia tem somente doze renders.
+
+Veja a [comparação nas oito direções](screenshots/mounts/warhorse/comparison.png)
+e o [encaixe em repouso e quatro fases laterais](screenshots/mounts/warhorse/rider-walk.png).
+As pranchas usam `renderMount` e `renderHero` reais, a mesma escala por unidade,
+o pivô da receita e a sombra canônica. Não são capturas de gameplay. O herói
+recebe o assento de repouso; seu próprio `riderPose` aplica o bob uma única vez.
+A diferença máxima entre o bob do assento e do herói nas amostras é 0,000002
+unidade. A oclusão ainda usa a composição atual, com o herói depois da montaria;
+não existe máscara de profundidade admitida no jogo nesta fatia.
+
+| Vista | Largura atual → 3D (unidades) | Observação |
+| --- | --- | --- |
+| Lateral | 90 → 88,5 | −1,7%; altura 70 → 71,5 |
+| Frente | 28 → 28 | Altura 66,5 → 57 pela projeção real |
+| Costas | 27 → 28 | Altura 47 → 82; a cabeça aparece acima da garupa |
+| Diagonais de frente | 56,5 → 65,5/66 | Não foram comprimidas para imitar o desenho |
+| Diagonais de costas | 67 → 65,5 | Altura 71 → 80 |
+
+A sela fica em −47,0203, contra −47 na referência. Esses números não substituem
+a aprovação de aparência e proporções por vista. A aprovação do dono continua
+**pendente**; final a 64 amostras, atlas completo, orçamento e integração com
+capturas desktop/Android serão a próxima fatia. As outras nove ainda não foram
+convertidas.
+
+Reprodução, após baixar o artefato `mount-pilot-warhorse` desse run:
+
+```sh
+node scripts/sprites3d/mounts/preview.mjs <artefato>/proxy docs/screenshots/mounts/warhorse
+```
+
+O Chromium pode ser informado por `CHROMIUM_PATH`. A ferramenta recusa PNGs ou
+soquetes com hashes divergentes e bob fora da tolerância; os hashes das pranchas
+e do bundle real do renderer ficam em `comparison.json`. O recibo independente
+`provenance.json` e o relatório original `proxy-report.json` acompanham as imagens.
