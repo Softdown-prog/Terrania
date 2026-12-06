@@ -333,7 +333,8 @@
       "entrypoints": [
         "scripts/verify-build.mjs",
         ".github/workflows/ci.yml",
-        "scripts/mcp/server.mjs"
+        "scripts/mcp/server.mjs",
+        "scripts/sprites3d/west/capture_game.mjs"
       ],
       "doc": "scripts/README.md",
       "description": "Build, verificação, testes automatizados, deploys e índice; receitas 3D por região em scripts/sprites3d, com proveniência do Oeste em west/provenance. Operações de produção são fluxos distintos."

@@ -60,6 +60,16 @@ for (const entry of cases) for (const heading of headings) {
     const tip = page.getByRole("button", { name: "Fechar dica" });
     if (await tip.count()) await tip.click();
     await page.screenshot({ path: info.outputPath(`${entry.kind}-${heading.view}.png`) });
+    if (heading.view === "front") {
+      await expect.poll(async () => {
+        await page.clock.runFor(128);
+        return page.evaluate(() => {
+          const draws = (window as unknown as { westSpriteDraws: { col: number }[] }).westSpriteDraws;
+          return new Set(draws.filter(draw => draw.col >= 6).map(draw => draw.col)).size;
+        });
+      }, { intervals: [50], message: "o ataque natural usa os dois quadros de preparo" }).toBe(2);
+      await page.screenshot({ path: info.outputPath(`${entry.kind}-preparo.png`) });
+    }
     const draws = await page.evaluate(() => (window as unknown as {
       westSpriteDraws: { row: number; col: number; determinant: number }[];
     }).westSpriteDraws);

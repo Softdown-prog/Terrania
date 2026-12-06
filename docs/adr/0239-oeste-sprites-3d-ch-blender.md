@@ -89,8 +89,17 @@ teve 3220 aprovados e sete falhas de portabilidade já observadas antes desta
 integração (caminhos/CRLF, permissão de symlink e descoberta de `npm`). Não há
 declaração de suíte completa verde; conferir também o CI Linux da PR.
 
-Uma captura real do Golem junto ao herói foi inspecionada. A rodada completa de
-capturas desktop/Android e de preparo no jogo permanece pendente. As primeiras
-tentativas tiveram 404 de assets novos no servidor de desenvolvimento e, depois,
-um problema de avanço do relógio no teste; o teste foi ajustado, mas ainda precisa
-ser reexecutado. A PR permanece rascunho até concluir essa validação visual.
+32/32 testes de navegador passaram em Chromium desktop e perfil Pixel 5:
+quatro espécies, quatro direções, caminhada com quadros distintos e oeste sem
+espelhamento. Cada espécie/perfil também usou os dois quadros de preparo em
+ataques naturais. A captura canônica de `npm run art:preview` foi gerada.
+
+Capturas reais próximas ao herói e relatório com hashes estão em
+[`docs/screenshots/west/`](../screenshots/west/README.md). O script reproduzível
+`scripts/sprites3d/west/capture_game.mjs` posiciona só o save, obtém os monstros
+do gerador normal e fecha dica/missão pela interface antes de fotografar. Nenhum
+pixel das capturas foi editado. Android é emulação de navegador, sem declaração
+de benchmark em aparelho físico. O CI Linux do primeiro envio passou na suíte
+unitária completa, arquitetura, tipagem, build, bundle e auditoria de arte; a
+suíte geral de navegador ainda estava em execução. A PR permanece rascunho
+enquanto os checks remotos do último commit estiverem pendentes.
