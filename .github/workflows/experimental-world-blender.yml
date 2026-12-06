@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: terrania-broadleaf-3d-${{ github.ref }}
@@ -70,6 +70,18 @@ jobs:
           assert Path('/tmp/terrania-tree-preview/terrania-broadleaf-comparacao.png').stat().st_size>12000
           print('Native reference and real 3D pilot present:',m['id'],m['variant'])
           PY
+      - name: Export ready-to-test 2x Canvas size sprite from actual Blender PNG
+        run: |
+          /tmp/terrania-tree-venv/bin/python experiments/world-prerender/export_game_tree.py /tmp/terrania-tree-preview/terrania-broadleaf-3d.png public/scenery/broadleaf-3d.png
+      - name: Store real Blender PNG on experimental branch for promotion
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/scenery/broadleaf-3d.png
+          if ! git diff --cached --quiet; then
+            git commit -m "art: store approved Blender broadleaf sprite candidate"
+            git push origin "HEAD:refs/heads/experiment/world-terrain-blender-prerender-20261205"
+          fi
       - name: Upload isolated preview PNGs without game integration
         uses: actions/upload-artifact@v4
         with:
