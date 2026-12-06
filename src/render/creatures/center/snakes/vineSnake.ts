@@ -5,6 +5,7 @@
  */
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import { OUTLINE } from "../../shared/southGeometry.ts";
 import { creatureMotion, type CreatureMotion } from "../../shared/creatureMotion.ts";
@@ -109,6 +110,7 @@ export function drawVineSnake(ctx: CanvasRenderingContext2D, c: Palette, time: n
 }
 
 export function renderVineSnakeCreature(ctx: CanvasRenderingContext2D, actor: RegionalCreatureVisual, sx: number, sy: number, time = 0): void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   const motion = creatureMotion(actor, "vine-snake", MAX_HP);
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE, (surface, colors, t) => drawVineSnake(surface, colors, t, motion), 21);
 }
