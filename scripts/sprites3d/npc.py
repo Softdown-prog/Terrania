@@ -150,11 +150,14 @@ def pose(ph, wave=0.0):
     else:
         B.SHD[1].rotation_euler.x = -.45
         B.ELB[1].rotation_euler.x = -.6
+    # o braço do aceno volta ao normal quando não há aceno (o Blender guarda a pose do quadro anterior, e a folha tem 4 vistas em sequência)
+    B.SHD[-1].rotation_euler.y = 0
+    B.ELB[-1].rotation_euler.y = 0
     if wave > 0:   # aceno: o braço esquerdo do desenho sobe de lado e dobra o cotovelo (meio e auge)
-        B.SHD[-1].rotation_euler.y = 2.1 * wave + .35
+        B.SHD[-1].rotation_euler.y = 1.9 * wave + .3
         B.SHD[-1].rotation_euler.x = 0
         B.ELB[-1].rotation_euler.x = 0
-        B.ELB[-1].rotation_euler.y = (.45 if wave < 1 else -.2) * (1 if True else 1)
+        B.ELB[-1].rotation_euler.y = .45 if wave < 1 else -.2
         B.headp.rotation_euler.z = .08 * wave
 
 

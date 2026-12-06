@@ -8,9 +8,9 @@
     "gait": "walk",
     "pose": "passo em oposição; adereço na mão direita do desenho; no preparo (colunas 6 e 7) a mão esquerda sobe e acena"
   },
-  "stage": { "box": 4.0, "targetZ": 1.35 },
+  "stage": { "box": 4.0, "targetZ": 1.45 },
   "render": { "resolution": 288, "samples": 40, "palette": 80, "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)" },
-  "registry": { "cell": 96, "pxPerUnit": 1.45, "footX": 48, "footY": 77, "shadowRadius": 13, "barY": -50 },
+  "registry": { "cell": 96, "pxPerUnit": 1.45, "footX": 48, "footY": 79, "shadowRadius": 13, "barY": -50 },
   "scale": { "oldDrawingHeightUnits": 44, "rule": "o sprite novo tem a altura do desenho antigo (uns 44 px, do chão ao topo do cabelo)" },
   "materialsFrom": "scripts/sprites3d/npcs/roster.json (cores de cada NPC; o script converte sRGB para linear)"
 }

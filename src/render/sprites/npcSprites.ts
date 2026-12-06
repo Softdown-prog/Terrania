@@ -9,7 +9,7 @@ import { WALK_FRAMES, WINDUP_FULL, WINDUP_MID, type SpriteCell } from "./spriteC
 import { loadSpriteSheet, type SpriteImage } from "./spriteSheet.ts";
 
 /** Como toda folha de NPC cabe no mundo (o mesmo para as 33): célula, escala, pés e sombra. */
-export const NPC_SPRITE_LAYOUT = { cell: 96, pxPerUnit: 1.45, footX: 48, footY: 77, shadowRadius: 13 } as const;
+export const NPC_SPRITE_LAYOUT = { cell: 96, pxPerUnit: 1.45, footX: 48, footY: 79, shadowRadius: 13 } as const;
 
 /** Os NPCs que já têm folha (mesma lista do roster do Blender). */
 export const NPC_SPRITE_IDS: readonly string[] = [
