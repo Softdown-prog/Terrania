@@ -3,6 +3,11 @@
 Decisão do dono em 2026-12-05 ([ADR 0225](adr/0225-monstros-em-3d-pre-renderizado.md); piloto no [ADR 0224](adr/0224-piloto-3d-gigante-de-gelo.md)): **só os monstros** passam a ser sprites renderizados em 3D no Blender. O resto do jogo (herói, montarias, cenário, construções, NPCs) continua desenhado por código. Este documento é o guia de quem for converter uma criatura: o plano, o passo a passo, o que conferir e as regras que valem para qualquer IA ou pessoa.
 
 ## 1. O que é e por quê
+
+**Nova decisão do dono (2026-12-06):** a conversão passa a abranger também as
+dez montarias, por um piloto próprio de oito direções e doze fases. Ver
+[MONTARIAS_3D.md](MONTARIAS_3D.md). A folha 8×4 descrita aqui continua sendo
+o contrato dos monstros; não a aplicar às montarias. Herói permanece procedural.
 O desenho por código tem um teto de qualidade (sem volume, sem luz de verdade; o dono achou que tinha "cara de Paint"). Cada monstro é modelado por código no Blender, renderizado com câmera e luz fixas e guardado numa **folha PNG**; o jogo só escolhe o quadro certo. O desenho por código **continua existindo** de reserva (folha carregando, falha de rede, testes em Node) e continua dentro de todos os pisos do contrato de arte.
 
 ## 2. O formato V2 (quatro direções reais, para todas as criaturas já em 3D)

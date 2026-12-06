@@ -25,3 +25,11 @@ Reprodução e motivo da etapa paleta/compressão: [ADR 0241](../docs/adr/0241-o
 registra as quatro espécies ao lado do herói em desktop e emulação Pixel 5.
 Usa nascimentos naturais, fecha os painéis pela UI e confere colunas 6/7 reais.
 Gera PNGs sem edição e `captures.json` com hashes, seed/ID e posição do save.
+
+## Piloto de montarias 3D
+
+`sprites3d/mounts/layout.json` descreve o plano candidato de 104 poses (repouso
++ doze fases, oito giros reais). `measure_reference.mjs` mede os painters e
+fotografa o cavaleiro real, sem substituir o jogo. Referências medidas são
+guardadas por montaria em `mounts/references/`; fontes/receitas de autoria
+candidatas ficam no CH até o aceite. [Guia](../docs/MONTARIAS_3D.md).
