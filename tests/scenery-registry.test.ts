@@ -16,11 +16,11 @@ import { withDocument } from "./helpers/paintChunk.ts";
  */
 const SOUTH_KINDS = ["south-city", "south-decor", "south-ruin", "south-tower"];
 const CENTER_KINDS = ["center-capital"];
-const NORTH_KINDS = ["north-camp", "north-ruin", "north-ipe"];
+const NORTH_KINDS = ["north-camp", "north-ipe", "north-ruin"];
 const COMMON_KINDS = ["tree", "rock", "arch", "sign", "fire", "house", "regional-landmark"];
 const noopPainter = (): void => undefined;
 
-test("o cadastro tem exatamente os tipos do Sul (quatro), do Centro (um) e do Norte (dois), e os tipos comuns não estão nele", () => {
+test("o cadastro tem exatamente os tipos do Sul (quatro), do Centro (um) e do Norte (três), e os tipos comuns não estão nele", () => {
   assert.deepEqual([...SCENERY_PAINTERS.keys()].sort(), [...CENTER_KINDS, ...NORTH_KINDS, ...SOUTH_KINDS]);
   assert.deepEqual(Object.keys(SOUTH_SCENERY_PAINTERS).sort(), SOUTH_KINDS);
   assert.deepEqual(Object.keys(CENTER_SCENERY_PAINTERS).sort(), CENTER_KINDS);
