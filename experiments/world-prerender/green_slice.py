@@ -98,6 +98,11 @@ bpy.context.scene.camera=camera
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.samples=64
+# Ubuntu repository Blender may be built without OpenImageDenoiser.
+# Disable denoising explicitly to keep the isolated preview runnable.
+scene.cycles.use_denoising = False
+for view_layer in scene.view_layers:
+    view_layer.cycles.use_denoising = False
 scene.render.resolution_x=1024
 scene.render.resolution_y=1024
 scene.render.resolution_percentage=100
