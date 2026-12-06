@@ -66,6 +66,10 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, Cre
   "walking-mushroom": { sheet: "/creatures/walking-mushroom.png", cell: 160, pxPerUnit: 2.15, footX: 80, footY: 126, shadowRadius: 18, barY: -58, layoutVersion: 2 },
   "living-root": { sheet: "/creatures/living-root.png", cell: 160, pxPerUnit: 2, footX: 80, footY: 118, shadowRadius: 24, barY: -53, layoutVersion: 2 },
   "elder-cave-ent": { sheet: "/creatures/elder-cave-ent.png", cell: 192, pxPerUnit: 2.2, footX: 96, footY: 162, shadowRadius: 26, barY: -73, layoutVersion: 2 },
+  // Pântano do Sul (ADR 0253): sapo batedor venenoso (pulos, língua), hidra de lodo (três pescoços) e ent apodrecido.
+  "poison-scout-toad": { sheet: "/creatures/poison-scout-toad.png", cell: 128, pxPerUnit: 1.7, footX: 64, footY: 83, shadowRadius: 20, barY: -32, layoutVersion: 2 },
+  "mire-hydra": { sheet: "/creatures/mire-hydra.png", cell: 192, pxPerUnit: 1.9, footX: 96, footY: 130, shadowRadius: 32, barY: -56, layoutVersion: 2 },
+  "rotten-marsh-ent": { sheet: "/creatures/rotten-marsh-ent.png", cell: 192, pxPerUnit: 2.2, footX: 96, footY: 162, shadowRadius: 26, barY: -73, layoutVersion: 2 },
   // Leste: folha candidata CH Blender (ADR 0228).
   "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 },
 };

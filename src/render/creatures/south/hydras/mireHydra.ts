@@ -5,6 +5,8 @@ import { organic, headEyes, carapaceDetail, shard, curvedLeg, OUTLINE } from "..
 import { ellipse, rgba } from "../../../draw.ts";
 import { renderRegionalFrame } from "../../shared/regionalFrame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import type { Palette } from "../../shared/southGeometry.ts";
 
 function neckAndHead(ctx:CanvasRenderingContext2D,c:ColorRamp,h:number,
   time:number,phase:number,moving:number,casting:number):void {
@@ -108,8 +110,10 @@ export const drawHydra=(ctx:CanvasRenderingContext2D,c:ColorRamp,
   }
 };
 const CREATURE_PALETTE: ColorRamp = {"base":"#4bba66","light":"#a0e375","dark":"#376a56","accent":"#ad54b1","eye":"#b6f6ef"};
+const SPRITE_PALETTE: Palette = {base:"#4bba66",light:"#a0e375",dark:"#376a56",accent:"#ad54b1",eye:"#b6f6ef",extra:"#e0f7a0"};
 export function renderMireHydraCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, SPRITE_PALETTE, sx, sy, time)) return;
   renderRegionalFrame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>drawHydra(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }
