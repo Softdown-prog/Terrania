@@ -1,0 +1,87 @@
+{
+  "contract": "TERRANIA_MOUNT_COMPARISON_V1",
+  "assetId": "mountain-goat",
+  "status": "review-required-not-gameplay",
+  "sourceFingerprint": "21a55cea11d80420322db111100ee41c8e4c9831b31c607cde68468f08cec620",
+  "gameContractCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "proxySha256": "f14d34f56848ee1afff8f4b91d4cec16da031d698557ea31b08e9ac48d780907",
+  "walkProxySha256": "d4e6a563cac12e1caec77a323f34d713fc82912df67a181ee153734fcc4d591f",
+  "previewScriptSha256": "5a6d9d93a0d6b30c2110a73249274fd67e708c8a2786ce8682b5660449603026",
+  "rendererBundleSha256": "944aa54dbdb889687f125bd8cea3372ea538f4d765cc8ebf91d439a70a223f5d",
+  "checks": {
+    "dimensions": [
+      1536,
+      192
+    ],
+    "measurements": {
+      "front": {
+        "width": 28,
+        "heightAboveGround": 50.5
+      },
+      "back": {
+        "width": 28,
+        "heightAboveGround": 64
+      },
+      "side": {
+        "width": 64,
+        "heightAboveGround": 58.5
+      },
+      "west": {
+        "width": 64,
+        "heightAboveGround": 58.5
+      },
+      "frontSide": {
+        "width": 48.5,
+        "heightAboveGround": 54
+      },
+      "frontWest": {
+        "width": 48.5,
+        "heightAboveGround": 54
+      },
+      "backSide": {
+        "width": 48.5,
+        "heightAboveGround": 63
+      },
+      "backWest": {
+        "width": 48.5,
+        "heightAboveGround": 63
+      }
+    },
+    "deltaChecks": [
+      {
+        "frame": "side_0.png",
+        "seatDelta": 0,
+        "heroBob": 0,
+        "error": 0
+      },
+      {
+        "frame": "side_1.png",
+        "seatDelta": 0,
+        "heroBob": 0,
+        "error": 0
+      },
+      {
+        "frame": "side_4.png",
+        "seatDelta": -1.1000003814697266,
+        "heroBob": -1.1,
+        "error": 3.8146972647368216e-7
+      },
+      {
+        "frame": "side_7.png",
+        "seatDelta": 0,
+        "heroBob": -1.3471114790620887e-16,
+        "error": 1.3471114790620887e-16
+      },
+      {
+        "frame": "side_10.png",
+        "seatDelta": -1.1000003814697266,
+        "heroBob": -1.1,
+        "error": 3.8146972647368216e-7
+      }
+    ]
+  },
+  "screenshots": {
+    "comparison.png": "1c8878ce0d79e2dd436f723217ec3eef8c404942d932e362ef0a9913be08ec68",
+    "rider-walk.png": "65ec82440f181642349a3561d8f2a93fce1d3b92f67e780d366bcacbbeb627f5"
+  }
+}

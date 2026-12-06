@@ -1,0 +1,306 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_PROXY_V1",
+  "status": "review-required",
+  "assetId": "mountain-goat",
+  "promotion": "candidate-no-game-registration",
+  "format": "prévia, não é folha final de 104 quadros",
+  "blender": "5.3.0",
+  "samples": 16,
+  "views": [
+    {
+      "name": "front",
+      "yawDegrees": 0
+    },
+    {
+      "name": "back",
+      "yawDegrees": 180
+    },
+    {
+      "name": "side",
+      "yawDegrees": 90
+    },
+    {
+      "name": "west",
+      "yawDegrees": -90
+    },
+    {
+      "name": "frontSide",
+      "yawDegrees": 45
+    },
+    {
+      "name": "frontWest",
+      "yawDegrees": -45
+    },
+    {
+      "name": "backSide",
+      "yawDegrees": 135
+    },
+    {
+      "name": "backWest",
+      "yawDegrees": -135
+    }
+  ],
+  "columns": 13,
+  "preflightPoses": 104,
+  "gameCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "sourceFingerprint": "21a55cea11d80420322db111100ee41c8e4c9831b31c607cde68468f08cec620",
+  "inputs": {
+    "canonical/kit.py": "cd3dd3606ceca3856439abe40db52fca66b823041cb5274cfd916bb46971562c",
+    "canonical/studio/terrania_creature_studio_v1.json": "0cb5d5a172caf3b6eae8cb658065d943032c9af33ac1a0000667b592a5fb85dc",
+    "handoff/mountain_goat.py": "9e5ea12f728664cca3bfc1577c7bd34d9b5aed3ed38daf6ade0491f6efac4b86",
+    "handoff/horn_profile.py": "d9bda831e81670945269f9a43b64e8381e5b3b5d0d2e7bec9eb3f253b755d5d3",
+    "handoff/mountain-goat.recipe.json": "1c7f8a6e9aae9d41a3032d1a441943c6ee699090a90936273e37ccf7acda18cb",
+    "mounts/preview.py": "67fd4a7d1ec25dd9dab41216998ddb845d034ec32fa4534ced9a23d32f763279",
+    "mounts/asset_inputs.py": "8ab22bd704ed9066af0b1435083e4cc27682e26567f298a648887236f32459ac",
+    "mounts/layout.py": "ddf44194401d338228e40c85e29429d82b4ad30dd27b689a5c13c2bc6b8aabde",
+    "mounts/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab",
+    "mounts/blender_regressions.py": "c615dc2471361081e1805f9dcd2b752514245649b002025c40e328d912a2d4f5",
+    "ch/geometry_preflight.py": "ca59987de7f31a8d277e13cbf5c6cbc63a56cd23f6cf4cca0641cde504c2b2ce",
+    "ch/geometry_contract.py": "7847cdd7ad3febb39679f7f703a0d6bea7859fe7ca3c4b52e651830da0193b03",
+    "ch/render_sheet.py": "57095b0c7c1f5844ee6d3ebfae2571a61dcb456f0beb9dbd2a0fbcaeaf59e1f8",
+    "game/layout.json": "5712fa0c95ddfa4ea1a2942dfdd5fb54c24e91cae159c619037e61e8d429a794",
+    "handoff/reference.json": "3978b157aac1fa482e51abb082ad0369ad70b5536c0fa3f5cbb13a0d86135003",
+    "game/source/scripts/sprites3d/mounts/measure_reference.mjs": "6b5b751811105a39d144a506d158931a92698c792ca27b6b46a3c7c29fded60d",
+    "game/source/src/render/mounts.ts": "8bc8a24036ed05936ecf01a9c8f0f25516db64fe03dc7cff446dee70713666c7",
+    "game/source/src/render/hero/ride.ts": "82512e5a8fff4a40f4dff50eaf9a0a5aa022b0e7c03a7a5802121a768b4c25cc",
+    "game/source/src/render/creatures/shared/anatomy/gait.ts": "8d26440adfb5239d338e43f0074594d5bac95c7c8967f094a4def55edc39fe6f",
+    "game/source/src/render/creatures/mounts/quadrupeds.ts": "cc31c4a5b8520e1c278c2fb9f27178f8349270b6b94d05e5b5530eac2747a597",
+    "game/source/src/render/creatures/mounts/saddle.ts": "fbf541d7506fb0c430018e7b5ef128099c24a3e68598d042a1b22b0e68ca4724",
+    "game/source/src/render/creatures/mounts/geometry.ts": "bb7ddd411aaaf6c932ed947981b629a5e8b06b00fe5f69a9465779ed9674d51f",
+    "game/source/src/render/creatures/mounts/mountainGoat.ts": "1f8f9ac80b0ec028e7ab4e798ec12c043c6ac9cba877ac29f2e99e12118ff846",
+    "game/source/src/render/creatures/mounts/mountainGoatAxial.ts": "54255a3629f2b01a7f56317840125ac7b94d55c41d19256078fdb77e3e922e7e",
+    "game/source/src/render/creatures/mounts/mountainGoatDiagonal.ts": "7c8d2d7a3ee8d5169970ce0a4bcf2f1ff1f0ca217bc33d1e7adbaf38c24a502a"
+  },
+  "frameEvidence": {
+    "front_0.png": {
+      "name": "front_0.png",
+      "view": "front",
+      "column": 0,
+      "yawDegrees": 0,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "7297864a1f941df8083251f75ef1f73eb2fe8eb102d3d589c409b89abf6ab383"
+    },
+    "back_0.png": {
+      "name": "back_0.png",
+      "view": "back",
+      "column": 0,
+      "yawDegrees": 180,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "c14afba8a6bb4f190a4786525676fcad4e86bba8974700cdd9b637dfb85bdfd2"
+    },
+    "side_0.png": {
+      "name": "side_0.png",
+      "view": "side",
+      "column": 0,
+      "yawDegrees": 90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "ad7cf0c67758723d0d3e46af1171decfa21270ade372566360e6ac3afe182944"
+    },
+    "side_1.png": {
+      "name": "side_1.png",
+      "view": "side",
+      "column": 1,
+      "yawDegrees": 90,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "c1f464139ace53cf33171923478430dfe1da5100ea44615dd0bc05c22086aaad"
+    },
+    "side_4.png": {
+      "name": "side_4.png",
+      "view": "side",
+      "column": 4,
+      "yawDegrees": 90,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "ab69e893149f2aed21404d44143dac4f56789344aad7451b72edbbae2cc2047c"
+    },
+    "side_7.png": {
+      "name": "side_7.png",
+      "view": "side",
+      "column": 7,
+      "yawDegrees": 90,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "b9c46613f85eb372e485f05e5cc5564529abdd0ea6fe59c28d239aefbca8ec99"
+    },
+    "side_10.png": {
+      "name": "side_10.png",
+      "view": "side",
+      "column": 10,
+      "yawDegrees": 90,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "c08322333c9c272f80e18e0904f08f1efa07ef6d4aec1db5d452fd566fb8c83a"
+    },
+    "west_0.png": {
+      "name": "west_0.png",
+      "view": "west",
+      "column": 0,
+      "yawDegrees": -90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "d78e3b3259534629390c3a661e87dc577239a96dc909a4a51dbe198ba72bdf95"
+    },
+    "frontSide_0.png": {
+      "name": "frontSide_0.png",
+      "view": "frontSide",
+      "column": 0,
+      "yawDegrees": 45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "ee0f5f57b9228c2ee4ed4bcca500c2222caf36a07f0064e7fc38e416aba65af2"
+    },
+    "frontWest_0.png": {
+      "name": "frontWest_0.png",
+      "view": "frontWest",
+      "column": 0,
+      "yawDegrees": -45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "255344b2c2ac4ebf2cdcd7096b3a55bead7b01e6b8d6a2e61036df852158c23d"
+    },
+    "backSide_0.png": {
+      "name": "backSide_0.png",
+      "view": "backSide",
+      "column": 0,
+      "yawDegrees": 135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "872f1b3be2fa68bc6d70edf6611f23c72a39a05bd317e4913fa7aa476d3c06cc"
+    },
+    "backWest_0.png": {
+      "name": "backWest_0.png",
+      "view": "backWest",
+      "column": 0,
+      "yawDegrees": -135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "d12cc3027037c50f02b4279e698a3251645eb3ecb285dccd35be43c8dced60ad"
+    }
+  },
+  "renderedFrames": 12,
+  "proxySha256": "f14d34f56848ee1afff8f4b91d4cec16da031d698557ea31b08e9ac48d780907",
+  "walkProxySha256": "d4e6a563cac12e1caec77a323f34d713fc82912df67a181ee153734fcc4d591f",
+  "geometrySha256": "de8e0ac18260445f19d078ffaa79785cbfecf75dec75595d7dc8056d90aa33c8",
+  "riderSocketsSha256": "f70187d51e6b7b36d4cae7048e489a154b1ea955022f8c8d8c810320682b73f5",
+  "blenderRegression": {
+    "appliedOriginMutantRejected": true,
+    "recoveredCenterError": 0.0
+  },
+  "reference": {
+    "name": "Bode Montanhês Gigante",
+    "riderLift": 32,
+    "riderShiftX": -1.5,
+    "views": {
+      "front": {
+        "bounds": [
+          -14.5,
+          -55.5,
+          14.5,
+          -5
+        ],
+        "width": 29,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "back": {
+        "bounds": [
+          -14,
+          -54,
+          14,
+          -5
+        ],
+        "width": 28,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "side": {
+        "bounds": [
+          -26.5,
+          -56.5,
+          38,
+          -5
+        ],
+        "width": 64.5,
+        "heroOrigin": {
+          "x": -1.5,
+          "y": -32
+        }
+      },
+      "west": {
+        "bounds": [
+          -38.5,
+          -56.5,
+          26.5,
+          -5
+        ],
+        "width": 65,
+        "heroOrigin": {
+          "x": 1.5,
+          "y": -32
+        }
+      },
+      "frontSide": {
+        "bounds": [
+          -20,
+          -56,
+          34,
+          -5
+        ],
+        "width": 54,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "frontWest": {
+        "bounds": [
+          -34,
+          -56,
+          20,
+          -5
+        ],
+        "width": 54,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "backSide": {
+        "bounds": [
+          -21.5,
+          -58,
+          26.5,
+          -5
+        ],
+        "width": 48,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      },
+      "backWest": {
+        "bounds": [
+          -26.5,
+          -58,
+          21.5,
+          -5
+        ],
+        "width": 48,
+        "heroOrigin": {
+          "x": 0,
+          "y": -32
+        }
+      }
+    }
+  },
+  "seconds": 39.917
+}
