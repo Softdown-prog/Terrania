@@ -1,5 +1,6 @@
-"""Protótipo isolado: recorte de terreno verde em Blender, sem integração com Terrania.
-Executar: blender -b -t 2 --python experiments/world-prerender/green_slice.py -- /tmp/terrania-green-slice.png
+"""Terrania isolated organic green-area preview, not runtime content.
+Blender: blender -b -t 2 --python experiments/world-prerender/green_slice.py -- /tmp/terrania-green-slice.png
+All geometry is real 3D. This artistic proof is NOT an extraction of the existing map.
 """
 import bpy
 import math
@@ -8,111 +9,157 @@ import sys
 from pathlib import Path
 from mathutils import Vector
 
-SEED = 20261205
-rng = random.Random(SEED)
-bpy.ops.object.select_all(action="SELECT")
+rng = random.Random(20261206)
+bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 
-def material(name, rgb, roughness=1):
-    mat = bpy.data.materials.new(name)
-    mat.diffuse_color = (*rgb, 1)
-    mat.use_nodes = True
-    shader = mat.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Base Color"].default_value = (*rgb, 1)
-    shader.inputs["Roughness"].default_value = roughness
-    return mat
+def mat(name, color, rough=0.93):
+    m = bpy.data.materials.new(name)
+    m.diffuse_color = (*color, 1)
+    m.use_nodes = True
+    p = m.node_tree.nodes.get('Principled BSDF')
+    p.inputs['Base Color'].default_value = (*color, 1)
+    p.inputs['Roughness'].default_value = rough
+    return m
 
-grass = material("grama natural", (0.19, 0.36, 0.13))
-grass2 = material("grama clara", (0.29, 0.46, 0.18))
-soil = material("terra da trilha", (0.40, 0.27, 0.16))
-soil2 = material("terra batida clara", (0.52, 0.36, 0.22))
-stone = material("pedra cinza", (0.33, 0.35, 0.33))
-stone2 = material("pedra iluminada", (0.49, 0.50, 0.44))
-trunk = material("casca", (0.28, 0.17, 0.09))
-leaf = material("folhagem", (0.12, 0.29, 0.10))
-leaf2 = material("folhagem iluminada", (0.22, 0.40, 0.13))
-flower = material("flor", (0.80, 0.65, 0.19))
+grass = [mat('grama escura', (0.14, 0.31, 0.12)),
+         mat('grama media', (0.22, 0.42, 0.17)),
+         mat('grama iluminada', (0.30, 0.48, 0.21))]
+dirt = [mat('terra firme', (0.40, 0.28, 0.17)),
+        mat('terra iluminada', (0.51, 0.38, 0.23)),
+        mat('borda solo', (0.31, 0.38, 0.19))]
+bark = mat('casca castanha', (0.28, 0.17, 0.09))
+leaves = [mat('folhagem sombra', (0.10, 0.25, 0.10)),
+          mat('folhagem media', (0.17, 0.36, 0.13)),
+          mat('folhagem sol', (0.26, 0.45, 0.17))]
+rockmat = [mat('rocha base', (0.39,0.40,0.36)),
+           mat('rocha destaque', (0.50,0.50,0.44))]
+yellow = mat('flores amarelas', (0.90,0.73,0.22))
+white = mat('flores claras', (0.81,0.82,0.62))
 
-def cube(name, pos, scale, mat, bevel=0):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
-    ob = bpy.context.object
-    ob.name = name
-    ob.dimensions = scale
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    ob.data.materials.append(mat)
-    if bevel:
-        mod = ob.modifiers.new("arestas suavizadas", "BEVEL")
-        mod.width = bevel
-        mod.segments = 2
-        ob.modifiers.new("normais", "WEIGHTED_NORMAL")
+# One contiguous mesh with a winding, irregular path: no tiled rectangles.
+N = 72
+verts = []
+faces = []
+for iy in range(N+1):
+    y = -6 + 12*iy/N
+    for ix in range(N+1):
+        x = -6 + 12*ix/N
+        h = 0.07*math.sin(x*1.35+y*0.9)+0.035*math.sin(x*2.7-y*1.9)
+        verts.append((x,y,h))
+for iy in range(N):
+    for ix in range(N):
+        a=iy*(N+1)+ix
+        faces.append((a,a+1,a+N+2,a+N+1))
+mesh=bpy.data.meshes.new('chao_organico')
+mesh.from_pydata(verts,[],faces)
+mesh.update()
+ground=bpy.data.objects.new('solo continuo — trilha sinuosa',mesh)
+bpy.context.collection.objects.link(ground)
+for m in grass+dirt:
+    mesh.materials.append(m)
+for face in mesh.polygons:
+    c=face.center
+    x,y=c.x,c.y
+    mid=0.4*x+0.45*math.sin(x*0.85)
+    width=0.95+0.10*math.sin(x*2.4)+0.08*math.sin(y*3)
+    distance=abs(y-mid)
+    variation=0.1*math.sin(x*5.5+y*2.1)
+    if distance < width*0.72+variation:
+        face.material_index=3 if math.sin(x*1.9+y*2.3)>0.15 else 4
+    elif distance < width*1.05+variation:
+        face.material_index=5
+    elif math.sin(x*3+y*2.2)>0.55:
+        face.material_index=2
+    else:
+        face.material_index=1 if math.sin(x*2.1-y*1.7)>-0.4 else 0
+    face.use_smooth=True
+sol=ground.modifiers.new('suavizacao_solo','SUBSURF')
+sol.levels=1
+sol.render_levels=1
+
+def ellipsoid(name,x,y,z,sx,sy,sz,material):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1, location=(x,y,z))
+    ob=bpy.context.object
+    ob.name=name
+    ob.scale=(sx,sy,sz)
+    ob.data.materials.append(material)
+    bpy.ops.object.shade_smooth()
     return ob
 
-def sphere(name, pos, scale, mat):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=pos)
-    ob = bpy.context.object
-    ob.name = name
-    ob.scale = scale
-    ob.data.materials.append(mat)
-    return ob
+def trunk(x,y,height,seed):
+    bpy.ops.mesh.primitive_cone_add(vertices=20,radius1=height*0.16,radius2=height*0.10,depth=height,
+                                    location=(x,y,height/2))
+    o=bpy.context.object
+    o.name='tronco arvore'
+    o.data.materials.append(bark)
+    bpy.ops.object.shade_smooth()
 
-def tree(x, y, size):
-    cube("tronco", (x, y, size * 0.65), (size * 0.27, size * 0.27, size * 1.3), trunk, 0.06)
-    for dx, dy, dz, radius in [(-0.28, 0, 1.7, 0.75), (0.3, 0.1, 1.8, 0.68), (0, -0.18, 2.25, 0.78)]:
-        sphere("copa", (x + dx*size, y + dy*size, dz*size), (radius*size, radius*size, 0.57*size), leaf if dx < 0 else leaf2)
+def tree(x,y,size):
+    trunk(x,y,1.65*size,0)
+    # Overlapping smooth lobes make a dense silhouette rather than visible facets.
+    for k in range(15):
+        theta=2*math.pi*k/15
+        r=(0.32+0.32*rng.random())*size
+        cx=x+math.cos(theta)*r
+        cy=y+math.sin(theta)*r
+        z=(1.65+0.60*rng.random())*size
+        radius=(0.36+0.13*rng.random())*size
+        ellipsoid('folhagem densa',cx,cy,z,radius,radius*0.96,radius*0.78,leaves[k%3])
+    ellipsoid('coroa principal',x,y,2.24*size,0.65*size,0.62*size,0.55*size,leaves[1])
 
-# O recorte é um cenário de comparação, não uma extração exata do gerador procedural.
-# Base 12x12 unidades, caminho atravessando a área; objetos distribuídos por semente fixa.
-cube("base 12x12", (0, 0, -0.16), (12, 12, 0.32), grass, 0.12)
-for i in range(12):
-    for j in range(12):
-        x, y = i - 5.5, j - 5.5
-        if abs(y - 0.22*x) < 1.25:
-            cube("trilha", (x, y, 0.018), (1.02, 1.02, 0.035), soil if (i+j)%3 else soil2, 0.08)
-        elif rng.random() < 0.42:
-            sphere("tufo baixo", (x+rng.uniform(-0.3,0.3), y+rng.uniform(-0.3,0.3), 0.08), (0.16,0.12,0.09), grass2)
-for x,y,s in [(-4.5,3.6,0.95),(-3.0,4.5,0.8),(3.8,4.0,1.05),(4.5,-3.4,0.85),(-4.3,-3.6,0.9)]:
+for x,y,s in [(-4.5,3.6,0.94),(-2.95,4.15,0.78),(4.0,3.7,1.03),
+              (4.6,-3.8,0.85),(-4.6,-3.5,0.9)]:
     tree(x,y,s)
-for x,y,s in [(-2.7,-3.7,0.48),(2.7,2.8,0.65),(4.2,0.1,0.4)]:
-    sphere("rocha", (x,y,s*0.35), (s,s*0.75,s*0.65), stone)
-    sphere("faceta clara", (x-0.08,y+0.07,s*0.67), (s*0.48,s*0.35,s*0.13), stone2)
-for _ in range(22):
-    x,y = rng.uniform(-5.5,5.5),rng.uniform(-5.5,5.5)
-    if abs(y-0.22*x)>1.6:
-        sphere("flor", (x,y,0.1), (0.07,0.07,0.09), flower)
+for x,y,s in [(-3.4,-2.95,0.55),(2.9,3.05,0.66),(4.0,-0.1,0.42)]:
+    ellipsoid('rocha arredondada',x,y,s*0.30,s,s*0.74,s*0.58,rockmat[0])
+    ellipsoid('realce rocha',x-0.17*s,y+0.05*s,s*0.62,s*0.60,s*0.48,s*0.15,rockmat[1])
 
-world = bpy.context.scene.world
-world.color = (0.22,0.22,0.22)
-bpy.ops.object.light_add(type="AREA", location=(-4,-6,11))
-light=bpy.context.object
-light.name="sol noroeste"
-light.data.energy=1600
-light.data.shape="DISK"
-light.data.size=7
-bpy.ops.object.camera_add(location=(15,-19,20))
+for i in range(190):
+    x,y=rng.uniform(-5.7,5.7),rng.uniform(-5.7,5.7)
+    mid=0.4*x+0.45*math.sin(x*0.85)
+    if abs(y-mid)<1.17: continue
+    z=0.11
+    if i%9==0:
+        ellipsoid('flor do campo',x,y,z,0.055,0.055,0.075,yellow if i%2 else white)
+    else:
+        ellipsoid('moita de grama',x,y,z,0.11+0.08*rng.random(),0.09,0.08+0.07*rng.random(),grass[i%3])
+
+world=bpy.context.scene.world
+world.use_nodes=True
+world.node_tree.nodes['Background'].inputs['Color'].default_value=(0.26,0.30,0.32,1)
+world.node_tree.nodes['Background'].inputs['Strength'].default_value=0.65
+
+bpy.ops.object.light_add(type='AREA',location=(-4,-6,10))
+sun=bpy.context.object
+sun.name='luz suave noroeste'
+sun.data.energy=1500
+sun.data.shape='DISK'
+sun.data.size=7.5
+
+bpy.ops.object.camera_add(location=(14,-17,19))
 camera=bpy.context.object
-target=Vector((0,0,0))
-camera.rotation_euler=(target-camera.location).to_track_quat("-Z","Y").to_euler()
-camera.data.type="ORTHO"
-camera.data.ortho_scale=20
+camera.rotation_euler=(Vector((0,0,0.6))-camera.location).to_track_quat('-Z','Y').to_euler()
+camera.data.type='ORTHO'
+camera.data.ortho_scale=17.8
 bpy.context.scene.camera=camera
+
 scene=bpy.context.scene
-scene.render.engine="CYCLES"
+scene.render.engine='CYCLES'
 scene.cycles.samples=64
-# Ubuntu repository Blender may be built without OpenImageDenoiser.
-# Disable denoising explicitly to keep the isolated preview runnable.
-scene.cycles.use_denoising = False
-for view_layer in scene.view_layers:
-    view_layer.cycles.use_denoising = False
+scene.cycles.use_denoising=False
+for layer in scene.view_layers:
+    layer.cycles.use_denoising=False
 scene.render.resolution_x=1024
 scene.render.resolution_y=1024
 scene.render.resolution_percentage=100
-scene.render.image_settings.file_format="PNG"
-scene.render.image_settings.color_mode="RGBA"
+scene.render.image_settings.file_format='PNG'
+scene.render.image_settings.color_mode='RGBA'
 scene.render.film_transparent=True
-scene.view_settings.view_transform="AgX"
-args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
-output=Path(args[0]) if args else Path("/tmp/terrania-green-slice.png")
+scene.view_settings.view_transform='AgX'
+args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+output=Path(args[0]) if args else Path('/tmp/terrania-green-slice.png')
 output.parent.mkdir(parents=True,exist_ok=True)
 scene.render.filepath=str(output)
 bpy.ops.render.render(write_still=True)
-print(f"Protótipo isolado exportado: {output}")
+print('Organic 3D prerender:',output)
