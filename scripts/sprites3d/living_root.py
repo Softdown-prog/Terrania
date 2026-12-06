@@ -1,4 +1,4 @@
-"""Raiz-Viva em 3D (ADR 0241, lote 3 do Centro). Números (escala, materiais, registro) em recipes/living-root.recipe.json.
+"""Raiz-Viva em 3D (ADR 0250, lote 3 do Centro). Números (escala, materiais, registro) em recipes/living-root.recipe.json.
 
     python scripts/sprites3d/living_root.py -- /tmp/raiz 480 48 all
     python scripts/sprites3d/build_atlas.py /tmp/raiz public/creatures/living-root.png 160 palette

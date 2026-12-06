@@ -171,7 +171,7 @@ export function lootTint(palette: LootPalette): string {
   return `--la: ${palette.a}; --lb: ${palette.b}; --lc: ${palette.c}`;
 }
 
-/** A chave do ícone 3D pré-renderizado (ADR 0242): forma + as três cores, a combinação que a folha `public/loot/loot-icons.png` guarda. */
+/** A chave do ícone 3D pré-renderizado (ADR 0251): forma + as três cores, a combinação que a folha `public/loot/loot-icons.png` guarda. */
 export function lootAtlasKey(look: LootLook): string {
   return `${look.shape}|${look.palette.a}|${look.palette.b}|${look.palette.c}`;
 }

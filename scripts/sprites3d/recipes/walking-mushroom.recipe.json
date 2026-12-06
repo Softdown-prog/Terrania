@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "walking-mushroom",
   "region": "center",
-  "adr": "0241",
+  "adr": "0250",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/walking_mushroom.py",

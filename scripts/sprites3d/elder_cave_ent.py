@@ -1,4 +1,4 @@
-"""Ent Ancião da Gruta em 3D (ADR 0241, lote 3 do Centro; chefe da Masmorra das Raízes). Números (escala, materiais, registro) em recipes/elder-cave-ent.recipe.json.
+"""Ent Ancião da Gruta em 3D (ADR 0250, lote 3 do Centro; chefe da Masmorra das Raízes). Números (escala, materiais, registro) em recipes/elder-cave-ent.recipe.json.
 
     python scripts/sprites3d/elder_cave_ent.py -- /tmp/ent 576 48 all
     python scripts/sprites3d/build_atlas.py /tmp/ent public/creatures/elder-cave-ent.png 192 palette
