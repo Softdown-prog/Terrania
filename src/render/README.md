@@ -247,7 +247,7 @@ ADR 0235: `spriteCell` seleciona 8×3 V1 ou 8×4 V2 explícito; `paintCreatureSh
 As quatro espécies de `creatures/west/` chamam `renderSpriteCreature` antes do
 desenho procedural preservado. Registro explícito V2 em `shared/creatureSprites.ts`:
 quatro linhas reais, oeste sem espelhamento. Modelos/receitas/proveniência do CH
-ficam em `scripts/sprites3d/`; [ADR 0243](../../docs/adr/0243-oeste-sprites-3d-ch-blender.md).
+ficam em `scripts/sprites3d/`; [ADR 0244](../../docs/adr/0244-oeste-sprites-3d-ch-blender.md).
 O compositor e o anel de preparo recebem `Pick<Palette, "accent">`, único campo
 da paleta que usam, aceitando também `ColorRamp` e `Ramp` sem campos artificiais.
 Regressões: `tests/creatures/west-sprites.test.ts` e

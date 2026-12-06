@@ -2,7 +2,7 @@
   "contract": "TERRANIA_CREATURE_RECIPE_V1",
   "assetId": "cliff-draconid",
   "region": "west",
-  "adr": "0243",
+  "adr": "0244",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "model": {
     "script": "scripts/sprites3d/west/cliff_draconid.py",

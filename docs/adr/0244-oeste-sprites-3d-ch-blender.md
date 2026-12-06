@@ -1,4 +1,4 @@
-# ADR 0243 — Monstros do Oeste em sprites 3D pelo CH Blender
+# ADR 0244 — Monstros do Oeste em sprites 3D pelo CH Blender
 
 **Estado:** prévias refinadas aprovadas pelo dono ("Ok perfeito", 2026-12-05);
 folhas integradas na branch `feat/west-creatures-3d`, sujeitas aos checks da PR.
@@ -122,3 +122,9 @@ PNGs, aceites, hashes das fontes aprovadas e capturas históricas permanecem
 iguais; apenas os metadados ADR das receitas exportadas e links são remapeados.
 O empacotador novo da main é preservado; a produção histórica do Oeste continua
 presa ao kit/empacotador do commit canônico registrado na proveniência.
+
+## Conciliação com a árvore publicada
+
+A main 675b3f4c publicou a árvore verde sob ADR 0243. O Oeste usa agora 0244;
+as montarias usam 0245. Preservados árvore, carregador, pisos, PNGs e fontes
+aprovadas. Os números anteriores nesta decisão descrevem etapas históricas.
