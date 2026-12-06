@@ -27,3 +27,5 @@ O mesmo script roda no CH Blender pelo workflow `terrania-loot-icons.yml` (dispa
 - Ícones lidos a 44 a 60 px: modelos simples, silhueta clara e brilho forte. Fios finos (teia, corda, colares) ficam finos e dependem do tamanho.
 - Itens de mesma forma e mesma paleta compartilham o ícone (como já era), e a cor do ícone vem da paleta, não do nome.
 - Não cobre os desenhos próprios de poções, comidas e equipamentos (`app-item-icon`) nem os loots raros do Sul.
+
+Execucao no CH (run 47607505062, `kit_ref` 17e5ad1f): 115 icones, folha 768x640, 376.139 B, mesmas posicoes do atlas (`loot-icon-atlas.ts` identico). Os bytes da folha nao batem com a publicada (48 amostras aqui; 64 no CH) e, mesmo com 64 amostras, o Blender nao repete byte a byte entre maquinas (re-render local: 375.308 B). Por isso `identicalToPublishedSheet` sai falso e nao e criterio de aprovacao: a folha do jogo continua a gerada no repositorio, e o CH serve de prova de que o kit renderiza sozinho, sem rede, e de segunda fonte visual.
