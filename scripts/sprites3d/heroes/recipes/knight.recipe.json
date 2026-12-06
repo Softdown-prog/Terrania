@@ -1,0 +1,49 @@
+{
+  "contract": "TERRANIA_HERO_3D_EXPERIMENT_V1",
+  "status": "experimental-not-for-production",
+  "heroId": "knight",
+  "displayName": "Cavaleiro (Knight)",
+  "referenceCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "styleNote": "RPG medieval de fantasia (leitura ortográfica clássica estilo Tibia 8.60, proporções heroicas moderadas, sem exageros cartunescos, preservando a identidade azul-petróleo/aço/couro/dourado do Cavaleiro de Terrania).",
+  "studio": {
+    "projection": "orthographic",
+    "elevationDegrees": 28.0,
+    "box": 8.1,
+    "targetZ": 2.45,
+    "views": ["south_front", "north_back", "east_right", "west_left"],
+    "mirrorWest": false
+  },
+  "render": {
+    "blenderVersion": "5.3.0",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "viewTransform": "AgX",
+    "denoiser": "OPENIMAGEDENOISE",
+    "cell": 160,
+    "supersample": 3,
+    "resolution": 480,
+    "samples": 64,
+    "threads": 2,
+    "seed": 7
+  },
+  "scale": {
+    "pxPerUnit": 2.0,
+    "footX": 80,
+    "footY": 123,
+    "proceduralHeightUnits": 37.0,
+    "targetHeightUnits": 42.5,
+    "growth": 1.0
+  },
+  "actions": {
+    "locomotion": {
+      "columns": 8,
+      "rows": 4,
+      "frames": ["idle_rest", "idle_breath", "walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5"]
+    },
+    "combat": {
+      "columns": 8,
+      "rows": 4,
+      "frames": ["atk_windup", "atk_swing", "atk_strike", "atk_follow", "atk_recover", "block_raise", "block_hold", "block_recover"]
+    }
+  }
+}

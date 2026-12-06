@@ -1,0 +1,54 @@
+{
+  "contract": "TERRANIA_ARCHER_3D_EXPERIMENT_V1",
+  "status": "experimental-not-for-production",
+  "revision": "v3_bow_quiver_readability",
+  "heroId": "archer",
+  "displayName": "Arqueiro (Archer)",
+  "referenceTerraniaCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "referenceChBlenderCommit": "86d75f2d6bbaab00406bb39bf6c82c00ffaaa5b4",
+  "styleNote": "Arqueiro medieval de fantasia de Terrania (ADR 0114 / ADR 0116): corpo atlético e leve, gibão de couro cru verde-musgo com gola trançada, ombreira leve assimétrica de couro, mangas bege, braçais escuros, aljava inclinada nas costas com flechas emplumadas, cabelo curto castanho-avermelhado com faixa vermelho-ferrugem e pena branca, e arco de caça de madeira articulado com corda dinâmica e flecha encaixada.",
+  "studio": {
+    "projection": "orthographic",
+    "elevationDegrees": 28.0,
+    "box": 8.1,
+    "targetZ": 2.45,
+    "views": ["south_front", "north_back", "east_right", "west_left"],
+    "mirrorWest": false
+  },
+  "render": {
+    "blenderVersion": "5.3.0",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "viewTransform": "AgX",
+    "denoiser": "OPENIMAGEDENOISE",
+    "cell": 160,
+    "compareCell128": 128,
+    "supersample": 3,
+    "resolution": 480,
+    "samples": 64,
+    "threads": 2,
+    "seed": 17
+  },
+  "scale": {
+    "pxPerUnit": 2.0,
+    "footX": 80,
+    "footY": 123,
+    "compare128PxPerUnit": 1.6,
+    "compare128FootX": 64,
+    "compare128FootY": 98,
+    "proceduralHeightUnits": 37.5,
+    "targetHeightUnits": 39.0
+  },
+  "actions": {
+    "locomotion": {
+      "columns": 8,
+      "rows": 4,
+      "frames": ["idle_rest", "idle_breath", "walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5"]
+    },
+    "shooting": {
+      "columns": 8,
+      "rows": 4,
+      "frames": ["draw_reach", "nock_aim", "draw_half", "draw_full", "release", "follow_through", "return_idle", "hurt_recoil"]
+    }
+  }
+}

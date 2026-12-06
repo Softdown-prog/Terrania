@@ -1,0 +1,151 @@
+{
+  "heroId": "mage",
+  "action": "casting",
+  "blenderVersion": "5.3.0",
+  "samples": 64,
+  "renderSeconds": 351.57,
+  "pivot": {
+    "footX": 80,
+    "footY": 123
+  },
+  "pxPerUnit": 2.0,
+  "recipeContract": "TERRANIA_HERO_3D_EXPERIMENT_V1",
+  "trueColor": {
+    "file": "mage_casting.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 324010,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "932bb0ebae982c026baab94b76bf2cfebff02e5f342ad7f52c483e56e299c3b8",
+    "quantization": "none"
+  },
+  "palette256": {
+    "file": "mage_casting_palette256.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 213476,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "59ed8142e2c2445ff5a2d51397fd3a272ec2419d80337fea52e7e60e024a549d",
+    "quantization": "palette256"
+  },
+  "validationTrueColor": {
+    "status": "pass",
+    "file": "mage_casting.png",
+    "bytes": 324010,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "932bb0ebae982c026baab94b76bf2cfebff02e5f342ad7f52c483e56e299c3b8",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.1722,
+      "silhouetteChange": 0.1657
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 52.0,
+        "footOffsetPxRange": [
+          2,
+          5
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 44.5,
+        "footOffsetPxRange": [
+          2,
+          3
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 50.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 46.5,
+        "footOffsetPxRange": [
+          2,
+          7
+        ]
+      }
+    },
+    "errors": []
+  },
+  "validationPalette256": {
+    "status": "pass",
+    "file": "mage_casting_palette256.png",
+    "bytes": 213476,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "59ed8142e2c2445ff5a2d51397fd3a272ec2419d80337fea52e7e60e024a549d",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.1734,
+      "silhouetteChange": 0.1657
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 52.0,
+        "footOffsetPxRange": [
+          2,
+          5
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 26.0,
+        "idleHeightUnits": 44.5,
+        "footOffsetPxRange": [
+          2,
+          3
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 50.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 46.5,
+        "footOffsetPxRange": [
+          2,
+          7
+        ]
+      }
+    },
+    "errors": []
+  }
+}
