@@ -28,11 +28,11 @@ jaw = empty('jaw', (0, -.5, HEAD_Z - .3), headp)
 bpy.context.view_layer.update()
 
 # tronco: quadril, barriga, peito largo, ombros; casca com relevo fundo
-merge('trunk', [sphere('t0', (0, .02, HIP_Z + .1), (.85, .62, .5), BARK, sub=4), sphere('t1', (0, .0, HIP_Z + .75), (.98, .72, .85), BARK, sub=4),
-                sphere('t2', (0, .02, CHEST_Z + .35), (1.08, .78, .9), BARK, sub=4), sphere('t3', (0, .0, CHEST_Z + 1.0), (1.12, .72, .5), BARK, sub=4),
+merge('trunk', [sphere('t0', (0, .02, HIP_Z + .1), (.9, .8, .5), BARK, sub=4), sphere('t1', (0, .0, HIP_Z + .75), (1.05, .92, .85), BARK, sub=4),
+                sphere('t2', (0, .02, CHEST_Z + .35), (1.15, .96, .9), BARK, sub=4), sphere('t3', (0, .0, CHEST_Z + 1.0), (1.18, .86, .5), BARK, sub=4),
                 sphere('s1', (-1.0, .02, CHEST_Z + .95), (.4, .36, .38), BARK, sub=3), sphere('s2', (1.0, .02, CHEST_Z + .95), (.4, .36, .38), BARK, sub=3),
                 sphere('bk', (0, .4, CHEST_Z), (.8, .5, 1.1), BARK, sub=3)], BARK, parent=body, voxel=.04, disp=(.1, .35))
-PROF = ((HIP_Z - .3, .8, .58), (HIP_Z + .75, .98, .72), (CHEST_Z + .35, 1.06, .76), (CHEST_Z + 1.0, 1.08, .7), (CHEST_Z + 1.45, .8, .5))
+PROF = ((HIP_Z - .3, .85, .78), (HIP_Z + .75, 1.03, .92), (CHEST_Z + .35, 1.13, .96), (CHEST_Z + 1.0, 1.14, .86), (CHEST_Z + 1.45, .85, .6))
 
 
 def rad(z):
@@ -47,8 +47,8 @@ for k in range(13):                                          # sulcos fundos e r
     pts = []
     for j in range(8):
         z = HIP_Z - .25 + j * 2.7 / 7; rx, ry = rad(z); ang = ang0 + lean * j / 7 * 1.1
-        pts.append((math.cos(ang) * rx * 1.0, math.sin(ang) * ry * 1.0 + .02, z))
-    tube(f'gr{k}', pts, [.05, .07, .07, .065, .07, .06, .05, .03], BARKD, parent=body, res=6)
+        pts.append((math.cos(ang) * rx * .93, math.sin(ang) * ry * .93 + .02, z))
+    tube(f'gr{k}', pts, [.04, .055, .055, .05, .055, .045, .04, .02], BARKD, parent=body, res=6)
 for k, (x, y, z, r) in enumerate(((-.62, -.5, HIP_Z + .7, .24), (.7, -.4, HIP_Z + 1.1, .2), (-.78, -.1, CHEST_Z + .3, .22), (.8, .1, CHEST_Z + .9, .2), (.05, .62, HIP_Z + 1.3, .3), (-.3, -.6, HIP_Z + .15, .15))):
     sphere(f'kno{k}', (x, y, z), (r, r * .8, r * .85), BARKL if k % 2 else BARKD, sub=3, parent=body, disp=(.03, .15))
 # o vão do peito com o Coração de Madeira e as frestas que ele ilumina
@@ -117,7 +117,7 @@ def pose(ph, wind=0.0):
         stomp = wind if s_ < 0 else 0.0                                    # a perna de perto (esquerda do desenho) sobe para o pisão
         F = (s_ * .62, -(0.0 if standing else stp * .5) - stomp * .15, .05 + max(0.0, stp) * .45 + stomp * .9)
         H = tuple(B @ Vector((s_ * .5, 0, HIP_Z)))
-        limb(rig, LEGS, f'L{s_}', H, F, 1.0, 1.1, (.46, .34, .3), BARK, BARKL, claw=HOOF, bend=(0, -1, 0), claw_n=2, claw_len=2.2)
+        limb(rig, LEGS, f'L{s_}', H, F, 1.0, 1.1, (.54, .42, .36), BARK, BARKL, claw=HOOF, bend=(0, -1, 0), claw_n=3, claw_len=1.2)
         sw = 0.0 if standing else gait(ph + (math.pi if s_ > 0 else 0))
         raise_ = wind
         Hs = tuple(B @ Vector((s_ * 1.02, 0, CHEST_Z + .95)))

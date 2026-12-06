@@ -33,9 +33,12 @@ sphere('belly', (0, -.1, .55), (.8, 1.0, .42), BELLY, sub=4, parent=body)
 sphere('throat', (0, -1.0, .8), (.6, .4, .3), BELLY, sub=3, parent=body)
 for k, (x, y, z, r, w) in enumerate(((-.5, .2, 1.65, .2, 1), (.4, .5, 1.62, .18, 1), (0, .0, 1.75, .17, 0), (-.8, .5, 1.3, .16, 1), (.78, .1, 1.35, .17, 1), (.1, .95, 1.4, .16, 0),
                                       (-.3, -.45, 1.62, .13, 0), (.35, -.4, 1.6, .12, 1), (-.62, -.1, 1.5, .12, 0), (.55, .85, 1.2, .13, 1), (0, .45, 1.72, .12, 1), (-.4, .85, 1.35, .13, 0))):
-    sphere(f'wt{k}', (x, y, z), (r, r, r * .7), WART if w else SKINL, sub=2, parent=body)
+    sphere(f'wt{k}', (x, y, z), (r * 1.25, r * 1.25, r * .8), WART if w else SKINL, sub=2, parent=body)
 for s_ in (-1, 1):                                                   # glândulas atrás dos olhos
     sphere(f'par{s_}', (s_ * .62, -.2, 1.5), (.3, .5, .2), WART, sub=3, parent=body, rot=(0, 0, s_ * .3), disp=(.02, .3))
+for k in range(16):                                                  # manchas escuras no dorso
+    ang = k * 2.399; rr = .25 + .6 * ((k * .618) % 1)
+    sphere(f'mt{k}', (math.cos(ang) * rr * .95, .1 + math.sin(ang) * rr * 1.05, 1.5 + (.2 if rr < .5 else 0) - rr * .3), (.24, .2, .07), SKINL if k % 2 else SKIN, sub=2, parent=body)
 # olhos saltados
 for s_ in (-1, 1):
     ex, ey, ez = s_ * .5, -.78, 1.58
@@ -53,17 +56,17 @@ cyl('tongue', (0, -1.8, .93), .1, 1.0, TONGUE, rot=(math.pi / 2, 0, 0), parent=t
 sphere('ttip', (0, -2.3, .93), (.16, .18, .1), TONGUE, sub=2, parent=tong)
 # patas da frente: curtas, dedos espalmados
 for s_ in (-1, 1):
-    tube(f'fl{s_}', [(s_ * .7, -.7, .75), (s_ * .82, -1.0, .38), (s_ * .84, -1.18, .08)], [.17, .13, .1], SKIN, parent=body, res=8)
+    tube(f'fl{s_}', [(s_ * .7, -.7, .75), (s_ * .84, -1.0, .38), (s_ * .86, -1.18, .1)], [.23, .17, .13], SKIN, parent=body, res=8)
     for j in range(3):
-        sphere(f'ft{s_}{j}', (s_ * (.84 + (j - 1) * .1), -1.32, .07), (.07, .13, .045), TOE, sub=2, parent=body)
+        sphere(f'ft{s_}{j}', (s_ * (.86 + (j - 1) * .12), -1.34, .07), (.09, .17, .06), TOE, sub=2, parent=body)
 # patas de trás: coxa, perna dobrada e pé comprido espalmado, no quadril (gira para esticar no pulo)
 for s_ in (-1, 1):
     h = HIPS[s_]; B = (s_ * .95, .55, .82)
     sphere(f'th{s_}', B, (.5, .85, .6), SKIN, sub=3, parent=h)
-    tube(f'sh{s_}', [O(B, p) for p in ((s_ * .1, -.55, -.1), (s_ * .35, -.95, -.35), (s_ * .3, -.35, -.62))], [.25, .17, .15], SKIN, parent=h, res=8)
-    tube(f'fo{s_}', [O(B, p) for p in ((s_ * .3, -.35, -.66), (s_ * .38, -.9, -.7), (s_ * .4, -1.45, -.74))], [.14, .1, .07], SKIN, parent=h, res=8)
+    tube(f'sh{s_}', [O(B, p) for p in ((s_ * .1, -.55, -.1), (s_ * .35, -.95, -.35), (s_ * .3, -.35, -.62))], [.32, .22, .18], SKIN, parent=h, res=8)
+    tube(f'fo{s_}', [O(B, p) for p in ((s_ * .3, -.35, -.66), (s_ * .38, -.9, -.7), (s_ * .4, -1.45, -.74))], [.18, .13, .09], SKIN, parent=h, res=8)
     for j in range(4):
-        sphere(f'toe{s_}{j}', O(B, (s_ * (.4 + (j - 1.5) * .1), -1.6, -.74)), (.06, .17, .04), TOE, sub=2, parent=h)
+        sphere(f'toe{s_}{j}', O(B, (s_ * (.4 + (j - 1.5) * .12), -1.62, -.74)), (.08, .21, .05), TOE, sub=2, parent=h)
 bpy.context.view_layer.update()
 build(R)
 
