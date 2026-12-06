@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { spawnSync } from "node:child_process";
-import { parseMission } from "../qa-autonomous/contract.mjs";
-import { runAutonomousMission } from "../qa-autonomous/runner.mjs";
+import { parseMission } from "../../qa-autonomous/contract.mjs";
+import { runAutonomousMission } from "../../qa-autonomous/runner.mjs";
 
 const example = { schemaVersion: 1, id: "knight100-smoke", scenario: "knight-100-controlled", seed: 842136 };
 

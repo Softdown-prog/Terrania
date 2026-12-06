@@ -7,7 +7,7 @@ on:
       - 'qa-autonomous/**'
       - 'scripts/qa-bot.mjs'
       - 'tests/qa-bot.test.ts'
-      - 'tests/qa-autonomous.test.ts'
+      - 'tests/qa-autonomous/**'
       - 'tests/qa-combat.test.ts'
       - 'tests/qa-natural.test.ts'
       - 'tests/qa-expedition.test.ts'

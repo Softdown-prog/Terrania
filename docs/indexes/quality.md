@@ -284,7 +284,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/play-presence.test.ts`](../../tests/play-presence.test.ts)
 - [`tests/presence.test.ts`](../../tests/presence.test.ts)
 - [`tests/published-frontend.test.ts`](../../tests/published-frontend.test.ts)
-- [`tests/qa-autonomous.test.ts`](../../tests/qa-autonomous.test.ts)
+- [`tests/qa-autonomous/runner.test.ts`](../../tests/qa-autonomous/runner.test.ts)
 - [`tests/qa-bot.test.ts`](../../tests/qa-bot.test.ts)
 - [`tests/qa-caves.test.ts`](../../tests/qa-caves.test.ts)
 - [`tests/qa-combat.test.ts`](../../tests/qa-combat.test.ts)
