@@ -175,7 +175,7 @@ export class Game {
     const rootsDungeon = this.sim.roots.view.accepted && !this.sim.roots.view.bossDown ? nearestRootsDungeon(this.sim.seed, Math.floor(player.x / TILE_SIZE), Math.floor(player.y / TILE_SIZE)) : null;
     this.hud.updateJournal(buildJournal({
       trainingKills: this.sim.trainingKills, clearingRewardClaimed: inventory.questRewardClaimed, mounts, level: levelForExperience(this.sim.experience),
-      well: this.sim.well.view, roots: this.sim.roots.view, eastExpedition: this.sim.eastExpedition.view, ...(starter ? { trainingCave: { x: starter.x, y: starter.y } } : {}),
+      well: this.sim.well.view, roots: this.sim.roots.view, eastExpedition: this.sim.eastExpedition.view, eastBeacons: this.sim.eastBeacons.view, ...(starter ? { trainingCave: { x: starter.x, y: starter.y } } : {}),
       ...(rootsDungeon ? { rootsDungeon: { x: rootsDungeon.x, y: rootsDungeon.y } } : {}),
     }));
     this.hud.updateInventory(inventory.gel, inventory.potion, inventory.food, inventory.materials, inventory.coins, inventory.elixirs);
