@@ -1,4 +1,4 @@
-// GERADO por scripts/sprites3d/build_loot_atlas.py (ADR 0242). Não edite à mão: refaça os ícones e rode o script.
+// GERADO por scripts/sprites3d/build_loot_atlas.py (ADR 0251). Não edite à mão: refaça os ícones e rode o script.
 /** Folha dos ícones 3D dos itens de monstro: `cell` px por célula, `cols` colunas; a posição de cada ícone é o índice em `keys`. */
 export const LOOT_ATLAS = {
   src: "/loot/loot-icons.png",

@@ -6,7 +6,7 @@ import { LOOT_ATLAS } from './loot-icon-atlas.ts';
  * Ícone procedural de item de monstro (ADR 0239): uma forma em SVG pintada com três tons que chegam por variáveis CSS (`--la` principal, `--lb`
  * sombra, `--lc` brilho). Quadro 32 × 32, contorno escuro comum, sem gradientes nem ids internos. A forma e as cores saem do nome (`loot-icons.ts`).
  *
- * Quando a combinação forma + paleta tem ícone 3D pré-renderizado (ADR 0242, folha `public/loot/loot-icons.png`), o ícone 3D é mostrado no lugar do SVG;
+ * Quando a combinação forma + paleta tem ícone 3D pré-renderizado (ADR 0251, folha `public/loot/loot-icons.png`), o ícone 3D é mostrado no lugar do SVG;
  * o SVG fica de reserva para nomes novos ainda sem render.
  */
 @Component({
