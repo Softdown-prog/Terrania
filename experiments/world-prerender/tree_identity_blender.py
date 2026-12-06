@@ -157,7 +157,7 @@ for i in range(234):
     orientation=rng.uniform(0,math.tau)
     u=across*math.cos(orientation)+along*math.sin(orientation)
     v=direction.cross(u).normalized()
-    half_width=rng.uniform(.082,.154)
+    half_width=rng.uniform(.058,.112)
     half_height=half_width*rng.uniform(.64,.86)
     center=len(tuft_vertices)
     tuft_vertices.append(p+direction*.052)
@@ -175,11 +175,11 @@ for i in range(234):
     exposure=direction.z*.60-direction.x*.31+(.12 if idx in (3,4,5) else 0)
     pick=rng.random()
     if exposure>.29:
-        shade=5 if pick<.25 else 4 if pick<.69 else 3 if pick<.89 else 2
+        shade=5 if pick<.08 else 4 if pick<.41 else 3 if pick<.81 else 2
     elif exposure>-.12:
-        shade=4 if pick<.14 else 3 if pick<.45 else 2 if pick<.81 else 6
+        shade=4 if pick<.09 else 3 if pick<.53 else 2 if pick<.90 else 6
     else:
-        shade=3 if pick<.14 else 2 if pick<.50 else 1 if pick<.79 else 6
+        shade=3 if pick<.15 else 2 if pick<.63 else 1 if pick<.88 else 6
     tuft_materials.extend([shade]*12)
 
 tuft_mesh=bpy.data.meshes.new("234 tufos foliares arredondados")
