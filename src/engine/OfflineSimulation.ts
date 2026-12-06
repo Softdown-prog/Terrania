@@ -31,6 +31,7 @@ import { walkSpeedScale } from "./character/walkSpeed.ts";
 import { foodMana, hasNutrition, type FoodId, type FoodUseResult, type NutritionState } from "./character/Food.ts";
 import { WellInvestigation, wellQuestStarted, type WellQuestState } from "./quests/south/well/index.ts";
 import { RootsQuest, rootsQuestStarted, type RootsQuestState } from "./quests/center/roots/index.ts";
+import { EastExpedition, eastExpeditionStarted, type EastExpeditionState } from "./quests/east/expedition/index.ts";
 import { Bank, type BankState } from "./character/center/bank/index.ts";
 import { type StaffId } from "./character/Staves.ts";
 import { CASTERS, type CasterId } from "./character/Casters.ts";
@@ -70,6 +71,8 @@ export interface OfflineSave {
   wellQuest?: WellQuestState;
   /** Missão "A Raiz Velha" (ADR 0104); ausente enquanto não foi aceita. */
   rootsQuest?: RootsQuestState;
+  /** Expedição da Gruta das Marés: ausente antes de entrar. */
+  eastExpedition?: EastExpeditionState;
   /** Banco da Casa da Moeda (ADR 0063); ausente enquanto não há saldo. */
   bank?: BankState;
   /** Onde o herói renasce (ADR 0064); ausente = a Vila da Travessia. */
@@ -111,6 +114,8 @@ export class OfflineSimulation {
   readonly well: WellInvestigation;
   /** A segunda missão de Aela: vencer o Ent Ancião (ADR 0104). */
   readonly roots: RootsQuest;
+  /** Primeira missão exploratória do Leste. */
+  readonly eastExpedition: EastExpedition;
   /** Banco da Casa da Moeda da capital (ADR 0063). */
   readonly bank: Bank;
   /** Onde o herói renasce depois de cair: a Vila, ou o Templo da capital se o consagrou (ADR 0064). */
@@ -151,6 +156,7 @@ export class OfflineSimulation {
       levelForExperience(saved?.seed === seed ? normalizeExperience(saved?.experience) : 0), this.heroClass);
     this.well = new WellInvestigation(saved?.seed === seed ? saved.wellQuest : undefined);
     this.roots = new RootsQuest(saved?.seed === seed ? saved.rootsQuest : undefined);
+    this.eastExpedition = new EastExpedition(saved?.seed === seed ? saved.eastExpedition : undefined);
     this.mounts = new MountStable(saved?.seed === seed ? saved.mounts : undefined);
     if (saved && saved.seed === seed) {
       // Um save antigo pode ficar sobre um obstáculo novo. Se o terreno, os marcos e a cidade estão livres e só a
@@ -516,6 +522,7 @@ export class OfflineSimulation {
       ...(Object.keys(this.mounts.snapshot()).length ? { mounts: this.mounts.snapshot() } : {}),
       ...(wellQuestStarted(this.well.view) ? { wellQuest: this.well.snapshot() } : {}),
       ...(rootsQuestStarted(this.roots.view) ? { rootsQuest: this.roots.snapshot() } : {}),
+      ...(eastExpeditionStarted(this.eastExpedition.view) ? { eastExpedition: this.eastExpedition.snapshot() } : {}),
       ...(this.bank.used ? { bank: this.bank.snapshot() } : {}),
       ...(this.respawnPoint !== DEFAULT_RESPAWN_POINT ? { respawnPoint: this.respawnPoint } : {}),
       ...(worthSaving(normalizeStations([...this.stations])) ? { stations: normalizeStations([...this.stations]) } : {}),
