@@ -6,6 +6,7 @@ import { hasNutrition, normalizeNutrition } from '../engine/character/Food.ts';
 import { normalizeWellQuest, wellQuestStarted } from '../engine/quests/south/well/index.ts';
 import { normalizeRootsQuest, rootsQuestStarted } from '../engine/quests/center/roots/index.ts';
 import { normalizeEastExpedition, eastExpeditionStarted } from '../engine/quests/east/expedition/index.ts';
+import { normalizeEastBeacons, eastBeaconsStarted } from '../engine/quests/east/beacons/index.ts';
 import { normalizeMountSave } from '../engine/mounts/MountStable.ts';
 import { normalizeBank } from '../engine/character/center/bank/index.ts';
 import { normalizeStations, worthSaving } from '../engine/travel/fastTravel/index.ts';
@@ -57,6 +58,7 @@ export function loadLocalSave(): OfflineSave | null {
       ...(wellQuestStarted(normalizeWellQuest(save.wellQuest)) ? { wellQuest: normalizeWellQuest(save.wellQuest) } : {}),
       ...(rootsQuestStarted(normalizeRootsQuest(save.rootsQuest)) ? { rootsQuest: normalizeRootsQuest(save.rootsQuest) } : {}),
       ...(eastExpeditionStarted(normalizeEastExpedition(save.eastExpedition)) ? { eastExpedition: normalizeEastExpedition(save.eastExpedition) } : {}),
+      ...(eastBeaconsStarted(normalizeEastBeacons(save.eastBeacons)) ? { eastBeacons: normalizeEastBeacons(save.eastBeacons) } : {}),
       // O relógio da aventura volta com o save: os juros do banco contam por ele (ADR 0063).
       ...(clock > 0 ? { time: clock } : {}),
       ...(bank.balance > 0 ? { bank } : {}),
