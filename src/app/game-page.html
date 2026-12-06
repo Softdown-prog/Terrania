@@ -445,7 +445,7 @@
                   [class.is-empty]="item.quantity === 0" [class.is-selected]="hud.selectedBagId() === item.id"
                   [attr.data-rarity]="item.rarity ?? null"
                   (click)="hud.selectBagItem(item.id)">
-                  <span class="backpack-icon" [attr.data-kind]="item.kind"><app-item-icon [name]="item.icon" [set]="item.iconSet" /></span>
+                  <span class="backpack-icon" [attr.data-kind]="item.kind">@if (item.loot) { <app-loot-icon [name]="item.loot" /> } @else { <app-item-icon [name]="item.icon" [set]="item.iconSet" /> }</span>
                   <span class="backpack-name">{{ item.name }}</span>
                   @if (item.kind === 'coin') {
                     <b class="backpack-quantity" [attr.id]="'coinCount-' + item.id">{{ item.quantity }}</b>
@@ -459,7 +459,7 @@
             <div class="backpack-details" aria-live="polite">
               @if (hud.selectedBagItem(); as item) {
                 <div class="backpack-details-head">
-                  <span class="backpack-icon large" [attr.data-kind]="item.kind"><app-item-icon [name]="item.icon" [set]="item.iconSet" /></span>
+                  <span class="backpack-icon large" [attr.data-kind]="item.kind">@if (item.loot) { <app-loot-icon [name]="item.loot" /> } @else { <app-item-icon [name]="item.icon" [set]="item.iconSet" /> }</span>
                   <div>
                     <span class="dialog-kicker">{{ item.rarity === 'rare' ? 'ITEM RARO · REGIÃO SUL' : 'ITEM SELECIONADO' }}</span>
                     <h3 id="selectedBagName">{{ item.name }}</h3>
