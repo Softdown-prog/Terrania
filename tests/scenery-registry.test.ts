@@ -126,7 +126,8 @@ test("os tipos comuns continuam no scenery.ts e os regionais saíram dele", () =
   assert.equal(/(south\/(ruins|towers|city|decor)|center\/capital)\//.test(source), false, "scenery.ts não importa as peças de região cadastradas");
   assert.match(source, /regionPainterFor\(prop\.kind\)/);
   assert.match(source, /regional\(\{ ctx, prop, time, flip \}\)/);
-  assert.ok(source.split("\n").length < 400, "scenery.ts encolheu: " + source.split("\n").length + " linhas");
+  // Tamanho é uma recomendação global em file-size-budget.test.ts, não uma regra de gameplay.
+  // Não repetir o antigo teto local de 399 linhas, que penalizava arte detalhada.
 });
 
 test("o cadastro só conhece regiões: ele importa apenas dos pintores de região e cada pintor mora na pasta da sua peça", () => {
