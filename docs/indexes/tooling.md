@@ -16,7 +16,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/preview.mjs`](../../scripts/sprites3d/mounts/preview.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (149)
+## Todos os arquivos deste módulo (152)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -85,6 +85,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mist_specter.py`](../../scripts/sprites3d/mist_specter.py)
 - [`scripts/sprites3d/moss_slime.py`](../../scripts/sprites3d/moss_slime.py)
 - [`scripts/sprites3d/mountain_ghost.py`](../../scripts/sprites3d/mountain_ghost.py)
+- [`scripts/sprites3d/mounts/approvals/mountain-goat.preview-001.json`](../../scripts/sprites3d/mounts/approvals/mountain-goat.preview-001.json)
 - [`scripts/sprites3d/mounts/approvals/warhorse.preview-002.json`](../../scripts/sprites3d/mounts/approvals/warhorse.preview-002.json)
 - [`scripts/sprites3d/mounts/budgets/warhorse.json`](../../scripts/sprites3d/mounts/budgets/warhorse.json)
 - [`scripts/sprites3d/mounts/geometry/warhorse.json`](../../scripts/sprites3d/mounts/geometry/warhorse.json)
@@ -95,7 +96,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/preview.mjs`](../../scripts/sprites3d/mounts/preview.mjs)
 - [`scripts/sprites3d/mounts/provenance/warhorse.json`](../../scripts/sprites3d/mounts/provenance/warhorse.json)
 - [`scripts/sprites3d/mounts/recipes/warhorse.recipe.json`](../../scripts/sprites3d/mounts/recipes/warhorse.recipe.json)
+- [`scripts/sprites3d/mounts/references/mountain-goat.json`](../../scripts/sprites3d/mounts/references/mountain-goat.json)
 - [`scripts/sprites3d/mounts/references/warhorse.json`](../../scripts/sprites3d/mounts/references/warhorse.json)
+- [`scripts/sprites3d/mounts/review_board.mjs`](../../scripts/sprites3d/mounts/review_board.mjs)
 - [`scripts/sprites3d/mounts/sockets/warhorse.json`](../../scripts/sprites3d/mounts/sockets/warhorse.json)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 - [`scripts/sprites3d/preview.mjs`](../../scripts/sprites3d/preview.mjs)

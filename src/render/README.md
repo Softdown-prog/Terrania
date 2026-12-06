@@ -93,7 +93,7 @@ sem espelhar ou reaplicar a luz do estúdio. Assento 3D só com atlas compatíve
 o fallback conserva os offsets anteriores. O loader central limita o cache
 de montarias a dois atlas, trata falha sem repetir download por frame e libera
 as referências ao sair da partida. Critérios e limites no
-[ADR 0244](../../docs/adr/0244-montarias-3d-piloto-e-contrato.md).
+[ADR 0245](../../docs/adr/0245-montarias-3d-piloto-e-contrato.md).
 
 **Ruínas e lago negro do Sul (ADR 0017):** `south/ruins/` (um arquivo por peça) desenha as mesmas peças que a colisão usa (`world/southRuins.ts`), em duas camadas de profundidade (`back` e `front`) cacheadas por `scenery.ts`. O lago negro é desenhado em `terrain.ts` (paleta, margem de lama, juncos secos) e animado em `WorldRenderer.ts` com ondas e fio roxo no lugar da espuma branca.
 

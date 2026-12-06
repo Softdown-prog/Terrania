@@ -2,7 +2,7 @@
   "contract": "TERRANIA_MOUNT_RECIPE_V1",
   "assetId": "warhorse",
   "status": "candidate-not-approved",
-  "adr": "0244",
+  "adr": "0245",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
   "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
   "derivedFrom": {
@@ -258,7 +258,7 @@
       "scripts/sprites3d/mounts/kit/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab"
     },
     "sourceAdr": "0242",
-    "gameAdr": "0244"
+    "gameAdr": "0245"
   },
   "outputs": {
     "sheet": "public/mounts/warhorse.png",

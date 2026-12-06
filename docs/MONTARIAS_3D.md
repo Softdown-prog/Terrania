@@ -1,7 +1,7 @@
 # Montarias 3D — piloto do Cavalo de Batalha
 
 Pedido explícito do dono em 2026-12-06: depois do Oeste, pré-renderizar **todas
-as dez montarias** pelo CH Blender. O [ADR 0244](adr/0244-montarias-3d-piloto-e-contrato.md)
+as dez montarias** pelo CH Blender. O [ADR 0245](adr/0245-montarias-3d-piloto-e-contrato.md)
 registra essa evolução da regra anterior, que reservava o Blender aos monstros.
 Herói, equipamento, cenário e construções continuam procedurais.
 
@@ -146,7 +146,7 @@ O bob gravado a `moving=1` é corrigido para a amplitude atual e aplicado uma
 não se reconstrói amplitude contínua das pernas na aceleração/desaceleração.
 A correção vertical do sprite inteiro chega a 1,1 unidade; contato dos cascos,
 postura e parada devem ser vistos no jogo. Limites de PNG/RGBA e motivo no
-[ADR 0244](adr/0244-montarias-3d-piloto-e-contrato.md), com orçamento por espécie.
+[ADR 0245](adr/0245-montarias-3d-piloto-e-contrato.md), com orçamento por espécie.
 
 Regressões: `sprite-cell`, `sprite-render`, `sprite-loader` e `sprite-recipes`
 em `tests/mounts/`. No navegador, `tests/browser/mount-sprites.spec.ts` observa

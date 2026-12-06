@@ -1,4 +1,4 @@
-# ADR 0244 — Montarias 3D: piloto e contrato de oito direções
+# ADR 0245 — Montarias 3D: piloto e contrato de oito direções
 
 **Estado:** conversão autorizada pelo dono em 2026-12-06; prévia equina 002 e
 encaixe aceitos com “Ok vamos lá”. Integração exige validação no jogo.
@@ -74,3 +74,10 @@ autoria do cavalo aceita no CH continua byte a byte com seu metadado histórico
 0242. Na cópia carimbada do jogo, `adr` aponta para 0244 e `authoring.sourceAdr`
 guarda 0242; ao conferir o hash da autoria, o teste recompõe esse campo original.
 Nenhuma geometria, material, pose, PNG, aceite ou hash aprovado foi alterado.
+
+## Conciliação com main 675b3f4c
+
+A árvore verde já publicada usa 0243. O Oeste fica em 0244 e esta decisão
+em 0245. Autoria histórica equina 0242 e caprina 0244 permanece imutável no CH;
+a cópia carimbada aponta ao ADR atual por `authoring.gameAdr`, preservando o
+metadado original em `authoring.sourceAdr`. Não há mudança de render ou PNG.

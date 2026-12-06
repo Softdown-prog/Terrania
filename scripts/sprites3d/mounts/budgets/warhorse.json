@@ -1,7 +1,7 @@
 {
   "contract": "TERRANIA_MOUNT_ADMISSION_V1",
   "assetId": "warhorse",
-  "adr": "0244",
+  "adr": "0245",
   "maxPngBytes": 3000000,
   "maxDecodedRGBABytes": 20873216,
   "columns": 13,
