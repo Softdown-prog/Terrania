@@ -1,0 +1,84 @@
+{
+  "status": "integrity-verified-not-art-approved",
+  "run": 47606148502,
+  "sourceCommit": "e35dbe325d9874191a2001c628e2887acb7b7a73",
+  "sourceFingerprint": "842a5112ef05df7a915c775cfc36c66a24205cfe99122bf3acd91bb0f778c8ef",
+  "proxySha256": "19651c5f87ce021699efcd478a472e73539e8891a4c6735c34879b0aea3264c2",
+  "preflight": 104,
+  "rendered": 12,
+  "measurements": {
+    "front": {
+      "width": 28.0,
+      "heightAboveGround": 57.0,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "back": {
+      "width": 28.0,
+      "heightAboveGround": 82.0,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "side": {
+      "width": 88.5,
+      "heightAboveGround": 71.5,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "west": {
+      "width": 88.5,
+      "heightAboveGround": 71.5,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "frontSide": {
+      "width": 65.5,
+      "heightAboveGround": 62.0,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "frontWest": {
+      "width": 66.0,
+      "heightAboveGround": 62.0,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "backSide": {
+      "width": 65.5,
+      "heightAboveGround": 80.0,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    },
+    "backWest": {
+      "width": 65.5,
+      "heightAboveGround": 80.0,
+      "seatWorld": [
+        0.0,
+        -47.02028179168701
+      ]
+    }
+  },
+  "renderRun": "https://github.com/Softdown-prog/Ch_blender/actions/runs/47606148502",
+  "gameContractCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "visualApprovalReceived": false,
+  "checks": {
+    "mountSpriteCell": "3 pass",
+    "chPython": "6 pass",
+    "blender104Poses": "geometry, bone lengths and joint centers pass",
+    "scope": "12 proxy renders, not final atlas or gameplay"
+  }
+}
