@@ -376,9 +376,9 @@ export class Game {
     this.sim.expireDefeats(); // quem já podia voltar volta antes de a masmorra ser povoada (ADR 0029)
     this.cave=new CaveRoom(entrance,this.sim.player.hp,this.sim.player.maxHp,this.sim.defeated);
     this.cave.player.syncAdventureStateFrom(this.sim.player);
+    this.bringCompanion(this.cave);
     // Uma gruta costeira sorteada para ser masmorra inicia a missão; cavernas simples não.
     if (this.sim.eastExpedition.noteFloor(dungeonFor(entrance)?.id ?? null, this.cave.floorIndex)) this.save();
-    this.bringCompanion(this.cave);
     this.hud.setTravelNotice((this.parkedMount ? "Você desmontou: sua montaria espera aqui fora. " : "")+(entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
       ? ". Andar 1 de "+this.cave.floorCount+": "+this.cave.floorName+"."
       : ". O mapa agora acompanha o primeiro andar da caverna.")+gatherHint(this.cave));
@@ -399,8 +399,8 @@ export class Game {
     this.hud.setCombatTarget(null);
     this.hud.setBattleCreatures([],null);
     this.cave=next;
-    this.sim.eastExpedition.noteFloor(dungeonFor(next.floor.entrance)?.id ?? null, next.floorIndex);
     this.bringCompanion(next);
+    this.sim.eastExpedition.noteFloor(dungeonFor(next.floor.entrance)?.id ?? null, next.floorIndex);
     this.hud.setTravelNotice((move==="descend"?"Você desceu":"Você subiu")+" para o andar "+next.floorIndex+
       " de "+next.floorCount+": "+next.floorName+"."+gatherHint(next));
     this.save();
