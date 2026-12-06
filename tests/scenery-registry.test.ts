@@ -16,7 +16,7 @@ import { withDocument } from "./helpers/paintChunk.ts";
  */
 const SOUTH_KINDS = ["south-city", "south-decor", "south-ruin", "south-tower"];
 const CENTER_KINDS = ["center-capital"];
-const NORTH_KINDS = ["north-camp", "north-ruin"];
+const NORTH_KINDS = ["north-camp", "north-ruin", "north-ipe"];
 const COMMON_KINDS = ["tree", "rock", "arch", "sign", "fire", "house", "regional-landmark"];
 const noopPainter = (): void => undefined;
 
@@ -138,6 +138,6 @@ test("o cadastro só conhece regiões: ele importa apenas dos pintores de regiã
   const center = readFileSync("src/render/center/sceneryPainters.ts", "utf8");
   assert.deepEqual([...center.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["capital"]);
   const north = readFileSync("src/render/north/sceneryPainters.ts", "utf8");
-  assert.deepEqual([...north.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["camps", "ruins"]);
+  assert.deepEqual([...north.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["camps", "ruins", "trees"]);
   assert.match(registry, /const REGION_PAINTERS: readonly RegionPainters\[\] = \[SOUTH_SCENERY_PAINTERS, CENTER_SCENERY_PAINTERS, NORTH_SCENERY_PAINTERS\];/);
 });
