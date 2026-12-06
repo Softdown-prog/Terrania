@@ -10,6 +10,11 @@ paisagem. `manifest.json` registra dimensões, bytes, SHA-256, cenário e limite
 As imagens integrais foram copiadas sem edição. Inspeção das oito vistas nos
 dois perfis confirmou escala, encaixe, parada e orientação; não há flip do corpo.
 
+As imagens em paisagem foram atualizadas após corrigir o painel que encobria o
+herói. O assert de não sobreposição falhou antes do ajuste e passou em quatro
+repetições direcionadas (cavalo/bode, desktop/Android). O painel fica no rodapé,
+fora da área do personagem e dos controles; o manifesto registra essa revisão.
+
 O teste observa o `drawImage` real da folha: linhas/colunas, variação de passada,
 coluna zero após parar, uma requisição e reserva em falha de rede. O fixture é
 um save válido montado; movimento e ações passam pelos controles reais.

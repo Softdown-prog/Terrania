@@ -74,6 +74,16 @@ for(const heading of headings) test(`${label} 3D: ${heading.name}, passada, repo
     await page.setViewportSize({width:851,height:393});await page.clock.runFor(256);
     await expect(page.locator("canvas#game")).toBeVisible();
     await expect(page.locator("#mountStatus")).toContainText(name);
+    const canvas=(await page.locator("canvas#game").boundingBox())!;
+    const hero={x:canvas.x+canvas.width/2-65,y:canvas.y+canvas.height/2-95,width:130,height:110};
+    const panel=(await page.locator("#mountStatus").boundingBox())!;
+    const overlaps=(a:typeof panel,b:typeof panel):boolean=>
+      a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
+    expect(overlaps(panel,hero),"painel não pode encobrir herói e montaria em paisagem").toBe(false);
+    for(const selector of ["#joystick","#attack"]){
+      const control=page.locator(selector);
+      if(await control.isVisible())expect(overlaps(panel,(await control.boundingBox())!),`painel fora de ${selector}`).toBe(false);
+    }
     await page.screenshot({path:info.outputPath(`${assetId}-side-landscape.png`)});
   }
   const draws=await page.evaluate(()=>(window as unknown as Probe).mountSpriteDraws);

@@ -59,8 +59,8 @@
       ]
     },
     "android/mountain-goat-side-landscape.png": {
-      "sha256": "7cf44baac8ea7eb08caf7851b3810761877f7d61ea39ae29b005b08678040e5f",
-      "bytes": 1601192,
+      "sha256": "27dd519eb89f8bae5733ba222cb528ad047510a57b89c3380a4d60b3f45a449b",
+      "bytes": 1612344,
       "size": [
         2340,
         1081
@@ -83,8 +83,8 @@
       ]
     },
     "desktop/mountain-goat-side-landscape.png": {
-      "sha256": "3657eba84c38b604167491666e648d1cfc296041c88f8065cfe5da413b3b81b9",
-      "bytes": 356973,
+      "sha256": "f1b803aa24821b9b646728e68917abbd037dcae8a356ea917e5ae707c7f48805",
+      "bytes": 357609,
       "size": [
         851,
         393
@@ -292,5 +292,16 @@
     }
   },
   "newHeroes": "Ainda não recebidos. Cada herói novo deve passar por revisão de sela, mãos, pernas e sobreposição nas oito direções, em caminhada e repouso.",
-  "limitations": "Emulação não certifica aparelho físico. Herói composto depois da montaria, sem máscara de profundidade. Pernas em fases completas, bob corrigido até 1,1 unidade."
+  "limitations": "Emulação não certifica aparelho físico. Herói composto depois da montaria, sem máscara de profundidade. Pernas em fases completas, bob corrigido até 1,1 unidade.",
+  "landscapeRegression": {
+    "result": "4/4 repetições direcionadas passaram após a correção do HUD; rodada original de 50 casos preservada",
+    "before": "O novo assert de sobreposição falhou com o painel antigo em top:120px.",
+    "after": "Painel no rodapé em paisagem com altura até 500px, fora do herói, joystick e ataque.",
+    "viewportCSS": [
+      851,
+      393
+    ],
+    "module": "angular-site",
+    "css": "src/app/styles/mounts.css"
+  }
 }

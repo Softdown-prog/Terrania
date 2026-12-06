@@ -9,6 +9,11 @@ Os dois perfis cobrem oito direções em caminhada e repouso, carregamento únic
 ausência de espelhamento, falha de rede com painter de reserva e paisagem.
 A inspeção visual confirmou escala e encaixe nas oito vistas dos dois perfis.
 
+A revisão em paisagem encontrou o painel cobrindo o personagem. A nova
+regressão falhou antes do ajuste CSS e passou em 4/4 repetições das duas
+montarias e perfis. As imagens em paisagem são desta repetição: painel no
+rodapé, fora da área do herói, joystick e ataque. Detalhe no manifesto.
+
 A folha veio do final aprovado
 [47674579106](https://github.com/Softdown-prog/Ch_blender/actions/runs/47674579106):
 104 renders a 64 amostras, RGBA 2496×1536, 1359381 bytes. Receita, autoria,

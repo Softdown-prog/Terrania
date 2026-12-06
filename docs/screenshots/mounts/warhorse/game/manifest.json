@@ -219,8 +219,8 @@
       ]
     },
     "android/warhorse-side-landscape.png": {
-      "sha256": "048124e2a9993693b3436854624abc905474124e1bd9ba58acfb46035580b2a8",
-      "bytes": 1612299,
+      "sha256": "524c6bf4ac27f6db0a1ddfd8420350ab539cd9e31118e3a25a5ea46adf2b636b",
+      "bytes": 1624114,
       "size": [
         2340,
         1081
@@ -243,8 +243,8 @@
       ]
     },
     "desktop/warhorse-side-landscape.png": {
-      "sha256": "05289d3eb5baa15fb33d6eb59e79a35aaf137818c77f9e7f798fda401f3efe1b",
-      "bytes": 359088,
+      "sha256": "00f3d7c96377d1712b83c40cfd4a83eb6e9629305d287ed6eaa59dc0a2cbde15",
+      "bytes": 359887,
       "size": [
         851,
         393
@@ -296,5 +296,16 @@
   "artPreview": {
     "file": "procedural-art-preview.png",
     "sha256": "e7ce7e0b975ef2be4a8230b4307cbfe8803560f4d9b308c307cf798d200cb453"
+  },
+  "landscapeRegression": {
+    "result": "4/4 repetições direcionadas passaram após a correção do HUD; rodada original de 50 casos preservada",
+    "before": "O novo assert de sobreposição falhou com o painel antigo em top:120px.",
+    "after": "Painel no rodapé em paisagem com altura até 500px, fora do herói, joystick e ataque.",
+    "viewportCSS": [
+      851,
+      393
+    ],
+    "module": "angular-site",
+    "css": "src/app/styles/mounts.css"
   }
 }

@@ -91,3 +91,8 @@ independentemente antes de registrar o Bode no jogo.
 Heróis novos informados pelo dono ainda não foram recebidos. Os testes atuais
 não os certificam: a revisão deve incluir cada aparência nas oito direções,
 repouso e caminhada, verificando sela, mãos, pernas e sobreposição.
+
+O HUD da montaria em paisagem baixa fica no rodapé entre os controles, sem
+encobrir o personagem. A captura revelou a sobreposição antes ignorada pelo
+teste; a regressão de retângulos falhou antes do CSS e passou nos quatro
+casos cavalo/bode e desktop/Android. Nenhuma regra do motor foi alterada.

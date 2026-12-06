@@ -200,6 +200,13 @@ As 68 capturas das duas montarias foram inspecionadas e têm hashes versionados.
 Typecheck, arquitetura, build e bundle passaram; CI do novo head deve ser
 conferido no PR antes de integrar. Nenhum merge ou deploy realizado.
 
+A inspeção das capturas revelou o painel sobre o herói em paisagem, apesar do
+primeiro teste verde. O caso ganhou assert de não sobreposição e falhou com o
+CSS antigo. `mounts.css` agora coloca o painel no rodapé em telas de até 500px
+de altura, entre os controles: **4/4 repetições direcionadas passaram**, cavalo
+e bode em desktop/Android. As quatro capturas em paisagem e seus hashes foram
+atualizados. Os nove testes de CSS/layout/controle e o build/bundle passaram.
+
 ## Heróis novos e próximas montarias
 
 O dono informou que chegarão novos heróis jogáveis para revisão em outro fluxo.
