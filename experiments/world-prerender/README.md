@@ -1,6 +1,6 @@
 # Experimento isolado — cenário verde pré-renderizado
 
-**Status:** script de geração preparado; render real e comparação visual ainda não executados. **Não integrado ao jogo.**
+**Status:** protótipo e render real da árvore verde executados no GitHub Actions, com comparação A/B entre o sprite extraído do Canvas e a árvore 3D genuína. **Ainda não aprovado artisticamente e não integrado ao jogo.**
 
 ## Objetivo
 
@@ -26,3 +26,18 @@ Saída esperada: PNG RGBA 1024×1024, fundo transparente, 64 samples, câmera or
 6. Se aprovado artisticamente, propor ADR e um pipeline separado; **não fazer merge nem publicar** nesta fase.
 
 A decisão atual do projeto mantém cenário procedural. Esta branch apenas investiga uma alternativa, sem alterar essa decisão.
+
+## Árvore verde — teste visual e regressão (2026-12-06)
+
+O workflow [experimental-world-blender.yml](../../.github/workflows/experimental-world-blender.yml) usa Node 24 e Playwright para extrair uma árvore **real** do renderizador do Terrania. Depois renderiza `tree_identity_blender.py` com geometria 3D independente e publica três PNGs: referência do jogo, modelo 3D e painel lado a lado com escala nativa.
+
+A correção após o commit `95e6b5f` mantém o tronco parcialmente exposto e substitui folhas compridas e pontiagudas por folhas mais largas e próximas da copa. A geometria recebe ondulações suaves para quebrar o efeito de bolas perfeitas. `validate_tree_render.py` verifica os pixels marrons visíveis na parte inferior do **render efetivo** e falha se a folhagem voltar a esconder o tronco completamente. Isso é apenas uma regressão visual objetiva; não substitui inspeção humana dos PNGs.
+
+Para reproduzir localmente, após exportar a referência com `node experiments/world-prerender/export_native_world.mjs /tmp/terrania-native`, execute:
+
+```sh
+blender -b -t 2 --python-exit-code 1 --python experiments/world-prerender/tree_identity_blender.py -- /tmp/terrania-broadleaf-3d.png
+python3 experiments/world-prerender/validate_tree_render.py /tmp/terrania-broadleaf-3d.png  # requer Pillow
+```
+
+**Portão de decisão:** comparar a árvore renderizada ao lado da referência em 1:1 antes de aprovar ou pensar em integrar. A mudança continua restrita à branch experimental, sem alteração de gameplay, colisões ou assets de produção.

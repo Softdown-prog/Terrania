@@ -52,6 +52,9 @@ jobs:
           python3 -m venv /tmp/terrania-tree-venv
           /tmp/terrania-tree-venv/bin/pip install 'Pillow==11.3.0'
           /tmp/terrania-tree-venv/bin/python experiments/world-prerender/tree_comparison.py /tmp/terrania-native /tmp/terrania-tree-preview/terrania-broadleaf-3d.png /tmp/terrania-tree-preview
+      - name: Check actual rendered trunk visibility
+        run: |
+          /tmp/terrania-tree-venv/bin/python experiments/world-prerender/validate_tree_render.py /tmp/terrania-tree-preview/terrania-broadleaf-3d.png
       - name: Check PNGs and provenance
         run: |
           file /tmp/terrania-tree-preview/*.png

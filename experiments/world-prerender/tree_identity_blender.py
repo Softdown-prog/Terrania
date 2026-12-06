@@ -1,6 +1,6 @@
 """Terrania broadleaf tree: isolated TRUE 3D geometry candidate.
 Reconstructs the current Canvas broadleaf silhouette from src/render/scenery.ts.
-Model consists of tapered trunk, seven overlapping organic canopy volumes and
+Model consists of tapered trunk, nine overlapping organic canopy volumes and
 individually modeled leaf blades. No old PNG is mapped onto the new 3D tree.
 This is an ART EXPERIMENT, never an approved runtime asset.
 """
@@ -102,14 +102,14 @@ for k in range(11):
 # Columns: screen center X, projected vertical position, width, depth, Z.
 lobes = [
     # First lobe is the shadowed lower foliage skirt hiding the short trunk.
-    (4,-26,25,-.47,.97),
+    (4,-26,25,-.14,1.25),
     (-17,-34,18,-.21,1.43),
     (15,-42,20,-.13,1.75),
     (-3,-52,21,.06,2.17),
     (-18,-49,13,-.10,2.10),
     (7,-61,14,-.03,2.62),
-    (-13,-30,18,-.37,1.15),
-    (16,-30,18,-.31,1.31),
+    (-13,-30,18,-.12,1.37),
+    (16,-30,18,-.10,1.46),
     (-1,-43,22,-.16,1.78),
 ]
 canopies=[]
@@ -126,8 +126,9 @@ for idx,(px,py,pr,dy,z) in enumerate(lobes):
     for v in ob.data.vertices:
         vx,vy,vz=v.co
         angle=math.atan2(vy,vx)
-        wave=.045*math.sin(angle*7.0 + idx*1.9 + vz*4.2)
-        wave+=.022*math.sin(angle*13.0-vz*8.0+idx)
+        wave=.065*math.sin(angle*5.0 + idx*1.9 + vz*4.2)
+        wave+=.036*math.sin(angle*11.0-vz*8.0+idx)
+        wave+=.013*math.sin(angle*19.0+vz*12.0+idx*.8)
         w=1+wave
         v.co=(vx*rad*w,vy*ry*w,vz*rz*(1+.035*math.sin(vx*8+idx)))
     ob.data.materials.append(leaf_mats[3 if idx in (3, 5) else 2 if idx in (1, 4, 8) else 1])
@@ -150,10 +151,12 @@ for i in range(1008):
     outward=Vector((normal.x,normal.y,normal.z*.7)).normalized()
     a=Vector((-.75*outward.y,.75*outward.x,.5)).normalized()
     b=outward.cross(a).normalized()
-    blade_len=rng.uniform(.035,.085)
-    blade_w=rng.uniform(.025,.049)
-    tip=p+outward*blade_len + b*blade_len*.48
-    mid=p+outward*blade_len*.52+b*blade_len*.2
+    blade_len=rng.uniform(.035,.065)
+    blade_w=rng.uniform(.046,.078)
+    # Broad, shallow leaflets hug the billowing canopy instead of sticking out
+    # as thin spikes. Width exceeds projection from the canopy surface.
+    tip=p+outward*blade_len*.52 + b*blade_len*.16
+    mid=p+outward*blade_len*.32+b*blade_len*.09
     center=len(leaf_vertices)
     leaf_vertices.extend([p,mid+a*blade_w,tip,mid-a*blade_w,mid+outward*.025])
     leaf_faces.extend([(center,center+1,center+4),
