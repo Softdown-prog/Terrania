@@ -161,6 +161,8 @@ jobs:
         project: [desktop, android]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -171,7 +173,20 @@ jobs:
           npm ci --prefix server --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Playwright browser suite (${{ matrix.project }}) (no VPS)
-        run: npm run test:browser -- --project=${{ matrix.project }}
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BROWSER_PROJECT: ${{ matrix.project }}
+        run: |
+          scope=$(node scripts/ci/browser-scope.mjs)
+          echo "Escopo de navegador: $scope ($BROWSER_PROJECT)." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$scope" == south-render ]]; then
+            npm run test:browser -- --project="$BROWSER_PROJECT" 'tests/browser/(south-.*|session|classic-combat|character-controls)\.spec\.ts$'
+          elif [[ "$scope" == west-render ]]; then
+            npm run test:browser -- --project="$BROWSER_PROJECT" 'tests/browser/(west-sprites|summit-griffin|session|classic-combat|character-controls)\.spec\.ts$'
+          else
+            npm run test:browser -- --project="$BROWSER_PROJECT"
+          fi
       - name: Procedural art preview for visual review
         if: always() && matrix.project == 'desktop'
         run: npm run art:preview

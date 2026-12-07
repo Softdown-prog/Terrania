@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (210)
+## Todos os arquivos deste módulo (211)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -42,6 +42,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/art-preview.mjs`](../../scripts/art-preview.mjs)
 - [`scripts/bundle-budget.mjs`](../../scripts/bundle-budget.mjs)
 - [`scripts/check-published-frontend.mjs`](../../scripts/check-published-frontend.mjs)
+- [`scripts/ci/browser-scope.mjs`](../../scripts/ci/browser-scope.mjs)
 - [`scripts/emit-route-shells.mjs`](../../scripts/emit-route-shells.mjs)
 - [`scripts/index-project.mjs`](../../scripts/index-project.mjs)
 - [`scripts/mcp/navigator.mjs`](../../scripts/mcp/navigator.mjs)
