@@ -4,8 +4,10 @@ on:
   pull_request:
     paths:
       - 'src/qa/**'
+      - 'qa-autonomous/**'
       - 'scripts/qa-bot.mjs'
       - 'tests/qa-bot.test.ts'
+      - 'tests/qa-autonomous/**'
       - 'tests/qa-combat.test.ts'
       - 'tests/qa-natural.test.ts'
       - 'tests/qa-expedition.test.ts'
@@ -25,6 +27,16 @@ jobs:
           node-version: '24'
       - name: Run QA bot with real offline simulation
         run: node --experimental-strip-types scripts/qa-bot.mjs --strict > qa-bot-report.json
+      - name: Build isolated autonomous QA container
+        run: docker build -f qa-autonomous/Dockerfile -t terrania-qa-autonomous:ci .
+      - name: Run knight 100 container without network
+        run: |
+          docker run --rm --network none --read-only --cap-drop=ALL --pids-limit=128 --memory=512m terrania-qa-autonomous:ci > qa-autonomous-report.json
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const r = JSON.parse(fs.readFileSync("qa-autonomous-report.json", "utf8"));
+            if (r.status !== "passed" || r.combat.startingKnight?.level !== 100 || r.combat.kills !== 5) throw new Error("Autonomous QA knight 100 failed");
+          '
       - name: Show findings in GitHub summary
         if: always()
         run: |
@@ -65,5 +77,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: terrania-qa-bot-report
-          path: qa-bot-report.json
+          path: |
+            qa-bot-report.json
+            qa-autonomous-report.json
           retention-days: 7
