@@ -16,8 +16,16 @@ Os 33 moradores com aparência própria (vila, capital, Sul, Norte etc.) viram f
 
 `tests/creatures/npc-sprites.test.ts`: roster = lista do jogo = NPCs com aparência; registro do jogo = receita; cada folha existe, 768×384, RGBA 8 bits/canal, ≤1 MiB (ADR 0261) e bate com o carimbo; escolha de vista e de quadro; pintura só com a folha certa (senão devolve `false` e o desenho por código assume).
 
+## Refinação das silhuetas e passagem pelo CH Blender (2026-12-07)
+
+Pedido do dono: os moradores ainda pareciam clones. O modelo ganhou variação por papel no `roster.json` (altura 0,70 a 1,12, largura, tamanho da cabeça, curvatura das costas, barriga, ombreiras de aço, saia longa, capa, chapéu de aba, de mago, boné, mitra, lenço e turbante). Ex.: Pip e Zinha baixinhos de cabeça grande, Gorrak largo com ombreiras, Mirage curvada, Mestra Arcana e Sacerdotisa de saia longa com chapéu de mago e mitra.
+
+As 33 folhas foram renderizadas no **CH Blender do GitHub** (`Softdown-prog/Ch_blender`, branch `claude/terrania-npc-bakes`): um pedido V2 por morador (`<id>.npc-v2.001`), kit fixado em `16b52ce1`, Blender 5.3.0, 64 amostras, preflight de 32 poses com margem de 2 px, verificação de movimento e orçamento V2. Os 33 passaram. As folhas e as evidências (relatório e manifesto com SHA-256) foram publicadas no branch `terrania-bake-output` do Ch_blender; `scripts/sprites3d/install_ch_npcs.py` confere pedido, kit, Blender, amostras e SHA-256 de cada folha contra o relatório e o manifesto, reduz a folha do CH (sem paleta) a 80 cores e grava em `public/creatures/npcs/`. A receita guarda a origem em `chBake` e os hashes das folhas instaladas em `outputs.sheets`.
+
+O CH recusou duas coisas que o preview local não pegava, e as duas foram corrigidas no `npc.py`: o cajado do Gorrak e do Khemet saía do quadro (cortava o topo do sprite; agora o comprimento é limitado, e o Gorrak ficou em 1,12 porque o braço do aceno encostava no topo) e a caminhada de 6 quadros só tinha 3 poses distintas (agora 5).
+
 ## O que NÃO foi verificado
 
 - Nenhuma captura do jogo de verdade (desktop e Android, com o herói ao lado) para medir a escala dos NPCs ao lado do herói e das casas; o tamanho veio do desenho antigo (≈ 44 px do chão ao topo do cabelo), não de medição no jogo.
-- Prévia local no Blender 5.3 (`bpy`); as folhas não passaram pelo CH Blender (os artefatos de lá não podem ser baixados daqui). O validador do CH (`runtime_contract.py`) não foi rodado sobre elas.
+- A folha entregue pelo CH não tem paleta (150 KB em média); a redução a 80 cores é do jogo e não passa pelo validador do CH. O CH marca todas como `candidate-not-approved`: a aprovação visual no jogo continua pendente.
 - Adereços pequenos (frasco, lanterna, adaga) têm poucos pixels; o rosto tem poucos pixels no tamanho do jogo.

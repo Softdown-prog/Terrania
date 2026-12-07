@@ -13,7 +13,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (173)
+## Todos os arquivos deste módulo (174)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -96,6 +96,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/ice_elemental.py`](../../scripts/sprites3d/ice_elemental.py)
 - [`scripts/sprites3d/ice_giant.py`](../../scripts/sprites3d/ice_giant.py)
 - [`scripts/sprites3d/ice_troll.py`](../../scripts/sprites3d/ice_troll.py)
+- [`scripts/sprites3d/install_ch_npcs.py`](../../scripts/sprites3d/install_ch_npcs.py)
 - [`scripts/sprites3d/item_icons.py`](../../scripts/sprites3d/item_icons.py)
 - [`scripts/sprites3d/items/palettes.json`](../../scripts/sprites3d/items/palettes.json)
 - [`scripts/sprites3d/kit.py`](../../scripts/sprites3d/kit.py)
