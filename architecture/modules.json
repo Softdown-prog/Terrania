@@ -357,6 +357,7 @@
       ],
       "entrypoints": [
         "qa-autonomous/cli.mjs",
+        "qa-autonomous/browser-cli.mjs",
         "qa-autonomous/runner.mjs"
       ],
       "doc": "qa-autonomous/README.md",
