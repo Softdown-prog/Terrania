@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (400)
+## Todos os arquivos deste módulo (401)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -163,6 +163,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/chunk-prefetch.test.ts`](../../tests/chunk-prefetch.test.ts)
 - [`tests/chunk-steps.test.ts`](../../tests/chunk-steps.test.ts)
 - [`tests/chunk-timing.test.ts`](../../tests/chunk-timing.test.ts)
+- [`tests/ci/browser-scope.test.ts`](../../tests/ci/browser-scope.test.ts)
 - [`tests/classic-battle-list.test.ts`](../../tests/classic-battle-list.test.ts)
 - [`tests/classic-combat.test.ts`](../../tests/classic-combat.test.ts)
 - [`tests/classic-pursuit.test.ts`](../../tests/classic-pursuit.test.ts)
