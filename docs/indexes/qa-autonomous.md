@@ -2,7 +2,7 @@
 
 > Gerado automaticamente a partir de `architecture/modules.json`. Estado: **experimental** · Camada: **tooling**
 
-Contêiner isolado para missões de QA; piloto com o Cavaleiro nível 100, sem fila persistente nem VPS.
+Contêiner isolado para missões de QA; pilotos de caminhada local e Cavaleiro nível 100, sem fila persistente nem VPS.
 
 **Documentação de manutenção:** [`qa-autonomous/README.md`](../../qa-autonomous/README.md)
 
@@ -11,11 +11,13 @@ Contêiner isolado para missões de QA; piloto com o Cavaleiro nível 100, sem f
 - [`qa-autonomous/cli.mjs`](../../qa-autonomous/cli.mjs)
 - [`qa-autonomous/runner.mjs`](../../qa-autonomous/runner.mjs)
 
-## Todos os arquivos deste módulo (6)
+## Todos os arquivos deste módulo (8)
 
 - [`qa-autonomous/Dockerfile`](../../qa-autonomous/Dockerfile)
 - [`qa-autonomous/README.md`](../../qa-autonomous/README.md)
 - [`qa-autonomous/cli.mjs`](../../qa-autonomous/cli.mjs)
 - [`qa-autonomous/contract.mjs`](../../qa-autonomous/contract.mjs)
+- [`qa-autonomous/examples/go-to.json`](../../qa-autonomous/examples/go-to.json)
 - [`qa-autonomous/examples/knight-100.json`](../../qa-autonomous/examples/knight-100.json)
+- [`qa-autonomous/navigation.mjs`](../../qa-autonomous/navigation.mjs)
 - [`qa-autonomous/runner.mjs`](../../qa-autonomous/runner.mjs)

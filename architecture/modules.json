@@ -360,7 +360,7 @@
         "qa-autonomous/runner.mjs"
       ],
       "doc": "qa-autonomous/README.md",
-      "description": "Contêiner isolado para missões de QA; piloto com o Cavaleiro nível 100, sem fila persistente nem VPS."
+      "description": "Contêiner isolado para missões de QA; pilotos de caminhada local e Cavaleiro nível 100, sem fila persistente nem VPS."
     }
   ]
 }
