@@ -19,7 +19,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 
-## Todos os arquivos deste módulo (481)
+## Todos os arquivos deste módulo (482)
 
 - [`public/hero-sprites/masks/archer_locomotion_mask.png`](../../public/hero-sprites/masks/archer_locomotion_mask.png)
 - [`public/hero-sprites/masks/archer_shooting_mask.png`](../../public/hero-sprites/masks/archer_shooting_mask.png)
@@ -470,6 +470,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/spells/bolt.ts`](../../src/render/spells/bolt.ts)
 - [`src/render/spells/burst.ts`](../../src/render/spells/burst.ts)
 - [`src/render/spells/castPose.ts`](../../src/render/spells/castPose.ts)
+- [`src/render/sprites/npcSprites.ts`](../../src/render/sprites/npcSprites.ts)
 - [`src/render/sprites/spriteCell.ts`](../../src/render/sprites/spriteCell.ts)
 - [`src/render/sprites/spriteSheet.ts`](../../src/render/sprites/spriteSheet.ts)
 - [`src/render/staves.ts`](../../src/render/staves.ts)

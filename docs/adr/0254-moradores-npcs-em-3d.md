@@ -14,7 +14,7 @@ Os 33 moradores com aparência própria (vila, capital, Sul, Norte etc.) viram f
 
 ## Testes
 
-`tests/npc-sprites.test.ts`: roster = lista do jogo = NPCs com aparência; registro do jogo = receita; cada folha existe, 768×384, ≤250 KB e bate com o carimbo; escolha de vista e de quadro; pintura só com a folha certa (senão devolve `false` e o desenho por código assume).
+`tests/creatures/npc-sprites.test.ts`: roster = lista do jogo = NPCs com aparência; registro do jogo = receita; cada folha existe, 768×384, ≤250 KB e bate com o carimbo; escolha de vista e de quadro; pintura só com a folha certa (senão devolve `false` e o desenho por código assume).
 
 ## O que NÃO foi verificado
 

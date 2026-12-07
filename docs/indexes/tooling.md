@@ -13,7 +13,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (160)
+## Todos os arquivos deste módulo (164)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -101,6 +101,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mist_specter.py`](../../scripts/sprites3d/mist_specter.py)
 - [`scripts/sprites3d/moss_slime.py`](../../scripts/sprites3d/moss_slime.py)
 - [`scripts/sprites3d/mountain_ghost.py`](../../scripts/sprites3d/mountain_ghost.py)
+- [`scripts/sprites3d/npc.py`](../../scripts/sprites3d/npc.py)
+- [`scripts/sprites3d/npcs/npc.recipe.json`](../../scripts/sprites3d/npcs/npc.recipe.json)
+- [`scripts/sprites3d/npcs/roster.json`](../../scripts/sprites3d/npcs/roster.json)
 - [`scripts/sprites3d/poison_scout_toad.py`](../../scripts/sprites3d/poison_scout_toad.py)
 - [`scripts/sprites3d/preview.mjs`](../../scripts/sprites3d/preview.mjs)
 - [`scripts/sprites3d/recipes/arctic-fox.recipe.json`](../../scripts/sprites3d/recipes/arctic-fox.recipe.json)
@@ -156,6 +159,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/snow_berserker.py`](../../scripts/sprites3d/snow_berserker.py)
 - [`scripts/sprites3d/snow_golem.py`](../../scripts/sprites3d/snow_golem.py)
 - [`scripts/sprites3d/snow_hare.py`](../../scripts/sprites3d/snow_hare.py)
+- [`scripts/sprites3d/stamp_npcs.py`](../../scripts/sprites3d/stamp_npcs.py)
 - [`scripts/sprites3d/stamp_recipe.py`](../../scripts/sprites3d/stamp_recipe.py)
 - [`scripts/sprites3d/studio/terrania_creature_studio_v1.json`](../../scripts/sprites3d/studio/terrania_creature_studio_v1.json)
 - [`scripts/sprites3d/tundra_mammoth.py`](../../scripts/sprites3d/tundra_mammoth.py)

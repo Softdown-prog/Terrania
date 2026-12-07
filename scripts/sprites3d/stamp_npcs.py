@@ -1,7 +1,7 @@
 """Carimba em npcs/npc.recipe.json o resultado das 33 folhas de NPC (bytes e sha256 de cada uma) e a versão do Blender.
 
 Uso (depois de copiar as folhas para public/creatures/npcs/):  python3 scripts/sprites3d/stamp_npcs.py 5.3.0
-O teste tests/npc-sprites.test.ts compara o carimbo com os arquivos de verdade. Não precisa de bpy (só o python do sistema).
+O teste tests/creatures/npc-sprites.test.ts compara o carimbo com os arquivos de verdade. Não precisa de bpy (só o python do sistema).
 """
 import hashlib, json, os, sys
 
