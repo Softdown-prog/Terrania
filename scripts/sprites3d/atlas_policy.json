@@ -1,0 +1,9 @@
+{
+  "contract": "TERRANIA_SPRITE_ATLAS_POLICY_V1",
+  "maxSheetBytes": 1048576,
+  "maxTotalCreatureBytes": 12582912,
+  "maxDecodedSheetBytes": 8388608,
+  "defaultColorMode": "RGBA",
+  "paletteReduction": "explicit-opt-in-only",
+  "pngOptimization": "lossless"
+}
