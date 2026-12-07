@@ -165,9 +165,10 @@ cyl('buckle', (0, -.43 * w, BZ(1.06)), .07, .02, M['trim'], rot=(math.pi / 2, 0,
 # ---- adereço na mão direita do desenho (+X) ----
 PR = B.ELB[1]; hx = .55 * w; pr = L.get('prop', 'staff')
 if pr == 'staff':
-    cyl('shaft', (hx, 0, BZ(1.45)), .045, 2.9 * h, M['wood'], parent=PR, verts=10)
-    sphere('orb', (hx, 0, BZ(2.98)), (.19, .19, .19), M['accent'], sub=3, parent=PR)
-    for k in range(3): cone(f'claw{k}', (hx + math.cos(k * 2.1) * .17, math.sin(k * 2.1) * .17, BZ(2.86)), .04, .0, .22, M['wood'], parent=PR, verts=5, flat=False)
+    SL = min(2.9 * h, 2.8)   # o cajado não passa do quadro da câmera (o CH Blender recusa o corte: margem de 2 px)
+    cyl('shaft', (hx, 0, SL / 2), .045, SL, M['wood'], parent=PR, verts=10)
+    sphere('orb', (hx, 0, SL + .08), (.19, .19, .19), M['accent'], sub=3, parent=PR)
+    for k in range(3): cone(f'claw{k}', (hx + math.cos(k * 2.1) * .17, math.sin(k * 2.1) * .17, SL - .04), .04, .0, .22, M['wood'], parent=PR, verts=5, flat=False)
 elif pr == 'scroll':
     cyl('roll', (hx, -.12, BZ(1.08)), .1, .6, M['paper'], rot=(0, .9, .0), parent=PR, verts=14)
     for e in (-1, 1): cyl(f'rollend{e}', (hx + e * .21, -.12, BZ(1.08) + e * .17), .115, .05, M['trim'], rot=(0, .9, 0), parent=PR, verts=14)
