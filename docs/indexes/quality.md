@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (382)
+## Todos os arquivos deste módulo (384)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -329,6 +329,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-ice-giant.test.ts`](../../tests/regions/north-ice-giant.test.ts)
 - [`tests/regions/north-ice-ruins.test.ts`](../../tests/regions/north-ice-ruins.test.ts)
 - [`tests/regions/north-ice-troll.test.ts`](../../tests/regions/north-ice-troll.test.ts)
+- [`tests/regions/north-ipe.test.ts`](../../tests/regions/north-ipe.test.ts)
 - [`tests/regions/north-lakes.test.ts`](../../tests/regions/north-lakes.test.ts)
 - [`tests/regions/north-leopard-seal.test.ts`](../../tests/regions/north-leopard-seal.test.ts)
 - [`tests/regions/north-mist-specter.test.ts`](../../tests/regions/north-mist-specter.test.ts)
@@ -345,6 +346,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/regions/north-traveler-camp.test.ts`](../../tests/regions/north-traveler-camp.test.ts)
 - [`tests/regions/north-tundra-mammoth.test.ts`](../../tests/regions/north-tundra-mammoth.test.ts)
 - [`tests/render/scenery/broadleaf3d.test.ts`](../../tests/render/scenery/broadleaf3d.test.ts)
+- [`tests/render/scenery/ipe-amarelo.test.ts`](../../tests/render/scenery/ipe-amarelo.test.ts)
 - [`tests/respawn.test.ts`](../../tests/respawn.test.ts)
 - [`tests/rider-motion.test.ts`](../../tests/rider-motion.test.ts)
 - [`tests/roads.test.ts`](../../tests/roads.test.ts)
