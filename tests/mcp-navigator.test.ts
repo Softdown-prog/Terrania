@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {spawnSync} from "node:child_process";
-import {mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync} from "node:fs";
+import {mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync, readFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {createNavigator} from "../scripts/mcp/navigator.mjs";
@@ -11,7 +11,9 @@ const nav = createNavigator();
 
 test("MCP lista catálogo real e não confunde produção com laboratório", () => {
   const all = nav.list_modules();
-  assert.equal(all.total, 19);
+  const registered = JSON.parse(readFileSync("architecture/modules.json", "utf8"));
+  assert.equal(all.total, registered.modules.length);
+  assert.equal(all.modules.find(m => m.id === "qa-autonomous")?.status, "experimental");
   assert.equal(all.modules.find(m=>m.id==="npcs")?.status,"active");
   assert.equal(all.modules.find(m => m.id === "monsters")?.status, "active");
   assert.equal(all.modules.find(m => m.id === "node-server")?.status, "active");
