@@ -485,4 +485,5 @@ def main():
     json.dump(index, open(os.path.join(out, 'looks.index.json'), 'w'))
 
 
-main()
+if __name__ == '__main__':
+    main()

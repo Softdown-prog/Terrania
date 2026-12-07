@@ -27,8 +27,12 @@ export const toad = (ctx:CanvasRenderingContext2D,c:Ramp,t:number):void => {
 /** Paleta e renderizador próprios desta espécie. */
 import { renderWave2Frame } from "../../shared/wave2Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import type { Palette } from "../../shared/southGeometry.ts";
 const CREATURE_PALETTE: Ramp = {"base":"#779655","dark":"#44476c","light":"#c5c88a","accent":"#a45ac7","eyes":"#f6db74"};
+const SPRITE_PALETTE: Palette = {base:"#779655",light:"#c5c88a",dark:"#44476c",accent:"#a45ac7",eye:"#f6db74",extra:"#e8c34a"};
 export function renderPoisonScoutToadCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, SPRITE_PALETTE, sx, sy, time)) return;
   renderWave2Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,toad);
 }
