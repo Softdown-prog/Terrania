@@ -13,7 +13,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (163)
+## Todos os arquivos deste módulo (166)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -45,6 +45,9 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/routes.json`](../../scripts/routes.json)
 - [`scripts/scenery3d/broadleaf.py`](../../scripts/scenery3d/broadleaf.py)
 - [`scripts/scenery3d/export_broadleaf.py`](../../scripts/scenery3d/export_broadleaf.py)
+- [`scripts/scenery3d/export_ipe_amarelo.py`](../../scripts/scenery3d/export_ipe_amarelo.py)
+- [`scripts/scenery3d/ipe-amarelo.recipe.json`](../../scripts/scenery3d/ipe-amarelo.recipe.json)
+- [`scripts/scenery3d/ipe_amarelo.py`](../../scripts/scenery3d/ipe_amarelo.py)
 - [`scripts/sprites3d/README.md`](../../scripts/sprites3d/README.md)
 - [`scripts/sprites3d/add_west.py`](../../scripts/sprites3d/add_west.py)
 - [`scripts/sprites3d/arctic_fox.py`](../../scripts/sprites3d/arctic_fox.py)
