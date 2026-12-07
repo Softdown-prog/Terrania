@@ -14,7 +14,7 @@ export const BOW_FULL_DRAW = 7.5;
  * 0 deixa a corda esticada de ponta a ponta e sem flecha; acima de 0 a corda recua em ponta, as pontas do arco cedem um pouco e a flecha aparece encaixada.
  * Cores da ficha do arco (`visual`), então cada arco novo já ganha o dele. Quem desenha gira e espelha para o lado em que o herói olha.
  */
-export function drawBow(ctx: CanvasRenderingContext2D, bow: BowId, draw: number, tone: (color: string) => string): void {
+export function drawBow(ctx: CanvasRenderingContext2D, bow: BowId, draw: number, tone: (color: string) => string, nocked = true): void {
   const v = BOWS[bow].visual, d = Math.max(0, Math.min(1, Number.isFinite(draw) ? draw : 0));
   const tip = BOW_TIP_X - d * 1.1 + v.flick, half = BOW_HALF * v.length, belly = BOW_BELLY, pull = BOW_TIP_X + v.flick - BOW_FULL_DRAW * d;  // o comprimento e o coice das pontas vêm da ficha do arco; em repouso a corda é reta de ponta a ponta
   const limb = (): void => {
@@ -32,7 +32,7 @@ export function drawBow(ctx: CanvasRenderingContext2D, bow: BowId, draw: number,
   ctx.strokeStyle = tone(v.string); ctx.lineWidth = 0.9;
   ctx.beginPath(); ctx.moveTo(tip, -half + 0.4); ctx.lineTo(pull, 0); ctx.lineTo(tip, half - 0.4); ctx.stroke();
   // a flecha encaixada, só com a corda puxada
-  if (d > 0.04) drawNockedArrow(ctx, pull, belly + 7, tone);
+  if (nocked && d > 0.04) drawNockedArrow(ctx, pull, belly + 7, tone);
   // empunhadura de couro com duas cintas, e as pontas do arco
   ctx.fillStyle = tone(v.wrap); ctx.fillRect(belly - 1.9, -3, 3.8, 6);
   ctx.strokeStyle = tone(v.wrapDark); ctx.lineWidth = 0.7;

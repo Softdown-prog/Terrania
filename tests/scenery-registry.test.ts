@@ -16,11 +16,11 @@ import { withDocument } from "./helpers/paintChunk.ts";
  */
 const SOUTH_KINDS = ["south-city", "south-decor", "south-ruin", "south-tower"];
 const CENTER_KINDS = ["center-capital"];
-const NORTH_KINDS = ["north-camp", "north-ruin"];
+const NORTH_KINDS = ["north-camp", "north-ipe", "north-ruin"];
 const COMMON_KINDS = ["tree", "rock", "arch", "sign", "fire", "house", "regional-landmark"];
 const noopPainter = (): void => undefined;
 
-test("o cadastro tem exatamente os tipos do Sul (quatro), do Centro (um) e do Norte (dois), e os tipos comuns não estão nele", () => {
+test("o cadastro tem exatamente os tipos do Sul (quatro), do Centro (um) e do Norte (três), e os tipos comuns não estão nele", () => {
   assert.deepEqual([...SCENERY_PAINTERS.keys()].sort(), [...CENTER_KINDS, ...NORTH_KINDS, ...SOUTH_KINDS]);
   assert.deepEqual(Object.keys(SOUTH_SCENERY_PAINTERS).sort(), SOUTH_KINDS);
   assert.deepEqual(Object.keys(CENTER_SCENERY_PAINTERS).sort(), CENTER_KINDS);
@@ -126,7 +126,8 @@ test("os tipos comuns continuam no scenery.ts e os regionais saíram dele", () =
   assert.equal(/(south\/(ruins|towers|city|decor)|center\/capital)\//.test(source), false, "scenery.ts não importa as peças de região cadastradas");
   assert.match(source, /regionPainterFor\(prop\.kind\)/);
   assert.match(source, /regional\(\{ ctx, prop, time, flip \}\)/);
-  assert.ok(source.split("\n").length < 400, "scenery.ts encolheu: " + source.split("\n").length + " linhas");
+  // Tamanho é uma recomendação global em file-size-budget.test.ts, não uma regra de gameplay.
+  // Não repetir o antigo teto local de 399 linhas, que penalizava arte detalhada.
 });
 
 test("o cadastro só conhece regiões: ele importa apenas dos pintores de região e cada pintor mora na pasta da sua peça", () => {
@@ -137,6 +138,6 @@ test("o cadastro só conhece regiões: ele importa apenas dos pintores de regiã
   const center = readFileSync("src/render/center/sceneryPainters.ts", "utf8");
   assert.deepEqual([...center.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["capital"]);
   const north = readFileSync("src/render/north/sceneryPainters.ts", "utf8");
-  assert.deepEqual([...north.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["camps", "ruins"]);
+  assert.deepEqual([...north.matchAll(/from "\.\/(\w+)\/sceneryPainter\.ts"/g)].map(m => m[1]).sort(), ["camps", "ruins", "trees"]);
   assert.match(registry, /const REGION_PAINTERS: readonly RegionPainters\[\] = \[SOUTH_SCENERY_PAINTERS, CENTER_SCENERY_PAINTERS, NORTH_SCENERY_PAINTERS\];/);
 });

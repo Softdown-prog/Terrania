@@ -1,0 +1,1309 @@
+{
+ "names": 154,
+ "looks": [
+  {
+   "shape": "blade",
+   "palette": {
+    "a": "#8a929a",
+    "b": "#4c535b",
+    "c": "#d4dade"
+   },
+   "names": [
+    "Adaga Enferrujada"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#5fae48",
+    "b": "#37762f",
+    "c": "#b0e690"
+   },
+   "names": [
+    "Antídoto Natural",
+    "Seiva Viva"
+   ]
+  },
+  {
+   "shape": "spear",
+   "palette": {
+    "a": "#e6dcc2",
+    "b": "#a79a78",
+    "c": "#fffaea"
+   },
+   "names": [
+    "Anzol de Osso",
+    "Lança de Osso"
+   ]
+  },
+  {
+   "shape": "stone",
+   "palette": {
+    "a": "#dcbc78",
+    "b": "#9a7a42",
+    "c": "#f6e4b4"
+   },
+   "names": [
+    "Argila Ressecada"
+   ]
+  },
+  {
+   "shape": "wing",
+   "palette": {
+    "a": "#544d5e",
+    "b": "#2a2531",
+    "c": "#948aa2"
+   },
+   "names": [
+    "Asa de Morcego"
+   ]
+  },
+  {
+   "shape": "crystal",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Bloco de Gelo Eterno",
+    "Cristal Boreal",
+    "Cristal de Geada",
+    "Lasca de Gelo Azul"
+   ]
+  },
+  {
+   "shape": "bag",
+   "palette": {
+    "a": "#a8703c",
+    "b": "#684020",
+    "c": "#d9a266"
+   },
+   "names": [
+    "Bolsa de Sementes"
+   ]
+  },
+  {
+   "shape": "bag",
+   "palette": {
+    "a": "#544d5e",
+    "b": "#2a2531",
+    "c": "#948aa2"
+   },
+   "names": [
+    "Bolsa de Tinta Abissal"
+   ]
+  },
+  {
+   "shape": "bracelet",
+   "palette": {
+    "a": "#a8703c",
+    "b": "#684020",
+    "c": "#d9a266"
+   },
+   "names": [
+    "Bracelete de Couro"
+   ]
+  },
+  {
+   "shape": "club",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Cacete de Gelo"
+   ]
+  },
+  {
+   "shape": "shell",
+   "palette": {
+    "a": "#6f4a30",
+    "b": "#3d2616",
+    "c": "#a07650"
+   },
+   "names": [
+    "Carapaça Seca",
+    "Placa Quitinosa"
+   ]
+  },
+  {
+   "shape": "shell",
+   "palette": {
+    "a": "#9a6b3c",
+    "b": "#5c3b1d",
+    "c": "#cf9a5c"
+   },
+   "names": [
+    "Carapaça de Raiz"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Carne Congelada"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#c8473f",
+    "b": "#86281f",
+    "c": "#f4948a"
+   },
+   "names": [
+    "Carne Fibrosa",
+    "Carne Magra",
+    "Carne Nobre",
+    "Carne de Caça"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#d98a8e",
+    "b": "#9a4f5a",
+    "c": "#ffd3d4"
+   },
+   "names": [
+    "Carne Gorda",
+    "Carne de Lebre"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#6f4a30",
+    "b": "#3d2616",
+    "c": "#a07650"
+   },
+   "names": [
+    "Carne Seca"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#8a5a3a",
+    "b": "#52321c",
+    "c": "#c28a5e"
+   },
+   "names": [
+    "Carne de Javali"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#e8672a",
+    "b": "#a22e14",
+    "c": "#ffbb6a"
+   },
+   "names": [
+    "Carne de Siri"
+   ]
+  },
+  {
+   "shape": "stone",
+   "palette": {
+    "a": "#a09a94",
+    "b": "#625d58",
+    "c": "#d6d0c8"
+   },
+   "names": [
+    "Carvão Mineral",
+    "Pedra Bruta",
+    "Pedra Polida"
+   ]
+  },
+  {
+   "shape": "tail",
+   "palette": {
+    "a": "#d98a8e",
+    "b": "#9a4f5a",
+    "c": "#ffd3d4"
+   },
+   "names": [
+    "Cauda Felpuda",
+    "Rabo de Rato",
+    "Rabo de Rato Gigante"
+   ]
+  },
+  {
+   "shape": "cap",
+   "palette": {
+    "a": "#c8473f",
+    "b": "#86281f",
+    "c": "#f4948a"
+   },
+   "names": [
+    "Chapéu de Cogumelo"
+   ]
+  },
+  {
+   "shape": "horn",
+   "palette": {
+    "a": "#f0e0b4",
+    "b": "#b09a62",
+    "c": "#fffbe6"
+   },
+   "names": [
+    "Chifre de Víbora Polido"
+   ]
+  },
+  {
+   "shape": "club",
+   "palette": {
+    "a": "#e6dcc2",
+    "b": "#a79a78",
+    "c": "#fffaea"
+   },
+   "names": [
+    "Clava de Osso",
+    "Totem de Osso"
+   ]
+  },
+  {
+   "shape": "cap",
+   "palette": {
+    "a": "#48c8c8",
+    "b": "#23838c",
+    "c": "#aaf4ee"
+   },
+   "names": [
+    "Cogumelo Luminoso"
+   ]
+  },
+  {
+   "shape": "necklace",
+   "palette": {
+    "a": "#e6dcc2",
+    "b": "#a79a78",
+    "c": "#fffaea"
+   },
+   "names": [
+    "Colar de Dentes"
+   ]
+  },
+  {
+   "shape": "necklace",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Colar de Presas Geladas"
+   ]
+  },
+  {
+   "shape": "crystal",
+   "palette": {
+    "a": "#4f8fd8",
+    "b": "#2b5a9c",
+    "c": "#aad2fa"
+   },
+   "names": [
+    "Coral Energizado",
+    "Cristal Elemental",
+    "Fragmento de Runa"
+   ]
+  },
+  {
+   "shape": "heart",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Coração Gélido"
+   ]
+  },
+  {
+   "shape": "heart",
+   "palette": {
+    "a": "#a09a94",
+    "b": "#625d58",
+    "c": "#d6d0c8"
+   },
+   "names": [
+    "Coração de Argila Rachada"
+   ]
+  },
+  {
+   "shape": "heart",
+   "palette": {
+    "a": "#9a6b3c",
+    "b": "#5c3b1d",
+    "c": "#cf9a5c"
+   },
+   "names": [
+    "Coração de Madeira"
+   ]
+  },
+  {
+   "shape": "rope",
+   "palette": {
+    "a": "#f0e0b4",
+    "b": "#b09a62",
+    "c": "#fffbe6"
+   },
+   "names": [
+    "Corda de Tendão"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#6f4a30",
+    "b": "#3d2616",
+    "c": "#a07650"
+   },
+   "names": [
+    "Couro Grosso",
+    "Couro Pesado"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#5fae48",
+    "b": "#37762f",
+    "c": "#b0e690"
+   },
+   "names": [
+    "Couro de Cobra",
+    "Pele de Cipó"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Couro Ártico",
+    "Pele Gelada de Troll"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#f0c050",
+    "b": "#a8741e",
+    "c": "#fff0a0"
+   },
+   "names": [
+    "Dente Dourado de Roedor"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Dente Gelado",
+    "Marfim Glacial"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Dente de Foca",
+    "Presa de Morsa"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#e6dcc2",
+    "b": "#a79a78",
+    "c": "#fffaea"
+   },
+   "names": [
+    "Dente de Roedor",
+    "Presa Afiada",
+    "Presa Pequena",
+    "Presa de Dragão Jovem"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#dcbc78",
+    "b": "#9a7a42",
+    "c": "#f6e4b4"
+   },
+   "names": [
+    "Dente de Verme"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Ectoplasma Congelado",
+    "Essência de Gelo"
+   ]
+  },
+  {
+   "shape": "helm",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Elmo Congelado"
+   ]
+  },
+  {
+   "shape": "leaf",
+   "palette": {
+    "a": "#5fae48",
+    "b": "#37762f",
+    "c": "#b0e690"
+   },
+   "names": [
+    "Erva do Pântano",
+    "Espinho Verde",
+    "Polpa de Cacto Hidratante"
+   ]
+  },
+  {
+   "shape": "scale",
+   "palette": {
+    "a": "#4f8fd8",
+    "b": "#2b5a9c",
+    "c": "#aad2fa"
+   },
+   "names": [
+    "Escama Azulada"
+   ]
+  },
+  {
+   "shape": "scale",
+   "palette": {
+    "a": "#f2d34a",
+    "b": "#9a7d1c",
+    "c": "#fff5a8"
+   },
+   "names": [
+    "Escama Condutora"
+   ]
+  },
+  {
+   "shape": "scale",
+   "palette": {
+    "a": "#e8672a",
+    "b": "#a22e14",
+    "c": "#ffbb6a"
+   },
+   "names": [
+    "Escama Incandescente",
+    "Escama Vulcânica"
+   ]
+  },
+  {
+   "shape": "scale",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Escama de Gelo"
+   ]
+  },
+  {
+   "shape": "shield",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Escudo de Gelo Rachado"
+   ]
+  },
+  {
+   "shape": "blade",
+   "palette": {
+    "a": "#d98a8e",
+    "b": "#9a4f5a",
+    "c": "#ffd3d4"
+   },
+   "names": [
+    "Espada de Coral Rara"
+   ]
+  },
+  {
+   "shape": "spores",
+   "palette": {
+    "a": "#f0e0b4",
+    "b": "#b09a62",
+    "c": "#fffbe6"
+   },
+   "names": [
+    "Esporos de Cogumelo"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Essência de Nevoeiro",
+    "Névoa Engarrafada"
+   ]
+  },
+  {
+   "shape": "crystal",
+   "palette": {
+    "a": "#48c8c8",
+    "b": "#23838c",
+    "c": "#aaf4ee"
+   },
+   "names": [
+    "Estilhaço Eterno",
+    "Fragmento de Coral"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#6f4a30",
+    "b": "#3d2616",
+    "c": "#a07650"
+   },
+   "names": [
+    "Ferrão Quitinoso"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#c8473f",
+    "b": "#86281f",
+    "c": "#f4948a"
+   },
+   "names": [
+    "Ferrão de Cristal Rubro"
+   ]
+  },
+  {
+   "shape": "web",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Fio de Teia"
+   ]
+  },
+  {
+   "shape": "spear",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Flecha de Gelo"
+   ]
+  },
+  {
+   "shape": "spear",
+   "palette": {
+    "a": "#c4ccd4",
+    "b": "#7c8794",
+    "c": "#f4f8fb"
+   },
+   "names": [
+    "Flecha de Prata do Oásis"
+   ]
+  },
+  {
+   "shape": "flower",
+   "palette": {
+    "a": "#d98a8e",
+    "b": "#9a4f5a",
+    "c": "#ffd3d4"
+   },
+   "names": [
+    "Flor do Deserto"
+   ]
+  },
+  {
+   "shape": "claw",
+   "palette": {
+    "a": "#e6dcc2",
+    "b": "#a79a78",
+    "c": "#fffaea"
+   },
+   "names": [
+    "Garra Afiada",
+    "Garra de Cristal"
+   ]
+  },
+  {
+   "shape": "gel",
+   "palette": {
+    "a": "#5fae48",
+    "b": "#37762f",
+    "c": "#b0e690"
+   },
+   "names": [
+    "Gel Esverdeado",
+    "gel"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#e8672a",
+    "b": "#a22e14",
+    "c": "#ffbb6a"
+   },
+   "names": [
+    "Glândula de Brasa"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#9a68c8",
+    "b": "#5b3a88",
+    "c": "#d4b4f4"
+   },
+   "names": [
+    "Glândula de Veneno",
+    "Seiva Tóxica",
+    "Veneno Destilado"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#f0e0b4",
+    "b": "#b09a62",
+    "c": "#fffbe6"
+   },
+   "names": [
+    "Gordura de Morsa"
+   ]
+  },
+  {
+   "shape": "gel",
+   "palette": {
+    "a": "#9a68c8",
+    "b": "#5b3a88",
+    "c": "#d4b4f4"
+   },
+   "names": [
+    "Gosma Tóxica"
+   ]
+  },
+  {
+   "shape": "pile",
+   "palette": {
+    "a": "#544d5e",
+    "b": "#2a2531",
+    "c": "#948aa2"
+   },
+   "names": [
+    "Guano Seco"
+   ]
+  },
+  {
+   "shape": "cloth",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Lençol Gelado"
+   ]
+  },
+  {
+   "shape": "gel",
+   "palette": {
+    "a": "#f0c050",
+    "b": "#a8741e",
+    "c": "#fff0a0"
+   },
+   "names": [
+    "Lágrima de Miragem"
+   ]
+  },
+  {
+   "shape": "blade",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Lâmina Gélida"
+   ]
+  },
+  {
+   "shape": "axe",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Machado de Gelo"
+   ]
+  },
+  {
+   "shape": "log",
+   "palette": {
+    "a": "#9a6b3c",
+    "b": "#5c3b1d",
+    "c": "#cf9a5c"
+   },
+   "names": [
+    "Madeira Antiga",
+    "Tora de Madeira Seca"
+   ]
+  },
+  {
+   "shape": "log",
+   "palette": {
+    "a": "#74803c",
+    "b": "#454d22",
+    "c": "#aab75e"
+   },
+   "names": [
+    "Madeira Encharcada"
+   ]
+  },
+  {
+   "shape": "cloth",
+   "palette": {
+    "a": "#dcbc78",
+    "b": "#9a7a42",
+    "c": "#f6e4b4"
+   },
+   "names": [
+    "Mapa Rasgado do Tesouro Perdido"
+   ]
+  },
+  {
+   "shape": "stone",
+   "palette": {
+    "a": "#8a929a",
+    "b": "#4c535b",
+    "c": "#d4dade"
+   },
+   "names": [
+    "Minério de Ferro Bruto"
+   ]
+  },
+  {
+   "shape": "coins",
+   "palette": {
+    "a": "#6f4a30",
+    "b": "#3d2616",
+    "c": "#a07650"
+   },
+   "names": [
+    "Moedas Antigas"
+   ]
+  },
+  {
+   "shape": "coins",
+   "palette": {
+    "a": "#e2813a",
+    "b": "#a24c1a",
+    "c": "#ffc18a"
+   },
+   "names": [
+    "Moedas de Cobre"
+   ]
+  },
+  {
+   "shape": "coins",
+   "palette": {
+    "a": "#f0c050",
+    "b": "#a8741e",
+    "c": "#fff0a0"
+   },
+   "names": [
+    "Moedas de Ouro"
+   ]
+  },
+  {
+   "shape": "coins",
+   "palette": {
+    "a": "#c4ccd4",
+    "b": "#7c8794",
+    "c": "#f4f8fb"
+   },
+   "names": [
+    "Moedas de Prata"
+   ]
+  },
+  {
+   "shape": "gel",
+   "palette": {
+    "a": "#74803c",
+    "b": "#454d22",
+    "c": "#aab75e"
+   },
+   "names": [
+    "Mucosa Pantanosa"
+   ]
+  },
+  {
+   "shape": "leaf",
+   "palette": {
+    "a": "#6f9a3e",
+    "b": "#44661f",
+    "c": "#b9d97e"
+   },
+   "names": [
+    "Musgo Úmido"
+   ]
+  },
+  {
+   "shape": "orb",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Neve Compactada",
+    "Núcleo de Neve"
+   ]
+  },
+  {
+   "shape": "orb",
+   "palette": {
+    "a": "#e8672a",
+    "b": "#a22e14",
+    "c": "#ffbb6a"
+   },
+   "names": [
+    "Núcleo de Brasa"
+   ]
+  },
+  {
+   "shape": "orb",
+   "palette": {
+    "a": "#a09a94",
+    "b": "#625d58",
+    "c": "#d6d0c8"
+   },
+   "names": [
+    "Núcleo de Rocha"
+   ]
+  },
+  {
+   "shape": "eye",
+   "palette": {
+    "a": "#544d5e",
+    "b": "#2a2531",
+    "c": "#948aa2"
+   },
+   "names": [
+    "Olho de Corvo"
+   ]
+  },
+  {
+   "shape": "orb",
+   "palette": {
+    "a": "#f2d34a",
+    "b": "#9a7d1c",
+    "c": "#fff5a8"
+   },
+   "names": [
+    "Orbe da Tempestade"
+   ]
+  },
+  {
+   "shape": "bone",
+   "palette": {
+    "a": "#e6dcc2",
+    "b": "#a79a78",
+    "c": "#fffaea"
+   },
+   "names": [
+    "Osso Talhado"
+   ]
+  },
+  {
+   "shape": "fur",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Pelagem Branca Real",
+    "Pelo Branco"
+   ]
+  },
+  {
+   "shape": "fur",
+   "palette": {
+    "a": "#9a7a56",
+    "b": "#5e4630",
+    "c": "#c9a97e"
+   },
+   "names": [
+    "Pelagem Espessa"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#a8703c",
+    "b": "#684020",
+    "c": "#d9a266"
+   },
+   "names": [
+    "Pele Manchada"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#eef2f5",
+    "b": "#a9b6c4",
+    "c": "#ffffff"
+   },
+   "names": [
+    "Pele de Foca"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#8e949c",
+    "b": "#575e68",
+    "c": "#d3d8dd"
+   },
+   "names": [
+    "Pele de Lobo"
+   ]
+  },
+  {
+   "shape": "hide",
+   "palette": {
+    "a": "#e2813a",
+    "b": "#a24c1a",
+    "c": "#ffc18a"
+   },
+   "names": [
+    "Pele de Raposa"
+   ]
+  },
+  {
+   "shape": "feather",
+   "palette": {
+    "a": "#c4ccd4",
+    "b": "#7c8794",
+    "c": "#f4f8fb"
+   },
+   "names": [
+    "Pena Cinzenta Rara"
+   ]
+  },
+  {
+   "shape": "feather",
+   "palette": {
+    "a": "#544d5e",
+    "b": "#2a2531",
+    "c": "#948aa2"
+   },
+   "names": [
+    "Pena Escura",
+    "Pena Negra"
+   ]
+  },
+  {
+   "shape": "meat",
+   "palette": {
+    "a": "#74803c",
+    "b": "#454d22",
+    "c": "#aab75e"
+   },
+   "names": [
+    "Perna de Rã"
+   ]
+  },
+  {
+   "shape": "spores",
+   "palette": {
+    "a": "#f0c050",
+    "b": "#a8741e",
+    "c": "#fff0a0"
+   },
+   "names": [
+    "Poeira Dourada"
+   ]
+  },
+  {
+   "shape": "spear",
+   "palette": {
+    "a": "#8a929a",
+    "b": "#4c535b",
+    "c": "#d4dade"
+   },
+   "names": [
+    "Ponta de Lança Élfica"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#6a4a8a",
+    "b": "#382650",
+    "c": "#a58cc8"
+   },
+   "names": [
+    "Presa de Aranha"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#5fae48",
+    "b": "#37762f",
+    "c": "#b0e690"
+   },
+   "names": [
+    "Presa de Cobra-Cipó"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#8a5a3a",
+    "b": "#52321c",
+    "c": "#c28a5e"
+   },
+   "names": [
+    "Presa de Javali"
+   ]
+  },
+  {
+   "shape": "fang",
+   "palette": {
+    "a": "#8e949c",
+    "b": "#575e68",
+    "c": "#d3d8dd"
+   },
+   "names": [
+    "Presa de Lobo"
+   ]
+  },
+  {
+   "shape": "bread",
+   "palette": {
+    "a": "#dcbc78",
+    "b": "#9a7a42",
+    "c": "#f6e4b4"
+   },
+   "names": [
+    "Pão de Viagem"
+   ]
+  },
+  {
+   "shape": "orb",
+   "palette": {
+    "a": "#4f8fd8",
+    "b": "#2b5a9c",
+    "c": "#aad2fa"
+   },
+   "names": [
+    "Pérola Marinha"
+   ]
+  },
+  {
+   "shape": "orb",
+   "palette": {
+    "a": "#8c6ad8",
+    "b": "#523a98",
+    "c": "#cdb8f8"
+   },
+   "names": [
+    "Pérola do Ventre do Verme"
+   ]
+  },
+  {
+   "shape": "spores",
+   "palette": {
+    "a": "#48c8c8",
+    "b": "#23838c",
+    "c": "#aaf4ee"
+   },
+   "names": [
+    "Pó Cintilante"
+   ]
+  },
+  {
+   "shape": "crystal",
+   "palette": {
+    "a": "#a09a94",
+    "b": "#625d58",
+    "c": "#d6d0c8"
+   },
+   "names": [
+    "Quartzo Bruto"
+   ]
+  },
+  {
+   "shape": "cheese",
+   "palette": {
+    "a": "#f0c050",
+    "b": "#a8741e",
+    "c": "#fff0a0"
+   },
+   "names": [
+    "Queijo Seco"
+   ]
+  },
+  {
+   "shape": "root",
+   "palette": {
+    "a": "#9a6b3c",
+    "b": "#5c3b1d",
+    "c": "#cf9a5c"
+   },
+   "names": [
+    "Raiz Retorcida"
+   ]
+  },
+  {
+   "shape": "cloth",
+   "palette": {
+    "a": "#9a7a56",
+    "b": "#5e4630",
+    "c": "#c9a97e"
+   },
+   "names": [
+    "Retalho de Pano"
+   ]
+  },
+  {
+   "shape": "vial",
+   "palette": {
+    "a": "#544d5e",
+    "b": "#2a2531",
+    "c": "#948aa2"
+   },
+   "names": [
+    "Seiva Escura"
+   ]
+  },
+  {
+   "shape": "club",
+   "palette": {
+    "a": "#9a6b3c",
+    "b": "#5c3b1d",
+    "c": "#cf9a5c"
+   },
+   "names": [
+    "Tacape Rachado do Chefe de Clã"
+   ]
+  },
+  {
+   "shape": "cloth",
+   "palette": {
+    "a": "#f0e0b4",
+    "b": "#b09a62",
+    "c": "#fffbe6"
+   },
+   "names": [
+    "Tecido de Linho Fino"
+   ]
+  },
+  {
+   "shape": "tentacle",
+   "palette": {
+    "a": "#d98a8e",
+    "b": "#9a4f5a",
+    "c": "#ffd3d4"
+   },
+   "names": [
+    "Tentáculo Fresco"
+   ]
+  },
+  {
+   "shape": "trident",
+   "palette": {
+    "a": "#4f8fd8",
+    "b": "#2b5a9c",
+    "c": "#aad2fa"
+   },
+   "names": [
+    "Tridente das Marés"
+   ]
+  },
+  {
+   "shape": "fruit",
+   "palette": {
+    "a": "#dcbc78",
+    "b": "#9a7a42",
+    "c": "#f6e4b4"
+   },
+   "names": [
+    "Tâmara do Oásis"
+   ]
+  },
+  {
+   "shape": "cloth",
+   "palette": {
+    "a": "#8fd3ee",
+    "b": "#4b8fb9",
+    "c": "#eafcff"
+   },
+   "names": [
+    "Véu Gelado"
+   ]
+  },
+  {
+   "shape": "shell",
+   "palette": {
+    "a": "#48c8c8",
+    "b": "#23838c",
+    "c": "#aaf4ee"
+   },
+   "names": [
+    "Élitro Prismático"
+   ]
+  }
+ ]
+}

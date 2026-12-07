@@ -8,7 +8,7 @@ import type { CapitalPropKind } from "../../world/center/capital/index.ts";
 
 /** Um objeto do cenário a desenhar (ADR 0048). Os campos `south-*` só valem para o tipo da região correspondente. */
 export interface Scenery {
-  kind: "tree" | "rock" | "arch" | "sign" | "fire" | "house" | "regional-landmark" | "south-ruin" | "south-tower" | "south-city" | "south-decor" | "center-capital" | "north-camp" | "north-ruin";
+  kind: "tree" | "north-ipe" | "rock" | "arch" | "sign" | "fire" | "house" | "regional-landmark" | "south-ruin" | "south-tower" | "south-city" | "south-decor" | "center-capital" | "north-camp" | "north-ruin";
   /** Só `rock`: o estilo da pedra, escolhido pelo bioma (ausente = pedra de musgo de sempre). */
   rockStyle?: RockStyle;
   /** Só `south-decor`: o tipo de decoração do deserto (sem colisão, só visual). */

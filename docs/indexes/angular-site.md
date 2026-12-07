@@ -11,14 +11,17 @@ Páginas do site, navegação, HUD e ações de interface. Não calcula regras a
 - [`src/app/routes.ts`](../../src/app/routes.ts)
 - [`src/app/game-page.component.ts`](../../src/app/game-page.component.ts)
 
-## Todos os arquivos deste módulo (41)
+## Todos os arquivos deste módulo (44)
 
 - [`src/app/README.md`](../../src/app/README.md)
 - [`src/app/catalog-page.component.ts`](../../src/app/catalog-page.component.ts)
 - [`src/app/game-page.component.ts`](../../src/app/game-page.component.ts)
 - [`src/app/game-page.html`](../../src/app/game-page.html)
 - [`src/app/hud.service.ts`](../../src/app/hud.service.ts)
+- [`src/app/item-icon-3d.ts`](../../src/app/item-icon-3d.ts)
+- [`src/app/item-icon-atlas.ts`](../../src/app/item-icon-atlas.ts)
 - [`src/app/item-icon.component.ts`](../../src/app/item-icon.component.ts)
+- [`src/app/loot-icon-atlas.ts`](../../src/app/loot-icon-atlas.ts)
 - [`src/app/loot-icon.component.ts`](../../src/app/loot-icon.component.ts)
 - [`src/app/loot-icons.ts`](../../src/app/loot-icons.ts)
 - [`src/app/mage-set-icon.ts`](../../src/app/mage-set-icon.ts)
