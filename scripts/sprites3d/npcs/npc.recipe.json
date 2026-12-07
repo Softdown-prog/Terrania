@@ -1,7 +1,7 @@
 {
   "contract": "TERRANIA_NPC_RECIPE_V1",
   "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
-  "adr": "0254",
+  "adr": "0256",
   "model": {
     "script": "scripts/sprites3d/npc.py",
     "facing": "-Y",

@@ -7,7 +7,7 @@ import { NPC_SPRITE_IDS, NPC_SPRITE_LAYOUT, npcSheetUrl, npcSpriteCell, npcSprit
 import { setSpriteSheetForTests } from "../../src/render/sprites/spriteSheet.ts";
 import { WINDUP_FULL, WINDUP_MID } from "../../src/render/sprites/spriteCell.ts";
 
-/** NPCs em 3D (ADR 0254): roster do Blender, lista do jogo, receita e folhas têm de andar juntos. */
+/** NPCs em 3D (ADR 0256): roster do Blender, lista do jogo, receita e folhas têm de andar juntos. */
 type Roster = { id: string; width: number }[];
 type Recipe = {
   contract: string; registry: Record<string, number>;

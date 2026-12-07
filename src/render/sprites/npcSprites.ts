@@ -1,5 +1,5 @@
 /**
- * Moradores em 3D pré-renderizado (ADR 0254): cada NPC tem uma folha 8×4 em `public/creatures/npcs/<id>.png`, feita no Blender por `scripts/sprites3d/npc.py`
+ * Moradores em 3D pré-renderizado (ADR 0256): cada NPC tem uma folha 8×4 em `public/creatures/npcs/<id>.png`, feita no Blender por `scripts/sprites3d/npc.py`
  * (um modelo paramétrico, cores e adereço de cada NPC em `scripts/sprites3d/npcs/roster.json`). Todas as folhas têm o mesmo formato e a mesma escala.
  * Linhas: frente, costas, leste, oeste. Colunas 0 a 5: caminhada (0 = parado); 6 e 7: aceno com a mão esquerda do desenho (jogador perto).
  * Sem folha (ainda carregando, falha de rede, NPC fora da lista), o desenho por código de `npcs.ts` continua valendo.

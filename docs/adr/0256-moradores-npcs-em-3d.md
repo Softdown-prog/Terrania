@@ -1,4 +1,4 @@
-# ADR 0254 — Moradores (NPCs) em 3D pré-renderizado
+# ADR 0256 — Moradores (NPCs) em 3D pré-renderizado
 
 Data: 2026-12-06. Segue o ADR 0252 (jogo 2D com arte pré-renderizada no Blender; ordem: monstros → prédios e cenário → montarias e NPCs → camadas do herói → terreno) e o pedido do dono: "passe os NPCs pelo CH Blender e depois commit na main".
 

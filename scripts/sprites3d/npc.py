@@ -1,4 +1,4 @@
-"""Moradores (NPCs) em 3D pré-renderizado (ADR 0254): UM modelo paramétrico, 33 folhas. Cada NPC vem de npcs/roster.json (cores, cabelo, barba, avental,
+"""Moradores (NPCs) em 3D pré-renderizado (ADR 0256): UM modelo paramétrico, 33 folhas. Cada NPC vem de npcs/roster.json (cores, cabelo, barba, avental,
 adereço, espécie, largura); o estúdio, a escala e o registro vêm de npcs/npc.recipe.json. Mesmo corpo do kit (biped.py), mesma câmera e luz das criaturas.
 
     NPC_ID=aela python scripts/sprites3d/npc.py -- /tmp/npc/aela 288 40 all

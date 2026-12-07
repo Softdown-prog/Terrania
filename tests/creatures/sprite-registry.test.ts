@@ -55,7 +55,7 @@ test("os números do jogo cabem na célula: pés dentro dela, escala positiva, b
 });
 
 test("todas as folhas juntas pesam até 12 MB e a pasta não guarda arquivo sem espécie registrada", () => {
-  // `npcs/` guarda as folhas dos moradores (ADR 0254; registro e carimbo em tests/creatures/npc-sprites.test.ts), mas pesa no mesmo teto de 12 MB.
+  // `npcs/` guarda as folhas dos moradores (ADR 0256; registro e carimbo em tests/creatures/npc-sprites.test.ts), mas pesa no mesmo teto de 12 MB.
   const files = readdirSync("public/creatures").filter(f => f !== "npcs");
   const npcFiles = readdirSync("public/creatures/npcs").map(f => `npcs/${f}`);
   const total = [...files, ...npcFiles].reduce((n, f) => n + statSync(`public/creatures/${f}`).size, 0);
