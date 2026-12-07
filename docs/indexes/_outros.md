@@ -313,6 +313,7 @@
 - [`docs/adr/0251-icones-3d-dos-itens-de-monstro.md`](../../docs/adr/0251-icones-3d-dos-itens-de-monstro.md)
 - [`docs/adr/0252-jogo-2d-com-arte-pre-renderizada-no-blender.md`](../../docs/adr/0252-jogo-2d-com-arte-pre-renderizada-no-blender.md)
 - [`docs/adr/0253-lote-do-pantano-do-sul-em-3d.md`](../../docs/adr/0253-lote-do-pantano-do-sul-em-3d.md)
+- [`docs/adr/0253-qa-autonomo-container-isolado.md`](../../docs/adr/0253-qa-autonomo-container-isolado.md)
 - [`docs/adr/0254-ipe-amarelo-3d-na-transicao-centro-norte.md`](../../docs/adr/0254-ipe-amarelo-3d-na-transicao-centro-norte.md)
 - [`docs/adr/0255-icones-3d-do-inventario.md`](../../docs/adr/0255-icones-3d-do-inventario.md)
 - [`docs/adr/0256-moradores-npcs-em-3d.md`](../../docs/adr/0256-moradores-npcs-em-3d.md)
