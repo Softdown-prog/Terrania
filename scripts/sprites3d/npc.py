@@ -206,7 +206,8 @@ build(R)
 
 
 def pose(ph, wave=0.0):
-    s = B.walk(ph, arms=True, swing=.32)
+    # 6 quadros com sin(ph) repetiam poses (1=2, 4=5, 0=3: só 3 passos); o desvio .45*sin abre o ciclo em 5 poses (o CH Blender exige 4 ou mais); ph=0 (parado e preparo) não muda
+    s = B.walk(ph + .45 * math.sin(ph), arms=True, swing=.32)
     B.torso.rotation_euler.x = stoop          # curvado para a frente; a cabeça compensa um pouco
     B.headp.rotation_euler.x = -stoop * .6
     hold_up = pr in ('staff', 'hammer')
