@@ -44,3 +44,10 @@ bob, grava pranchas e recibo; não integra imagens ao render ativo.
 RGBA 13×8 em `public/mounts/`, com bytes, dimensões, memória decodificada e
 SHA-256. `tests/mounts/sprite-recipes.test.ts` trava catálogo/receita/PNG,
 fontes aceitas, orçamento individual e as 104 poses reais.
+
+`node scripts/sprites3d/mounts/review_riders.mjs <proxy-CH> [saída]` compõe
+quatro classes nas oito vistas e em cinco amostras laterais. Usa `renderHero`,
+equipamentos reais e o assento medido; confere hashes e bob e grava recibo.
+São pranchas estáticas de revisão, não gameplay. As folhas novas de herói
+cobrem estados a pé; a pose montada continua procedural. O executor não
+registra a montaria no jogo nem aprova o final automaticamente.

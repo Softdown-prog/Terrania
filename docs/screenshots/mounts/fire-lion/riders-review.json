@@ -1,0 +1,56 @@
+{
+  "contract": "TERRANIA_MOUNT_RIDERS_REVIEW_V1",
+  "assetId": "fire-lion",
+  "status": "review-required-not-gameplay",
+  "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a",
+  "gameContractCommit": "93574a253afdd628602a52a0983a43b9a59bdb3a",
+  "proxySha256": "6fb3b83961e16f8d8778c10d0350fe1f6355aa1b6ec72cbaa5eafb2e84b41a2b",
+  "walkProxySha256": "826e7410d723c086ff859084308bd4f8c524c3f6dde7b053a70b07b9ec304e3d",
+  "scriptSha256": "020b77a01b7a2a585814ac925b99bf62938cd73face8361e4615fa42c7e2e45b",
+  "rendererBundleSha256": "922ac2e6ae778a3774c2e2e11c70e96f12480a1bd663328aad9782dce3b0d0fb",
+  "checks": {
+    "heroes": [
+      "knight",
+      "mage",
+      "archer",
+      "druid"
+    ],
+    "views": [
+      "front",
+      "back",
+      "side",
+      "west",
+      "frontSide",
+      "frontWest",
+      "backSide",
+      "backWest"
+    ],
+    "compositions": 52,
+    "deltaChecks": [
+      {
+        "frame": "side_0.png",
+        "error": 0
+      },
+      {
+        "frame": "side_1.png",
+        "error": 0
+      },
+      {
+        "frame": "side_4.png",
+        "error": 0.0000015258789063388178
+      },
+      {
+        "frame": "side_7.png",
+        "error": 1.3471114790620887e-16
+      },
+      {
+        "frame": "side_10.png",
+        "error": 0.0000015258789063388178
+      }
+    ]
+  },
+  "screenshots": {
+    "riders-eight-views.png": "046b3f7a7e4fc78492b15a5d1d78c2d301051eb83df04d5926539c2b863fc228",
+    "riders-walk.png": "e97de1d3d1c5dd50938e373fbe759dbc11703a6970e2365c4cc34df73167678a"
+  }
+}

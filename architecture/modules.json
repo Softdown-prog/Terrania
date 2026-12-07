@@ -341,6 +341,7 @@
         "scripts/sprites3d/west/capture_game.mjs",
         "scripts/sprites3d/mounts/measure_reference.mjs",
         "scripts/sprites3d/mounts/preview.mjs",
+        "scripts/sprites3d/mounts/review_riders.mjs",
         "scripts/sprites3d/mounts/stamp_recipe.py"
       ],
       "doc": "scripts/README.md",
