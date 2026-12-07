@@ -1,9 +1,11 @@
+import { runNavigation } from "./navigation.mjs";
 import { runCombatQa } from "../src/qa/QaCombat.ts";
 import { parseMission } from "./contract.mjs";
 
 /** Reutiliza integralmente o perfil de Cavaleiro 100; não inventa monstros naturais. */
 export function runAutonomousMission(input) {
   const mission = parseMission(input);
+  if (mission.scenario === "go-to") return runNavigation(mission);
   const combat = runCombatQa(mission.seed, "knight-100");
   const profileValid = combat.startingKnight?.heroClass === "knight" &&
     combat.startingKnight.level === 100;

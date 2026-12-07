@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "caminhada-local",
+  "scenario": "go-to",
+  "seed": 842136,
+  "target": { "x": 112, "y": 16 },
+  "maxTicks": 600
+}

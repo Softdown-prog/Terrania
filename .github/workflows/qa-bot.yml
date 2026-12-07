@@ -37,6 +37,9 @@ jobs:
             const r = JSON.parse(fs.readFileSync("qa-autonomous-report.json", "utf8"));
             if (r.status !== "passed" || r.combat.startingKnight?.level !== 100 || r.combat.kills !== 5) throw new Error("Autonomous QA knight 100 failed");
           '
+      - name: Run coordinate mission without network
+        run: |
+          docker run --rm --network none --read-only --cap-drop=ALL --pids-limit=128 --memory=512m terrania-qa-autonomous:ci qa-autonomous/examples/go-to.json > qa-go-to-report.json
       - name: Show findings in GitHub summary
         if: always()
         run: |
@@ -80,4 +83,5 @@ jobs:
           path: |
             qa-bot-report.json
             qa-autonomous-report.json
+            qa-go-to-report.json
           retention-days: 7
