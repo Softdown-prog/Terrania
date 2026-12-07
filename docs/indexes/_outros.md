@@ -324,6 +324,7 @@
 - [`docs/adr/0260-piloto-de-folhas-dos-herois.md`](../../docs/adr/0260-piloto-de-folhas-dos-herois.md)
 - [`docs/adr/0261-fidelidade-rgba-e-orcamento-de-spritesheets.md`](../../docs/adr/0261-fidelidade-rgba-e-orcamento-de-spritesheets.md)
 - [`docs/adr/0262-qa-caminhada-local.md`](../../docs/adr/0262-qa-caminhada-local.md)
+- [`docs/adr/0263-qa-de-viagem-pelo-atlas.md`](../../docs/adr/0263-qa-de-viagem-pelo-atlas.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/archer-v3/android-superficie-caverna-1x.png`](../../docs/screenshots/archer-v3/android-superficie-caverna-1x.png)

@@ -25,8 +25,8 @@ Este índice informa **onde procurar**. Estado active = módulo utilizado na arq
 | [Cluster e recuperação experimental Go](indexes/go-cluster.md) | lab | 62 | Handoff, epochs, autoscale e laboratórios de quorum. Não pressupor produção, failover ou capacidade comprovada. |
 | [Módulo Rust espacial e entidades](indexes/rust-spatial.md) | experimental | 10 | Kernel Rust e FFI opt-in; não é servidor de rede. |
 | [Scripts, automação e CI](indexes/tooling.md) | active | 211 | Build, verificação, testes automatizados, deploys e índice; receitas 3D por região em scripts/sprites3d, com proveniência do Oeste em west/provenance. Operações de produção são fluxos distintos. |
-| [Executor autônomo de QA (piloto)](indexes/qa-autonomous.md) | experimental | 8 | Contêiner isolado para missões de QA; pilotos de caminhada local e Cavaleiro nível 100, sem fila persistente nem VPS. |
+| [Executor autônomo de QA (piloto)](indexes/qa-autonomous.md) | experimental | 11 | Contêiner isolado para missões de QA; pilotos de caminhada local e Cavaleiro nível 100, sem fila persistente nem VPS. |
 
-**Outros arquivos:** [documentos, configurações e arquivos de entrada](indexes/_outros.md) (662).
+**Outros arquivos:** [documentos, configurações e arquivos de entrada](indexes/_outros.md) (663).
 
 Para regras de alteração, veja [AGENTS.md](../AGENTS.md), [manutenção](MANUTENCAO.md) e [ADR 0001](adr/0001-catalogo-e-fronteiras.md).
