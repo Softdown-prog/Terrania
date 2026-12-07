@@ -278,3 +278,34 @@ Tipagem, build, arquitetura e orçamento passaram; JS 2891 KB bruto/826 KB
 comprimido. Os PNGs da main e os três atlas aprovados permaneceram íntegros.
 Resultado completo local e limites em
 [validation.json](screenshots/mounts/imperial-elk/validation.json).
+
+## Quarta montaria: prévia do Leão do Fogo
+
+Continuação autorizada pelo dono após a entrega do Alce. Referência medida
+com o painter real no commit `93574a25`: 96 unidades de largura lateral,
+origem do herói 31 acima do chão, assento em −37 e deslocamento lateral −2.
+Autoria individual no CH, com corpo felino baixo, patas de quatro dedos e
+garras, cabeça larga, juba e cauda de fogo. Mesmo estúdio, câmera, luz e AgX.
+
+Oito regressões novas de escala, soquete, IK, patas e chamas falharam antes
+da implementação e passaram depois; são 55 testes puros de montarias, além
+dos 108 gerais do CH. A primeira prévia, run `47718864808`, passou em
+integridade e geometria, mas foi rejeitada na inspeção interna por juba plana
+e cabeça pequena. A segunda acrescenta volume, conserva a escala e exige
+profundidade das chamas no teste. Não houve aprovação do dono até esta etapa.
+
+O workflow isolado gera doze renders a 16 amostras e mede 104 poses; não é o
+atlas final. Célula candidata 224 a 2 px/unidade, 672×672 no Blender. A revisão
+inclui as quatro classes, com `review_riders.mjs`: poses montadas procedurais
+atuais, oito vistas e amostra da passada. Repouso usa uma pose estática;
+chamas variam nas fases de caminhada. Novas poses 3D de herói na sela não
+estão disponíveis. O Leão continua procedural no jogo enquanto aguarda
+prévia aprovada, final íntegro e captura real desktop/Android.
+
+[Prévia 002 e quatro pranchas para revisão](screenshots/mounts/fire-lion/README.md):
+run `47719609459`, fonte CH `775fdcbe`, com 33 insumos conferidos contra os
+blobs fixados, doze frames RGBA, geometria e soquetes íntegros. Largura lateral
+96 → 93 unidades; assento −37 → −37,000022. O desvio de bob nas amostras é
+menor que 0,000002 unidade. `review_riders.mjs` acrescenta 52 composições
+estáticas das quatro classes, além da comparação tradicional ao painter.
+Aceite do dono ainda pendente; isso não é captura de gameplay ou atlas final.
