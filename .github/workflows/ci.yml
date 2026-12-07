@@ -9,9 +9,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Selecionar cobertura de navegador
+        id: browser-scope
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          scope=$(node scripts/ci/browser-scope.mjs)
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "Escopo de navegador: $scope (render regional segue no pre-main em PRs para main)." >> "$GITHUB_STEP_SUMMARY"
       - name: Instalar front-end e servidor de teste
         run: npm ci && npm ci --prefix server
       - name: Conferir registro de módulos, limites e índices gerados
@@ -41,8 +52,10 @@ jobs:
           exit 1
 
       - name: Instalar navegador de teste
+        if: steps.browser-scope.outputs.scope != 'docs' && !(github.base_ref == 'main' && (steps.browser-scope.outputs.scope == 'south-render' || steps.browser-scope.outputs.scope == 'west-render'))
         run: npx playwright install --with-deps chromium
       - name: Validar Angular, Phaser e presença real no navegador
+        if: steps.browser-scope.outputs.scope != 'docs' && !(github.base_ref == 'main' && (steps.browser-scope.outputs.scope == 'south-render' || steps.browser-scope.outputs.scope == 'west-render'))
         run: npm run test:browser
       - name: Guardar o rastro dos testes de navegador que falharam
         if: failure()

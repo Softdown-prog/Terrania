@@ -51,3 +51,19 @@ equipamentos reais e o assento medido; confere hashes e bob e grava recibo.
 São pranchas estáticas de revisão, não gameplay. As folhas novas de herói
 cobrem estados a pé; a pose montada continua procedural. O executor não
 registra a montaria no jogo nem aprova o final automaticamente.
+
+### Piloto: cobertura de navegador por mudança
+
+PRs exclusivamente de documentação Markdown não iniciam Chromium no CI de
+front-end. PRs que alteram apenas a renderização do Sul
+(`src/render/south/`) ou apenas os pintores de criaturas do Oeste
+(`src/render/creatures/west/`) para `main` rodam no pre-main os cenários
+da região, sessão/save, controles e combate em desktop e Android, sem a segunda execução de navegador
+no CI de front-end. Tipagem, testes unitários, builds e checks de infraestrutura
+continuam com as mesmas regras.
+
+Diff misto, amplo, indisponível ou em área sem mapeamento mantém a suíte completa.
+Para rodar toda a bateria sem publicar, use **Terrania full pre-main validation
+(single run, no deploy)** por `workflow_dispatch` na revisão desejada. O nome do
+check agregador permanece o mesmo; consulte o resumo dos jobs para identificar
+o escopo efetivo.
