@@ -9,6 +9,8 @@ import type { CrookId } from '../engine/character/Crooks.ts';
 import type { HeroClassId } from '../engine/character/classes/index.ts';
 import type { SouthRareLootId } from '../monsters/rareLoot.ts';
 import type { CoinId } from '../engine/character/coins/index.ts';
+import { ITEM_ATLAS } from './item-icon-atlas.ts';
+import { itemAtlasCell, itemAtlasPosition } from './item-icon-3d.ts';
 
 /** Ícones desenhados para o Terrania. Somente apresentação: não carregam regra de jogo. */
 export type ItemIconId =
@@ -79,6 +81,9 @@ export function foodItemIcon(food: FoodId): ItemIconId { return FOOD_ICONS[food]
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'item-icon', 'aria-hidden': 'true', '[attr.data-icon]': 'name()', '[attr.data-set]': 'theme()?.id ?? null', '[style]': 'tint()' },
   template: `
+    @if (cell() !== null) {
+      <span class="i3d" [style.background-position]="pos()"></span>
+    } @else {
     <svg viewBox="0 0 32 32" focusable="false" stroke="#20150f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
       @switch (name()) {
         @case ('gel') {
@@ -904,8 +909,10 @@ export function foodItemIcon(food: FoodId): ItemIconId { return FOOD_ICONS[food]
           <path d="M10 12H19M10 15.2H19" fill="none" stroke="#c99a60" stroke-width="1.1"/>
         }
       }
-    </svg>`,
+    </svg>
+    }`,
   styles: [
+    `.i3d { display: block; width: 100%; height: 100%; background-image: url(${ITEM_ATLAS.src}); background-repeat: no-repeat; background-size: ${ITEM_ATLAS.cols * 100}% ${ITEM_ATLAS.rows * 100}%; }`,
     ':host { display: inline-block; width: 1em; height: 1em; line-height: 0; } svg { width: 100%; height: 100%; overflow: visible; }',
     // As roupas do Mago de cada conjunto (ADR 0080): o mesmo desenho, pintado com as cores do conjunto, que chegam por variáveis CSS.
     ':host([data-set]) [data-fill="main"] { fill: var(--mi-main); }',
@@ -929,4 +936,7 @@ export class ItemIconComponent {
   protected readonly theme = computed(() => mageSetTheme(this.set()));
   protected readonly motif = computed(() => this.theme()?.motif ?? 'star');
   protected readonly tint = computed(() => mageIconTint(this.theme(), this.name()));
+  /** A célula do ícone 3D pré-renderizado (ADR 0255); `null` quando o nome não tem render ou a peça é de um conjunto do Mago (a cor dele só chega ao SVG). */
+  protected readonly cell = computed(() => (this.theme() ? null : itemAtlasCell(this.name())));
+  protected readonly pos = computed(() => itemAtlasPosition(this.cell() ?? 0));
 }

@@ -13,7 +13,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (160)
+## Todos os arquivos deste módulo (163)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -53,6 +53,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/boreal_yeti.py`](../../scripts/sprites3d/boreal_yeti.py)
 - [`scripts/sprites3d/brutal_walrus.py`](../../scripts/sprites3d/brutal_walrus.py)
 - [`scripts/sprites3d/build_atlas.py`](../../scripts/sprites3d/build_atlas.py)
+- [`scripts/sprites3d/build_item_atlas.py`](../../scripts/sprites3d/build_item_atlas.py)
 - [`scripts/sprites3d/build_loot_atlas.py`](../../scripts/sprites3d/build_loot_atlas.py)
 - [`scripts/sprites3d/cave_bat.py`](../../scripts/sprites3d/cave_bat.py)
 - [`scripts/sprites3d/check_sheet.py`](../../scripts/sprites3d/check_sheet.py)
@@ -90,6 +91,8 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/ice_elemental.py`](../../scripts/sprites3d/ice_elemental.py)
 - [`scripts/sprites3d/ice_giant.py`](../../scripts/sprites3d/ice_giant.py)
 - [`scripts/sprites3d/ice_troll.py`](../../scripts/sprites3d/ice_troll.py)
+- [`scripts/sprites3d/item_icons.py`](../../scripts/sprites3d/item_icons.py)
+- [`scripts/sprites3d/items/palettes.json`](../../scripts/sprites3d/items/palettes.json)
 - [`scripts/sprites3d/kit.py`](../../scripts/sprites3d/kit.py)
 - [`scripts/sprites3d/leopard_seal.py`](../../scripts/sprites3d/leopard_seal.py)
 - [`scripts/sprites3d/living_root.py`](../../scripts/sprites3d/living_root.py)
