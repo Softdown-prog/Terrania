@@ -1,0 +1,95 @@
+name: Terrania Playwright pilot - Windows with hosted fallback
+on:
+  workflow_dispatch:
+    inputs:
+      try_windows:
+        description: Tentar primeiro o runner Windows do piloto
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: terrania-playwright-windows-pilot
+  cancel-in-progress: false
+jobs:
+  coordinate:
+    if: github.repository == 'Softdown-prog/Terrania' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    permissions:
+      actions: write
+    outputs:
+      hosted: ${{ steps.route.outputs.hosted }}
+    steps:
+      - name: Selecionar e aguardar runner do piloto
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRY_WINDOWS: ${{ inputs.try_windows }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          hosted() {
+            echo "hosted=true" >> "$GITHUB_OUTPUT"
+            echo "$1" >> "$GITHUB_STEP_SUMMARY"
+          }
+          if [[ "$TRY_WINDOWS" != true ]]; then
+            hosted "Piloto solicitado no GitHub."
+            exit 0
+          fi
+          api="repos/$GITHUB_REPOSITORY/actions"
+          header="X-GitHub-Api-Version: 2026-03-10"
+          if ! run=$(gh api --header "$header" -X POST "$api/workflows/playwright-pilot-windows.yml/dispatches" -f ref=main -f "inputs[revision]=$GITHUB_SHA" --jq .workflow_run_id) || [[ ! "$run" =~ ^[0-9]+$ ]]; then
+            hosted "Não foi possível iniciar o Windows; usando o GitHub."
+            exit 0
+          fi
+          echo "Execução Windows: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run" >> "$GITHUB_STEP_SUMMARY"
+          deadline=$((SECONDS + 90))
+          job_deadline=$((SECONDS + 1800))
+          started=false
+          while (( SECONDS < job_deadline )); do
+            if state=$(gh api --header "$header" "$api/runs/$run" --jq '.status + " " + (.conclusion // "-")'); then
+              read -r status result <<< "$state"
+              case "$status:$result" in
+                completed:success)
+                  if gh api --header "$header" "$api/runs/$run/jobs" --jq '[.jobs[].steps[]? | select(.name == "Playwright desktop" and .conclusion == "success")] | length' | grep -qx 1; then
+                    echo "hosted=false" >> "$GITHUB_OUTPUT"
+                  else
+                    hosted "Windows não executou o Playwright; usando o GitHub."
+                  fi
+                  exit 0
+                  ;;
+                completed:failure)
+                  echo "O job Windows falhou; veja o link acima. Uma falha não é tratada como máquina offline." >> "$GITHUB_STEP_SUMMARY"
+                  exit 1
+                  ;;
+                completed:*)
+                  hosted "Windows terminou sem resultado utilizável; usando o GitHub."
+                  exit 0
+                  ;;
+                in_progress:*) started=true ;;
+              esac
+            fi
+            if [[ "$started" == false ]] && (( SECONDS >= deadline )); then break; fi
+            sleep 5
+          done
+          gh api --header "$header" -X POST "$api/runs/$run/cancel" >/dev/null || echo "::warning::Não foi possível confirmar o cancelamento do job Windows."
+          hosted "Windows não respondeu dentro do prazo; usando o GitHub."
+  hosted:
+    needs: coordinate
+    if: needs.coordinate.outputs.hosted == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix server --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Playwright desktop
+        run: npm run test:browser -- --project=desktop
