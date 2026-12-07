@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (208)
+## Todos os arquivos deste módulo (210)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -28,6 +28,8 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`.github/workflows/deploy-vps.yml`](../../.github/workflows/deploy-vps.yml)
 - [`.github/workflows/east-crab-sprite-validation.yml`](../../.github/workflows/east-crab-sprite-validation.yml)
 - [`.github/workflows/go-engine.yml`](../../.github/workflows/go-engine.yml)
+- [`.github/workflows/playwright-pilot-windows.yml`](../../.github/workflows/playwright-pilot-windows.yml)
+- [`.github/workflows/playwright-pilot.yml`](../../.github/workflows/playwright-pilot.yml)
 - [`.github/workflows/postgres-market.yml`](../../.github/workflows/postgres-market.yml)
 - [`.github/workflows/pre-main-suite.yml`](../../.github/workflows/pre-main-suite.yml)
 - [`.github/workflows/public-smoke.yml`](../../.github/workflows/public-smoke.yml)

@@ -3,6 +3,8 @@ import { rollCreatureLoot } from "../../actors/RegionalMonster.ts";
 import { grantExperience } from "../character/Experience.ts";
 import { MAX_KILLS } from "../Limits.ts";
 import type { OfflineSimulation } from "../OfflineSimulation.ts";
+import type { CaveEntrance } from "../../world/caves.ts";
+import { dungeonFor } from "../../dungeons/index.ts";
 
 /** O que a caverna precisa expor para premiar o herói; `CaveRoom` já cumpre isso. */
 export interface CaveVictorySource {
@@ -10,6 +12,8 @@ export interface CaveVictorySource {
   /** Ids dos baús de toca abertos desde a última chamada (ADR 0103); quem não tem baús não precisa oferecer. */
   drainOpenings?(): string[];
   readonly player: { hp: number; maxHp: number };
+  /** Quando houver uma sala real, restringe progresso de chefes à masmorra visitada. */
+  readonly floor?: { readonly entrance: CaveEntrance };
 }
 
 /**
@@ -18,6 +22,7 @@ export interface CaveVictorySource {
  */
 export function applyCaveVictories(sim: OfflineSimulation, cave: CaveVictorySource): boolean {
   let changed = false;
+  const dungeonId = cave.floor ? dungeonFor(cave.floor.entrance)?.id ?? null : null;
   for (const victory of cave.drainVictories()) {
     if (sim.defeated.has(victory.id)) continue;
     sim.defeated.add(victory.id);
@@ -31,6 +36,7 @@ export function applyCaveVictories(sim: OfflineSimulation, cave: CaveVictorySour
       for (const item of rollCreatureLoot(victory.kind, victory.id)) sim.inventory.addMaterial(item);
     // A missão "A Raiz Velha" guarda o abate do Ent Ancião (o chefe do último andar), mesmo que ele volte depois (ADR 0104).
     sim.roots.noteDefeat(victory.kind, victory.id.endsWith(":boss"));
+    sim.eastExpedition.noteDefeat(victory.kind, victory.id.endsWith(":boss"), dungeonId);
     changed = true;
   }
   // Baú aberto: vai para a lista dos derrotados, com o prazo de voltar cheio (ADR 0103); as moedas já caíram no chão da caverna.
