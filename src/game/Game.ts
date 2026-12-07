@@ -17,6 +17,7 @@ import { gatherHint } from "../engine/rooms/CaveGathering.ts";
 import { nearbyStairsMove, roomAfterMove } from "../engine/rooms/caveStairs.ts";
 import type { CaveEntrance } from "../world/caves.ts";
 import { dungeonEntranceNear } from "../world/entrances.ts";
+import { dungeonFor } from "../dungeons/index.ts";
 import { nearestCombatCreature } from "../engine/combat/ClassicCombat.ts";
 import { TILE_SIZE } from "../world/terrain.ts";
 import { JOURNEY_ARRIVAL, nearestWalkable } from "../engine/movement/Journey.ts";
@@ -174,7 +175,7 @@ export class Game {
     const rootsDungeon = this.sim.roots.view.accepted && !this.sim.roots.view.bossDown ? nearestRootsDungeon(this.sim.seed, Math.floor(player.x / TILE_SIZE), Math.floor(player.y / TILE_SIZE)) : null;
     this.hud.updateJournal(buildJournal({
       trainingKills: this.sim.trainingKills, clearingRewardClaimed: inventory.questRewardClaimed, mounts, level: levelForExperience(this.sim.experience),
-      well: this.sim.well.view, roots: this.sim.roots.view, ...(starter ? { trainingCave: { x: starter.x, y: starter.y } } : {}),
+      well: this.sim.well.view, roots: this.sim.roots.view, eastExpedition: this.sim.eastExpedition.view, eastBeacons: this.sim.eastBeacons.view, ...(starter ? { trainingCave: { x: starter.x, y: starter.y } } : {}),
       ...(rootsDungeon ? { rootsDungeon: { x: rootsDungeon.x, y: rootsDungeon.y } } : {}),
     }));
     this.hud.updateInventory(inventory.gel, inventory.potion, inventory.food, inventory.materials, inventory.coins, inventory.elixirs);
@@ -376,6 +377,8 @@ export class Game {
     this.cave=new CaveRoom(entrance,this.sim.player.hp,this.sim.player.maxHp,this.sim.defeated);
     this.cave.player.syncAdventureStateFrom(this.sim.player);
     this.bringCompanion(this.cave);
+    // Uma gruta costeira sorteada para ser masmorra inicia a missão; cavernas simples não.
+    if (this.sim.eastExpedition.noteFloor(dungeonFor(entrance)?.id ?? null, this.cave.floorIndex)) this.save();
     this.hud.setTravelNotice((this.parkedMount ? "Você desmontou: sua montaria espera aqui fora. " : "")+(entrance.tower ? "Você entrou em " : "Você desceu para ")+entrance.name+(this.cave.floorCount>1
       ? ". Andar 1 de "+this.cave.floorCount+": "+this.cave.floorName+"."
       : ". O mapa agora acompanha o primeiro andar da caverna.")+gatherHint(this.cave));
@@ -397,6 +400,7 @@ export class Game {
     this.hud.setBattleCreatures([],null);
     this.cave=next;
     this.bringCompanion(next);
+    this.sim.eastExpedition.noteFloor(dungeonFor(next.floor.entrance)?.id ?? null, next.floorIndex);
     this.hud.setTravelNotice((move==="descend"?"Você desceu":"Você subiu")+" para o andar "+next.floorIndex+
       " de "+next.floorCount+": "+next.floorName+"."+gatherHint(next));
     this.save();

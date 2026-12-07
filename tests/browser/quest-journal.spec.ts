@@ -25,13 +25,13 @@ async function openJournal(page: Page): Promise<void> {
   await expect(page.locator("#questJournal")).toBeVisible();
 }
 
-test("começo do jogo: o painel mostra a clareira e o diário lista uma em andamento e três para começar (desktop/Android)", async ({ page }) => {
+test("começo do jogo: o painel mostra a clareira e o diário lista uma em andamento e cinco para começar (desktop/Android)", async ({ page }) => {
   const errors = await open(page, {});
   await expect(page.locator("#quest")).toHaveText("Proteja a clareira");
   await expect(page.locator(".quest .stat-heading")).toHaveText("MISSÃO");
   await openJournal(page);
   await expect(page.locator("#questGroup-active")).toHaveText("Em andamento (1)");
-  await expect(page.locator("#questGroup-available")).toHaveText("Para começar (3)");
+  await expect(page.locator("#questGroup-available")).toHaveText("Para começar (5)");
   await expect(page.locator('[data-quest="roots"]')).toContainText("Termine antes a missão");
   await expect(page.locator("#questGroup-completed")).toHaveCount(0);
   await expect(page.locator('[data-quest="clearing"]')).toContainText("derrote 5 slimes (0/5)");

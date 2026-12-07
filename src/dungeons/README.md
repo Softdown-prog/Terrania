@@ -8,7 +8,8 @@ Uma **masmorra** é uma caverna de vários andares. Aqui ficam só os **dados**:
 | --- | --- | --- |
 | Sul | [`south/`](./south/index.ts) | Cripta das Dunas (3 andares, ou 2 na versão curta), Masmorra do Brejo (2 andares) |
 | Centro | [`center/`](./center/index.ts) | Masmorra das Raízes (5 andares, ou 3 na versão curta; **toda** gruta verde, menos a de treinamento, com tocas laterais, baús, pontos de coleta e atalhos que crescem com o andar; ADR 0094, 0101, 0102, 0103 e 0105) |
-| Norte, Leste, Oeste | _(ainda sem masmorras de vários andares)_ | |
+| Leste | [`east/`](./east/index.ts) | Gruta das Marés (3 andares em 60% das cavernas costeiras elegíveis; chefe: Serpente Abissal). Veja [campanha do Leste](../../docs/LESTE_CAMPANHA.md). |
+| Norte, Oeste | _(ainda sem masmorras de vários andares)_ | |
 
 ## Nova masmorra
 
