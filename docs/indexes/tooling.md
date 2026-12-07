@@ -13,7 +13,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/mcp/server.mjs`](../../scripts/mcp/server.mjs)
 - [`scripts/sprites3d/west/capture_game.mjs`](../../scripts/sprites3d/west/capture_game.mjs)
 
-## Todos os arquivos deste módulo (171)
+## Todos os arquivos deste módulo (174)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -31,6 +31,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`.github/workflows/region-cluster.yml`](../../.github/workflows/region-cluster.yml)
 - [`.github/workflows/rust-spatial.yml`](../../.github/workflows/rust-spatial.yml)
 - [`.github/workflows/security-scan.yml`](../../.github/workflows/security-scan.yml)
+- [`.github/workflows/sprite-color-depth-policy.yml`](../../.github/workflows/sprite-color-depth-policy.yml)
 - [`scripts/README.md`](../../scripts/README.md)
 - [`scripts/art-preview.mjs`](../../scripts/art-preview.mjs)
 - [`scripts/bundle-budget.mjs`](../../scripts/bundle-budget.mjs)
@@ -51,6 +52,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/README.md`](../../scripts/sprites3d/README.md)
 - [`scripts/sprites3d/add_west.py`](../../scripts/sprites3d/add_west.py)
 - [`scripts/sprites3d/arctic_fox.py`](../../scripts/sprites3d/arctic_fox.py)
+- [`scripts/sprites3d/atlas_policy.json`](../../scripts/sprites3d/atlas_policy.json)
 - [`scripts/sprites3d/biped.py`](../../scripts/sprites3d/biped.py)
 - [`scripts/sprites3d/blizzard_crow.py`](../../scripts/sprites3d/blizzard_crow.py)
 - [`scripts/sprites3d/boreal_yeti.py`](../../scripts/sprites3d/boreal_yeti.py)
@@ -169,6 +171,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/stamp_npcs.py`](../../scripts/sprites3d/stamp_npcs.py)
 - [`scripts/sprites3d/stamp_recipe.py`](../../scripts/sprites3d/stamp_recipe.py)
 - [`scripts/sprites3d/studio/terrania_creature_studio_v1.json`](../../scripts/sprites3d/studio/terrania_creature_studio_v1.json)
+- [`scripts/sprites3d/tests/test_atlas_policy.py`](../../scripts/sprites3d/tests/test_atlas_policy.py)
 - [`scripts/sprites3d/tundra_mammoth.py`](../../scripts/sprites3d/tundra_mammoth.py)
 - [`scripts/sprites3d/vine_snake.py`](../../scripts/sprites3d/vine_snake.py)
 - [`scripts/sprites3d/walking_mushroom.py`](../../scripts/sprites3d/walking_mushroom.py)

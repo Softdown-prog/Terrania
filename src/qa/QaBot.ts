@@ -58,6 +58,10 @@ export interface QaBotOptions {
   readonly maxTicks?: number;
   /** Cada região deve ser auditada separadamente: não simular 500 km de caminhada. */
   readonly region?: "center"|"south";
+  /** IDs reais de NPCs, executados na ordem solicitada em vez da ronda padrão. */
+  readonly npcIds?: readonly string[];
+  /** Depois das interações, voltar fisicamente ao ponto inicial da simulação. */
+  readonly returnToOrigin?: boolean;
 }
 
 const distance = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
@@ -126,9 +130,22 @@ export function runQaBot(options: QaBotOptions = {}): QaBotReport {
     sim.slimes.clear();
   }
   const navigator = new TapNavigator();
-  const goals: Npc[] = NPCS.filter(npc=>
+  const origin = position(sim.player);
+  const requested = options.npcIds;
+  if (requested !== undefined && (!Array.isArray(requested) || requested.length < 1 ||
+      requested.length > 8 || requested.some(id => !/^[a-z0-9-]+$/.test(id)) ||
+      new Set(requested).size !== requested.length))
+    throw new RangeError("npcIds deve conter de 1 a 8 IDs únicos e válidos");
+  if (options.returnToOrigin && !requested)
+    throw new RangeError("retorno exige uma missão com npcIds");
+  const nearby = NPCS.filter(npc =>
     region==="south" ? Math.abs(npc.y-(SOUTH_CITY.centerY+.5)*TILE_SIZE)<1100 :
     Math.abs(npc.y)<1100);
+  const goals: Npc[] = requested ? requested.map(id => {
+    const npc = nearby.find(item => item.id === id);
+    if (!npc) throw new RangeError("NPC ausente desta região: " + id);
+    return npc;
+  }) : nearby;
   const checks: QaFinding[] = [];
   const visited = new Set<string>();
   let ticks = 0;
@@ -142,7 +159,7 @@ export function runQaBot(options: QaBotOptions = {}): QaBotReport {
       Math.floor(sim.player.y / TILE_SIZE));
   };
   markTile();
-  const addCheck = (npc: Npc, category: QaFinding["category"], status: QaStatus, detail: string): void => {
+  const addCheck = (npc: Pick<Npc, "id" | "x" | "y">, category: QaFinding["category"], status: QaStatus, detail: string): void => {
     checks.push({
       id: npc.id, category, status, detail, tick: ticks,
       at: position(sim.player), target: { x: npc.x, y: npc.y },
@@ -175,7 +192,8 @@ export function runQaBot(options: QaBotOptions = {}): QaBotReport {
   };
 
   while (goals.length) {
-    goals.sort((a, b) => distance(sim.player, a) - distance(sim.player, b) ||
+    // Missões explícitas mantêm a ordem recebida; a ronda antiga otimiza por proximidade.
+    if (!requested) goals.sort((a, b) => distance(sim.player, a) - distance(sim.player, b) ||
       a.id.localeCompare(b.id));
     const npc = goals.shift();
     if (!npc) break;
@@ -250,6 +268,14 @@ export function runQaBot(options: QaBotOptions = {}): QaBotReport {
         addCheck(npc, "interior", "failed", error instanceof Error ? error.message : String(error));
       }
     }
+  }
+
+  if (options.returnToOrigin) {
+    const returned = ticks < maxTicks && walkTo(origin, maxTicks);
+    addCheck({ id: "mission:return", x: origin.x, y: origin.y }, "navigation",
+      returned ? "passed" : ticks >= maxTicks ? "skipped" : "failed",
+      returned ? "Voltou ao ponto inicial por caminhada real" :
+        "Não conseguiu voltar ao ponto inicial dentro do orçamento");
   }
 
   const passed = checks.filter(check => check.status === "passed").length;

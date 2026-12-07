@@ -21,7 +21,7 @@ Ainda desenhado por código: terreno, árvores e pedras, prédios, torres, ruín
 
 ## Limites que não mudam
 
-- Cada família de imagens respeita o orçamento de download (folhas de criatura até 250 KB; teto de JS do bundle em `bundle:check`).
+- Cada família de imagens respeita o orçamento de download. **Atualização do ADR 0261 (07/12/2026):** folhas de criaturas/NPCs agora têm limite individual de **1 MiB PNG RGBA**, com **12 MiB agregados** ainda vigentes e sem quantização automática. O orçamento do JS em `bundle:check` não muda.
 - Nada vai para a main sem captura real do jogo, no desktop e no Android emulado, lado a lado com o herói (escala, andar, as quatro direções com o oeste independente, ataque, colisão visual).
 - Cada lote passa antes pelo dono, como já era.
 
