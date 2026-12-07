@@ -10,11 +10,11 @@ Os 33 moradores com aparência própria (vila, capital, Sul, Norte etc.) viram f
 - **Receita única:** `scripts/sprites3d/npcs/npc.recipe.json` (estúdio, enquadramento, registro, resolução, paleta e carimbo de cada folha com bytes e sha256, gravado por `stamp_npcs.py`).
 - **Quadros:** colunas 0 a 5 caminhada (0 = parado), 6 e 7 aceno com a mão esquerda do desenho. O jogo mostra o aceno, alternando 6 e 7, quando o jogador está ao alcance da conversa; mostra a caminhada só quando o NPC anda (`npcPositionAt(...).walking`); a vista segue o lado para onde o NPC olha (para o jogador), como já era no desenho por código.
 - **Registro único** (`src/render/sprites/npcSprites.ts`): célula 96, 1,45 px por unidade, pés em (48, 79), sombra 13 (multiplicada pela largura do NPC até 1,4). Altura do corpo ≈ 42 unidades, a do desenho antigo. Nome, "!" de conversa e missão continuam sendo desenhados por código por cima.
-- Folhas em `public/creatures/npcs/<id>.png` (pasta própria para não passar de 200 arquivos em `public/creatures`), até 250 KB cada, carregadas sob demanda só quando o NPC aparece na tela.
+- Folhas em `public/creatures/npcs/<id>.png` (pasta própria para não passar de 200 arquivos em `public/creatures`), originalmente geradas com limite de 250 KiB cada, carregadas sob demanda quando o NPC aparece. **Atualização posterior (ADR 0261):** novas folhas têm teto de 1 MiB em RGBA completo, sem reescrever as 33 imagens históricas.
 
 ## Testes
 
-`tests/creatures/npc-sprites.test.ts`: roster = lista do jogo = NPCs com aparência; registro do jogo = receita; cada folha existe, 768×384, ≤250 KB e bate com o carimbo; escolha de vista e de quadro; pintura só com a folha certa (senão devolve `false` e o desenho por código assume).
+`tests/creatures/npc-sprites.test.ts`: roster = lista do jogo = NPCs com aparência; registro do jogo = receita; cada folha existe, 768×384, RGBA 8 bits/canal, ≤1 MiB (ADR 0261) e bate com o carimbo; escolha de vista e de quadro; pintura só com a folha certa (senão devolve `false` e o desenho por código assume).
 
 ## Refinação das silhuetas e passagem pelo CH Blender (2026-12-07)
 

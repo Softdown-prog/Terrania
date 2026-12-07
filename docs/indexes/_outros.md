@@ -317,6 +317,7 @@
 - [`docs/adr/0255-icones-3d-do-inventario.md`](../../docs/adr/0255-icones-3d-do-inventario.md)
 - [`docs/adr/0256-moradores-npcs-em-3d.md`](../../docs/adr/0256-moradores-npcs-em-3d.md)
 - [`docs/adr/0260-piloto-de-folhas-dos-herois.md`](../../docs/adr/0260-piloto-de-folhas-dos-herois.md)
+- [`docs/adr/0261-fidelidade-rgba-e-orcamento-de-spritesheets.md`](../../docs/adr/0261-fidelidade-rgba-e-orcamento-de-spritesheets.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/archer-v3/android-superficie-caverna-1x.png`](../../docs/screenshots/archer-v3/android-superficie-caverna-1x.png)

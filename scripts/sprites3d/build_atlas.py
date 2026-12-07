@@ -1,19 +1,29 @@
 """Junta os quadros renderizados do Blender numa folha só (ADR 0224).
 
 Uso: python scripts/sprites3d/build_atlas.py <pasta dos quadros> <saída.png> [lado da célula, padrão 128] [palette]
-`palette` (quarto argumento) reduz a folha a 256 cores (ou a N com `palette=N`, 2 a 256) com transparência (continua RGBA, mas com poucas cores, e por isso comprime bem): use quando o PNG passar de 250 KB (pelagem de gelo cheia de grão).
+`palette` (quarto argumento) é um modo legado EXPLÍCITO de quantização (256 cores ou `palette=N`, 2 a 256). Regra ADR 0261: RGBA completo por padrão, PNG otimizado sem perda, 1 MiB por folha; jamais reduzir cores automaticamente por tamanho.
 
 Os quadros vêm de `ice_giant.py` (`front_N.png` (de frente), `back_N.png` (de costas), `side_N.png` (de lado), `west_N.png` (oeste); N de 0 a 7: 0-5 caminhada, 6-7 preparo do arremesso).
 Cada célula tem 128 x 128 px; a câmera é a mesma em todos os quadros, então os pés ficam sempre no mesmo ponto da célula (FOOT_X, FOOT_Y).
 Linhas: 0 de frente (descendo), 1 de costas (subindo), 2 de lado (olhando para a direita), 3 oeste (de lado olhando para a esquerda, renderizado de verdade). Colunas: os 8 quadros.
 """
+import io
+import json
 import sys
+from pathlib import Path
 from PIL import Image
 
+POLICY = json.loads(Path(__file__).with_name("atlas_policy.json").read_text(encoding="utf-8"))
+if POLICY["contract"] != "TERRANIA_SPRITE_ATLAS_POLICY_V1" or POLICY["defaultColorMode"] != "RGBA":
+    raise ValueError("Contrato de cor incompatível")
 CELL = int(sys.argv[3]) if len(sys.argv) > 3 else 128
 PALETTE_ARG = sys.argv[4] if len(sys.argv) > 4 else ""
 PALETTE = PALETTE_ARG == "palette" or PALETTE_ARG.startswith("palette=")
-PALETTE_COLORS = int(PALETTE_ARG.split("=", 1)[1]) if PALETTE_ARG.startswith("palette=") else 256   # `palette=160`: menos cores para a folha caber em 250 KB (Ent Ancião, ADR 0250)
+PALETTE_COLORS = int(PALETTE_ARG.split("=", 1)[1]) if PALETTE_ARG.startswith("palette=") else 256
+if PALETTE_ARG and not PALETTE:
+    raise ValueError("Modo desconhecido: informe palette ou palette=N explicitamente")
+if PALETTE and not 2 <= PALETTE_COLORS <= 256:
+    raise ValueError("palette=N deve ter entre 2 e 256 cores")
 ROWS = ("front", "back", "side", "west")   # a 4ª linha é o oeste de verdade (ADR 0237)
 COLUMNS = 8
 
@@ -38,7 +48,15 @@ def main(src: str, out: str) -> None:
             sheet.paste(small, (c * CELL, r * CELL))
     if PALETTE:
         sheet = sheet.quantize(colors=PALETTE_COLORS, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA")
-    sheet.save(out, optimize=True)
+    # Não faz quantização automática; rejeita o orçamento antes de criar o PNG.
+    encoded = io.BytesIO()
+    sheet.save(encoded, format="PNG", optimize=True)
+    data = encoded.getvalue()
+    if len(data) > POLICY["maxSheetBytes"]:
+        raise ValueError(f"Atlas RGBA excede 1 MiB ({len(data)} bytes); não reduzir cores automaticamente")
+    if sheet.width * sheet.height * 4 > POLICY["maxDecodedSheetBytes"]:
+        raise ValueError("Atlas excede 8 MiB de RGBA decodificado")
+    Path(out).write_bytes(data)
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])

@@ -13,6 +13,7 @@ type Recipe = {
   contract: string; registry: Record<string, number>;
   outputs?: { dir: string; width: number; height: number; bpy: string; sheets: Record<string, { bytes: number; sha256: string }> };
 };
+const ATLAS_POLICY = JSON.parse(readFileSync("scripts/sprites3d/atlas_policy.json", "utf8")) as { maxSheetBytes: number; maxDecodedSheetBytes: number };
 const roster = JSON.parse(readFileSync("scripts/sprites3d/npcs/roster.json", "utf8")) as Roster;
 const recipe = JSON.parse(readFileSync("scripts/sprites3d/npcs/npc.recipe.json", "utf8")) as Recipe;
 const gameIds = NPCS.filter((n) => n.kind !== "sign" && n.kind !== "door" && NPC_LOOKS[n.id]).map((n) => n.id).sort();
@@ -31,14 +32,17 @@ test("o registro do jogo é o da receita (célula, escala, pés, sombra)", () =>
   assert.equal(recipe.contract, "TERRANIA_NPC_RECIPE_V1");
 });
 
-test("cada folha existe, tem 8×4 células, até 250 KB e o carimbo da receita (sha256)", () => {
+test("cada NPC tem 8×4 células, PNG RGBA 8 bits/canal, até 1 MiB e carimbo SHA-256", () => {
   assert.ok(recipe.outputs, "falta o carimbo (rode scripts/sprites3d/stamp_npcs.py)");
   assert.equal(Object.keys(recipe.outputs.sheets).length, roster.length);
   for (const { id } of roster) {
     const path = `public/creatures/npcs/${id}.png`;
     assert.ok(existsSync(path), `${id}: falta ${path}`);
     const data = readFileSync(path);
-    assert.ok(data.length <= 250 * 1024, `${id}: ${data.length} bytes passa de 250 KB`);
+    assert.ok(data.length <= ATLAS_POLICY.maxSheetBytes, `${id}: ${data.length} bytes passa de 1 MiB`);
+    assert.equal(data.readUInt8(24), 8, `${id}: 8 bits/canal`);
+    assert.equal(data.readUInt8(25), 6, `${id}: tipo PNG RGBA`);
+    assert.ok(data.readUInt32BE(16) * data.readUInt32BE(20) * 4 <= ATLAS_POLICY.maxDecodedSheetBytes, `${id}: memória decodificada`);
     assert.equal(data.readUInt32BE(16), 8 * NPC_SPRITE_LAYOUT.cell, `${id}: largura`);
     assert.equal(data.readUInt32BE(20), 4 * NPC_SPRITE_LAYOUT.cell, `${id}: altura`);
     const stamp = recipe.outputs.sheets[id]!;
