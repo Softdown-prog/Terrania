@@ -1,0 +1,316 @@
+{
+  "contract": "TERRANIA_NPC_RECIPE_V1",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "adr": "0256",
+  "model": {
+    "script": "scripts/sprites3d/npc.py",
+    "facing": "-Y",
+    "gait": "walk",
+    "pose": "passo em oposição; adereço na mão direita do desenho; no preparo (colunas 6 e 7) a mão esquerda sobe e acena"
+  },
+  "stage": {
+    "box": 4.0,
+    "targetZ": 1.45
+  },
+  "render": {
+    "resolution": 288,
+    "samples": 40,
+    "palette": 80,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 96,
+    "pxPerUnit": 1.45,
+    "footX": 48,
+    "footY": 79,
+    "shadowRadius": 13,
+    "barY": -50
+  },
+  "scale": {
+    "oldDrawingHeightUnits": 44,
+    "rule": "o sprite novo tem a altura do desenho antigo (uns 44 px, do chão ao topo do cabelo)"
+  },
+  "materialsFrom": "scripts/sprites3d/npcs/roster.json (cores de cada NPC; o script converte sRGB para linear)",
+  "outputs": {
+    "dir": "public/creatures/npcs",
+    "width": 768,
+    "height": 384,
+    "bpy": "5.3.0",
+    "sheets": {
+      "aela": {
+        "bytes": 47915,
+        "sha256": "a9f78e18eaeec374cc012b17143c0c4b9371c21d439217f6d4362788a176c729"
+      },
+      "mira": {
+        "bytes": 43236,
+        "sha256": "e229f9fa805564eb48a2adc6a0c0ce791c4e092d82a8081c285ada5bda9eb8a9"
+      },
+      "toren": {
+        "bytes": 38228,
+        "sha256": "2d93ea7e42f63c6e7ef2fe1f1bce50f0632ec8bb1d6fc167b2048fcab56bd2f7"
+      },
+      "lina": {
+        "bytes": 48394,
+        "sha256": "2d64775c7fa0ad6ed049dc3666e98ea91bf0c05e618b2a2d4ca0b1ba291b6249"
+      },
+      "south-gorrak": {
+        "bytes": 56301,
+        "sha256": "76753a7e618a4651b0c8dce1e0402ea58f0b45f66bd8a852ba97c392470bfe13"
+      },
+      "south-brutha": {
+        "bytes": 46798,
+        "sha256": "f2aa3fae74059972d53812af40cf470b02d499af8973e6305b37abd8aacf5b0b"
+      },
+      "south-zinha": {
+        "bytes": 43540,
+        "sha256": "cc796f4ad351b3af1ac69791b05b432d3d1d39ec377c3a3159aa6c64e43d8d10"
+      },
+      "south-madame": {
+        "bytes": 42966,
+        "sha256": "978ae9d038a64af18aa449c07ec8d62820a68578097e189bd9fafa8239953881"
+      },
+      "south-pip": {
+        "bytes": 37756,
+        "sha256": "fae396cf8be570aabb15c58c5671e1e1777ed0a6749bcd46f097dcfd96bc28ec"
+      },
+      "south-ixtal": {
+        "bytes": 38225,
+        "sha256": "6471b68721d2d94678fe03175951e940d0748783fc1cadcf29f8f8ff86b1fa4e"
+      },
+      "south-khemet": {
+        "bytes": 41108,
+        "sha256": "74eda4023fb2101ec278fbde39dac5c563027af84800991b5f50ce43e35ab14f"
+      },
+      "south-sylrael": {
+        "bytes": 40804,
+        "sha256": "da407a6f715ddda6049db48ffc44d21ca57e1a78dcafd7588c398d52293fbec0"
+      },
+      "south-hesh": {
+        "bytes": 49270,
+        "sha256": "7fe1b02b986eb93a32d9c9e3e575e60e31e043430de0939714de833c47854a8b"
+      },
+      "south-rukh": {
+        "bytes": 48591,
+        "sha256": "895c9b5278d4d0e4d364c110b02eb0558afca20fe76bf4f0602a78400201562f"
+      },
+      "south-marn": {
+        "bytes": 41505,
+        "sha256": "81b9a8b1c78661f76c38aa8523ccb9bd078e5baaebd0532a226f9723367efd2c"
+      },
+      "south-mirage": {
+        "bytes": 39796,
+        "sha256": "15dbcce5982fdb49d60ad0398cdf3239692286c83bed9ceeb72a3655e4935498"
+      },
+      "capital-hospedeira": {
+        "bytes": 44094,
+        "sha256": "685e4b1af9c6004a91ebd6cdbfaf6b43227227564af8c548d2b0d00f833af563"
+      },
+      "capital-banqueiro": {
+        "bytes": 44969,
+        "sha256": "781fd8362d84a319cea807b5f81eba642bf995e9e3b9b5c1aa23f176efd2656d"
+      },
+      "capital-sacerdotisa": {
+        "bytes": 47188,
+        "sha256": "7cc0c97fec0b9c1e5b35828f7a6da8ffe4156358eab175ffb0e486e48c686c40"
+      },
+      "capital-mestra-arcana": {
+        "bytes": 52583,
+        "sha256": "b7fc32b5e3585f0a053ebe5a478b34fd535eff19a06d64847ee7a6e752f1c1fb"
+      },
+      "capital-mestre-arqueiro": {
+        "bytes": 41425,
+        "sha256": "b5b5755faa3676f5f3e2b3d6b3a4993e8e139308dafb7fb57e4e827bfa115958"
+      },
+      "capital-comandante-ordem": {
+        "bytes": 53691,
+        "sha256": "67f97c4cfc801330b7c6965c4a4ac1fd2f2ee9d651ea3ce90ded7785f000ef6d"
+      },
+      "capital-morador-tome": {
+        "bytes": 44736,
+        "sha256": "fd41200615bab0f7e8eb7e1f47ddaf8b0e6c217a17ff190c26204adb879edab0"
+      },
+      "capital-morador-cecilia": {
+        "bytes": 47606,
+        "sha256": "0db906d230bf93444c5716d10965b0141283b2092936e9a1249af23dce5c8845"
+      },
+      "capital-morador-rui": {
+        "bytes": 43488,
+        "sha256": "f945f8bd920c7d8ded781e3c10e4a89013f7174498b5659affa1decc14b7f0b6"
+      },
+      "capital-morador-marta": {
+        "bytes": 45375,
+        "sha256": "ca6c7e57ea913d6407b2eb438ac94a55b8d090a73b80ef458f4f57618b9606f1"
+      },
+      "capital-morador-bento": {
+        "bytes": 41113,
+        "sha256": "1113dd1ab734f7c574f1b3ec1c0d689fec42d349ebd97a7dcee21f5e2241ff76"
+      },
+      "capital-morador-ines": {
+        "bytes": 41595,
+        "sha256": "d4758638a4862f4eb8fa02d3fcd5e0b915326eb0ded7ac03d80c75c8b3b1d080"
+      },
+      "capital-morador-olavo": {
+        "bytes": 46860,
+        "sha256": "53d19e4b18a736ffff06dd0a0fb160b527a385f9e6158c7f3faf2362418e7ca8"
+      },
+      "capital-morador-clara": {
+        "bytes": 40517,
+        "sha256": "d49e4e3545c7933352f903ec35069e2a0aaa817fa51394e2e3159d7ed3c13c6e"
+      },
+      "travel-village": {
+        "bytes": 48608,
+        "sha256": "53c88b1b8cf59fd435b222ce72b2f3e3bdd666e47421936d203f762ad03e7b42"
+      },
+      "travel-capital": {
+        "bytes": 42247,
+        "sha256": "a1e348403336cc1cc4b3a3993625f82f3ccdc56396d9c8ca514307a8538c496b"
+      },
+      "travel-south": {
+        "bytes": 42783,
+        "sha256": "f51e5ed81c31256f9c7176f71c1facf9a53f94865d57a226aeebc6affd16b8b6"
+      }
+    }
+  },
+  "chBake": {
+    "repo": "Softdown-prog/Ch_blender",
+    "requestSuffix": "npc-v2.001",
+    "kitCommit": "16b52ce197953571ef7747f1d4272014e7c3f46e",
+    "blender": "5.3.0",
+    "samples": 64,
+    "sheets": {
+      "aela": {
+        "chSheetSha256": "a00e751dc915a0521c412645de52c692a72bcbbd44794b005728e7cf65547fea",
+        "chSheetBytes": 115079
+      },
+      "mira": {
+        "chSheetSha256": "3831b748107a7c947d347f3d5ee3e6c2d6690e54a80e54c7de7620edefdda008",
+        "chSheetBytes": 107425
+      },
+      "toren": {
+        "chSheetSha256": "bf2c91b968a176cfea67daac8e3777bb7a1c1d06a9c0f98fa48b9f4a87d55195",
+        "chSheetBytes": 106458
+      },
+      "lina": {
+        "chSheetSha256": "0acd0e2b7b7faeb7ec6969a846f2deb5d1e7345f0c89b1f9a111119890906b00",
+        "chSheetBytes": 122780
+      },
+      "south-gorrak": {
+        "chSheetSha256": "ee67480a74aa724a1ed4fe6f16680830d8ba1d07cbb447e571bbd327c24089f5",
+        "chSheetBytes": 149803
+      },
+      "south-brutha": {
+        "chSheetSha256": "ca8b5796d649545ce6a2f93f4e2003df3bcde6a7c72880a9306343b41fba34a6",
+        "chSheetBytes": 138044
+      },
+      "south-zinha": {
+        "chSheetSha256": "0e133040e84ce733e78a78f0835ce5d0687870ee6de346328ed6fe2c0e357716",
+        "chSheetBytes": 107672
+      },
+      "south-madame": {
+        "chSheetSha256": "a4ccbaac643ec407cdf6f7408b037e43a6e4d2d032361e101e5b592ae8f89024",
+        "chSheetBytes": 121400
+      },
+      "south-pip": {
+        "chSheetSha256": "fae2ba3e65f9a3b80e519a46dfa69f35f77e52b7909b921f879a3deec547e956",
+        "chSheetBytes": 96175
+      },
+      "south-ixtal": {
+        "chSheetSha256": "2ab9d60f8cf25734e7d9f0beba14d4948ccd2aee0fc3edd3af8cdf4e7cec4998",
+        "chSheetBytes": 89010
+      },
+      "south-khemet": {
+        "chSheetSha256": "925ce35ba83449036fd5621dc8fda8b10b9210c922c46ffade38fdd5843afedd",
+        "chSheetBytes": 129517
+      },
+      "south-sylrael": {
+        "chSheetSha256": "0e91c55bef0a3e52814036e1643bc112feef4416198ad31503ffadb4e002f9f5",
+        "chSheetBytes": 114590
+      },
+      "south-hesh": {
+        "chSheetSha256": "d799e0c0a34316909b1388cdfa63a790e2c5cdb8fad0c98539af0db82ce88093",
+        "chSheetBytes": 136344
+      },
+      "south-rukh": {
+        "chSheetSha256": "d456bb88105e045f96234f4e2f445e0aaed06ad237413017c034023d2e225c6f",
+        "chSheetBytes": 134949
+      },
+      "south-marn": {
+        "chSheetSha256": "cb111cbf64065ba43c2c962b8f4f7beb7161eb695736d3842fa8fc0c9bac3bb9",
+        "chSheetBytes": 106216
+      },
+      "south-mirage": {
+        "chSheetSha256": "2a0df03b4169063c6e5b0b48a4d32bcf50ac6ddb568c7ab471ae9f3bed2988ea",
+        "chSheetBytes": 102836
+      },
+      "capital-hospedeira": {
+        "chSheetSha256": "a26fed3a0ea34aab9230282e8f8fdca4c5f675042e7c1488d85498c016e66574",
+        "chSheetBytes": 127026
+      },
+      "capital-banqueiro": {
+        "chSheetSha256": "636a54244e6cd0c3376faa64d4b808ebb8caf3ebf4ee5b13415ca97917291b96",
+        "chSheetBytes": 119096
+      },
+      "capital-sacerdotisa": {
+        "chSheetSha256": "cb4a6766905e21f11bb75b17192d1d4f769f46f67433d1be1225c127435944a0",
+        "chSheetBytes": 131633
+      },
+      "capital-mestra-arcana": {
+        "chSheetSha256": "4f5cdf44dbc4b62cc1f6281a28ba2d532d8a0412930c3975b354859e57185183",
+        "chSheetBytes": 139054
+      },
+      "capital-mestre-arqueiro": {
+        "chSheetSha256": "e4d6aadc79401f2aa577d72594b608d2c18068ef6a015dc78bedd01904defeeb",
+        "chSheetBytes": 113720
+      },
+      "capital-comandante-ordem": {
+        "chSheetSha256": "283a030780c0b0fb276d6c37e12478288d76fef3e504c3d5d88ee1e974adc164",
+        "chSheetBytes": 137668
+      },
+      "capital-morador-tome": {
+        "chSheetSha256": "65ef28db27b7b174953b9f317b5bca509411e9e9933309885f33ad306875815c",
+        "chSheetBytes": 118967
+      },
+      "capital-morador-cecilia": {
+        "chSheetSha256": "d7d3b19a36eb219e103787e37dd5ef683581ee99e59c328af1c10e18e780b25d",
+        "chSheetBytes": 126627
+      },
+      "capital-morador-rui": {
+        "chSheetSha256": "a045981cd75eae863fd62f7d1f1ade1640a01b0c3df2c4e249618ed746b97019",
+        "chSheetBytes": 107108
+      },
+      "capital-morador-marta": {
+        "chSheetSha256": "c85d933f63b6614cf425d0e06b41792eb619aa92b4cd7f2e452ab75450ae4ee5",
+        "chSheetBytes": 121286
+      },
+      "capital-morador-bento": {
+        "chSheetSha256": "04513c2f0097329a6f0b97af61ae1b82f743666bfeb2133cafe6114a0262d55a",
+        "chSheetBytes": 111418
+      },
+      "capital-morador-ines": {
+        "chSheetSha256": "ae27107cd4d92f46b3d54cb9e20be94aa2d45751e74bd53c562a4fd85b0569c1",
+        "chSheetBytes": 113221
+      },
+      "capital-morador-olavo": {
+        "chSheetSha256": "0280f4648b778ceca0c35e6168e65a248632c87cc19eaa6dd979a0a92cfbc218",
+        "chSheetBytes": 114323
+      },
+      "capital-morador-clara": {
+        "chSheetSha256": "32465b7f10c33cca072cbff4dfdf49dd5cc2ae4cbb04c02ed3d3687e51ea94ca",
+        "chSheetBytes": 112519
+      },
+      "travel-village": {
+        "chSheetSha256": "cca4806269c7723a057ed45c36f3fe183c27248066f378dff66cb04df7400520",
+        "chSheetBytes": 141296
+      },
+      "travel-capital": {
+        "chSheetSha256": "5f91e8a00eb4330b46f7e33b61c7505ad814b5458ee77a43da55bf727471e2dd",
+        "chSheetBytes": 113455
+      },
+      "travel-south": {
+        "chSheetSha256": "9b3e724f8f56aa2acf2e84d5bb1a4f8b44c5afc4b9f75417d27f07f52af55a82",
+        "chSheetBytes": 113415
+      }
+    },
+    "note": "folhas do CH sem paleta; o jogo reduz a 80 cores (install_ch_npcs.py); outputs.sheets tem o hash da folha instalada"
+  }
+}

@@ -3,6 +3,7 @@ import { blink } from "./animation.ts";
 import { clamp01, easeOutBack, ellipse, hashString, limb, mix, rgba, softShadow, TAU } from "./draw.ts";
 
 import { NPC_LOOKS } from "../npcs/catalog.ts";
+import { npcSpriteCell, paintNpcSprite } from "./sprites/npcSprites.ts";
 import type { NpcAppearance as NpcLook } from "../npcs/types.ts";
 const FALLBACK: NpcLook = { robe: "#547561", trim: "#b9a273", accent: "#c6bd87", skin: "#ddb68f", hair: "#443a2d", hairStyle: "short", prop: "staff", width: 1 };
 
@@ -74,23 +75,10 @@ function drawProp(ctx: CanvasRenderingContext2D, look: NpcLook, t: number, hx: n
   }
 }
 
-/**
- * Personagem desenhada em Canvas; sem imagens ou dependências externas.
- * Cada moradora(or) tem silhueta, cores e adereço próprios; respira, pisca,
- * olha para o jogador e acena quando ele está ao alcance da conversa.
- */
-export function renderNpc(ctx: CanvasRenderingContext2D, npc: Npc,
-  sx: number, sy: number, nearby: boolean, time = 0,
-  lookX = 0, lookY = 1, walking = false): void {
-  if (npc.kind === "sign" || npc.kind === "door") return;
-  const look = NPC_LOOKS[npc.id] ?? FALLBACK;
-  const seed = hashString(npc.id);
-  const t = time;
-  const len = Math.hypot(lookX, lookY) || 1;
-  const lx = lookX / len, ly = lookY / len;
+/** O desenho por código do NPC (reserva quando a folha 3D não está pronta). */
+function drawNpcBody(ctx: CanvasRenderingContext2D, npc: Npc, look: NpcLook, sx: number, sy: number, nearby: boolean, t: number,
+  lx: number, ly: number, walking: boolean, seed: number, breath: number, sway: number): void {
   const w = look.width;
-  const breath = Math.sin(t * 2.1 + seed * 6);
-  const sway = Math.sin(t * 1.3 + seed * 3) * 0.6;
   ctx.save();
   ctx.translate(sx, sy);
   softShadow(ctx, 0, 3.5, 13 * w, 4.6, 0.38);
@@ -209,6 +197,31 @@ export function renderNpc(ctx: CanvasRenderingContext2D, npc: Npc,
     ctx.quadraticCurveTo(hx, hy - 6.4, hx - 9, hy - 3); ctx.closePath(); ctx.fill();
     ctx.fillStyle = look.trim; ctx.fillRect(hx - 9, hy - 3.6, 18, 1.4);
   }
+  ctx.restore();
+}
+
+/**
+ * Personagem desenhada em Canvas; sem imagens ou dependências externas.
+ * Cada moradora(or) tem silhueta, cores e adereço próprios; respira, pisca,
+ * olha para o jogador e acena quando ele está ao alcance da conversa.
+ */
+export function renderNpc(ctx: CanvasRenderingContext2D, npc: Npc,
+  sx: number, sy: number, nearby: boolean, time = 0,
+  lookX = 0, lookY = 1, walking = false): void {
+  if (npc.kind === "sign" || npc.kind === "door") return;
+  const look = NPC_LOOKS[npc.id] ?? FALLBACK;
+  const seed = hashString(npc.id);
+  const t = time;
+  const len = Math.hypot(lookX, lookY) || 1;
+  const lx = lookX / len, ly = lookY / len;
+  const w = look.width;
+  const breath = Math.sin(t * 2.1 + seed * 6);
+  const sway = Math.sin(t * 1.3 + seed * 3) * 0.6;
+  const cell = npcSpriteCell(lookX, lookY, walking, nearby, t, seed);
+  const idleBob = walking ? Math.abs(Math.sin(t * 7 + seed)) * -1.6 : breath * 0.35;
+  if (!paintNpcSprite(ctx, npc.id, w, cell, sx, sy, idleBob)) drawNpcBody(ctx, npc, look, sx, sy, nearby, t, lx, ly, walking, seed, breath, sway);
+  ctx.save();
+  ctx.translate(sx, sy);
   // rótulo
   ctx.textAlign = "center";
   ctx.lineWidth = 3;

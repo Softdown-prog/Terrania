@@ -12,9 +12,20 @@ import { Recorder } from "../helpers/recordingContext.ts";
 /** Criaturas em 3D pré-renderizado (ADR 0225, 0235 e 0237): toda espécie registrada tem folha de 8 colunas e, conforme `layoutVersion`, 3 linhas (V1, oeste espelhado) ou 4 (V2: frente, costas, lado e oeste de verdade), leve, com os números do jogo coerentes com ela. */
 const COLUMNS = SPRITE_COLUMNS;
 const rowsOf = (spec: { layoutVersion?: 1 | 2 }): number => spriteRows(spec.layoutVersion ?? 1);
-const MAX_SHEET_KB = 250;
-/** O peso de TODAS as folhas junto: o teto do download das criaturas em sprite (ADR 0225). Subir exige motivo no ADR. */
-const MAX_TOTAL_KB = 12 * 1024;
+const ATLAS_POLICY = JSON.parse(readFileSync("scripts/sprites3d/atlas_policy.json", "utf8")) as {
+  contract: string; maxSheetBytes: number; maxTotalCreatureBytes: number; maxDecodedSheetBytes: number;
+  defaultColorMode: string; paletteReduction: string; pngOptimization: string;
+};
+test("ADR 0261: 1 MiB por folha, RGBA, paleta opcional e 12 MiB agregados", () => {
+  assert.equal(ATLAS_POLICY.contract, "TERRANIA_SPRITE_ATLAS_POLICY_V1");
+  assert.equal(ATLAS_POLICY.maxSheetBytes, 1024 * 1024);
+  assert.equal(ATLAS_POLICY.maxTotalCreatureBytes, 12 * 1024 * 1024);
+  assert.equal(ATLAS_POLICY.maxDecodedSheetBytes, 8 * 1024 * 1024);
+  assert.equal(ATLAS_POLICY.defaultColorMode, "RGBA");
+  assert.equal(ATLAS_POLICY.paletteReduction, "explicit-opt-in-only");
+  assert.equal(ATLAS_POLICY.pngOptimization, "lossless");
+});
+
 
 const entries = Object.entries(CREATURE_SPRITES) as [string, NonNullable<(typeof CREATURE_SPRITES)[keyof typeof CREATURE_SPRITES]>][];
 
@@ -31,7 +42,7 @@ test("o registro só tem espécies regionais de verdade, uma folha por espécie,
   assert.equal(new Set(entries.map(([, s]) => s.sheet)).size, entries.length, "folhas repetidas");
 });
 
-test("cada folha existe, é PNG RGBA do tamanho exato de 8 x 4 células e pesa até 250 KB", () => {
+test("cada folha existe, é PNG RGBA 8 bits/canal e pesa até 1 MiB (ADR 0261)", () => {
   for (const [kind, spec] of entries) {
     const file = `public${spec.sheet}`;
     assert.ok(existsSync(file), `${kind}: falta ${file}`);
@@ -39,8 +50,10 @@ test("cada folha existe, é PNG RGBA do tamanho exato de 8 x 4 células e pesa a
     assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${kind}: assinatura PNG`);
     assert.equal(png.readUInt32BE(16), COLUMNS * spec.cell, `${kind}: largura`);
     assert.equal(png.readUInt32BE(20), rowsOf(spec) * spec.cell, `${kind}: altura`);
+    assert.equal(png.readUInt8(24), 8, `${kind}: 8 bits/canal`);
     assert.equal(png.readUInt8(25), 6, `${kind}: RGBA`);
-    assert.ok(statSync(file).size <= MAX_SHEET_KB * 1024, `${kind}: ${(statSync(file).size / 1024).toFixed(0)} KB`);
+    assert.ok(png.byteLength <= ATLAS_POLICY.maxSheetBytes, `${kind}: ${(png.byteLength / 1024).toFixed(0)} KiB > 1 MiB`);
+    assert.ok(png.readUInt32BE(16) * png.readUInt32BE(20) * 4 <= ATLAS_POLICY.maxDecodedSheetBytes, `${kind}: RGBA decodificado > 8 MiB`);
   }
 });
 
@@ -54,10 +67,12 @@ test("os números do jogo cabem na célula: pés dentro dela, escala positiva, b
   }
 });
 
-test("todas as folhas juntas pesam até 12 MB e a pasta não guarda arquivo sem espécie registrada", () => {
-  const files = readdirSync("public/creatures");
-  const total = files.reduce((n, f) => n + statSync(`public/creatures/${f}`).size, 0);
-  assert.ok(total <= MAX_TOTAL_KB * 1024, `${(total / 1024).toFixed(0)} KB`);
+test("teto agregado de 12 MiB continua independente do teto individual de 1 MiB", () => {
+  // `npcs/` guarda as folhas dos moradores (ADR 0256; registro e carimbo em tests/creatures/npc-sprites.test.ts), mas pesa no mesmo teto de 12 MB.
+  const files = readdirSync("public/creatures").filter(f => f !== "npcs");
+  const npcFiles = readdirSync("public/creatures/npcs").map(f => `npcs/${f}`);
+  const total = [...files, ...npcFiles].reduce((n, f) => n + statSync(`public/creatures/${f}`).size, 0);
+  assert.ok(total <= ATLAS_POLICY.maxTotalCreatureBytes, `${(total / 1024).toFixed(0)} KiB > 12 MiB`);
   assert.deepEqual(files.filter(f => !(f.replace(/\.png$/, "") in CREATURE_SPRITES)), [], "folha sem registro");
 });
 

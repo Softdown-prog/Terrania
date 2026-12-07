@@ -19,7 +19,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 
-## Todos os arquivos deste módulo (488)
+## Todos os arquivos deste módulo (491)
 
 - [`public/hero-sprites/masks/archer_locomotion_mask.png`](../../public/hero-sprites/masks/archer_locomotion_mask.png)
 - [`public/hero-sprites/masks/archer_shooting_mask.png`](../../public/hero-sprites/masks/archer_shooting_mask.png)
@@ -338,6 +338,8 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/north/terrain/frozenLake/shade.ts`](../../src/render/north/terrain/frozenLake/shade.ts)
 - [`src/render/north/terrain/snowGround.ts`](../../src/render/north/terrain/snowGround.ts)
 - [`src/render/north/trees/index.ts`](../../src/render/north/trees/index.ts)
+- [`src/render/north/trees/ipeAmarelo.ts`](../../src/render/north/trees/ipeAmarelo.ts)
+- [`src/render/north/trees/sceneryPainter.ts`](../../src/render/north/trees/sceneryPainter.ts)
 - [`src/render/north/trees/winterPine.ts`](../../src/render/north/trees/winterPine.ts)
 - [`src/render/npcs.ts`](../../src/render/npcs.ts)
 - [`src/render/props/appleFruit.ts`](../../src/render/props/appleFruit.ts)
@@ -477,6 +479,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/sprites/mountSprite.ts`](../../src/render/sprites/mountSprite.ts)
 - [`src/render/sprites/mountSpriteCell.ts`](../../src/render/sprites/mountSpriteCell.ts)
 - [`src/render/sprites/mountSpriteSpec.ts`](../../src/render/sprites/mountSpriteSpec.ts)
+- [`src/render/sprites/npcSprites.ts`](../../src/render/sprites/npcSprites.ts)
 - [`src/render/sprites/spriteCell.ts`](../../src/render/sprites/spriteCell.ts)
 - [`src/render/sprites/spriteSheet.ts`](../../src/render/sprites/spriteSheet.ts)
 - [`src/render/staves.ts`](../../src/render/staves.ts)

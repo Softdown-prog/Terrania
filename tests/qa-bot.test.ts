@@ -45,3 +45,24 @@ test("bot se aproxima de placas sólidas sem tentar atravessar o centro", () => 
   assert.equal(report.totals.npcInteractions, 17, "a vila ampliada inclui quatro novos interiores, duas placas e o carroceiro da viagem rápida");
   assert.equal(report.totals.interiorsVisited, 7);
 });
+
+test("missão de QA visita apenas o NPC solicitado e retorna caminhando", () => {
+  const options = { seed: 842136, maxTicks: 12000, npcIds: ["aela"], returnToOrigin: true };
+  const report = runQaBot(options);
+  assert.equal(report.status, "passed", JSON.stringify(report.checks));
+  assert.ok(report.checks.some(check => check.id === "aela" &&
+    check.category === "interaction" && check.status === "passed"));
+  assert.deepEqual(report.checks.map(check => check.id),
+    ["aela", "aela", "mission:return"]);
+  assert.equal(report.checks.at(-1)?.status, "passed");
+  assert.ok(report.totals.walkedUnits > 0, "não há teleporte para cumprir a missão");
+  assert.deepEqual(runQaBot(options), report, "mesma seed, mesmo roteiro e resultado");
+});
+
+test("missões inválidas não viram sucesso silencioso", () => {
+  for (const options of [
+    { npcIds: [] }, { npcIds: ["aela", "aela"] },
+    { npcIds: ["npc-inexistente"] }, { npcIds: ["aela"], region: "south" as const },
+    { returnToOrigin: true },
+  ]) assert.throws(() => runQaBot(options), RangeError);
+});

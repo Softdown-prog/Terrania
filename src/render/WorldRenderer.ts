@@ -6,6 +6,7 @@ import {
   getTile,
 } from "../world/terrain.ts";
 import { fruitTreeAt } from "../world/center/fruitTrees.ts";
+import { isNorthTransitionIpe } from "../world/north/ipeAmarelo.ts";
 import { LANDMARKS } from "../world/landmarks.ts";
 import { LANDMARK_CELL_TILES, getRegionalLandmarkForCell } from "../world/regionalLandmarks.ts";
 import { CAMP_CELL_TILES, CAMP_PIECES, getNorthCampForCell } from "../world/north/camps.ts";
@@ -88,7 +89,7 @@ export class WorldRenderer {
           tile = getTile(tx, ty, this.seed);
         if (tile.tree || tile.rock)
           props.push({
-            kind: tile.tree ? "tree" : "rock",
+            kind: tile.tree ? (isNorthTransitionIpe(tx, ty, this.seed, tile) ? "north-ipe" : "tree") : "rock",
             x: tx * TILE_SIZE + 16,
             y: ty * TILE_SIZE + 23,
             // Pedra: variação própria, porque o `decoration` de um tile de pedra é sempre pequeno (ADR 0035).
