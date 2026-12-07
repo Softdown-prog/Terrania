@@ -1,0 +1,39 @@
+{
+  "contract": "TERRANIA_MOUNT_INTEGRATION_REVIEW_V1",
+  "mainReference": "28120c50",
+  "finalRun": 47682521952,
+  "browser": {
+    "startTime": "2026-12-06T23:06:46.676Z",
+    "duration": 1216177.206,
+    "expected": 76,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unitWindows": {
+    "tests": 3300,
+    "pass": 3293,
+    "fail": 7,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "unitCommand": "npm test patterns, Node 24 --test-concurrency=2",
+  "unitFailures": "Sete falhas Windows herdadas: whitelist por separador; duas de fonte CRLF em edifícios; duas de fonte CRLF em viagem; symlink EPERM; spawn npm ENOENT. Contratos não enfraquecidos.",
+  "handoffBytes": "Metadados dos heróis restaurados aos blobs canônicos da main após conversão CRLF do checkout; hashes originais e testes estritos preservados, sem alteração de conteúdo Git.",
+  "specificMountTests": "21/21",
+  "heroTests": "12/12",
+  "checks": {
+    "architecture": "pass",
+    "typecheck": "pass",
+    "build": "pass",
+    "bundle": "2891 KB raw, 826 KB compressed"
+  },
+  "screenshots": 118,
+  "noMergeOrDeployByThisTask": true,
+  "logs": {
+    "unit-elk-main.log": "730083aed42fabb0b782dc6d454c40eb7fe3ead42db835edc14bcad60ffee24d",
+    "typecheck-elk-main.log": "c716bc2ae04f217070eccfa5ed0132afaaafc8dde5d7542fc68c0a5d646009a7",
+    "build-elk-main.log": "934ef077243aaa13d79779de154c3b1d456ff1735466db77dbdcdc106a7f6b51",
+    "browser-results.json": "b46629205e0c0ca3ba4208980d9ffcd5fd400b3f878c2ec4ac16660bf5d992f7"
+  }
+}

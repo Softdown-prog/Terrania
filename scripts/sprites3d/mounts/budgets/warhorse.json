@@ -1,0 +1,12 @@
+{
+  "contract": "TERRANIA_MOUNT_ADMISSION_V1",
+  "assetId": "warhorse",
+  "adr": "0245",
+  "maxPngBytes": 3000000,
+  "maxDecodedRGBABytes": 20873216,
+  "columns": 13,
+  "rows": 8,
+  "samples": 64,
+  "drawImagesPerMount": 1,
+  "reason": "104 quadros RGBA, oito giros reais e doze fases a 2 px/unidade; preservar cores e detalhes aceitos. Carregamento apenas sob demanda, cache próprio com dois atlas e liberação ao sair. Não altera orçamento dos monstros ou JS."
+}

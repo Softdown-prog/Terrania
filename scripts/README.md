@@ -25,3 +25,29 @@ Reprodução e motivo da etapa paleta/compressão: [ADR 0244](../docs/adr/0244-o
 registra as quatro espécies ao lado do herói em desktop e emulação Pixel 5.
 Usa nascimentos naturais, fecha os painéis pela UI e confere colunas 6/7 reais.
 Gera PNGs sem edição e `captures.json` com hashes, seed/ID e posição do save.
+
+## Piloto de montarias 3D
+
+`sprites3d/mounts/layout.json` descreve o plano candidato de 104 poses (repouso
++ doze fases, oito giros reais). `measure_reference.mjs` mede os painters e
+fotografa o cavaleiro real, sem substituir o jogo. Referências medidas são
+guardadas por montaria em `mounts/references/`; fontes/receitas de autoria
+candidatas ficam no CH até o aceite. Depois da admissão, modelos, receitas,
+soquetes e proveniência da montaria ficam nessa árvore própria, separados
+das receitas de monstros. [Guia](../docs/MONTARIAS_3D.md).
+
+`node scripts/sprites3d/mounts/preview.mjs <proxy-CH> [saída]` compõe as oito
+vistas e quatro fases laterais com o herói procedural real. Confere hashes e
+bob, grava pranchas e recibo; não integra imagens ao render ativo.
+
+`python scripts/sprites3d/mounts/stamp_recipe.py <id> 5.3.0` carimba atlas
+RGBA 13×8 em `public/mounts/`, com bytes, dimensões, memória decodificada e
+SHA-256. `tests/mounts/sprite-recipes.test.ts` trava catálogo/receita/PNG,
+fontes aceitas, orçamento individual e as 104 poses reais.
+
+`node scripts/sprites3d/mounts/review_riders.mjs <proxy-CH> [saída]` compõe
+quatro classes nas oito vistas e em cinco amostras laterais. Usa `renderHero`,
+equipamentos reais e o assento medido; confere hashes e bob e grava recibo.
+São pranchas estáticas de revisão, não gameplay. As folhas novas de herói
+cobrem estados a pé; a pose montada continua procedural. O executor não
+registra a montaria no jogo nem aprova o final automaticamente.

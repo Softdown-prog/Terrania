@@ -1,0 +1,49 @@
+{
+  "contract": "TERRANIA_MOUNT_PREVIEW_VALIDATION_V1",
+  "assetId": "fire-lion",
+  "status": "awaiting-owner-review",
+  "gameRegistration": false,
+  "finalRendered": false,
+  "renderRunId": 47719609459,
+  "poses": 104,
+  "previewRenders": 12,
+  "samples": 16,
+  "chMountTests": "55/55",
+  "chGeneralTests": "108/108",
+  "unitWindows": {
+    "tests": 3300,
+    "pass": 3293,
+    "fail": 7,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "unitFailures": "Sete herdadas: separadores de caminho, CRLF em fontes de edifícios/viagem, symlink EPERM e spawn npm ENOENT. Sem alterar pisos, whitelist ou testes para ocultá-las.",
+  "checks": {
+    "architecture": "pass",
+    "typecheck": "pass",
+    "build": "pass",
+    "bundle": "2891 KB raw / 826 KB compressed"
+  },
+  "artPreview": {
+    "command": "npm run art:preview -- artifacts/mounts/fire-lion/art-preview",
+    "source": "artifacts/mounts/fire-lion/art-preview/pecas.png",
+    "sourceSha256": "e7ce7e0b975ef2be4a8230b4307cbfe8803560f4d9b308c307cf798d200cb453",
+    "crop": [
+      0,
+      6300,
+      1380,
+      7200
+    ],
+    "file": "procedural-art-preview.png",
+    "sha256": "230afce48eebef81bbb246fc27f7bade1d4a4ca0cc17931a6b4ec8512a1123a7",
+    "scope": "Recorte da reserva procedural atual, separado da prévia Blender e das pranchas com heróis."
+  },
+  "logs": {
+    "unit-lion-preview.log": "8009c4e986cc9fb6e150421b714657d01c1ea04ca980970b09e6671d18f9841e",
+    "typecheck-lion-preview.log": "c716bc2ae04f217070eccfa5ed0132afaaafc8dde5d7542fc68c0a5d646009a7",
+    "build-lion-preview.log": "2421395ea7cc9d87b088f125c13a77ed8ae9f73b4b85823fa38cd7ed2c06b93b",
+    "ch-tests-lion-002.log": "5856128d8f3474df94a2a378ea35659911b46bfddf81b0534e2aa0828815cd37",
+    "ch-general-lion.log": "b8c684e856f9ae789efd3345968ffa41620a2ca0d2dbe959df0da0510927a7e2"
+  },
+  "noMergeOrDeploy": true
+}

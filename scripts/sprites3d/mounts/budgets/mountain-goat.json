@@ -1,0 +1,12 @@
+{
+  "contract": "TERRANIA_MOUNT_ADMISSION_V1",
+  "assetId": "mountain-goat",
+  "adr": "0245",
+  "maxPngBytes": 3000000,
+  "maxDecodedRGBABytes": 15335424,
+  "columns": 13,
+  "rows": 8,
+  "samples": 64,
+  "drawImagesPerMount": 1,
+  "reason": "104 quadros RGBA a 2 px/unidade, cores e detalhes aprovados preservados. Mesmo teto PNG do piloto, menos RGBA por célula 192; loader sob demanda com LRU de dois atlas. Não altera teto dos monstros ou JS."
+}

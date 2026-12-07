@@ -4,7 +4,8 @@ import { ellipse, mix, rgba, shade, softShadow } from "./draw.ts";
 import { PALETTES, EDGE, GLINT } from "./creatures/mounts/geometry.ts";
 import { drawQuadruped } from "./creatures/shared/anatomy/quadruped.ts";
 import { drawSaddle } from "./creatures/mounts/saddle.ts";
-import { QUADRUPED_MOUNTS, isQuadrupedMount, mountRiderLift, mountRiderShiftX } from "./creatures/mounts/quadrupeds.ts";
+import { QUADRUPED_MOUNTS, isQuadrupedMount, mountRiderLift as proceduralRiderLift, mountRiderShiftX as proceduralRiderShiftX } from "./creatures/mounts/quadrupeds.ts";
+import { mountSpriteSeat, renderSpriteMount } from "./sprites/mountSprite.ts";
 import { drawTidalHippocampus } from "./creatures/mounts/tidalHippocampus.ts";
 import { renderSandBasiliskDetail } from "./creatures/mounts/sandBasilisk.ts";
 import { renderCargoBeetleDetail } from "./creatures/mounts/cargoBeetle.ts";
@@ -19,6 +20,7 @@ import { RIDE_AMBIENT_FPS, RIDE_PHASE_STEPS, isAxialView, mountBob, stepRide, ty
  * vem da distância andada e para quando ele para, e o lombo sobe e desce; sem `ride` anda com o relógio, como sempre (o cavalo selvagem e o que segue o herói).
  */
 export function renderMount(ctx:CanvasRenderingContext2D,id:MountId,x:number,y:number,time=0,ride?:MountRide):void {
+  if (renderSpriteMount(ctx,id,x,y,time,ride)) return;
   const p=PALETTES[id];
   ctx.save();ctx.translate(x,y);
   softShadow(ctx,0,3,id==="cargo-beetle"?34:29,9,.42);
@@ -57,7 +59,8 @@ export function renderMount(ctx:CanvasRenderingContext2D,id:MountId,x:number,y:n
   });
   ctx.restore();
 }
-export { mountRiderLift, mountRiderShiftX };
+export const mountRiderLift = (id: MountId): number => mountSpriteSeat(id)?.riderLift ?? proceduralRiderLift(id);
+export const mountRiderShiftX = (id: MountId): number => mountSpriteSeat(id)?.riderShiftX ?? proceduralRiderShiftX(id);
 export { mountHasAxialView, mountHasQuarterView } from "./creatures/mounts/axialMounts.ts";
 
 /** Pequeno cercado real na vila: não acrescenta colisões ocultas. */

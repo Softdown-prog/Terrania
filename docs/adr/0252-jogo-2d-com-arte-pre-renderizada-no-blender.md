@@ -33,3 +33,18 @@ Ainda desenhado por código: terreno, árvores e pedras, prédios, torres, ruín
 - CH Blender: o workflow de ícones (`terrania-loot-icons.yml`) está na main; o de criaturas só passa na checagem de movimento com a passada nova, e Raiz-Viva e Ent Ancião estouram o limite de 350 KB porque o empacotador do CH não usa paleta reduzida. A branch `claude/terrania-center-lote3-handoffs` do Ch_blender ficou sem mesclar de propósito.
 - Lote 2026-12-07, dono autorizou merge direto na main: moradores (33 NPCs, ADR 0256, PR #174, já na main) e ícones do inventário (82 ícones, ADR 0255, PR #176). Ambos renderizados localmente com Blender 5.3, sem captura real do jogo; os desenhos por código ficam de reserva. Atualização (2026-12-07): os 33 moradores, com silhuetas variadas, foram refeitos e passaram pelo CH Blender do GitHub (ADR 0256); os ícones do inventário ainda não passaram pelo CH.
 - Ainda em SVG/procedural: conjuntos de cor do Mago no inventário (tingimento por variável CSS), montarias, camadas do herói e terreno. Próximos na ordem do ADR: montarias, camadas do herói, terreno.
+
+## Compatibilidade com as entregas paralelas de montarias
+
+Oeste e montarias foram conciliados nas branches #157/#160 como ADRs **0244**
+e **0245**, preservando os novos 0250/0251 e esta decisão. A árvore verde 3D
+já publicada na main usa ADR 0243; os demais cenários seguem a migração gradual.
+
+Montarias conservam **oito direções reais** e doze fases de passada mais
+repouso: atlas 13×8, 104 quadros. O 8×4 das criaturas não substitui esse contrato.
+Cavalo, Bode e Alce têm finais de 104 quadros e capturas desktop/Android
+na branch #160; 68 casos de navegador aprovados. Não são declarados publicados na main do jogo.
+Os pacotes novos de herói chegaram pela main `28120c50`, com folhas a pé.
+Durante a montaria, o seletor conserva a pose procedural; a volta ao sprite
+novo ao desmontar é testada nas quatro classes. Poses 3D montadas ainda
+exigirão autoria, encaixe e oclusão próprios. Sem mudança na ordem geral acima.

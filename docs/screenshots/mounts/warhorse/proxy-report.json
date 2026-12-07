@@ -1,0 +1,294 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_PROXY_V1",
+  "status": "review-required",
+  "assetId": "warhorse",
+  "promotion": "candidate-no-game-registration",
+  "format": "prévia, não é folha final de 104 quadros",
+  "blender": "5.3.0",
+  "samples": 16,
+  "views": [
+    {
+      "name": "front",
+      "yawDegrees": 0
+    },
+    {
+      "name": "back",
+      "yawDegrees": 180
+    },
+    {
+      "name": "side",
+      "yawDegrees": 90
+    },
+    {
+      "name": "west",
+      "yawDegrees": -90
+    },
+    {
+      "name": "frontSide",
+      "yawDegrees": 45
+    },
+    {
+      "name": "frontWest",
+      "yawDegrees": -45
+    },
+    {
+      "name": "backSide",
+      "yawDegrees": 135
+    },
+    {
+      "name": "backWest",
+      "yawDegrees": -135
+    }
+  ],
+  "columns": 13,
+  "preflightPoses": 104,
+  "gameCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "sourceFingerprint": "842a5112ef05df7a915c775cfc36c66a24205cfe99122bf3acd91bb0f778c8ef",
+  "inputs": {
+    "canonical/kit.py": "cd3dd3606ceca3856439abe40db52fca66b823041cb5274cfd916bb46971562c",
+    "canonical/studio/terrania_creature_studio_v1.json": "0cb5d5a172caf3b6eae8cb658065d943032c9af33ac1a0000667b592a5fb85dc",
+    "handoff/warhorse.py": "7e742cfe0e5e85fab7a41a6c11e3209a9841e2f7f7f736670673e9506529c263",
+    "handoff/warhorse.recipe.json": "208256f3fad787a75901ae4865828d6ea97a673e4723d6a3f1809cd2963f01be",
+    "mounts/proxy.py": "3450904798e84f777bb43f8b36b778b82eb4fed5f4e314c2b21c21e1a948df90",
+    "mounts/layout.py": "ddf44194401d338228e40c85e29429d82b4ad30dd27b689a5c13c2bc6b8aabde",
+    "mounts/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab",
+    "mounts/blender_regressions.py": "c615dc2471361081e1805f9dcd2b752514245649b002025c40e328d912a2d4f5",
+    "ch/geometry_preflight.py": "ca59987de7f31a8d277e13cbf5c6cbc63a56cd23f6cf4cca0641cde504c2b2ce",
+    "ch/geometry_contract.py": "7847cdd7ad3febb39679f7f703a0d6bea7859fe7ca3c4b52e651830da0193b03",
+    "ch/render_sheet.py": "57095b0c7c1f5844ee6d3ebfae2571a61dcb456f0beb9dbd2a0fbcaeaf59e1f8",
+    "game/layout.json": "5712fa0c95ddfa4ea1a2942dfdd5fb54c24e91cae159c619037e61e8d429a794",
+    "game/reference.json": "cd207d358003fcfc2b67ec7254ddcfb31934cad48475eccf2605478519728034"
+  },
+  "frameEvidence": {
+    "front_0.png": {
+      "name": "front_0.png",
+      "view": "front",
+      "column": 0,
+      "yawDegrees": 0,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "ecd2bc364243d4e1e4215ecc2d5b05139f69fb2461b7e2dc977879315807f124"
+    },
+    "back_0.png": {
+      "name": "back_0.png",
+      "view": "back",
+      "column": 0,
+      "yawDegrees": 180,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "2b58d0ae75ab90b5d1aef08d183ba4fd17b830a17047b528290de6d0d88575c9"
+    },
+    "side_0.png": {
+      "name": "side_0.png",
+      "view": "side",
+      "column": 0,
+      "yawDegrees": 90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "93f5c89c395cc702623ddf991aec96bf557893a4420d79c11ca0058c04934132"
+    },
+    "side_1.png": {
+      "name": "side_1.png",
+      "view": "side",
+      "column": 1,
+      "yawDegrees": 90,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "44d89745bfc5aae0b1c6c09fb25dc91bcbaf67331c41f7a3f3662daa8cf9d4e6"
+    },
+    "side_4.png": {
+      "name": "side_4.png",
+      "view": "side",
+      "column": 4,
+      "yawDegrees": 90,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "6535ebf655bffb21c384a84d33d603bcd7cc49af0240067a186a5ec2bccc7468"
+    },
+    "side_7.png": {
+      "name": "side_7.png",
+      "view": "side",
+      "column": 7,
+      "yawDegrees": 90,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "dabcc6a338fd96f160fe210b63351253607ba41707fb7113bdc93ee860e89272"
+    },
+    "side_10.png": {
+      "name": "side_10.png",
+      "view": "side",
+      "column": 10,
+      "yawDegrees": 90,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "eb9ceb991358a9abaf2833295eac7dca4adab658ccd4996fde92f1aaec573231"
+    },
+    "west_0.png": {
+      "name": "west_0.png",
+      "view": "west",
+      "column": 0,
+      "yawDegrees": -90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "1f0fefe19f556eca70876a46b0aa2f7ea40b105438197e0a85857173addc600f"
+    },
+    "frontSide_0.png": {
+      "name": "frontSide_0.png",
+      "view": "frontSide",
+      "column": 0,
+      "yawDegrees": 45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "71273dfe359d626df7f8e742547a4ba33ec607d8258a4af180695f6fe795f795"
+    },
+    "frontWest_0.png": {
+      "name": "frontWest_0.png",
+      "view": "frontWest",
+      "column": 0,
+      "yawDegrees": -45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "03bbfb4ac95e055c6e31c379d73951abf6d40dd0fc2711d32300eca59f570fba"
+    },
+    "backSide_0.png": {
+      "name": "backSide_0.png",
+      "view": "backSide",
+      "column": 0,
+      "yawDegrees": 135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "f6795507e9c0182ca08f364ae7bbcee1e146207531ccbd1e73caeb9460b97b88"
+    },
+    "backWest_0.png": {
+      "name": "backWest_0.png",
+      "view": "backWest",
+      "column": 0,
+      "yawDegrees": -135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "455fbb2974fb38e90b4f147f854e04fb6131dc068e2c7edbc358da1c05c27859"
+    }
+  },
+  "renderedFrames": 12,
+  "proxySha256": "19651c5f87ce021699efcd478a472e73539e8891a4c6735c34879b0aea3264c2",
+  "walkProxySha256": "6c2fcc3e492ab447b260a6fa27101b8260366b1dcde5e20e28f2fcff4768aa8e",
+  "geometrySha256": "77a95f31414dcc0cf01fa01fc9abf725eef4aa4a6baa01c577e8a05cd94133a0",
+  "riderSocketsSha256": "018935096bcd649528602d246209a616308ae940c8ccc8cc345c58d0fa7b38f8",
+  "blenderRegression": {
+    "appliedOriginMutantRejected": true,
+    "recoveredCenterError": 0.0
+  },
+  "reference": {
+    "name": "Cavalo de Batalha",
+    "riderLift": 41,
+    "riderShiftX": -2,
+    "views": {
+      "front": {
+        "bounds": [
+          -14,
+          -66.5,
+          14,
+          -5
+        ],
+        "width": 28,
+        "heroOrigin": {
+          "x": 0,
+          "y": -41
+        }
+      },
+      "back": {
+        "bounds": [
+          -13.5,
+          -47,
+          13.5,
+          -5
+        ],
+        "width": 27,
+        "heroOrigin": {
+          "x": 0,
+          "y": -41
+        }
+      },
+      "side": {
+        "bounds": [
+          -42.5,
+          -70,
+          47.5,
+          -5
+        ],
+        "width": 90,
+        "heroOrigin": {
+          "x": -2,
+          "y": -41
+        }
+      },
+      "west": {
+        "bounds": [
+          -47.5,
+          -70,
+          42.5,
+          -5
+        ],
+        "width": 90,
+        "heroOrigin": {
+          "x": 2,
+          "y": -41
+        }
+      },
+      "frontSide": {
+        "bounds": [
+          -25.5,
+          -70,
+          31,
+          -5
+        ],
+        "width": 56.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -41
+        }
+      },
+      "frontWest": {
+        "bounds": [
+          -31,
+          -70,
+          25.5,
+          -5
+        ],
+        "width": 56.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -41
+        }
+      },
+      "backSide": {
+        "bounds": [
+          -25.5,
+          -71,
+          41.5,
+          -5
+        ],
+        "width": 67,
+        "heroOrigin": {
+          "x": 0,
+          "y": -41
+        }
+      },
+      "backWest": {
+        "bounds": [
+          -41.5,
+          -71,
+          25.5,
+          -5
+        ],
+        "width": 67,
+        "heroOrigin": {
+          "x": 0,
+          "y": -41
+        }
+      }
+    }
+  },
+  "seconds": 41.567
+}

@@ -21,3 +21,8 @@
     max-width:calc(100% - 20px);font-size:11px;justify-content:center}
   .mount-stable-panel{max-height:34vh}
 }
+/* Em telas baixas, deixar o centro do mundo livre e preservar os controles laterais. */
+@media (orientation:landscape) and (max-height:500px) {
+  .mount-status{top:auto;bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));
+    max-width:calc(100% - 280px);justify-content:center}
+}

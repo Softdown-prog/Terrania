@@ -1,0 +1,308 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_PROXY_V1",
+  "status": "review-required",
+  "assetId": "imperial-elk",
+  "promotion": "candidate-no-game-registration",
+  "format": "prévia, não é folha final de 104 quadros",
+  "blender": "5.3.0",
+  "samples": 16,
+  "views": [
+    {
+      "name": "front",
+      "yawDegrees": 0
+    },
+    {
+      "name": "back",
+      "yawDegrees": 180
+    },
+    {
+      "name": "side",
+      "yawDegrees": 90
+    },
+    {
+      "name": "west",
+      "yawDegrees": -90
+    },
+    {
+      "name": "frontSide",
+      "yawDegrees": 45
+    },
+    {
+      "name": "frontWest",
+      "yawDegrees": -45
+    },
+    {
+      "name": "backSide",
+      "yawDegrees": 135
+    },
+    {
+      "name": "backWest",
+      "yawDegrees": -135
+    }
+  ],
+  "columns": 13,
+  "preflightPoses": 104,
+  "gameCommit": "a1728c28bcd0ca33c4700322ca147091099a6b81",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "sourceFingerprint": "f6eb843a8a2808ab932c79052c5e9ad9ea28e531b3a6826906e72308311c4aad",
+  "inputs": {
+    "canonical/kit.py": "cd3dd3606ceca3856439abe40db52fca66b823041cb5274cfd916bb46971562c",
+    "canonical/studio/terrania_creature_studio_v1.json": "0cb5d5a172caf3b6eae8cb658065d943032c9af33ac1a0000667b592a5fb85dc",
+    "handoff/imperial_elk.py": "5aa807f57698a504c8fd9391c73287cde4e30f8e81a83fb87aa3104f58b3f8e3",
+    "handoff/antler_profile.py": "519d5a4d81717a52dc4ddda047c4cf2a1b7e29a84f707b81f08a045a27bb0987",
+    "handoff/imperial-elk.recipe.json": "c1ca8222083888ddc1f7f17feb4e140e32c9d068411ec8a51f30b264121a57a6",
+    "mounts/preview.py": "67fd4a7d1ec25dd9dab41216998ddb845d034ec32fa4534ced9a23d32f763279",
+    "mounts/asset_inputs.py": "8ab22bd704ed9066af0b1435083e4cc27682e26567f298a648887236f32459ac",
+    "mounts/layout.py": "ddf44194401d338228e40c85e29429d82b4ad30dd27b689a5c13c2bc6b8aabde",
+    "mounts/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab",
+    "mounts/blender_regressions.py": "c615dc2471361081e1805f9dcd2b752514245649b002025c40e328d912a2d4f5",
+    "ch/geometry_preflight.py": "ca59987de7f31a8d277e13cbf5c6cbc63a56cd23f6cf4cca0641cde504c2b2ce",
+    "ch/geometry_contract.py": "7847cdd7ad3febb39679f7f703a0d6bea7859fe7ca3c4b52e651830da0193b03",
+    "ch/render_sheet.py": "57095b0c7c1f5844ee6d3ebfae2571a61dcb456f0beb9dbd2a0fbcaeaf59e1f8",
+    "game/layout.json": "5712fa0c95ddfa4ea1a2942dfdd5fb54c24e91cae159c619037e61e8d429a794",
+    "handoff/reference.json": "319cd04e91331ccd687bf64680a9a8c42da813e8769528faa5ab02b4312ac969",
+    "game/source/scripts/sprites3d/mounts/measure_reference.mjs": "6b5b751811105a39d144a506d158931a92698c792ca27b6b46a3c7c29fded60d",
+    "game/source/src/render/mounts.ts": "8bc8a24036ed05936ecf01a9c8f0f25516db64fe03dc7cff446dee70713666c7",
+    "game/source/src/render/hero/ride.ts": "82512e5a8fff4a40f4dff50eaf9a0a5aa022b0e7c03a7a5802121a768b4c25cc",
+    "game/source/src/render/creatures/shared/anatomy/gait.ts": "8d26440adfb5239d338e43f0074594d5bac95c7c8967f094a4def55edc39fe6f",
+    "game/source/src/render/creatures/shared/anatomy/quadruped.ts": "ca0742afe853654fddc565c1c874d12bc4ea868d4123bfde0451e4e9f3e575ee",
+    "game/source/src/render/creatures/mounts/quadrupeds.ts": "cc31c4a5b8520e1c278c2fb9f27178f8349270b6b94d05e5b5530eac2747a597",
+    "game/source/src/render/creatures/mounts/saddle.ts": "fbf541d7506fb0c430018e7b5ef128099c24a3e68598d042a1b22b0e68ca4724",
+    "game/source/src/render/creatures/mounts/geometry.ts": "bb7ddd411aaaf6c932ed947981b629a5e8b06b00fe5f69a9465779ed9674d51f",
+    "game/source/src/render/creatures/mounts/neck.ts": "78e3464c0fe2d0073a15e4da9588764b660a2bb9241db80620f44cd876b9f81e",
+    "game/source/src/render/creatures/mounts/imperialElk.ts": "c0b437dbacb9e265fc38c17ad8e38503948357aeb2ffd4883f496204f14f439e",
+    "game/source/src/render/creatures/mounts/imperialElkAxial.ts": "9cc2f637a6ef096aed47f458215e52466a94ff74885e2a83da6d92c59f380711",
+    "game/source/src/render/creatures/mounts/imperialElkDiagonal.ts": "a0f0e06feb00e9d15fea1023473acbccec41117b0cb3d084a6bb9041e1749668"
+  },
+  "frameEvidence": {
+    "front_0.png": {
+      "name": "front_0.png",
+      "view": "front",
+      "column": 0,
+      "yawDegrees": 0,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "b490cf1c7dfd89a33ddd5682448d64c3303f3d50db594410e2915a95fbe2a37f"
+    },
+    "back_0.png": {
+      "name": "back_0.png",
+      "view": "back",
+      "column": 0,
+      "yawDegrees": 180,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "6d2d10ee06dae6d58a4aab7b15b4bb0428476eb5c37107e532c5d0b5b313e89e"
+    },
+    "side_0.png": {
+      "name": "side_0.png",
+      "view": "side",
+      "column": 0,
+      "yawDegrees": 90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "5050aa6d9c26e9a44868bd8a6f0b2c073a5bf97463a6069b49ae6dad51fe6244"
+    },
+    "side_1.png": {
+      "name": "side_1.png",
+      "view": "side",
+      "column": 1,
+      "yawDegrees": 90,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "fb9c2505d4b285b829cb974d8ae5f56e82267687ac6cd7c96b5a61c2ae093539"
+    },
+    "side_4.png": {
+      "name": "side_4.png",
+      "view": "side",
+      "column": 4,
+      "yawDegrees": 90,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "535f81708ccb71788414218b75691ec940942230789b68e6a1e1b7a561283c8c"
+    },
+    "side_7.png": {
+      "name": "side_7.png",
+      "view": "side",
+      "column": 7,
+      "yawDegrees": 90,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "972966b824b98bedc4dd7e51492eb2fbbc1b2730ef2a378e045c32d754498834"
+    },
+    "side_10.png": {
+      "name": "side_10.png",
+      "view": "side",
+      "column": 10,
+      "yawDegrees": 90,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "b2f65180e6cb4bd2e8851dc9f2dbdf5f75d6056f606369ff91edc465d27ca517"
+    },
+    "west_0.png": {
+      "name": "west_0.png",
+      "view": "west",
+      "column": 0,
+      "yawDegrees": -90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "457780ed3a7a54a1b8832e408d5e70211ff22b2adc9e67aad376ea7422cdfa2d"
+    },
+    "frontSide_0.png": {
+      "name": "frontSide_0.png",
+      "view": "frontSide",
+      "column": 0,
+      "yawDegrees": 45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "0adcf6c0ddf14614d1576263ebfc5c84f8fa392a21eb63aa534d7d8b19e15d00"
+    },
+    "frontWest_0.png": {
+      "name": "frontWest_0.png",
+      "view": "frontWest",
+      "column": 0,
+      "yawDegrees": -45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "e7ae775a8b8e1788c14d559dd1221e8a0b5610c89f5e4852e34c690dbcf951f8"
+    },
+    "backSide_0.png": {
+      "name": "backSide_0.png",
+      "view": "backSide",
+      "column": 0,
+      "yawDegrees": 135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "8afe05cebf1eb7358f256e540518aecff5646e300a6c0c1623114ea7c735b8ab"
+    },
+    "backWest_0.png": {
+      "name": "backWest_0.png",
+      "view": "backWest",
+      "column": 0,
+      "yawDegrees": -135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "202a0cb3aac588fac96673f363af968d3fce45ca96aec01973e771076a0c5b94"
+    }
+  },
+  "renderedFrames": 12,
+  "proxySha256": "5ae0b1e936bdb06638bc6d05d4d3a3e805788270867cb73047b4944c9fd16bd2",
+  "walkProxySha256": "70aec119563a5a0bcaa67ddb8aab5b58fa6ef0a7417aefb1926684d5e60dc8c3",
+  "geometrySha256": "03395d91a7fe197df90b4ce273205ec4d74bc88d0928b4341306ddc9d40f5ad2",
+  "riderSocketsSha256": "e9ff4c3cb0b47fc278d8cf7cebac9a1b6d0f857510b98293ca508173c631708e",
+  "blenderRegression": {
+    "appliedOriginMutantRejected": true,
+    "recoveredCenterError": 0.0
+  },
+  "reference": {
+    "name": "Alce Imperial",
+    "riderLift": 45,
+    "riderShiftX": -2,
+    "views": {
+      "front": {
+        "bounds": [
+          -21.5,
+          -90,
+          21.5,
+          -5
+        ],
+        "width": 43,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "back": {
+        "bounds": [
+          -19.5,
+          -90,
+          19.5,
+          -5
+        ],
+        "width": 39,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "side": {
+        "bounds": [
+          -31,
+          -90,
+          52.5,
+          -5
+        ],
+        "width": 83.5,
+        "heroOrigin": {
+          "x": -2,
+          "y": -45
+        }
+      },
+      "west": {
+        "bounds": [
+          -52.5,
+          -90,
+          31,
+          -5
+        ],
+        "width": 83.5,
+        "heroOrigin": {
+          "x": 2,
+          "y": -45
+        }
+      },
+      "frontSide": {
+        "bounds": [
+          -20,
+          -90,
+          46.5,
+          -5
+        ],
+        "width": 66.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "frontWest": {
+        "bounds": [
+          -47,
+          -90,
+          20,
+          -5
+        ],
+        "width": 67,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "backSide": {
+        "bounds": [
+          -21.5,
+          -90,
+          34,
+          -5
+        ],
+        "width": 55.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      },
+      "backWest": {
+        "bounds": [
+          -34,
+          -90,
+          21.5,
+          -5
+        ],
+        "width": 55.5,
+        "heroOrigin": {
+          "x": 0,
+          "y": -45
+        }
+      }
+    }
+  },
+  "seconds": 115.945
+}
