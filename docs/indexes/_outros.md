@@ -399,7 +399,6 @@
 - [`docs/screenshots/west/procedural-art-preview.png`](../../docs/screenshots/west/procedural-art-preview.png)
 - [`docs/screenshots/west/validation.json`](../../docs/screenshots/west/validation.json)
 - [`index.html`](../../index.html)
-- [`node_modules`](../../node_modules)
 - [`package-lock.json`](../../package-lock.json)
 - [`package.json`](../../package.json)
 - [`playwright.config.ts`](../../playwright.config.ts)
