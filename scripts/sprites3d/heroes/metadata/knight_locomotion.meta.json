@@ -1,0 +1,151 @@
+{
+  "heroId": "knight",
+  "action": "locomotion",
+  "blenderVersion": "5.3.0",
+  "samples": 64,
+  "renderSeconds": 306.12,
+  "pivot": {
+    "footX": 80,
+    "footY": 123
+  },
+  "pxPerUnit": 2.0,
+  "recipeContract": "TERRANIA_HERO_3D_EXPERIMENT_V1",
+  "trueColor": {
+    "file": "knight_locomotion.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 288345,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "5e1005c7b3cef7f395b3180085ca355ec6158d7fc429bdf20094c87a431f8304",
+    "quantization": "none"
+  },
+  "palette256": {
+    "file": "knight_locomotion_palette256.png",
+    "width": 1280,
+    "height": 640,
+    "cell": 160,
+    "columns": 8,
+    "rows": 4,
+    "totalFrames": 32,
+    "bytes": 176182,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "82925fb188d3a849d1e64bf038645ba2eaf513a66b4884c294245b226b695c1b",
+    "quantization": "palette256"
+  },
+  "validationTrueColor": {
+    "status": "pass",
+    "file": "knight_locomotion.png",
+    "bytes": 288345,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "5e1005c7b3cef7f395b3180085ca355ec6158d7fc429bdf20094c87a431f8304",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2032,
+      "silhouetteChange": 0.1976
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 43.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 41.5,
+        "footOffsetPxRange": [
+          0,
+          1
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 35.5,
+        "idleHeightUnits": 41.5,
+        "footOffsetPxRange": [
+          1,
+          4
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 35.5,
+        "idleHeightUnits": 41.5,
+        "footOffsetPxRange": [
+          1,
+          4
+        ]
+      }
+    },
+    "errors": []
+  },
+  "validationPalette256": {
+    "status": "pass",
+    "file": "knight_locomotion_palette256.png",
+    "bytes": 176182,
+    "decodedRgbaBytes": 3276800,
+    "sha256": "82925fb188d3a849d1e64bf038645ba2eaf513a66b4884c294245b226b695c1b",
+    "dimensions": [
+      1280,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 32,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2023,
+      "silhouetteChange": 0.1976
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 43.0,
+        "footOffsetPxRange": [
+          3,
+          4
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 34.0,
+        "idleHeightUnits": 41.5,
+        "footOffsetPxRange": [
+          0,
+          1
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 35.5,
+        "idleHeightUnits": 41.5,
+        "footOffsetPxRange": [
+          1,
+          4
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 8,
+        "idleWidthUnits": 35.5,
+        "idleHeightUnits": 41.5,
+        "footOffsetPxRange": [
+          1,
+          4
+        ]
+      }
+    },
+    "errors": []
+  }
+}

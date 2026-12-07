@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { observeArcherSheets } from "./support/archer-sheets.ts";
 import { experienceForLevel } from "../../src/engine/character/Experience.ts";
 import { NEW_PLAYER_STATE } from "./support/returning-player.ts";
 
@@ -13,11 +14,13 @@ type Saved = { inventory?: { bows?: { equipped: string } } };
 const readSave = (page: Page) => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? "{}") as Saved, KEY);
 
 test("Arqueiro nível 15: o inventário mostra os onze arcos, troca para o Longo de Teixo e o save guarda (desktop/Android)", async ({ page }, info) => {
+  await observeArcherSheets(page);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.addInitScript(([key, value]) => { if (!localStorage.getItem(key!)) localStorage.setItem(key!, value!); localStorage.setItem("terrania-preferences-v1", JSON.stringify({ zoom: 1, effects: false, cameraMotion: false })); }, [KEY, save(15)]);
   await page.goto("/jogar/?modo=solo");
   await expect(page.locator("canvas#game")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => archerSheetFrames.size)).toBeGreaterThan(0);
   const press = async (locator: ReturnType<typeof page.locator>): Promise<void> => { if (info.project.name === "android") await locator.tap(); else await locator.click(); };
   await press(page.locator("#gameMenuButton")); await press(page.locator("#inventoryButton"));
   if (info.project.name === "android") await press(page.locator("#inventoryTabEquipment"));
@@ -41,6 +44,9 @@ test("Arqueiro nível 15: o inventário mostra os onze arcos, troca para o Longo
   await expect.poll(async () => (await readSave(page)).inventory?.bows?.equipped).toBe("yew");
   await page.locator(".armory-panel").screenshot({ path: test.info().outputPath("arcos-do-arqueiro.png") });
   await page.locator("#inventoryDialog .dialog-x").click();
+  await page.evaluate(() => archerSheetFrames.clear());
+  await page.locator("canvas#game").screenshot({ path: info.outputPath("arqueiro-procedural-arco-teixo.png"), scale: "css" });
+  expect(await page.evaluate(() => archerSheetFrames.size)).toBe(0);
   await page.reload();
   await expect(page.locator("canvas#game")).toBeVisible();
   await press(page.locator("#gameMenuButton")); await press(page.locator("#inventoryButton"));

@@ -1,4 +1,6 @@
+import { writeFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import { observeArcherSheets } from "./support/archer-sheets.ts";
 import { browserEncounter, SEED } from "../helpers/browserEncounter.ts";
 
 /**
@@ -9,6 +11,7 @@ const KEY = "terrania-origins-v1";
 type Saved = { heroClass?: string; defeated?: string[]; inventory?: { quiver?: { counts: Record<string, number>; equipped: string } } };
 
 test("o Arqueiro atira num monstro de verdade: gasta flechas da aljava e derrota o alvo (desktop/Android)", async ({ page }, info) => {
+  await observeArcherSheets(page, true);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   const encounter = browserEncounter(true);
@@ -29,12 +32,16 @@ test("o Arqueiro atira num monstro de verdade: gasta flechas da aljava e derrota
   await expect(page.locator("#classicTarget")).toContainText(/Slime/);
   const read = () => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? "null") as Saved, KEY);
   await expect.poll(async () => (await read())?.defeated?.includes(encounter.mob.id) === true, { timeout: 20000 }).toBe(true);
-  await page.waitForTimeout(500);
+  const frames = await page.evaluate(() => [...archerSheetFrames]);
+  expect(frames.some(frame => /^shooting:[123]:/.test(frame))).toBe(true);
+  expect(frames.some(frame => frame.startsWith("shooting:4:"))).toBe(true);
   const saved = (await read())!;
   expect(saved.heroClass).toBe("archer");
   const left = saved.inventory?.quiver?.counts.reed ?? 30;
   expect(left, "cada tiro gastou uma flecha de junco").toBeLessThan(30);
   expect(left, "e a aljava não sumiu").toBeGreaterThan(0);
-  await page.locator("canvas#game").screenshot({ path: test.info().outputPath("arqueiro-atirando-no-jogo.png") });
+  const release = await page.evaluate(() => archerReleaseCapture);
+  expect(release).toMatch(/^data:image\/png;base64,/);
+  await writeFile(info.outputPath("arqueiro-soltura-partida.png"), Buffer.from(release!.split(",")[1]!, "base64"));
   expect(errors).toEqual([]);
 });

@@ -1,0 +1,480 @@
+{
+"gel": [
+"#4fd68a",
+"#2a9b63",
+"#c4f9da"
+],
+"terrania-gold": [
+"#e0a24a",
+"#f6cd72",
+"#a8691d",
+"#8a5a1e"
+],
+"cripta-coin": [
+"#6f5bd0",
+"#9b8aea",
+"#2b2166",
+"#3d2f8a"
+],
+"eclipse-crown": [
+"#2a2038",
+"#120c1c",
+"#ffc861",
+"#a8691d"
+],
+"material": [
+"#807da0",
+"#a5c6d1",
+"#edf4f4",
+"#f5fbff"
+],
+"potion": [
+"#e6e2ec",
+"#e0405a",
+"#b98a55"
+],
+"greater-potion": [
+"#e6e2ec",
+"#c9283f",
+"#f0576c",
+"#b98a55"
+],
+"antidote": [
+"#dfe8e0",
+"#3f9d55",
+"#8fe08a",
+"#7b5a8f"
+],
+"apple": [
+"#d8433a",
+"#ff9f92",
+"#5fb14a",
+"#5b3a1e"
+],
+"bread": [
+"#dba85c",
+"#b87a38",
+"#f7d89a"
+],
+"meat": [
+"#f3ecd9",
+"#bd6730",
+"#efa25f",
+"#8a3f1c"
+],
+"sword-starter": [
+"#9f7852",
+"#785d40",
+"#8c6e50",
+"#6e513a"
+],
+"sword-forge": [
+"#aebcc1",
+"#8f999d",
+"#5b3b28",
+"#899598"
+],
+"sword-common": [
+"#aab9bc",
+"#d8ddd7",
+"#818c87",
+"#74543e"
+],
+"sword-bronze": [
+"#c69a69",
+"#d0a957",
+"#7c6048",
+"#f1d7a0"
+],
+"sword-copper": [
+"#b86446",
+"#a26746",
+"#523b37",
+"#e59b75"
+],
+"sword-dunes": [
+"#d5af65",
+"#a78b58",
+"#866e4b",
+"#f7db8f"
+],
+"sword-boreal": [
+"#83d9ff",
+"#b4e0ef",
+"#45798f",
+"#ecffff"
+],
+"sword-obsidian": [
+"#343342",
+"#54363d",
+"#2f2f38",
+"#fa762f"
+],
+"sword-marsh": [
+"#69aa52",
+"#adabb1",
+"#7e5394",
+"#b7f66d"
+],
+"sword-tempest": [
+"#4d8cdb",
+"#d5b45e",
+"#33477a",
+"#fff07b"
+],
+"sword-astral": [
+"#496bd1",
+"#e3c15f",
+"#38488e",
+"#ffe17e"
+],
+"staff-apprentice": [
+"#8a6238",
+"#5a3b24",
+"#e3b647",
+"#8a6bff"
+],
+"staff-breeze": [
+"#d3c7aa",
+"#4f8f8a",
+"#d7e3ec",
+"#f4f1e6"
+],
+"staff-stone": [
+"#8b7d69",
+"#7c5a3c",
+"#c98d4f",
+"#d99a2b"
+],
+"staff-tide": [
+"#e0776a",
+"#3a6f9c",
+"#e8e1c8",
+"#3fa0ec"
+],
+"staff-ember": [
+"#43302a",
+"#9a3a1e",
+"#d9742e",
+"#dc4a1c"
+],
+"staff-thorn": [
+"#587f3c",
+"#7a5430",
+"#c8a548",
+"#4f7a3a"
+],
+"staff-frost": [
+"#abd9ee",
+"#e8fcff",
+"#3d5b7c",
+"#e2f5ff"
+],
+"staff-sun": [
+"#dcab32",
+"#fff6c2",
+"#8a4f1e",
+"#ffe08a"
+],
+"staff-moon": [
+"#3f3052",
+"#2c1f3d",
+"#b79de0",
+"#3d1678"
+],
+"staff-storm": [
+"#8b9db8",
+"#2f3b52",
+"#e3ecf9",
+"#6a7b96"
+],
+"staff-astral": [
+"#e4d9c2",
+"#ffe9a0",
+"#2a2f6e",
+"#e0b84a"
+],
+"ring": [
+"#e3b647",
+"#5cc8f2",
+"#d9f4ff"
+],
+"mage-hat": [
+"#3d3685",
+"#4b4fa0",
+"#e0c277",
+"#a8863e"
+],
+"mage-robe": [
+"#4b4fa0",
+"#e0c277",
+"#9fe3ff",
+"#7a7fd6"
+],
+"mage-trousers": [
+"#3d3a7a",
+"#e0c277",
+"#7a7fd6"
+],
+"mage-boots": [
+"#3a2d78",
+"#7a7fd6",
+"#9aa0e8"
+],
+"mage-book": [
+"#4b4fa0",
+"#f1efe0",
+"#e0c277",
+"#3d3685"
+],
+"helm": [
+"#aeb8c2",
+"#8f9aa4",
+"#7f8a95",
+"#eef3f7"
+],
+"pendant": [
+"#3fb7c9",
+"#e3b647",
+"#d6faff"
+],
+"shield": [
+"#a47946",
+"#b9c2ca",
+"#cfd6dc",
+"#6e4a24"
+],
+"chest": [
+"#c9a56b",
+"#7a5a30",
+"#8a6a3c"
+],
+"pack": [
+"#bd9a5d",
+"#a07f46",
+"#e3b647",
+"#7a5a30"
+],
+"legs": [
+"#6f84a0",
+"#4a3a28",
+"#9db0c6"
+],
+"archer-hood": [
+"#8f6a3e",
+"#2a1d12",
+"#c99a60"
+],
+"archer-jerkin": [
+"#8f6a3e",
+"#5a3f22",
+"#3d2a1c",
+"#e1c48f"
+],
+"archer-trousers": [
+"#7a5a34",
+"#3d2a1c",
+"#c99a60"
+],
+"archer-boots": [
+"#a0784a",
+"#d1ad78",
+"#3d2a1c",
+"#e1c48f"
+],
+"archer-gloves": [
+"#8f6a3e",
+"#3d2a1c",
+"#e1c48f"
+],
+"druid-headdress": [
+"#e6dccb",
+"#c9bba4",
+"#3b2a1a",
+"#d99aa6"
+],
+"druid-vest": [
+"#c9bba4",
+"#8a7658",
+"#7f6a4c",
+"#9a8a6e"
+],
+"druid-trousers": [
+"#c9bba4",
+"#6a553a",
+"#7f6a4c"
+],
+"druid-boots": [
+"#b8a98f",
+"#e6dccb",
+"#5a4630",
+"#7f6a4c"
+],
+"druid-totem": [
+"#e6dccb",
+"#43301a",
+"#765328",
+"#7f6a4c"
+],
+"crook-branch": [
+"#6fbf4a",
+"#7ccf58",
+"#d9f7b4",
+"#3b7a2c"
+],
+"crook-ivy": [
+"#3f9d4a",
+"#4fd08a",
+"#c9f5d6",
+"#4a4130"
+],
+"crook-willow": [
+"#a5cf6a",
+"#5fb8e8",
+"#d6f3ff",
+"#5c5530"
+],
+"crook-moss": [
+"#5f8f3a",
+"#2f5a22",
+"#c99a4a",
+"#f0d9a0"
+],
+"bow-hunting": [
+"#6e4f2c",
+"#cfd6dc",
+"#5a3b24",
+"#a9824f"
+],
+"bow-horn": [
+"#7a2f26",
+"#cfd6dc",
+"#f4ecd2",
+"#431812"
+],
+"bow-yew": [
+"#2f3f2a",
+"#cfd6dc",
+"#3d2214",
+"#8f4f2a"
+],
+"bow-bone": [
+"#b89a62",
+"#cfd6dc",
+"#fffdf2",
+"#6e5a32"
+],
+"bow-ember": [
+"#4a2418",
+"#cfd6dc",
+"#ff7a2a",
+"#1c0f0a"
+],
+"bow-thorn": [
+"#6b4a2a",
+"#cfd6dc",
+"#1f3a18",
+"#4a7a34"
+],
+"bow-boreal": [
+"#4a7fa8",
+"#cfd6dc",
+"#bff1ff",
+"#26475f"
+],
+"bow-sun": [
+"#b8741e",
+"#cfd6dc",
+"#ffe27a",
+"#5a3a0c"
+],
+"bow-moon": [
+"#1c1530",
+"#cfd6dc",
+"#d9ccff",
+"#0a0714"
+],
+"bow-storm": [
+"#3a4a6a",
+"#cfd6dc",
+"#fff27a",
+"#5a2c14"
+],
+"bow-astral": [
+"#3b2f7a",
+"#cfd6dc",
+"#fff0ff",
+"#ffffff"
+],
+"arrows": [
+"#cfd6dc",
+"#e8dfc8",
+"#a9824f"
+],
+"rare-gilded-fang": [
+"#a86a22",
+"#f6be44",
+"#fff0ad",
+"#ffe88e"
+],
+"rare-prismatic-elytron": [
+"#134b65",
+"#279fc0",
+"#3bd1c4",
+"#e9a746"
+],
+"rare-torn-treasure-map": [
+"#b48452",
+"#e5c591",
+"#99623f",
+"#eacb9a"
+],
+"rare-polished-viper-horn": [
+"#b5a083",
+"#eee1be",
+"#fff6dc",
+"#453b38"
+],
+"rare-ruby-stinger": [
+"#91263e",
+"#ef4160",
+"#fa6381",
+"#c51c47"
+],
+"rare-cracked-clan-club": [
+"#6e4935",
+"#4b392f",
+"#75614b",
+"#e7d3ab"
+],
+"rare-mirage-tear": [
+"#9b4d16",
+"#ffb52f",
+"#fff7c9",
+"#ffe76a"
+],
+"rare-silver-oasis-arrow": [
+"#a9c0cf",
+"#f3f8fa",
+"#39b4ba",
+"#4a332c"
+],
+"rare-cracked-clay-heart": [
+"#593326",
+"#ba6842",
+"#ffbd52",
+"#813d25"
+],
+"rare-sandworm-pearl": [
+"#9b75ad",
+"#e6b9e4",
+"#aee7f1",
+"#e8b9e9"
+],
+"boots": [
+"#8f5e32",
+"#b07a42",
+"#3d2a1c",
+"#c99a60"
+]
+}

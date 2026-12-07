@@ -1,0 +1,32 @@
+name: Terrania - RGBA sprite depth policy
+on:
+  pull_request:
+    paths:
+      - 'scripts/sprites3d/build_atlas.py'
+      - 'scripts/sprites3d/add_west.py'
+      - 'scripts/sprites3d/atlas_policy.json'
+      - 'scripts/sprites3d/tests/test_atlas_policy.py'
+      - '.github/workflows/sprite-color-depth-policy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sprites3d/build_atlas.py'
+      - 'scripts/sprites3d/add_west.py'
+      - 'scripts/sprites3d/atlas_policy.json'
+      - 'scripts/sprites3d/tests/test_atlas_policy.py'
+      - '.github/workflows/sprite-color-depth-policy.yml'
+permissions:
+  contents: read
+jobs:
+  fidelity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test RGBA default, optional palette and no implicit downgrade
+        run: |
+          python3 -m venv /tmp/terrania-png
+          /tmp/terrania-png/bin/pip install Pillow==12.0.0
+          /tmp/terrania-png/bin/python -m unittest discover -s scripts/sprites3d/tests -p 'test_atlas_policy.py' -v

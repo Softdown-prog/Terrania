@@ -21,7 +21,7 @@ Ainda desenhado por código: terreno, árvores e pedras, prédios, torres, ruín
 
 ## Limites que não mudam
 
-- Cada família de imagens respeita o orçamento de download (folhas de criatura até 250 KB; teto de JS do bundle em `bundle:check`).
+- Cada família de imagens respeita o orçamento de download. **Atualização do ADR 0261 (07/12/2026):** folhas de criaturas/NPCs agora têm limite individual de **1 MiB PNG RGBA**, com **12 MiB agregados** ainda vigentes e sem quantização automática. O orçamento do JS em `bundle:check` não muda.
 - Nada vai para a main sem captura real do jogo, no desktop e no Android emulado, lado a lado com o herói (escala, andar, as quatro direções com o oeste independente, ataque, colisão visual).
 - Cada lote passa antes pelo dono, como já era.
 
@@ -31,6 +31,8 @@ Ainda desenhado por código: terreno, árvores e pedras, prédios, torres, ruín
 - ADR 0243 está repetido nas PRs abertas #161 e #162. Os ADR 0241 (Oeste, #157) e 0242 (montarias, #160) ficaram com essas PRs; os deste lote foram renumerados para 0250 e 0251.
 - `creatureSprites.ts` muda em #157 também: quem mesclar depois mantém os dois lotes e repete arquitetura, tipagem, build e CI.
 - CH Blender: o workflow de ícones (`terrania-loot-icons.yml`) está na main; o de criaturas só passa na checagem de movimento com a passada nova, e Raiz-Viva e Ent Ancião estouram o limite de 350 KB porque o empacotador do CH não usa paleta reduzida. A branch `claude/terrania-center-lote3-handoffs` do Ch_blender ficou sem mesclar de propósito.
+- Lote 2026-12-07, dono autorizou merge direto na main: moradores (33 NPCs, ADR 0256, PR #174, já na main) e ícones do inventário (82 ícones, ADR 0255, PR #176). Ambos renderizados localmente com Blender 5.3, sem captura real do jogo; os desenhos por código ficam de reserva. Atualização (2026-12-07): os 33 moradores, com silhuetas variadas, foram refeitos e passaram pelo CH Blender do GitHub (ADR 0256); os ícones do inventário ainda não passaram pelo CH.
+- Ainda em SVG/procedural: conjuntos de cor do Mago no inventário (tingimento por variável CSS), montarias, camadas do herói e terreno. Próximos na ordem do ADR: montarias, camadas do herói, terreno.
 
 ## Compatibilidade com as entregas paralelas de montarias
 

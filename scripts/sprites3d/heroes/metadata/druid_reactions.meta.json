@@ -1,0 +1,267 @@
+{
+  "heroId": "druid",
+  "action": "reactions",
+  "mode": "forest_guardian",
+  "blenderVersion": "5.3.0",
+  "samples": 64,
+  "renderSeconds": 159.12,
+  "pivot": {
+    "footX": 80,
+    "footY": 123
+  },
+  "pxPerUnit": 2.0,
+  "recipeContract": "TERRANIA_DRUID_3D_EXPERIMENT_V1",
+  "trueColor": {
+    "file": "druid_reactions.png",
+    "width": 640,
+    "height": 640,
+    "cell": 160,
+    "columns": 4,
+    "rows": 4,
+    "totalFrames": 16,
+    "bytes": 132042,
+    "decodedRgbaBytes": 1638400,
+    "sha256": "51d5c10aacf4fba4ab5e4d29db6a5cfe585f840223351fa3c54fd86b72949691",
+    "quantization": "none"
+  },
+  "palette256": {
+    "file": "druid_reactions_palette256.png",
+    "width": 640,
+    "height": 640,
+    "cell": 160,
+    "columns": 4,
+    "rows": 4,
+    "totalFrames": 16,
+    "bytes": 101454,
+    "decodedRgbaBytes": 1638400,
+    "sha256": "b9a080707327446845444b032a2f90ed01b02223c867c945e9b3c83fa36de606",
+    "quantization": "palette256"
+  },
+  "validationTrueColor": {
+    "status": "pass",
+    "file": "druid_reactions.png",
+    "bytes": 132042,
+    "decodedRgbaBytes": 1638400,
+    "sha256": "51d5c10aacf4fba4ab5e4d29db6a5cfe585f840223351fa3c54fd86b72949691",
+    "dimensions": [
+      640,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 16,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2668,
+      "silhouetteChange": 0.3609
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 29.0,
+        "idleHeightUnits": 40.0,
+        "footOffsetPxRange": [
+          3,
+          28
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 29.0,
+        "idleHeightUnits": 34.5,
+        "footOffsetPxRange": [
+          1,
+          23
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 34.5,
+        "idleHeightUnits": 44.0,
+        "footOffsetPxRange": [
+          4,
+          21
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 34.5,
+        "idleHeightUnits": 36.0,
+        "footOffsetPxRange": [
+          3,
+          24
+        ]
+      }
+    },
+    "errors": []
+  },
+  "validationPalette256": {
+    "status": "pass",
+    "file": "druid_reactions_palette256.png",
+    "bytes": 101454,
+    "decodedRgbaBytes": 1638400,
+    "sha256": "b9a080707327446845444b032a2f90ed01b02223c867c945e9b3c83fa36de606",
+    "dimensions": [
+      640,
+      640
+    ],
+    "cell": 160,
+    "totalFrames": 16,
+    "eastVsFlippedWestIdle": {
+      "visibleChange": 0.2655,
+      "silhouetteChange": 0.3609
+    },
+    "views": {
+      "south_front": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 29.0,
+        "idleHeightUnits": 40.0,
+        "footOffsetPxRange": [
+          3,
+          28
+        ]
+      },
+      "north_back": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 29.0,
+        "idleHeightUnits": 34.5,
+        "footOffsetPxRange": [
+          1,
+          23
+        ]
+      },
+      "east_right": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 34.5,
+        "idleHeightUnits": 44.0,
+        "footOffsetPxRange": [
+          4,
+          21
+        ]
+      },
+      "west_left": {
+        "distinctFrames": 4,
+        "idleWidthUnits": 34.5,
+        "idleHeightUnits": 36.0,
+        "footOffsetPxRange": [
+          3,
+          24
+        ]
+      }
+    },
+    "errors": []
+  },
+  "cell128Comparison": null,
+  "frames": [
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 0,
+      "frame": "hurt_recoil",
+      "sha256": "f7f7169536d86d13"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 1,
+      "frame": "hurt_recover",
+      "sha256": "7edb678c30c77073"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 2,
+      "frame": "defeat_fall",
+      "sha256": "ca8048961bdfae20"
+    },
+    {
+      "view": "south_front",
+      "yawDeg": 0.0,
+      "col": 3,
+      "frame": "defeat_ground",
+      "sha256": "bf5bf375ada3da04"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 0,
+      "frame": "hurt_recoil",
+      "sha256": "76203a7846af68de"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 1,
+      "frame": "hurt_recover",
+      "sha256": "ed6b24a1117be12c"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 2,
+      "frame": "defeat_fall",
+      "sha256": "13bb22bbc4aec177"
+    },
+    {
+      "view": "north_back",
+      "yawDeg": 180.0,
+      "col": 3,
+      "frame": "defeat_ground",
+      "sha256": "752a98ddd40351fe"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 0,
+      "frame": "hurt_recoil",
+      "sha256": "fa269134ab491ebb"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 1,
+      "frame": "hurt_recover",
+      "sha256": "357fb9f153658a01"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 2,
+      "frame": "defeat_fall",
+      "sha256": "1a88bfd974c5dc50"
+    },
+    {
+      "view": "east_right",
+      "yawDeg": 90.0,
+      "col": 3,
+      "frame": "defeat_ground",
+      "sha256": "2880d8401f412678"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 0,
+      "frame": "hurt_recoil",
+      "sha256": "f50428f13eb6814c"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 1,
+      "frame": "hurt_recover",
+      "sha256": "92e6f5c7b6535b10"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 2,
+      "frame": "defeat_fall",
+      "sha256": "b8a18a6a1701a0e4"
+    },
+    {
+      "view": "west_left",
+      "yawDeg": -90.0,
+      "col": 3,
+      "frame": "defeat_ground",
+      "sha256": "cc3a9ebf1124afbd"
+    }
+  ]
+}

@@ -47,3 +47,32 @@ Nenhum código é executado automaticamente na VPS.
 A opção acrescenta o cenário `knight100` aos seis habituais. Cada execução cria um Cavaleiro em memória com a experiência do nível 100, vida cheia e equipamento vestido antes do primeiro passo. O relatório registra classe, nível, defesa e peças iniciais em `knight100.startingKnight`. O treino usa os cinco encontros e as verificações habituais; a arma inicial é a mesma.
 
 O perfil escolhe a maior defesa por espaço entre as peças que o catálogo libera para o Cavaleiro no nível 100. Em empate, vale a primeira na ordem do catálogo. Hoje são elmo de trilha, peitoral acolchoado, escudo de salgueiro, calça de viagem, botas de trilha, anel de cobre, pingente do rio e mochila de lona. Somam 4 de defesa. A munição fica vazia.
+
+## Missão direcionada sem pilotagem (primeira fatia)
+
+O comando abaixo executa **uma missão isolada** no motor offline, sem abrir
+navegador e sem mover o personagem manualmente:
+
+```bash
+npm run qa:bot -- --mission-npcs=aela --return --strict > qa-mission-report.json
+```
+
+O parâmetro `--mission-npcs=aela` seleciona um NPC real pelo ID; vários IDs
+podem ser separados por vírgula e são atendidos na **ordem enviada**, até oito
+por missão. `--region=center` é o padrão; `--region=south` cobre os NPCs
+da cidade do Sul. `--return` manda regressar por caminhada real à posição
+inicial da simulação. `--seed` e `--ticks` continuam controlando a
+reprodutibilidade e o orçamento total.
+
+O processo retorna um JSON com `mode: "mission"`, os objetivos e checks,
+`status`, trajetória, interações, falhas, posição final e limites de simulação.
+No modo `--strict`, falhas e missões incompletas saem com código 1. IDs
+desconhecidos, duplicados ou de outra região são rejeitados (código 2), sem
+declarar vitória. O modo antigo de auditoria completa continua inalterado
+quando `--mission-npcs` é omitido.
+
+**Limitação desta primeira fatia:** a missão executa somente navegação,
+diálogo e retorno na simulação offline. Ainda não controla combate, saque,
+cavernas, filas externas nem monitores persistentes; também não valida
+renderização ou produção. A próxima fatia será ligar ações adicionais ao
+mesmo contrato, e só depois integrar a fila ao runner da VPS com autorização.
