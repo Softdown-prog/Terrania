@@ -111,7 +111,7 @@ if hat == 'brim':
     cyl('hatband', HP3(0, 0, 2.55), .43 * hd, .06, M['trim'], parent=HP, verts=18)
 elif hat == 'wizard':
     cyl('brim', HP3(0, 0, 2.48), .64 * hd, .05, M['hat'], parent=HP, verts=24)
-    cone('wiz', HP3(0, .02, 2.98), .46 * hd, .02, 1.0 * hd, M['hat'], parent=HP, verts=16, flat=False, rot=(.16, 0, 0))
+    cone('wiz', HP3(0, .02, 2.9), .46 * hd, .02, .86 * hd, M['hat'], parent=HP, verts=16, flat=False, rot=(.16, 0, 0))
     cyl('hatband', HP3(0, 0, 2.54), .46 * hd, .07, M['trim'], parent=HP, verts=18)
 elif hat == 'cap':
     sphere('capdome', HP3(0, -.02, 2.5), S3(.44, .44, .26), M['hat'], sub=3, parent=HP)
@@ -165,7 +165,7 @@ cyl('buckle', (0, -.43 * w, BZ(1.06)), .07, .02, M['trim'], rot=(math.pi / 2, 0,
 # ---- adereço na mão direita do desenho (+X) ----
 PR = B.ELB[1]; hx = .55 * w; pr = L.get('prop', 'staff')
 if pr == 'staff':
-    SL = min(2.9 * h, 2.8)   # o cajado não passa do quadro da câmera (o CH Blender recusa o corte: margem de 2 px)
+    SL = min(2.9 * h, 2.55)   # o cajado não passa do quadro da câmera (o CH Blender recusa o corte: margem de 2 px)
     cyl('shaft', (hx, 0, SL / 2), .045, SL, M['wood'], parent=PR, verts=10)
     sphere('orb', (hx, 0, SL + .08), (.19, .19, .19), M['accent'], sub=3, parent=PR)
     for k in range(3): cone(f'claw{k}', (hx + math.cos(k * 2.1) * .17, math.sin(k * 2.1) * .17, SL - .04), .04, .0, .22, M['wood'], parent=PR, verts=5, flat=False)
