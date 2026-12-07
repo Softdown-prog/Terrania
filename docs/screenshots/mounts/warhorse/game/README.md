@@ -1,26 +1,20 @@
 # Cavalo de Batalha — revisão no jogo
 
-Capturas originais de `tests/browser/mount-sprites.spec.ts`, após conciliar a
-branch com main `675b3f4c`. **50/50 casos passaram**: 18 do Cavalo, 18 do Bode
-e os 14 casos existentes de Eron/estábulo em `mounts.spec.ts`. Não são montagens do renderer.
+**76/76 casos passaram** na branch de integração, com main `28120c50`
+preservada: 18 de cada montaria, 14 de Eron/estábulo e oito de transição das quatro classes. As 34 capturas desta
+pasta são originais do jogo, copiadas sem edição; hashes em `manifest.json`.
 
-`desktop/` usa teclado; `android/` usa Pixel 5 emulado com toque CDP no joystick.
-Cada perfil tem oito direções em caminhada e repouso, além da vista lateral em
-paisagem. `manifest.json` registra dimensões, bytes, SHA-256, cenário e limites.
-As imagens integrais foram copiadas sem edição. Inspeção das oito vistas nos
-dois perfis confirmou escala, encaixe, parada e orientação; não há flip do corpo.
+Desktop usa teclado. Android usa Pixel 5 emulado e toque CDP no joystick.
+Oito direções andando e em repouso, doze fases, carregamento único, ausência
+de flip, reserva em falha de rede e paisagem. O painel em paisagem é verificado
+fora da região do herói, joystick e ataque. As imagens foram inspecionadas.
 
-As imagens em paisagem foram atualizadas após corrigir o painel que encobria o
-herói. O assert de não sobreposição falhou antes do ajuste e passou em quatro
-repetições direcionadas (cavalo/bode, desktop/Android). O painel fica no rodapé,
-fora da área do personagem e dos controles; o manifesto registra essa revisão.
+O herói disponível é o Cavaleiro (`knight`). Os pacotes novos chegaram à main e foram preservados.
+Enquanto montado, o herói usa a pose procedural: as folhas novas só cobrem
+estados a pé. A transição ao desmontar foi testada nas quatro classes; arte
+3D montada ainda requer autoria e revisão próprias. O herói é composto depois da montaria, sem máscara
+de profundidade. Pernas usam doze poses completas; bob corrigido até 1,1 unidade.
+Emulação não certifica desempenho ou memória de aparelho físico.
 
-O teste observa o `drawImage` real da folha: linhas/colunas, variação de passada,
-coluna zero após parar, uma requisição e reserva em falha de rede. O fixture é
-um save válido montado; movimento e ações passam pelos controles reais.
-
-`procedural-art-preview.png` veio de `npm run art:preview`, preservando o
-acabamento dos painters de reserva. A composição mantém o herói depois do
-animal; não implementa máscara de profundidade. A aceleração corrige o bob do
-sprite inteiro até 1,1 unidade, com doze poses completas das pernas. Emulação
-não certifica memória ou desempenho em aparelho físico.
+Receita, aceite, modelos, geometria, soquetes e proveniência ficam em
+`scripts/sprites3d/mounts/`. Finais e orçamentos em [MONTARIAS_3D.md](../../../../MONTARIAS_3D.md).

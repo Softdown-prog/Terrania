@@ -3,8 +3,9 @@
 Pedido explícito do dono em 2026-12-06: depois do Oeste, pré-renderizar **todas
 as dez montarias** pelo CH Blender. O [ADR 0245](adr/0245-montarias-3d-piloto-e-contrato.md)
 registra essa evolução da regra anterior, que reservava o Blender aos monstros.
-Herói, equipamento e construções continuam procedurais; a exceção da árvore
-verde publicada pela main em ADR 0243 foi preservada nesta integração.
+Este piloto preserva a pose procedural do herói montado e as construções.
+As folhas de herói a pé chegaram depois pela main (ADR 0260); sua compatibilidade
+é descrita abaixo. A árvore verde publicada na main em ADR 0243 foi preservada.
 
 ## Primeira entrega: Cavalo de Batalha
 
@@ -209,15 +210,25 @@ atualizados. Os nove testes de CSS/layout/controle e o build/bundle passaram.
 
 ## Heróis novos e próximas montarias
 
-O dono informou que chegarão novos heróis jogáveis para revisão em outro fluxo.
-Eles **ainda não foram recebidos nem certificados** por estes testes; o save de
-gameplay desta entrega usa o Cavaleiro disponível (`heroClass: "knight"`).
-Quando chegarem, testar cada aparência nas montarias: sela, mãos nas rédeas,
-pernas/estribos e sobreposição em oito direções, repouso e caminhada, desktop e
-Android. Não aplicar o aceite visual atual automaticamente aos novos heróis.
-As demais oito montarias ainda aguardam conversão individual.
+Na primeira rodada, os novos heróis ainda não estavam disponíveis; as 68
+capturas anteriores usavam o Cavaleiro procedural. Durante a continuação, os
+pacotes de Cavaleiro, Mago, Arqueiro e Druida chegaram à main `28120c50`
+(ADR 0260 e piloto do Arqueiro). Foram preservados na conciliação.
 
-## Terceira montaria: prévia do Alce Imperial
+Essas folhas são de heróis a pé e não incluem poses montadas. O seletor
+`hero/sprites/heroFrame.ts` recusa `ride`; `renderHero` conserva a pose
+procedural sentada, com mãos, pernas e bob existentes. Ao desmontar, a folha
+nova volta se o equipamento for compatível. Não colocar a figura em pé sobre
+a sela nem interpretar essa transição como certificação de arte 3D montada.
+
+`tests/browser/mount-hero-compatibility.spec.ts` verifica as quatro classes no
+Alce, movimento e desmontar com o controle real, retorno ao PNG novo e captura
+desktop/Pixel 5. A nova rodada de **76/76 casos passou** após a conciliação;
+[16 capturas de transição e manifesto](screenshots/mounts/hero-compatibility/README.md).
+Poses 3D montadas exigirão autoria e revisão próprias nas oito direções,
+repouso e passada. As outras sete montarias aguardam conversão individual.
+
+## Terceira montaria: Alce Imperial
 
 [Prévia e comparação do Alce Imperial](screenshots/mounts/imperial-elk/README.md):
 run `47680691944`, 104 poses medidas e doze renders a 16 amostras. Anatomia e
@@ -227,9 +238,20 @@ hashes dos doze frames, geometria e soquetes. Os cinco testes novos de anatomia
 passaram, com 47 testes puros de montarias e 108 testes gerais do CH aprovados.
 
 O dono aprovou o visual e encaixe do Alce com “Aprovo o visual”; recibo preso
-aos PNGs, fingerprint e pranchas. O final foi autorizado. Ainda não há atlas
-final, PNG em `public/mounts/` nem registro do Alce nesta fatia. As outras oito
-montarias, incluindo o Alce em prévia, continuam com sua reserva procedural.
+aos PNGs, fingerprint e pranchas. O final [47682521952](https://github.com/Softdown-prog/Ch_blender/actions/runs/47682521952)
+passou nas quatro partes e no coletor: **104 quadros a 64 amostras**, oito
+direções e doze fases distintas por vista. RGBA 3328×2048, **1834226 bytes PNG**,
+27262976 bytes decodificados. Os 27 insumos foram conferidos contra os blobs
+fixados, além dos quatro recibos, 104 hashes, geometria, soquetes e atlas.
+Receita carimbada, dois arquivos de modelo e orçamento próprio acompanham o
+PNG em `public/mounts/imperial-elk.png`; célula 256 a 2 px/unidade, assento
+−51,0000305 e origem do herói 45,0000305 acima do chão. Reserva preservada.
+
+**68/68 casos de navegador passaram**: 18 por montaria (cavalo, bode e alce)
+e 14 de Eron/estábulo. [34 capturas originais do Alce](screenshots/mounts/imperial-elk/game/README.md)
+e outras 68 de cavalo/bode, com manifestos e hashes. O fixture usa os requisitos
+reais do catálogo (Alce tier 2), teclado desktop e joystick por toque no Pixel 5.
+Os seis casos de paisagem verificam painel fora do herói e controles. A rodada é anterior aos pacotes novos; a emulação não certifica aparelho físico.
 
 O CH #8 foi mesclado na antiga base do Oeste após essa base já ter entrado na
 main; por isso os executores de montarias não chegaram à main do CH por aquele
@@ -237,3 +259,53 @@ caminho. O [CH #12](https://github.com/Softdown-prog/Ch_blender/pull/12), sobre
 `8e2ad04`, reúne as dependências preservadas e a prévia do Alce. Nenhum merge
 foi realizado por esta continuação. Os ADRs 0250/0251/0252 da main do Terrania
 `6f74dfaa` foram preservados; Oeste permanece 0244 e montarias 0245.
+
+## Continuação após mudanças concorrentes
+
+O PR #160 foi mesclado externamente na antiga branch do Oeste depois que o
+Oeste já estava na main. Por isso as montarias continuavam ausentes da main.
+A branch `feat/mounts-3d-elk-followup`, baseada em `28120c50`, reapresenta as
+dependências aprovadas do Cavalo/Bode e acrescenta o Alce final. Preserva os
+novos heróis e o lote do pântano do Sul. Somente índices gerados precisaram
+de resolução de conflito; PNGs da main e fontes aceitas não foram alterados.
+Nenhum merge ou deploy foi executado nesta continuação.
+
+## Validação na base conciliada
+
+76/76 testes reais no navegador: 18 por montaria, 14 de Eron/estábulo e oito
+das quatro classes ao desmontar. São 118 capturas originais com hashes.
+Tipagem, build, arquitetura e orçamento passaram; JS 2891 KB bruto/826 KB
+comprimido. Os PNGs da main e os três atlas aprovados permaneceram íntegros.
+Resultado completo local e limites em
+[validation.json](screenshots/mounts/imperial-elk/validation.json).
+
+## Quarta montaria: prévia do Leão do Fogo
+
+Continuação autorizada pelo dono após a entrega do Alce. Referência medida
+com o painter real no commit `93574a25`: 96 unidades de largura lateral,
+origem do herói 31 acima do chão, assento em −37 e deslocamento lateral −2.
+Autoria individual no CH, com corpo felino baixo, patas de quatro dedos e
+garras, cabeça larga, juba e cauda de fogo. Mesmo estúdio, câmera, luz e AgX.
+
+Oito regressões novas de escala, soquete, IK, patas e chamas falharam antes
+da implementação e passaram depois; são 55 testes puros de montarias, além
+dos 108 gerais do CH. A primeira prévia, run `47718864808`, passou em
+integridade e geometria, mas foi rejeitada na inspeção interna por juba plana
+e cabeça pequena. A segunda acrescenta volume, conserva a escala e exige
+profundidade das chamas no teste. Não houve aprovação do dono até esta etapa.
+
+O workflow isolado gera doze renders a 16 amostras e mede 104 poses; não é o
+atlas final. Célula candidata 224 a 2 px/unidade, 672×672 no Blender. A revisão
+inclui as quatro classes, com `review_riders.mjs`: poses montadas procedurais
+atuais, oito vistas e amostra da passada. Repouso usa uma pose estática;
+chamas variam nas fases de caminhada. Novas poses 3D de herói na sela não
+estão disponíveis. O Leão continua procedural no jogo enquanto aguarda
+prévia aprovada, final íntegro e captura real desktop/Android.
+
+[Prévia 002 e quatro pranchas para revisão](screenshots/mounts/fire-lion/README.md):
+run `47719609459`, fonte CH `775fdcbe`, com 33 insumos conferidos contra os
+blobs fixados, doze frames RGBA, geometria e soquetes íntegros. Largura lateral
+96 → 93 unidades; assento −37 → −37,000022. O desvio de bob nas amostras é
+menor que 0,000002 unidade. `review_riders.mjs` acrescenta 52 composições
+estáticas das quatro classes, além da comparação tradicional ao painter.
+Aceite do dono ainda pendente; isso não é captura de gameplay ou atlas final.

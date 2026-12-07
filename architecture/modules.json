@@ -64,7 +64,7 @@
         "tests/hero/archer-v3.test.ts"
       ],
       "doc": "src/render/README.md",
-      "description": "Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo e bode usam atlas 13×8, com reserva procedural e loader central."
+      "description": "Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo, bode e alce usam atlas 13×8, com reserva procedural e loader central."
     },
     {
       "id": "simulation",
@@ -341,6 +341,7 @@
         "scripts/sprites3d/west/capture_game.mjs",
         "scripts/sprites3d/mounts/measure_reference.mjs",
         "scripts/sprites3d/mounts/preview.mjs",
+        "scripts/sprites3d/mounts/review_riders.mjs",
         "scripts/sprites3d/mounts/stamp_recipe.py"
       ],
       "doc": "scripts/README.md",

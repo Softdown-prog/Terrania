@@ -1,0 +1,176 @@
+{
+  "contract": "TERRANIA_MOUNT_PREVIEW_REVIEW_V1",
+  "assetId": "fire-lion",
+  "status": "awaiting-owner-review",
+  "ownerApproved": false,
+  "gameRegistration": false,
+  "renderRunId": 47719609459,
+  "sourceCommit": "775fdcbe09305ac3c2a77af1a54d75674c954956",
+  "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a",
+  "verifiedInputs": 33,
+  "verifiedPoses": 104,
+  "renderedFrames": 12,
+  "samples": 16,
+  "artifact": {
+    "id": 16017236506,
+    "bytes": 3718443,
+    "sha256": "01db59d148f11b5660cfd19c291d423481e18fa638093e9183e4cea6fa17e4df"
+  },
+  "proxySha256": "6fb3b83961e16f8d8778c10d0350fe1f6355aa1b6ec72cbaa5eafb2e84b41a2b",
+  "walkProxySha256": "826e7410d723c086ff859084308bd4f8c524c3f6dde7b053a70b07b9ec304e3d",
+  "comparison": {
+    "contract": "TERRANIA_MOUNT_COMPARISON_V1",
+    "assetId": "fire-lion",
+    "status": "review-required-not-gameplay",
+    "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a",
+    "gameContractCommit": "93574a253afdd628602a52a0983a43b9a59bdb3a",
+    "proxySha256": "6fb3b83961e16f8d8778c10d0350fe1f6355aa1b6ec72cbaa5eafb2e84b41a2b",
+    "walkProxySha256": "826e7410d723c086ff859084308bd4f8c524c3f6dde7b053a70b07b9ec304e3d",
+    "previewScriptSha256": "5a6d9d93a0d6b30c2110a73249274fd67e708c8a2786ce8682b5660449603026",
+    "rendererBundleSha256": "0d6b75b30bde235be543942284fcc08467db3452b1ed0cd18ea408909c117561",
+    "checks": {
+      "dimensions": [
+        1792,
+        224
+      ],
+      "measurements": {
+        "front": {
+          "width": 45,
+          "heightAboveGround": 58
+        },
+        "back": {
+          "width": 45,
+          "heightAboveGround": 63.5
+        },
+        "side": {
+          "width": 93,
+          "heightAboveGround": 60
+        },
+        "west": {
+          "width": 93,
+          "heightAboveGround": 61
+        },
+        "frontSide": {
+          "width": 75.5,
+          "heightAboveGround": 56
+        },
+        "frontWest": {
+          "width": 75.5,
+          "heightAboveGround": 56.5
+        },
+        "backSide": {
+          "width": 75,
+          "heightAboveGround": 62
+        },
+        "backWest": {
+          "width": 75,
+          "heightAboveGround": 62.5
+        }
+      },
+      "deltaChecks": [
+        {
+          "frame": "side_0.png",
+          "seatDelta": 0,
+          "heroBob": 0,
+          "error": 0
+        },
+        {
+          "frame": "side_1.png",
+          "seatDelta": 0,
+          "heroBob": 0,
+          "error": 0
+        },
+        {
+          "frame": "side_4.png",
+          "seatDelta": -1.0999984741210938,
+          "heroBob": -1.1,
+          "error": 1.5258789063388178e-06
+        },
+        {
+          "frame": "side_7.png",
+          "seatDelta": 0,
+          "heroBob": -1.3471114790620887e-16,
+          "error": 1.3471114790620887e-16
+        },
+        {
+          "frame": "side_10.png",
+          "seatDelta": -1.0999984741210938,
+          "heroBob": -1.1,
+          "error": 1.5258789063388178e-06
+        }
+      ]
+    },
+    "screenshots": {
+      "comparison.png": "055cf0d0914baedbc8884e04909052233478c53b831554e1af61a805fc08d2ae",
+      "rider-walk.png": "8100bb76a0c4ece7a5b25bc92f820cc7b88bbefa630d80562f5a1edce2eda252"
+    }
+  },
+  "riders": {
+    "contract": "TERRANIA_MOUNT_RIDERS_REVIEW_V1",
+    "assetId": "fire-lion",
+    "status": "review-required-not-gameplay",
+    "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a",
+    "gameContractCommit": "93574a253afdd628602a52a0983a43b9a59bdb3a",
+    "proxySha256": "6fb3b83961e16f8d8778c10d0350fe1f6355aa1b6ec72cbaa5eafb2e84b41a2b",
+    "walkProxySha256": "826e7410d723c086ff859084308bd4f8c524c3f6dde7b053a70b07b9ec304e3d",
+    "scriptSha256": "020b77a01b7a2a585814ac925b99bf62938cd73face8361e4615fa42c7e2e45b",
+    "rendererBundleSha256": "922ac2e6ae778a3774c2e2e11c70e96f12480a1bd663328aad9782dce3b0d0fb",
+    "checks": {
+      "heroes": [
+        "knight",
+        "mage",
+        "archer",
+        "druid"
+      ],
+      "views": [
+        "front",
+        "back",
+        "side",
+        "west",
+        "frontSide",
+        "frontWest",
+        "backSide",
+        "backWest"
+      ],
+      "compositions": 52,
+      "deltaChecks": [
+        {
+          "frame": "side_0.png",
+          "error": 0
+        },
+        {
+          "frame": "side_1.png",
+          "error": 0
+        },
+        {
+          "frame": "side_4.png",
+          "error": 1.5258789063388178e-06
+        },
+        {
+          "frame": "side_7.png",
+          "error": 1.3471114790620887e-16
+        },
+        {
+          "frame": "side_10.png",
+          "error": 1.5258789063388178e-06
+        }
+      ]
+    },
+    "screenshots": {
+      "riders-eight-views.png": "046b3f7a7e4fc78492b15a5d1d78c2d301051eb83df04d5926539c2b863fc228",
+      "riders-walk.png": "e97de1d3d1c5dd50938e373fbe759dbc11703a6970e2365c4cc34df73167678a"
+    }
+  },
+  "internalReview001": {
+    "runId": 47718864808,
+    "sourceCommit": "1611298fc48b033fc380f17fa286b000b3a437e3",
+    "sourceFingerprint": "52e3e946e74bd451d588d7f2495b980606428bfdf3cc3a017b1b452abdfd0a7e",
+    "status": "rejected-internal-visual-review",
+    "reason": "Juba plana em perfil e cabeça pequena; geometria e integridade tinham passado."
+  },
+  "limitations": [
+    "Prévia estática a 16 amostras; não é folha final de 104 quadros ou gameplay.",
+    "Quatro classes usam as poses procedurais montadas atuais. As folhas 3D novas cobrem estados a pé.",
+    "Repouso tem uma pose estática; chamas variam nas fases da passada. Composição sem máscara de profundidade."
+  ]
+}

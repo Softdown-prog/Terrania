@@ -9,8 +9,10 @@ São pranchas estáticas com `renderMount`/`renderHero` reais, não gameplay.
 **Prévia aprovada pelo dono com “Aprovo o visual”.** O recibo
 `scripts/sprites3d/mounts/approvals/imperial-elk.preview-001.json` prende o aceite
 às imagens e fontes revistas. Estes doze renders continuam sendo prévia a 16
-amostras; o final de 104 quadros a 64 amostras foi autorizado, ainda não integra
-o jogo nem dispensa a captura desktop/Android.
+amostras. O final [47682521952](https://github.com/Softdown-prog/Ch_blender/actions/runs/47682521952)
+terminou com quatro partes e coletor aprovados: 104 quadros a 64 amostras,
+RGBA 3328×2048, 1834226 bytes PNG. A integração e as [capturas no jogo](game/README.md)
+foram verificadas em desktop e Pixel 5 emulado, separadamente destas pranchas.
 
 Verificação independente: 27 insumos contra os blobs dos commits fixados,
 doze hashes de quadros, PNGs, geometria, articulações e soquetes. As 104 poses

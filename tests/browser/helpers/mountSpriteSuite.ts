@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { MAP_VERSION } from "../../../src/world/mapSize.ts";
 import { SeedCollision, clearPath } from "../../../src/world/collision.ts";
+import { MOUNTS, type MountId } from "../../../src/actors/MountCatalog.ts";
 
 const origin={x:272,y:80}, seed=842136;
 const headings=[
@@ -12,8 +13,10 @@ const headings=[
 interface Draw {row:number;col:number;determinant:number;center:boolean}
 interface Probe { mountSpriteDraws: Draw[] }
 
-export function registerMountSpriteSuite(options:{assetId:string;label:string;name:string;cell:number;stamina:number}):void {
-const {assetId,label,name,cell,stamina}=options;
+export function registerMountSpriteSuite(options:{assetId:MountId;label:string;cell:number}):void {
+const {assetId,label,cell}=options;
+const {name,stamina,tier}=MOUNTS[assetId],level=Math.max(40,MOUNTS[assetId].level);
+const experience=15*level*(level-1);
 for(const heading of headings) test(`${label} 3D: ${heading.name}, passada, repouso e controle real`,async({page},info)=>{
   test.setTimeout(90_000);
   const length=Math.hypot(heading.dx,heading.dy);
@@ -21,9 +24,9 @@ for(const heading of headings) test(`${label} 3D: ${heading.name}, passada, repo
   const errors:string[]=[],requests:string[]=[];
   page.on("pageerror",error=>errors.push(error.message));
   page.on("request",request=>{if(request.url().endsWith(`/mounts/${assetId}.png`))requests.push(request.url());});
-  await page.addInitScript(({origin,seed,mapVersion,cell,assetId,stamina})=>{
+  await page.addInitScript(({origin,seed,mapVersion,cell,assetId,stamina,tier,experience})=>{
     localStorage.setItem("terrania-origins-v1",JSON.stringify({mapVersion,seed,...origin,hp:9999,kills:0,defeated:[],
-      experience:15*40*39,heroClass:"knight",mounts:{stableTier:1,ridingTier:1,owned:assetId==="warhorse"?[assetId]:["warhorse",assetId],saddled:[assetId],active:assetId,stamina}}));
+      experience,heroClass:"knight",mounts:{stableTier:tier,ridingTier:tier,owned:assetId==="warhorse"?[assetId]:["warhorse",assetId],saddled:[assetId],active:assetId,stamina}}));
     localStorage.setItem("terrania-preferences-v1",JSON.stringify({zoom:1,effects:true,cameraMotion:false}));
     const draws:Draw[]=[];Object.assign(window,{mountSpriteDraws:draws});
     const original=CanvasRenderingContext2D.prototype.drawImage;
@@ -37,7 +40,7 @@ for(const heading of headings) test(`${label} 3D: ${heading.name}, passada, repo
       }
       Reflect.apply(original,this,args);
     };
-  },{origin,seed,mapVersion:MAP_VERSION,cell,assetId,stamina});
+  },{origin,seed,mapVersion:MAP_VERSION,cell,assetId,stamina,tier,experience});
   await page.clock.install({time:new Date("2026-01-01T00:00:00Z")});
   await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   await page.goto("/jogar/?modo=solo");
@@ -95,8 +98,8 @@ for(const heading of headings) test(`${label} 3D: ${heading.name}, passada, repo
 test(`${label} 3D: falha de imagem mantém o jogo e não repete download a cada quadro`,async({page})=>{
   test.setTimeout(90_000);let requests=0;
   await page.route(`**/mounts/${assetId}.png`,route=>{requests++;return route.abort();});
-  await page.addInitScript(({mapVersion,assetId,stamina})=>localStorage.setItem("terrania-origins-v1",JSON.stringify({mapVersion,seed:842136,x:272,y:80,hp:100,kills:0,defeated:[],
-    experience:15*40*39,heroClass:"knight",mounts:{stableTier:1,ridingTier:1,owned:assetId==="warhorse"?[assetId]:["warhorse",assetId],saddled:[assetId],active:assetId,stamina}})),{mapVersion:MAP_VERSION,assetId,stamina});
+  await page.addInitScript(({mapVersion,assetId,stamina,tier,experience})=>localStorage.setItem("terrania-origins-v1",JSON.stringify({mapVersion,seed:842136,x:272,y:80,hp:100,kills:0,defeated:[],
+    experience,heroClass:"knight",mounts:{stableTier:tier,ridingTier:tier,owned:assetId==="warhorse"?[assetId]:["warhorse",assetId],saddled:[assetId],active:assetId,stamina}})),{mapVersion:MAP_VERSION,assetId,stamina,tier,experience});
   const errors:string[]=[];page.on("pageerror",error=>errors.push(error.message));
   await page.goto("/jogar/?modo=solo");
   await expect(page.locator("#mountStatus")).toContainText(name);

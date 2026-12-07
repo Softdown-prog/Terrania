@@ -1,0 +1,298 @@
+{
+  "contract": "TERRANIA_MOUNT_GAME_REVIEW_V1",
+  "assetId": "imperial-elk",
+  "result": "76 passed, 0 failed, 0 skipped, 0 flaky",
+  "scope": "18 casos por montaria, 14 de Eron/estábulo e 8 de transição das quatro classes, desktop/Pixel 5.",
+  "mainReference": "28120c503172584a43865b7456f079f72b25e5a1",
+  "testFiles": [
+    "tests/browser/mount-sprites.spec.ts",
+    "tests/browser/mount-goat-sprites.spec.ts",
+    "tests/browser/mount-elk-sprites.spec.ts",
+    "tests/browser/mounts.spec.ts",
+    "tests/browser/mount-hero-compatibility.spec.ts"
+  ],
+  "sharedTestSuite": "tests/browser/helpers/mountSpriteSuite.ts",
+  "profiles": {
+    "desktop": "Desktop Chrome, teclado real",
+    "android": "Pixel 5 emulado, toque CDP no joystick"
+  },
+  "seed": 842136,
+  "atlasSha256": "82a1b7a77e11646e83fb2ace8499eb3a707159aebbf8a32e9445a36c74be62d5",
+  "controls": "Oito direções, passada distinta, parada na coluna zero, sem flip, uma requisição, reserva em falha de rede, controles reais e paisagem.",
+  "screenshots": {
+    "android/imperial-elk-backWest-idle.png": {
+      "sha256": "df5aaafbd2ff82f15508081570c538bdafdf7a94bea7a8cfbbc6301b86ffb9b2",
+      "bytes": 1350114,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-backWest-walk.png": {
+      "sha256": "04a24899ea04dde77f2c24fce44c2b4b8f28d28ab98898f2916a77e916d96caa",
+      "bytes": 1374866,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-backWest-idle.png": {
+      "sha256": "745aafab42740f6e8046905ec637c48b47c0a07133c3ddd87dd59a751948ff4b",
+      "bytes": 1180781,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-backWest-walk.png": {
+      "sha256": "7122243b0b935d363c9917ff61256283cff5cc243dc582895d4e4561a1f381dc",
+      "bytes": 1207547,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-frontWest-idle.png": {
+      "sha256": "78f175dd87ab890bb70d8096e7f1085a5c014f20a2d921d40970f0cd1b071ee4",
+      "bytes": 1349311,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-frontWest-walk.png": {
+      "sha256": "ec498237589ecf14ad0bec544a36fef91f20329bfad45242f8273380c75b6fce",
+      "bytes": 1372918,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-frontWest-idle.png": {
+      "sha256": "f851dc288e62f4da916b9b82ff419e448e40fb1a3f414a5a05480317604875eb",
+      "bytes": 1183286,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-frontWest-walk.png": {
+      "sha256": "8b12bd416ec1ab152fcb27d669360ae02d4c140f1a4d6e681bb536198d60437d",
+      "bytes": 1203336,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-front-idle.png": {
+      "sha256": "3c4eb565ecb6fea9636c72a882f31cbef9cba1b08243f4e2ba90419f164b0144",
+      "bytes": 1359168,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-front-walk.png": {
+      "sha256": "3ae986d2e3be6ac9d2edc1c1cdbb159ea2130dfd347ea5a31671c3a5c1961044",
+      "bytes": 1363750,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-front-idle.png": {
+      "sha256": "4cc90c65a9f967706f6951ae55f8a50513fb201a6367801427ef13fb98b91776",
+      "bytes": 1185751,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-front-walk.png": {
+      "sha256": "ed9e76a200e6671e8ce7cec9e1e9a416c0fafa06841eaadf37315172bece560a",
+      "bytes": 1201706,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-side-idle.png": {
+      "sha256": "94551682f0a094b8e6e95c2773b5498218ca2015ffeb115e4dc25cfb14226e73",
+      "bytes": 1389281,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-side-landscape.png": {
+      "sha256": "bd571fe9f15cdefd63c0db3c8a2ca8d0b5adea601c267a1bfab072655754dead",
+      "bytes": 1630176,
+      "size": [
+        2340,
+        1081
+      ]
+    },
+    "android/imperial-elk-side-walk.png": {
+      "sha256": "781115bac7e52b66c1c672ef7582dd05018b99031498ca95d50de91eb2bd4061",
+      "bytes": 1374627,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-side-idle.png": {
+      "sha256": "d629cd26f8d6cc9f2ac81d3eac7f5be4f6944dd320a30d70b878fa5d2deb7175",
+      "bytes": 1192762,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-side-landscape.png": {
+      "sha256": "902477896f98ac3adb96f63cbdb604158403e8289738c8e04463a01ca99e27d6",
+      "bytes": 361390,
+      "size": [
+        851,
+        393
+      ]
+    },
+    "desktop/imperial-elk-side-walk.png": {
+      "sha256": "94e28ee2c739f99d96ae8f7f8168f37f9ef243551bad112e840fec8989042f7a",
+      "bytes": 1203256,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-frontSide-idle.png": {
+      "sha256": "24863602ca3a5cfba9861f0fecefbf9c51ca32afa78b6ba38230fd0407bcb05c",
+      "bytes": 1394292,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-frontSide-walk.png": {
+      "sha256": "edd227c1f7ef7b9531de68e85feee7ff76ce4a9c15f5e8eb02e73a06ea39ce5a",
+      "bytes": 1375468,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-frontSide-idle.png": {
+      "sha256": "fb42984bc3085edd4f43c40231cbd00df0eb6f8194d05423db0cbbff4a117857",
+      "bytes": 1193769,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-frontSide-walk.png": {
+      "sha256": "5a3d07973344c1d9f777b6b3235c9b021eab2749f488142576cca32611c83343",
+      "bytes": 1207393,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-west-idle.png": {
+      "sha256": "dbcc14f01c13d4f0b0476e46b622675f80c961bc31e72705d669825845c75d13",
+      "bytes": 1363075,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-west-walk.png": {
+      "sha256": "200049949325929291c2019df8b6f159bea442a6eff62d07db60817960316bcf",
+      "bytes": 1378874,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-west-idle.png": {
+      "sha256": "b894b0203969ccc5c0c87e6e5a8189adb0c9539c55c3fe791401ef0063b6e12b",
+      "bytes": 1184677,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-west-walk.png": {
+      "sha256": "e4cb278da0f489fc085d35abc1a4d1182fdcc769005fd0aa8d3ae342e7837b9f",
+      "bytes": 1208602,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-backSide-idle.png": {
+      "sha256": "a0610577ec0013574104dad6462c51dbea70a4743cefb3e2536cd2077db0351b",
+      "bytes": 1388981,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-backSide-walk.png": {
+      "sha256": "8a2a72d24dbbffb9ba51417ae6d2425fe8894152690251e960b4621392895389",
+      "bytes": 1371427,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-backSide-idle.png": {
+      "sha256": "58f0508c9e7036a097e564842dc8776bc6d1a6466849fabfa347ba681264a812",
+      "bytes": 1182695,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-backSide-walk.png": {
+      "sha256": "a89da020b291f035ad2ecd1d7f5c809d85e0be24c128a2560c7a649ecfa525a6",
+      "bytes": 1204015,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/imperial-elk-back-idle.png": {
+      "sha256": "8a140ce1b7761742b46f4595109b911c3d739bc5239034d3309ee1b31f8c0d78",
+      "bytes": 1372775,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/imperial-elk-back-walk.png": {
+      "sha256": "a9d1678c019adbccc089b6c8459b42436ecdea611a87c1a7a26e531706347776",
+      "bytes": 1366302,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/imperial-elk-back-idle.png": {
+      "sha256": "4bb12c2c7eedd36126f4007b548e159f759ab99fbd782d1eb43b8708d39c2184",
+      "bytes": 1178646,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/imperial-elk-back-walk.png": {
+      "sha256": "e0e847101c9af126fb8fcb0348c8e89b340ab43ecf15dd4226ec58b85d497a8d",
+      "bytes": 1207038,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  },
+  "newHeroes": "Pacotes da main preservados. Folhas a pé não têm poses montadas: reserva procedural enquanto ride existe; retorno ao sprite novo ao desmontar testado nas quatro classes. Não certifica arte 3D montada.",
+  "limitations": "Emulação não certifica aparelho físico. Herói composto depois da montaria, sem máscara de profundidade. Pernas em fases completas, bob corrigido até 1,1 unidade."
+}

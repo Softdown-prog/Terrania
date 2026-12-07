@@ -87,7 +87,7 @@ enxerga relevo, material e formas regionais, não apenas o piso plano da saída.
 
 Pedido do dono em 2026-12-06: evolução para montarias pré-renderizadas.
 `sprites/mountSpriteCell.ts` escolhe oito direções e doze fases com repouso
-separado. O piloto equino aceito entra por `sprites/mountSprite.ts`, antes da
+separado. Cavalo, Bode e Alce aceitos entram por `sprites/mountSprite.ts`, antes da
 reserva; metadados individuais em `creatures/mounts/sprites/`. Um `drawImage`,
 sem espelhar ou reaplicar a luz do estúdio. Assento 3D só com atlas compatível;
 o fallback conserva os offsets anteriores. O loader central limita o cache

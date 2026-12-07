@@ -80,7 +80,14 @@ for(const [id,spec] of Object.entries(MOUNT_SPRITES)) {
     const original=JSON.parse(text(`${folder}/recipes/${id}.recipe.json`)) as Record<string,unknown>;
     delete original.authoring;delete original.outputs;
     assert.equal(r.adr,r.authoring.gameAdr);original.adr=r.authoring.sourceAdr;
-    assert.equal(sha(JSON.stringify(original,null,2)+"\n"),r.authoring.sourceRecipeSha256,"autoria aceita preservada dentro da receita carimbada");
+    // Mantém também a grafia numérica da autoria Python (6.0 e -1.0).
+    // JSON.stringify normaliza esses números e mudaria o hash sem mudar o modelo.
+    const stamped=text(`${folder}/recipes/${id}.recipe.json`);
+    const metadata=stamped.lastIndexOf('\n  "authoring": {');assert.ok(metadata>0);
+    const source=stamped.slice(0,metadata).replace(/,\s*$/,"")
+      .replace(`"adr": "${r.adr}"`,`"adr": "${r.authoring.sourceAdr}"`)+"\n}\n";
+    assert.deepEqual(JSON.parse(source),original,"somente metadados de integração acrescentados");
+    assert.equal(sha(source),r.authoring.sourceRecipeSha256,"bytes da autoria aceita preservados dentro da receita carimbada");
     assert.equal(r.authoring.sourceRecipeSha256,report.inputs[`handoff/${id}.recipe.json`]);
     assert.match(r.authoring.sourceCommit,/^[a-f0-9]{40}$/);
     assert.deepEqual(Object.keys(report.frameEvidence).sort(),MOUNT_SPRITE_VIEWS.flatMap(v=>Array.from({length:13},(_,c)=>`${v.name}_${c}.png`)).sort());

@@ -43,19 +43,31 @@ test("masmorras: um arquivo por masmorra, na pasta da região", () => {
   }
 });
 
-test("andares: o deserto tem 2 ou 3, o brejo 2, e as outras cavernas (e a de treinamento) continuam com 1", () => {
+test("andares: deserto, brejo e costa têm seus planos; outras cavernas e treinamento continuam simples", () => {
   const counts = new Set(desert().map(caveFloorCount));
   assert.deepEqual([...counts].sort(), [2, 3], "as duas versões da Cripta das Dunas aparecem");
   assert.ok(marsh().length >= 2);
   for (const entrance of marsh()) assert.equal(caveFloorCount(entrance), 2);
   // as grutas verdes do Centro são a Masmorra das Raízes (ADR 0101); só a de treinamento da Aela segue com um andar
-  const others = entrancesIn([[0, -125], [5, -125], [127, 0], [-124, 0], [4, 3], [0, 0]]).filter(entrance => entrance.theme !== "verdant" || isStarterCave(entrance));
+  const others = entrancesIn([[0, -125], [5, -125], [127, 0], [-124, 0], [4, 3], [0, 0]]).filter(entrance => !["verdant", "coastal"].includes(entrance.theme) || isStarterCave(entrance));
   assert.ok(others.length >= 4);
   for (const entrance of others) {
     assert.equal(caveFloorCount(entrance), 1, entrance.theme);
     assert.equal(dungeonFor(entrance), null);
     assert.deepEqual(dungeonFloors(entrance), []);
     assert.equal(dungeonFloor(entrance, 1), null);
+  }
+  // Amostras costeiras sintéticas exercitam o sorteio estável sem confundir mar aberto com solo navegável.
+  const coastal: CaveEntrance[] = Array.from({ length: 80 }, (_, i) => ({
+    id: `cave:coastal-test:${i}`, tileX: 7000 + i * 17, tileY: i * 3, seed: SEED,
+    x: (7000 + i * 17.5) * 32, y: (i * 3 + 0.5) * 32,
+    theme: "coastal", kind: "hole", name: "Caverna das Marés",
+  }));
+  assert.deepEqual([...new Set(coastal.map(caveFloorCount))].sort(), [1, 3], "parte da costa continua com um andar e parte tem Gruta das Marés");
+  for (const entrance of coastal.filter(e => caveFloorCount(e) === 3)) {
+    assert.equal(dungeonFor(entrance)?.id, "gruta-das-mares");
+    assert.equal(dungeonFloor(entrance, 3)?.boss, "storm-serpent");
+    assert.deepEqual(dungeonFloors(entrance), dungeonFloors(entrance), "distribuição determinística");
   }
   for (const entrance of desert()) {
     const floors = dungeonFloors(entrance);

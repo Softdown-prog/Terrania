@@ -2,7 +2,7 @@
 
 > Gerado automaticamente a partir de `architecture/modules.json`. Estado: **active** · Camada: **presentation**
 
-Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo e bode usam atlas 13×8, com reserva procedural e loader central.
+Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo, bode e alce usam atlas 13×8, com reserva procedural e loader central.
 
 **Documentação de manutenção:** [`src/render/README.md`](../../src/render/README.md)
 
@@ -19,7 +19,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 
-## Todos os arquivos deste módulo (490)
+## Todos os arquivos deste módulo (491)
 
 - [`public/hero-sprites/masks/archer_locomotion_mask.png`](../../public/hero-sprites/masks/archer_locomotion_mask.png)
 - [`public/hero-sprites/masks/archer_shooting_mask.png`](../../public/hero-sprites/masks/archer_shooting_mask.png)
@@ -161,6 +161,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/silverUnicorn.ts`](../../src/render/creatures/mounts/silverUnicorn.ts)
 - [`src/render/creatures/mounts/silverUnicornAxial.ts`](../../src/render/creatures/mounts/silverUnicornAxial.ts)
 - [`src/render/creatures/mounts/silverUnicornDiagonal.ts`](../../src/render/creatures/mounts/silverUnicornDiagonal.ts)
+- [`src/render/creatures/mounts/sprites/imperialElk.ts`](../../src/render/creatures/mounts/sprites/imperialElk.ts)
 - [`src/render/creatures/mounts/sprites/index.ts`](../../src/render/creatures/mounts/sprites/index.ts)
 - [`src/render/creatures/mounts/sprites/mountainGoat.ts`](../../src/render/creatures/mounts/sprites/mountainGoat.ts)
 - [`src/render/creatures/mounts/sprites/warhorse.ts`](../../src/render/creatures/mounts/sprites/warhorse.ts)

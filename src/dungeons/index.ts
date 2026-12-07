@@ -3,11 +3,12 @@ import { hash2 } from "../world/random.ts";
 import type { DungeonDefinition, DungeonFloorDefinition } from "./types.ts";
 import { SOUTH_DUNGEONS } from "./south/index.ts";
 import { CENTER_DUNGEONS } from "./center/index.ts";
+import { EAST_DUNGEONS } from "./east/index.ts";
 
 export type { DungeonDefinition, DungeonFloorDefinition } from "./types.ts";
 
-/** Todas as masmorras, por região. Norte, Leste e Oeste entram aqui, cada uma na sua pasta. */
-export const DUNGEONS: readonly DungeonDefinition[] = [...SOUTH_DUNGEONS, ...CENTER_DUNGEONS];
+/** Todas as masmorras, por região; novas regiões só agregam suas fichas. */
+export const DUNGEONS: readonly DungeonDefinition[] = [...SOUTH_DUNGEONS, ...CENTER_DUNGEONS, ...EAST_DUNGEONS];
 
 /** Esta caverna é desta masmorra? Sem `share`, toda do tema é; com `share`, só a fração sorteada pela posição da entrada (sempre a mesma para a mesma entrada). */
 export function usesDungeon(dungeon: DungeonDefinition, entrance: CaveEntrance): boolean {

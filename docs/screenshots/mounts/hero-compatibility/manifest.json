@@ -1,0 +1,145 @@
+{
+  "contract": "TERRANIA_MOUNT_HERO_TRANSITION_V1",
+  "mainReference": "28120c50",
+  "result": "8 passed, dentro da rodada de 76",
+  "heroes": [
+    "knight",
+    "mage",
+    "archer",
+    "druid"
+  ],
+  "mount": "imperial-elk",
+  "mode": "pose procedural montada; sprite novo a pé com equipamento compatível",
+  "scope": "Movimento real por teclado/toque, atlas animado, nenhum sprite em pé durante ride, desmontar pelo botão e retorno ao PNG novo; 16 capturas originais.",
+  "limitations": "Não homologa poses 3D montadas. Pixel 5 emulado não certifica aparelho físico.",
+  "screenshots": {
+    "android/archer-dismounted.png": {
+      "sha256": "7fd24f7c7e6d1ea50432aa49bc4aef8d7e8382e3f8289cf9af8832161fa7c955",
+      "bytes": 1422874,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/archer-mounted.png": {
+      "sha256": "cbc64fd74e06fdddb22c6f8a1c950cb3ea9a8893a1cf33a7da9b50cdf1e0fe34",
+      "bytes": 1395227,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/archer-dismounted.png": {
+      "sha256": "da876ab903c571fbda41ba434ba7822ef2983ff20341a7329394cb17ad9f9edb",
+      "bytes": 1204699,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/archer-mounted.png": {
+      "sha256": "18d4e2381c957eba41cc770f4c3b448636ce300e5a427ab2801939e82a216285",
+      "bytes": 1188318,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/druid-dismounted.png": {
+      "sha256": "5e629b172a7988adb6d3047e5aad8f0af1c547c860d54a8dc327eedb89cca6b8",
+      "bytes": 1411939,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/druid-mounted.png": {
+      "sha256": "88e88a0a8c9a56e1319615a37d0d51b4d1a2cefc2678f51e375a9d28f40ceb43",
+      "bytes": 1395861,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/druid-dismounted.png": {
+      "sha256": "0c17464edec71c30f94f2df1e7351517efa36c965279f740a89b38c86248933c",
+      "bytes": 1197336,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/druid-mounted.png": {
+      "sha256": "2ccf32a96cd83132ba4e2f4a5458414ff8a9eaeddd4daf758ebf11749a53c035",
+      "bytes": 1185566,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/knight-dismounted.png": {
+      "sha256": "c95857a3fc78b06b2f228317a2e2c0a7632b1a9bdc260ff2fcd47e8f8f19a2a1",
+      "bytes": 1408703,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/knight-mounted.png": {
+      "sha256": "2383ab793b745cd92cc7d2df817b46b5d997aee2848f23282bd564c0d117b024",
+      "bytes": 1390394,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/knight-dismounted.png": {
+      "sha256": "04e65e0cb6dcf6dadf30ab582b316994e688d35ec5194bc15979ef727d0d3c84",
+      "bytes": 1204768,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/knight-mounted.png": {
+      "sha256": "5e1f82c607aca261f7704b0b13b8d2bad2d61fef93ea28fa31353cfed928bba4",
+      "bytes": 1188530,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "android/mage-dismounted.png": {
+      "sha256": "d12e2767b434d1e43d226b26497029145474fe06f094dbfc12b280dbfd9dd44f",
+      "bytes": 1411515,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "android/mage-mounted.png": {
+      "sha256": "3fa5ea16ab60e2c7c2098d57d66b43e34b6ea795428f3c6cefc76bc39a340da3",
+      "bytes": 1399985,
+      "size": [
+        1081,
+        1999
+      ]
+    },
+    "desktop/mage-dismounted.png": {
+      "sha256": "dad9b435e61071fc9567c3459d1809fe2c1169fa42f79f006db3bf0b0a3eccc2",
+      "bytes": 1197511,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "desktop/mage-mounted.png": {
+      "sha256": "fe0e8e976d2e1ce6ee34e38022cf8c454e7b4e4068c8995f530ff5cbd5372f07",
+      "bytes": 1186829,
+      "size": [
+        1280,
+        720
+      ]
+    }
+  }
+}

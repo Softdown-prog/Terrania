@@ -20,6 +20,10 @@ test("o bot de cavernas passa nos seis temas, em todos os andares", () => {
   assert.deepEqual([...report.themes], ["basalt", "coastal", "desert", "glacial", "marsh", "verdant"]);
   assert.ok(report.caves >= 20 && report.floors >= report.caves && report.monsters > 100, `caves ${report.caves}, andares ${report.floors}, criaturas ${report.monsters}`);
   assert.equal(report.totals.failed, 0); assert.equal(report.totals.passed, report.findings.length);
+  const coastalBosses = report.findings.filter(item => item.id === "boss" && item.cave.includes("(coastal)"));
+  assert.ok(coastalBosses.length > 0, "a amostra deve incluir a Gruta das Marés do Leste");
+  assert.ok(coastalBosses.every(item => item.status === "passed" && item.detail.includes("esperado storm-serpent")),
+    JSON.stringify(coastalBosses));
   for (const id of ["populated", "monsters-reachable", "exit-reachable", "loot-cycle"]) assert.ok(report.findings.some(item => item.id === id && item.status === "passed"), id);
   assert.ok(report.findings.some(item => item.id === "stairs-reachable"), "as masmorras de vários andares têm a escada conferida");
   assert.equal(report.findings.filter(item => item.id === "populated").length, report.floors, "cada andar é conferido");

@@ -1,14 +1,17 @@
 # ADR 0245 — Montarias 3D: piloto e contrato de oito direções
 
 **Estado:** conversão autorizada pelo dono em 2026-12-06; prévia equina 002 e
-encaixe aceitos com “Ok vamos lá”; prévia caprina aceita com “Aprovo o visual”.
-Finais completos e íntegros, integração em revisão na branch
-`feat/mounts-3d-pilot`, empilhada na entrega do Oeste. Conferir os checks do
-head atual antes de integrar. Nenhuma dessas branches foi mesclada.
+encaixe aceitos com “Ok vamos lá”; prévias caprina e do Alce aceitas com
+“Aprovo o visual”. Finais completos e íntegros, integração em revisão na
+branch `feat/mounts-3d-elk-followup`, sobre a main `28120c50`, no PR #173.
+O #160 foi mesclado externamente na antiga base do Oeste; não levou as
+montarias à main. Conferir os checks do head atual antes de integrar.
+Nenhum merge ou deploy foi realizado nesta continuação.
 
 O pedido amplia às dez montarias a autorização de pré-renderização. A decisão
-anterior de manter montarias procedurais descreve o estado anterior; o herói e
-o equipamento continuam procedurais. Não altera engine, save, quests, habilidades,
+anterior de manter montarias procedurais descreve o estado anterior. O piloto
+preserva a pose montada procedural; as folhas novas de heróis a pé chegaram
+depois, conforme a conciliação abaixo. Não altera engine, save, quests, habilidades,
 domesticação, montarias disponíveis nem rede.
 
 O formato 8×4 dos monstros não preserva a animação montada: as dez montarias já
@@ -96,3 +99,38 @@ O HUD da montaria em paisagem baixa fica no rodapé entre os controles, sem
 encobrir o personagem. A captura revelou a sobreposição antes ignorada pelo
 teste; a regressão de retângulos falhou antes do CSS e passou nos quatro
 casos cavalo/bode e desktop/Android. Nenhuma regra do motor foi alterada.
+
+## Admissão do Alce Imperial
+
+Prévia aceita pelo dono com “Aprovo o visual”; recibo individual preso à fonte
+e às pranchas. Final `47682521952`, fonte CH `64549e2c0fb93160927929649c9263ce65750b3f`:
+quatro partes e coletor aprovados, 104 renders a 64 amostras e 768×768.
+Célula 256, 2 px/unidade, atlas RGBA 3328×2048, 1834226 bytes PNG e
+27262976 bytes RGBA. Sem reduzir cores, fases ou acabamento aceitos.
+
+`budgets/imperial-elk.json` conserva PNG até 3000000 bytes e limita RGBA à
+célula própria. O maior par atual (Alce+Cavalo) soma **48136192 bytes RGBA**
+nas duas referências retidas pelo LRU; substitui a estimativa equina anterior.
+Até duas cargas em voo podem elevar o pico transitório. Esses números não
+medem RSS/GPU nem certificam celular físico. Limites de monstros, JS e chunks
+permanecem iguais. Fontes fixadas, 104 frames, quatro recibos, anatomia, assento
+e pixels foram conferidos antes do registro; falha mantém o painter antigo.
+
+68 casos de navegador passaram nas três montarias e estábulo, com controles
+reais e seis verificações de paisagem; 102 capturas originais com hashes.
+Herói disponível: Cavaleiro. Novos heróis permanecem sem certificação.
+
+## Conciliação posterior com os heróis da main
+
+Os pacotes de quatro heróis chegaram à main `28120c50` durante esta tarefa.
+Seus PNGs, metadados e seletor foram preservados. Não incluem poses montadas:
+o guard `ride` mantém o desenho procedural sentado; ao desmontar, volta a folha
+de 70 px com equipamento compatível. Essa transição exige teste real por
+classe; não homologa novas poses 3D na sela. O orçamento visual dos heróis
+continua o da entrega original, sem alteração de escala para acomodar o Alce.
+
+O #160 foi mesclado externamente na antiga base do Oeste e não levou as
+montarias à main. A continuação parte da main em nova branch, sem alterar
+as branches já mescladas ou refazer merges. A colisão histórica com o arquivo
+`0245-piloto-visual-arqueiro-v3.md` da main foi preservada para coordenação;
+esta decisão de montarias continua identificada pelo caminho completo.
