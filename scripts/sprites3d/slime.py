@@ -49,6 +49,8 @@ for side in (-1,1):
     sphere(f'glint {side}', (x-.022,-.763,.769), (.025,.016,.028), M['glint'], sub=2, parent=gel)
 mouth=sphere('mouth',(.02,-.738,.404),(.205,.071,.058),M['mouth'],sub=4,parent=gel)
 build(R)
+# Preenchimento exclusivo do Slime; não muda o estúdio usado pelo bestiário.
+bpy.context.scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = R["render"]["ambientStrength"]
 
 def pose(phase, wind):
     b = math.sin(phase) + .20 * math.sin(2*phase)
