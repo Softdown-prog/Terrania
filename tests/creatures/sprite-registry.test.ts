@@ -215,3 +215,23 @@ test("folha incompatível no cache real retorna ao painter procedural", () => {
     assert.equal(drawnImages("coral-crab", { vertical: 0, facing: -1 }).length, 0);
   } finally { setSpriteSheetForTests(spec.sheet, null); }
 });
+
+test("Slime comum ferido mantém a reação procedural mesmo com a folha carregada", () => {
+  const spec = CREATURE_SPRITES.slime!;
+  const rec = new Recorder();
+  let atlasDraws = 0;
+  const image = { width: 8 * spec.cell, height: 4 * spec.cell };
+  const draw = rec.ctx.drawImage.bind(rec.ctx);
+  rec.ctx.drawImage = (...args: Parameters<typeof draw>) => {
+    if ((args[0] as unknown) === image) atlasDraws++;
+    Reflect.apply(draw, rec.ctx, args);
+  };
+  setSpriteSheetForTests(spec.sheet, image);
+  try {
+    renderSlime(rec.ctx, { id: "slime-test", hp: 2, bounce: 0 }, 0, 0);
+    assert.equal(atlasDraws, 1, "o corpo saudável deve usar a folha");
+    renderSlime(rec.ctx, { id: "slime-test", hp: 1, bounce: 0, hurtTime: .15 }, 0, 0);
+    assert.equal(atlasDraws, 1, "a reação ao golpe deve preservar o desenho original");
+    assert.equal(rec.metrics().saves, rec.metrics().restores);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+});

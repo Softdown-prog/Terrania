@@ -27,6 +27,6 @@ Este índice informa **onde procurar**. Estado active = módulo utilizado na arq
 | [Scripts, automação e CI](indexes/tooling.md) | active | 213 | Build, verificação, testes automatizados, deploys e índice; receitas 3D por região em scripts/sprites3d, com proveniência do Oeste em west/provenance. Operações de produção são fluxos distintos. |
 | [Executor autônomo de QA (piloto)](indexes/qa-autonomous.md) | experimental | 8 | Contêiner isolado para missões de QA; pilotos de caminhada local e Cavaleiro nível 100, sem fila persistente nem VPS. |
 
-**Outros arquivos:** [documentos, configurações e arquivos de entrada](indexes/_outros.md) (667).
+**Outros arquivos:** [documentos, configurações e arquivos de entrada](indexes/_outros.md) (665).
 
 Para regras de alteração, veja [AGENTS.md](../AGENTS.md), [manutenção](MANUTENCAO.md) e [ADR 0001](adr/0001-catalogo-e-fronteiras.md).
