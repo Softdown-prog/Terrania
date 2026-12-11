@@ -1,10 +1,13 @@
 /** Arte completa da Slime: forma, movimentação, olhos, mordida, dor e vida. */
+import { spriteCell } from "../../../sprites/spriteCell.ts";
+import { loadSpriteSheet } from "../../../sprites/spriteSheet.ts";
+import { CREATURE_SPRITES } from "../../shared/creatureSprites.ts";
 import type { Slime } from "../../../../actors/Slime.ts";
 import { CREATURE_CATALOG } from "../../../../actors/CreatureCatalog.ts";
 import { blink, slimePose } from "../../../animation.ts";
 import { clamp01, ellipse, hashString, mix, pill, rgba, softShadow, TAU } from "../../../draw.ts";
 
-export type SlimeVisual = Pick<Slime, "hp" | "bounce"> & { hurtTime?: number; id?: string };
+export type SlimeVisual = Pick<Slime, "hp" | "bounce"> & { hurtTime?: number; id?: string; hopPhase?: number };
 /** Contexto opcional de apresentação; nada aqui altera regras ou dano. */
 export interface SlimeFx {
   time?: number;
@@ -16,6 +19,23 @@ export interface SlimeFx {
   /** 0..1: mordida/investida recém-sofrida pelo herói. */
   bite?: number;
 }
+
+/** Só o corpo: preserva a barra, regras de combate e desenho de reserva. */
+const drawSlimeCandidate = (ctx: CanvasRenderingContext2D, slime: SlimeVisual, x: number, y: number, fx: SlimeFx): boolean => {
+  if (!slime.id || (slime.hurtTime ?? 0) > .04) return false;
+  const spec = CREATURE_SPRITES.slime;
+  if (!spec) return false;
+  const { cell, pxPerUnit, footX, footY, shadowRadius } = spec;
+  const image = loadSpriteSheet(spec.sheet, true);
+  if (!image || image.width !== 8 * cell || image.height !== 4 * cell) return false;
+  const dx = fx.lookX ?? 0, dy = fx.lookY ?? 0;
+  const vertical = Math.abs(dy) >= Math.abs(dx) ? (dy < 0 ? -1 : 1) : 0;
+  const bite = Math.max(fx.bite ?? 0, Math.max(0, ((fx.near ?? 0) - .30) / .70));
+  const frame = spriteCell({ moving: 1, phase: slime.hopPhase ?? 0, bite }, vertical, dx < 0 ? -1 : 1, 2);
+  softShadow(ctx, x + 1, y + 4, shadowRadius, 4.4, .32);
+  ctx.drawImage(image as CanvasImageSource, frame.col * cell, frame.row * cell, cell, cell, x - footX / pxPerUnit, y - footY / pxPerUnit, cell / pxPerUnit, cell / pxPerUnit);
+  return true;
+};
 
 interface SlimePalette { l: string; m: string; d: string; rim: string; core: string }
 const SLIME_PALETTES: readonly SlimePalette[] = [
@@ -29,7 +49,7 @@ const SLIME_PALETTES: readonly SlimePalette[] = [
  * especular, olhos que seguem o herói e piscam, expressão de ameaça ao se
  * aproximar/morder e de dor ao ser atingida, com squash & stretch.
  */
-export function renderSlime(
+function drawProceduralSlime(
   ctx: CanvasRenderingContext2D,
   slime: SlimeVisual,
   sx: number,
@@ -148,6 +168,14 @@ export function renderSlime(
   }
   ctx.restore();
 
+  ctx.restore();
+}
+
+/** Renderer do Slime: atlas 3D quando disponível, desenho original como reserva. */
+export function renderSlime(ctx: CanvasRenderingContext2D, slime: SlimeVisual, sx: number, sy: number, fx: SlimeFx = {}): void {
+  if (!drawSlimeCandidate(ctx, slime, sx, sy, fx)) drawProceduralSlime(ctx, slime, sx, sy, fx);
+  ctx.save();
+  ctx.translate(sx, sy);
   // barra de vida só quando ferida
   const { maxHp } = CREATURE_CATALOG.slime;
   if (slime.hp < maxHp) {

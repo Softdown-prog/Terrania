@@ -1,3 +1,4 @@
+import { renderSlime } from "../../src/render/creatures/center/slimes/slime.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -33,10 +34,10 @@ test("o formato da folha: 6 quadros de caminhada mais 2 de preparo (8 colunas) e
   assert.equal(WALK_FRAMES, 6); assert.equal(COLUMNS, 8);
 });
 
-test("o registro só tem espécies regionais de verdade, uma folha por espécie, em /creatures/<espécie>.png", () => {
+test("o registro só tem o Slime inicial e espécies regionais de verdade, uma folha por espécie, em /creatures/<espécie>.png", () => {
   assert.ok(entries.length >= 1);
   for (const [kind, spec] of entries) {
-    assert.ok((REGIONAL_CREATURE_KINDS as readonly string[]).includes(kind), kind);
+    assert.ok(kind === "slime" || (REGIONAL_CREATURE_KINDS as readonly string[]).includes(kind), kind);
     assert.equal(spec.sheet, `/creatures/${kind}.png`, kind);
   }
   assert.equal(new Set(entries.map(([, s]) => s.sheet)).size, entries.length, "folhas repetidas");
@@ -81,7 +82,14 @@ const drawnImages = (kind: keyof typeof CREATURE_SPRITES, over: Record<string, u
   const r = new Recorder(), ctx = r.ctx as unknown as { drawImage: (...a: unknown[]) => void };
   const images: number[][] = [], draw = ctx.drawImage.bind(ctx);
   ctx.drawImage = (...a: unknown[]) => { images.push(a.slice(1) as number[]); draw(...a); };
-  renderRegionalCreature(r.ctx, { kind, hp: CREATURE_CATALOG[kind!].maxHp, id: "t", motionPhase: 0, moving: 0, ...over } as never, 0, 0, 1);
+  if (kind === "slime") {
+    const vertical = Number(over.vertical ?? 1), facing = Number(over.facing ?? 1);
+    renderSlime(r.ctx, { hp: CREATURE_CATALOG.slime.maxHp, bounce: 0, id: "t", hopPhase: Number(over.motionPhase ?? 0) }, 0, 0, {
+      lookX: vertical === 0 ? facing : 0, lookY: vertical, bite: Number(over.casting ?? 0),
+    });
+  } else {
+    renderRegionalCreature(r.ctx, { kind, hp: CREATURE_CATALOG[kind!].maxHp, id: "t", motionPhase: 0, moving: 0, ...over } as never, 0, 0, 1);
+  }
   return images;
 };
 

@@ -3,7 +3,7 @@
  * Cada espécie tem um PNG 8×3 legado ou 8×4 V2 explícito (formato em `sprites/spriteCell.ts`) em `public/creatures/<espécie>.png`, gerado no Blender por `scripts/sprites3d`.
  * Espécie fora do registro, ou com a folha ainda carregando, usa o desenho por código dela (que continua existindo e registrado no contrato de arte).
  */
-import type { RegionalCreatureKind } from "../../../actors/CreatureCatalog.ts";
+import type { CreatureKind } from "../../../actors/CreatureCatalog.ts";
 import { CREATURE_CATALOG } from "../../../actors/CreatureCatalog.ts";
 import type { RegionalCreatureVisual } from "../../regionalCreatures.ts";
 import type { Palette } from "./southGeometry.ts";
@@ -19,7 +19,8 @@ export interface CreatureSpriteSpec extends SpriteLayout {
   readonly layoutVersion?: SpriteLayoutVersion;
 }
 
-export const CREATURE_SPRITES: Readonly<Partial<Record<RegionalCreatureKind, CreatureSpriteSpec>>> = {
+export const CREATURE_SPRITES: Readonly<Partial<Record<CreatureKind, CreatureSpriteSpec>>> = {
+  "slime": { sheet: "/creatures/slime.png", cell: 96, pxPerUnit: 2.12, footX: 48, footY: 71, shadowRadius: 13, barY: -27, layoutVersion: 2 },
   // 128 px = 128 unidades do mundo (1 px por unidade): o gigante tem ~75 unidades de altura, o dobro do herói.
   "ice-giant": { sheet: "/creatures/ice-giant.png", cell: 128, pxPerUnit: 1, footX: 64, footY: 112, shadowRadius: 22, barY: -86, layoutVersion: 2 },
   // Lote 1 do Norte (ADR 0226): modelos medidos para ocupar o mesmo espaço do desenho antigo (ver receitas em scripts/sprites3d/recipes).

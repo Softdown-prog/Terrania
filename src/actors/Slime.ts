@@ -155,6 +155,7 @@ export class Slime implements CreatureView {
     this.knockX = (dx / d) * 170;
     this.knockY = (dy / d) * 170;
   }
+  get hopPhase(): number { return this.pulse; }
   get bounce(): number {
     return Math.sin(this.pulse);
   }

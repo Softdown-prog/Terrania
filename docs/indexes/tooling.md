@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (211)
+## Todos os arquivos deste módulo (213)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -189,6 +189,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/root-spider.recipe.json`](../../scripts/sprites3d/recipes/root-spider.recipe.json)
 - [`scripts/sprites3d/recipes/rotten-marsh-ent.recipe.json`](../../scripts/sprites3d/recipes/rotten-marsh-ent.recipe.json)
 - [`scripts/sprites3d/recipes/runic-polar-bear.recipe.json`](../../scripts/sprites3d/recipes/runic-polar-bear.recipe.json)
+- [`scripts/sprites3d/recipes/slime.recipe.json`](../../scripts/sprites3d/recipes/slime.recipe.json)
 - [`scripts/sprites3d/recipes/snow-archer.recipe.json`](../../scripts/sprites3d/recipes/snow-archer.recipe.json)
 - [`scripts/sprites3d/recipes/snow-barbarian.recipe.json`](../../scripts/sprites3d/recipes/snow-barbarian.recipe.json)
 - [`scripts/sprites3d/recipes/snow-berserker.recipe.json`](../../scripts/sprites3d/recipes/snow-berserker.recipe.json)
@@ -204,6 +205,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/root_spider.py`](../../scripts/sprites3d/root_spider.py)
 - [`scripts/sprites3d/rotten_marsh_ent.py`](../../scripts/sprites3d/rotten_marsh_ent.py)
 - [`scripts/sprites3d/runic_polar_bear.py`](../../scripts/sprites3d/runic_polar_bear.py)
+- [`scripts/sprites3d/slime.py`](../../scripts/sprites3d/slime.py)
 - [`scripts/sprites3d/snow_archer.py`](../../scripts/sprites3d/snow_archer.py)
 - [`scripts/sprites3d/snow_barbarian.py`](../../scripts/sprites3d/snow_barbarian.py)
 - [`scripts/sprites3d/snow_berserker.py`](../../scripts/sprites3d/snow_berserker.py)
