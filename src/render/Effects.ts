@@ -133,12 +133,13 @@ export class Effects {
     dt: number,
     player: Player,
     mobs: ReadonlyArray<{ id: string; x: number; y: number; hp: number }>,
+    mageV03 = false,
   ): { hit: boolean; hurt: boolean } {
     let hit = false;
     const hurt = player.hp < this.hp;
     // A magia do cajado tem o projétil e o estouro dela: o impacto de espada não se mistura.
     const spell = (player.attackStaff !== null || player.attackBow !== null) && player.attackTime > 0;
-    this.spells.update(dt, player, mobs);
+    this.spells.update(dt, player, mobs, mageV03);
     const weapon=player.attackWeapon;
     const flashColor=WEAPONS[weapon].trail.second;
     if (hurt && this.enabled) {

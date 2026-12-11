@@ -47,6 +47,7 @@
 - [`docs/MAGO_APARENCIA.md`](../../docs/MAGO_APARENCIA.md)
 - [`docs/MAGO_CAJADOS.md`](../../docs/MAGO_CAJADOS.md)
 - [`docs/MAGO_ROUPAS.md`](../../docs/MAGO_ROUPAS.md)
+- [`docs/MAGO_V03_PILOTO.md`](../../docs/MAGO_V03_PILOTO.md)
 - [`docs/MANUTENCAO.md`](../../docs/MANUTENCAO.md)
 - [`docs/MAPA_MENOR.md`](../../docs/MAPA_MENOR.md)
 - [`docs/MCP_NAVEGACAO.md`](../../docs/MCP_NAVEGACAO.md)

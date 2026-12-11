@@ -1,6 +1,7 @@
 import type { HeroVisual } from "../../actors.ts";
 import { heroSheetUrl, loadSpriteSheet, type SpriteImage } from "../../sprites/spriteSheet.ts";
 import { selectHeroFrame, type SpriteHero } from "./heroFrame.ts";
+import { paintMageV03 } from "./mageV03.ts";
 import { tintHeroCloth } from "./clothTint.ts";
 
 const CELL = 160;
@@ -15,6 +16,7 @@ const tintCache = new WeakMap<SpriteImage, Map<number, HTMLCanvasElement>>();
 const CACHE_LIMIT = 12;
 
 export const paintSheetHero = (ctx: CanvasRenderingContext2D, player: HeroVisual, moving: number, time: number): boolean => {
+  if (paintMageV03(ctx, player, moving, time)) return true;
   const frame = selectHeroFrame(player, moving, time);
   if (!frame) return false;
   const image = loadSpriteSheet(heroSheetUrl(frame.sheet), true);

@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (402)
+## Todos os arquivos deste módulo (404)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -89,6 +89,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mage-gear-breeze.spec.ts`](../../tests/browser/mage-gear-breeze.spec.ts)
 - [`tests/browser/mage-gear.spec.ts`](../../tests/browser/mage-gear.spec.ts)
 - [`tests/browser/mage-staves.spec.ts`](../../tests/browser/mage-staves.spec.ts)
+- [`tests/browser/mage-v03.spec.ts`](../../tests/browser/mage-v03.spec.ts)
 - [`tests/browser/mana-bar.spec.ts`](../../tests/browser/mana-bar.spec.ts)
 - [`tests/browser/map-size.spec.ts`](../../tests/browser/map-size.spec.ts)
 - [`tests/browser/mount-elk-sprites.spec.ts`](../../tests/browser/mount-elk-sprites.spec.ts)
@@ -224,6 +225,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/hero-select.test.ts`](../../tests/hero-select.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
+- [`tests/heroes/mage-v03-assets.test.ts`](../../tests/heroes/mage-v03-assets.test.ts)
 - [`tests/interactions.test.ts`](../../tests/interactions.test.ts)
 - [`tests/interior.test.ts`](../../tests/interior.test.ts)
 - [`tests/inventory-storage.test.ts`](../../tests/inventory-storage.test.ts)

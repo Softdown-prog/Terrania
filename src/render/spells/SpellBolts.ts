@@ -4,7 +4,9 @@ import { spellReach } from "../../engine/combat/SpellCombat.ts";
 import { staffMount, staffTip } from "../heroPose.ts";
 import { drawSpellBolt } from "./bolt.ts";
 import { drawSpellBurst } from "./burst.ts";
-import { castPhase } from "./castPose.ts";
+import { DEFAULT_STAFF } from "../../engine/character/Staves.ts";
+import { mageV03ReleaseTip, paintMageV03Bolt } from "../hero/sprites/mageV03.ts";
+import { castBody, castPhase } from "./castPose.ts";
 import { ArrowFlights } from "../arrows/ArrowFlights.ts";
 
 /** Velocidade do projétil, em pixels por segundo, e os limites do voo (perto: quase instantâneo; longe: um instante a mais). */
@@ -21,7 +23,7 @@ const MAX_BOLTS = 12, MAX_BURSTS = 16, MAX_LABELS = 16;
 export type SpellCaster = Pick<Player, "x" | "y" | "faceX" | "faceY" | "attackTime" | "attackStaff" | "attackBow" | "attackWindup" | "strikeDamage">;
 export interface SpellTarget { readonly id: string; readonly x: number; readonly y: number; readonly hp: number }
 
-interface Bolt { staff: CasterId; fromX: number; fromY: number; toX: number; toY: number; age: number; flight: number; damage: number; kill: boolean }
+interface Bolt { staff: CasterId; fromX: number; fromY: number; toX: number; toY: number; age: number; flight: number; damage: number; kill: boolean; mageV03: boolean }
 interface Burst { staff: CasterId; x: number; y: number; age: number; life: number; kill: boolean }
 interface Label { staff: CasterId; x: number; y: number; text: string; age: number; big: boolean }
 
@@ -51,7 +53,7 @@ export class SpellBolts {
   get flying(): number { return this.bolts.length; }
   get active(): boolean { return this.bolts.length + this.bursts.length + this.labels.length > 0 || this.arrows.active; }
 
-  update(dt: number, caster: SpellCaster, mobs: Iterable<SpellTarget>): void {
+  update(dt: number, caster: SpellCaster, mobs: Iterable<SpellTarget>, mageV03 = false): void {
     const pool = [...mobs];
     this.arrows.update(dt, caster, pool);
     const spell = caster.attackStaff !== null && caster.attackTime > 0;
@@ -59,13 +61,13 @@ export class SpellBolts {
     for (const mob of pool) {
       if (!finite(mob.x) || !finite(mob.y)) continue;
       const old = this.previous.get(mob.id);
-      if (spell && old && old.hp > mob.hp) this.launch(caster, mob.x, mob.y, old.hp - mob.hp, false);
+      if (spell && old && old.hp > mob.hp) this.launch(caster, mob.x, mob.y, old.hp - mob.hp, false, mageV03);
       next.set(mob.id, { hp: mob.hp, x: mob.x, y: mob.y });
     }
     if (spell && caster.attackStaff) {
       const reach = spellReach(caster.attackStaff) + 8, killDamage = Math.max(1, finite(caster.strikeDamage) ? caster.strikeDamage : 1);
       for (const [id, old] of this.previous)
-        if (!next.has(id) && old.hp <= killDamage && Math.hypot(old.x - caster.x, old.y - caster.y) <= reach) this.launch(caster, old.x, old.y, old.hp, true);
+        if (!next.has(id) && old.hp <= killDamage && Math.hypot(old.x - caster.x, old.y - caster.y) <= reach) this.launch(caster, old.x, old.y, old.hp, true, mageV03);
     }
     this.previous = next;
     const step = finite(dt) && dt > 0 ? Math.min(dt, 0.1) : 0;
@@ -73,13 +75,20 @@ export class SpellBolts {
     this.advance(step);
   }
 
-  private launch(caster: SpellCaster, toX: number, toY: number, damage: number, kill: boolean): void {
+  private launch(caster: SpellCaster, toX: number, toY: number, damage: number, kill: boolean, mageV03: boolean): void {
     const staff = caster.attackStaff;
     if (!staff || this.bolts.length >= MAX_BOLTS) return;
-    const tip = staffTip(staffMount(caster, 0, castPhase(caster.attackTime, caster.attackWindup)));
+    const candidateTip = mageV03 && staff === DEFAULT_STAFF
+      ? mageV03ReleaseTip(caster.faceX, caster.faceY, caster.attackTime, caster.attackWindup) : null;
+    const tip = candidateTip ?? staffTip(staffMount(caster, 0, castPhase(caster.attackTime, caster.attackWindup)));
+    if (candidateTip) {
+      const lunge = castBody(caster.attackTime, caster.attackWindup).lunge;
+      tip.x += caster.faceX * lunge * 3.4;
+      tip.y += caster.faceY * lunge * 2.2;
+    }
     const fromX = caster.x + tip.x, fromY = caster.y + tip.y, aimY = toY - CHEST;
     const flight = Math.max(BOLT_MIN_FLIGHT, Math.min(BOLT_MAX_FLIGHT, Math.hypot(toX - fromX, aimY - fromY) / BOLT_SPEED));
-    this.bolts.push({ staff, fromX, fromY, toX, toY: aimY, age: 0, flight, damage, kill });
+    this.bolts.push({ staff, fromX, fromY, toX, toY: aimY, age: 0, flight, damage, kill, mageV03: candidateTip !== null });
   }
 
   private advance(step: number): void {
@@ -103,7 +112,7 @@ export class SpellBolts {
       ctx.save();
       ctx.translate(bolt.fromX + (bolt.toX - bolt.fromX) * t - left, bolt.fromY + (bolt.toY - bolt.fromY) * t - top);
       ctx.rotate(Math.atan2(bolt.toY - bolt.fromY, bolt.toX - bolt.fromX));
-      drawSpellBolt(ctx, bolt.staff, t, this.clock);
+      if (!bolt.mageV03 || !paintMageV03Bolt(ctx, t)) drawSpellBolt(ctx, bolt.staff, t, this.clock);
       ctx.restore();
     }
     for (const burst of this.bursts) {

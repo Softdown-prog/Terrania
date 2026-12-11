@@ -1,3 +1,4 @@
+import { mageV03Kit } from "../../render/hero/sprites/mageV03.ts";
 import { currentMountQuestStep } from "../../engine/mounts/MountQuestState.ts";
 import { dungeonEntranceNear } from "../../world/entrances.ts";
 import { nearestNpc } from "../../world/npcs.ts";
@@ -68,7 +69,9 @@ export function tickSurface(host: ModeHost, frame: Frame): void {
     host.save();
   }
   const mobs = [...host.sim.slimes.values()];
-  const feedback = host.effects.update(paused ? 0 : dt, host.sim.player, mobs);
+  const feedback = host.effects.update(paused ? 0 : dt, host.sim.player, mobs,
+      host.sim.heroClass === "mage" && !host.sim.mounts.active && host.sim.player.hurtTime <= 0 && host.sim.player.hp > 0 &&
+      host.sim.equippedCaster === "apprentice" && mageV03Kit(host.sim.inventory.gear, host.sim.equippedCaster));
   if (feedback.hit) host.camera.shake(0.25);
   if (feedback.hurt) host.camera.shake(0.65);
   host.camera.update(dt, host.sim.player);

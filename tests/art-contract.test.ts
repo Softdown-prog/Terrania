@@ -107,6 +107,7 @@ test("arte: exceções são fechadas e exigem revisão explícita de novos pinto
     "drawCaveAtlas", "drawCaveView", "drawInterior", "drawWorldAtlas",
     "drawWorldView", "drawKnightTrail", "ellipse", "limb", "pill", "softShadow",
     "point", "star", "paintSword", "paintSwordTrail", "paintSnowGround",
+    "paintMageV03", "paintMageV03Bolt",
   ].sort());
 });
 

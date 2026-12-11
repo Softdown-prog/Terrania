@@ -917,6 +917,8 @@ export const ASSETS: ArtAsset[] = [
 
 /** Funções `render*`/`draw*` que NÃO são peças: compõem cenas inteiras. Cada exceção precisa de motivo. */
 export const NOT_AN_ASSET: Record<string, string> = {
+  paintMageV03: "adaptador de atlas opt-in, auditado no teste de PNG e navegador do Mago V03",
+  paintMageV03Bolt: "adaptador de atlas opt-in, auditado no teste de PNG e navegador do Mago V03",
   ellipse: "primitiva compartilhada de draw.ts, usada por todas as peças",
   softShadow: "primitiva compartilhada de draw.ts, usada por todas as peças",
   pill: "primitiva compartilhada de draw.ts, usada por todas as peças",

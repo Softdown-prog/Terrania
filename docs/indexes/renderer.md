@@ -19,8 +19,12 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 
-## Todos os arquivos deste módulo (491)
+## Todos os arquivos deste módulo (497)
 
+- [`public/hero-sprites/mage-v03/cast.png`](../../public/hero-sprites/mage-v03/cast.png)
+- [`public/hero-sprites/mage-v03/energy.png`](../../public/hero-sprites/mage-v03/energy.png)
+- [`public/hero-sprites/mage-v03/idle.png`](../../public/hero-sprites/mage-v03/idle.png)
+- [`public/hero-sprites/mage-v03/walk.png`](../../public/hero-sprites/mage-v03/walk.png)
 - [`public/hero-sprites/masks/archer_locomotion_mask.png`](../../public/hero-sprites/masks/archer_locomotion_mask.png)
 - [`public/hero-sprites/masks/archer_shooting_mask.png`](../../public/hero-sprites/masks/archer_shooting_mask.png)
 - [`public/hero-sprites/masks/druid_locomotion_mask.png`](../../public/hero-sprites/masks/druid_locomotion_mask.png)
@@ -294,6 +298,8 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/hero/ride.ts`](../../src/render/hero/ride.ts)
 - [`src/render/hero/sprites/clothTint.ts`](../../src/render/hero/sprites/clothTint.ts)
 - [`src/render/hero/sprites/heroFrame.ts`](../../src/render/hero/sprites/heroFrame.ts)
+- [`src/render/hero/sprites/mageV03.ts`](../../src/render/hero/sprites/mageV03.ts)
+- [`src/render/hero/sprites/mageV03Anchors.ts`](../../src/render/hero/sprites/mageV03Anchors.ts)
 - [`src/render/hero/sprites/paintHero.ts`](../../src/render/hero/sprites/paintHero.ts)
 - [`src/render/heroPose.ts`](../../src/render/heroPose.ts)
 - [`src/render/interior.ts`](../../src/render/interior.ts)

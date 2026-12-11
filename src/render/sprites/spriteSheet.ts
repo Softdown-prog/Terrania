@@ -85,3 +85,8 @@ export function setSpriteSheetForTests(url: string, image: SpriteImage | null): 
 export function heroSheetUrl(name: string, mask = false): string {
   return `/hero-sprites/${mask ? "masks" : "sheets"}/${name}${mask ? "_mask" : ""}.png`;
 }
+
+/** ADR: atlas fechado do piloto visual opt-in do Mago V03. */
+export function mageV03SheetUrl(name: "idle" | "walk" | "cast" | "energy"): string {
+  return `/hero-sprites/mage-v03/${name}.png`;
+}

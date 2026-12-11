@@ -307,7 +307,7 @@ test("a ligação com as telas: a vocação chega ao desenho do herói na superf
   assert.match(scene, /\{ \.\.\.player, gear: playerGear, equippedWeapon: playerWeapon, \.\.\.playerClass, ride \}/, "e a cena desenha com isso");
   assert.match(scene, /drawCaveView\(this\.ctx,room,left,top,width,height,time,gear,weapon,playerClass,loot\);[\s\S]*effects\?\.render\(this\.ctx,left,top\);/, "a caverna desenha o herói e a magia (pelo Effects, ADR 0178)");
   assert.match(cave, /\{\.\.\.player,gear,equippedWeapon:weapon,\.\.\.playerClass\}/);
-  assert.match(caveMode, /host\.effects\.update\(paused \? 0 : dt, cave\.player, \[\.\.\.cave\.monsters\.values\(\)\]\);/, "a caverna alimenta os efeitos e a magia a cada quadro (ADR 0178)");
+  assert.match(caveMode, /host\.effects\.update\(paused \? 0 : dt, cave\.player, \[\.\.\.cave\.monsters\.values\(\)\](?:\);|,\s*host\.sim\.heroClass === "mage")/, "a caverna alimenta os efeitos e a magia a cada quadro (ADR 0178)");
   assert.match(caveMode, /heroClassLook\(host\.sim\),host\.effects,\s*\n\s*host\.sim\.companion && !host\.sim\.companion\.down \? companionView\(host\.sim\.companion\) : undefined,\s*\n\s*host\.travel\.combat\.targetId\);/, "e entrega o companheiro (ADR 0141)");
 });
 

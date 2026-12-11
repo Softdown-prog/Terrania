@@ -1,3 +1,4 @@
+import { mageV03Kit } from "../../render/hero/sprites/mageV03.ts";
 import { applyCaveGathering, applyCaveVictories } from "../../engine/rooms/CaveRewards.ts";
 import { collectDrops } from "../../engine/character/loot.ts";
 import type { CaveRoom } from "../../engine/rooms/CaveRoom.ts";
@@ -39,7 +40,9 @@ export function tickCave(host: ModeHost, cave: CaveRoom, frame: Frame): boolean 
     host.sim.advanceClock(dt); // o tempo de volta dos monstros também anda dentro da masmorra (ADR 0029)
     // A magia do Mago também se vê na caverna: o projétil voa e o estouro mostra o dano (ADR 0070).
     // O golpe, o dano nos monstros e o dano no herói têm o mesmo retorno visual da superfície: faíscas, números e tremor de tela (ADR 0178). Isto também anda a magia.
-    const feedback = host.effects.update(paused ? 0 : dt, cave.player, [...cave.monsters.values()]);
+    const feedback = host.effects.update(paused ? 0 : dt, cave.player, [...cave.monsters.values()],
+      host.sim.heroClass === "mage" && cave.player.hurtTime <= 0 && cave.player.hp > 0 &&
+      host.sim.equippedCaster === "apprentice" && mageV03Kit(host.sim.inventory.gear, host.sim.equippedCaster));
     if (feedback.hit) host.camera.shake(0.25);
     if (feedback.hurt) host.camera.shake(0.65);
     // O que as criaturas derrubadas deixam no chão da caverna é recolhido ao chegar perto, como na superfície (ADR 0084).
