@@ -280,3 +280,20 @@ test("Besouro da Areia usa quatro vistas V2 e preserva o desenho enterrado", () 
     assert.equal(drawnImages("sand-beetle", { hp: 40, vertical: 1 }).length, 0, "atlas legado/incompleto não pode substituir o procedimento");
   } finally { setSpriteSheetForTests(spec.sheet, null); }
 });
+
+test("Brotinho de Cacto: repouso, pulinho e preparo dos espinhos usam a folha aprovada em quatro vistas", () => {
+  const spec = CREATURE_SPRITES["cactus-sprout"];
+  assert.deepEqual(spec, { sheet: "/creatures/cactus-sprout.png", cell: 96, pxPerUnit: 1.28, footX: 48, footY: 80, shadowRadius: 19, barY: -60, layoutVersion: 2 });
+  setSpriteSheetForTests(spec.sheet, { width: 768, height: 384 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      const view = { vertical, facing };
+      const rect = (motion: Record<string, unknown>) => drawnImages("cactus-sprout", { ...view, ...motion })[0]?.slice(0, 4);
+      assert.deepEqual(rect({}), [0, 96 * row, 96, 96]);
+      assert.deepEqual(rect({ moving: 1, motionPhase: Math.PI }), [288, 96 * row, 96, 96]);
+      assert.deepEqual(rect({ casting: .5 }), [576, 96 * row, 96, 96]);
+      assert.deepEqual(rect({ casting: 1 }), [672, 96 * row, 96, 96]);
+    }
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(drawnImages("cactus-sprout", { vertical: 1 }).length, 0);
+});

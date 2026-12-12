@@ -1,0 +1,191 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "cactus-sprout",
+  "region": "south",
+  "adr": "0267",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/cactus_sprout.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "hop",
+    "pose": "seis poses de membros e flor no pulinho; duas de preparo com braços erguidos"
+  },
+  "stage": {
+    "box": 5.25,
+    "targetZ": 2.0
+  },
+  "render": {
+    "resolution": 288,
+    "samples": 48,
+    "note": "supersample 3×, reduzir sem quantização"
+  },
+  "registry": {
+    "cell": 96,
+    "pxPerUnit": 1.28,
+    "footX": 48,
+    "footY": 80,
+    "shadowRadius": 19,
+    "barY": -60
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 60,
+    "growth": 1.4285714285714286,
+    "rule": "75 unidades por célula, mesma escala da prévia aprovada"
+  },
+  "materials": {
+    "jade": {
+      "kind": "plain",
+      "color": [
+        0.086,
+        0.31,
+        0.15
+      ],
+      "rough": 0.55,
+      "bump": [
+        70,
+        0.12
+      ],
+      "sss": 0.06
+    },
+    "rib": {
+      "kind": "plain",
+      "color": [
+        0.18,
+        0.43,
+        0.19
+      ],
+      "rough": 0.55,
+      "bump": [
+        77,
+        0.08
+      ]
+    },
+    "furrow": {
+      "kind": "plain",
+      "color": [
+        0.038,
+        0.132,
+        0.06
+      ],
+      "rough": 0.55
+    },
+    "pad": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.36,
+        0.14
+      ],
+      "rough": 0.55,
+      "bump": [
+        65,
+        0.1
+      ]
+    },
+    "root_mat": {
+      "kind": "plain",
+      "color": [
+        0.072,
+        0.18,
+        0.091
+      ],
+      "rough": 0.71
+    },
+    "areole": {
+      "kind": "plain",
+      "color": [
+        0.63,
+        0.52,
+        0.25
+      ],
+      "rough": 0.84
+    },
+    "spine": {
+      "kind": "plain",
+      "color": [
+        0.81,
+        0.68,
+        0.35
+      ],
+      "rough": 0.65
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.043,
+        0.023,
+        0.02
+      ],
+      "rough": 0.35
+    },
+    "honey": {
+      "kind": "plain",
+      "color": [
+        0.78,
+        0.42,
+        0.08
+      ],
+      "rough": 0.42
+    },
+    "spark": {
+      "kind": "plain",
+      "color": [
+        0.92,
+        0.77,
+        0.48
+      ],
+      "rough": 0.55
+    },
+    "pink": {
+      "kind": "plain",
+      "color": [
+        0.58,
+        0.093,
+        0.22
+      ],
+      "rough": 0.55,
+      "sss": 0.06
+    },
+    "rose": {
+      "kind": "plain",
+      "color": [
+        0.38,
+        0.062,
+        0.24
+      ],
+      "rough": 0.55,
+      "sss": 0.06
+    },
+    "petal_light": {
+      "kind": "plain",
+      "color": [
+        0.82,
+        0.22,
+        0.33
+      ],
+      "rough": 0.55,
+      "sss": 0.06
+    },
+    "gold": {
+      "kind": "plain",
+      "color": [
+        0.86,
+        0.53,
+        0.045
+      ],
+      "rough": 0.6
+    }
+  },
+  "lessons": [
+    "A altura vem do painter em tempo real; assar a altura do GIF no PNG somaria dois pulos."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/cactus-sprout.png",
+    "bytes": 189063,
+    "sha256": "0a07cd3ba51b4265ca2fb97d971cbb0f8f207c87e100f61b997f47636d53d9e1",
+    "width": 768,
+    "height": 384,
+    "bpy": "5.3.0"
+  }
+}

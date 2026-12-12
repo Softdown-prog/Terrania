@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (219)
+## Todos os arquivos deste módulo (221)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -161,6 +161,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/blizzard-crow.recipe.json`](../../scripts/sprites3d/recipes/blizzard-crow.recipe.json)
 - [`scripts/sprites3d/recipes/boreal-yeti.recipe.json`](../../scripts/sprites3d/recipes/boreal-yeti.recipe.json)
 - [`scripts/sprites3d/recipes/brutal-walrus.recipe.json`](../../scripts/sprites3d/recipes/brutal-walrus.recipe.json)
+- [`scripts/sprites3d/recipes/cactus-sprout.recipe.json`](../../scripts/sprites3d/recipes/cactus-sprout.recipe.json)
 - [`scripts/sprites3d/recipes/cave-bat.recipe.json`](../../scripts/sprites3d/recipes/cave-bat.recipe.json)
 - [`scripts/sprites3d/recipes/cliff-draconid.recipe.json`](../../scripts/sprites3d/recipes/cliff-draconid.recipe.json)
 - [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
@@ -214,6 +215,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/snow_berserker.py`](../../scripts/sprites3d/snow_berserker.py)
 - [`scripts/sprites3d/snow_golem.py`](../../scripts/sprites3d/snow_golem.py)
 - [`scripts/sprites3d/snow_hare.py`](../../scripts/sprites3d/snow_hare.py)
+- [`scripts/sprites3d/south/cactus_sprout.py`](../../scripts/sprites3d/south/cactus_sprout.py)
 - [`scripts/sprites3d/south/dune_rat.py`](../../scripts/sprites3d/south/dune_rat.py)
 - [`scripts/sprites3d/south/horned_viper.py`](../../scripts/sprites3d/south/horned_viper.py)
 - [`scripts/sprites3d/south/sand_beetle.py`](../../scripts/sprites3d/south/sand_beetle.py)
