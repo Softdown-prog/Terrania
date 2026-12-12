@@ -235,3 +235,15 @@ test("Slime comum ferido mantém a reação procedural mesmo com a folha carrega
     assert.equal(rec.metrics().saves, rec.metrics().restores);
   } finally { setSpriteSheetForTests(spec.sheet, null); }
 });
+
+
+test("Rato das Dunas usa a segunda prancha RGBA com quatro linhas independentes (ADR 0264)", () => {
+  const spec = CREATURE_SPRITES["dune-rat"];
+  assert.deepEqual(spec, { sheet: "/creatures/dune-rat.png", cell: 96, pxPerUnit: 1.28, footX: 48, footY: 77, shadowRadius: 13, barY: -39, layoutVersion: 2 });
+  setSpriteSheetForTests(spec.sheet, { width: 768, height: 384 });
+  try {
+    assert.deepEqual(drawnImages("dune-rat", { vertical: 0, facing: 1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [288, 192]);
+    assert.deepEqual(drawnImages("dune-rat", { vertical: 0, facing: -1, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 2), [288, 288]);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(drawnImages("dune-rat", { vertical: 1 }).length, 0, "Painter original continua como fallback");
+});

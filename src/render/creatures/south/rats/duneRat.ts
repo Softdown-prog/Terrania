@@ -4,6 +4,7 @@
  * Referência: roedor de dunas, pelagem áspera, mordida infecciosa e fuga rápida.
  * Não decide acerto, dano ou loot: usa apenas dados reais da simulação.
  */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import type { DesertCommonVisual } from "../../../regionalWave3.ts";
 import { clamp01, ellipse, hashString, rgba, TAU } from "../../../draw.ts";
 import type { Palette } from "../../shared/southGeometry.ts";
@@ -207,5 +208,6 @@ import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#98836b","light":"#ded3ae","dark":"#574c43","accent":"#b87871","eye":"#dfb55c","extra":"#c5aa93"};
 export function renderDuneRatCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, { accent: P.infected }, sx, sy, time)) return;
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,(surface, colors, t) => { rat(surface,colors,t); renderDuneRatDetail(surface,{...actor,kind:"dune-rat"},t); });
 }

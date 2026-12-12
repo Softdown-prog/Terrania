@@ -1,0 +1,166 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "dune-rat",
+  "region": "south",
+  "adr": "0264",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/dune_rat.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "skitter",
+    "pose": "Passos curtos baixos, cauda arqueada e preparo de bote; candidato visual da região Sul. V2: cabeça e ombros mais largos, orelhas visíveis; escala lateral e pivô preservados."
+  },
+  "stage": {
+    "box": 4.05,
+    "targetZ": 1.39
+  },
+  "render": {
+    "resolution": 288,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 96,
+    "pxPerUnit": 1.28,
+    "footX": 48,
+    "footY": 77,
+    "shadowRadius": 13,
+    "barY": -39
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 71,
+    "growth": 1.852,
+    "rule": "Prancha comparada em escala 1:1 com o painter procedural nas dunas; 59 unidades laterais e 18 de frente e costas em repouso."
+  },
+  "materials": {
+    "fur": {
+      "kind": "fur",
+      "base": [
+        0.092,
+        0.051,
+        0.027
+      ],
+      "tip": [
+        0.268,
+        0.167,
+        0.089
+      ],
+      "scale": 18,
+      "patch": 1.4,
+      "bump": [
+        120,
+        0.3
+      ]
+    },
+    "furl": {
+      "kind": "fur",
+      "base": [
+        0.195,
+        0.108,
+        0.054
+      ],
+      "tip": [
+        0.45,
+        0.276,
+        0.128
+      ],
+      "scale": 16,
+      "patch": 1.4,
+      "bump": [
+        100,
+        0.3
+      ]
+    },
+    "furd": {
+      "kind": "fur",
+      "base": [
+        0.042,
+        0.024,
+        0.017
+      ],
+      "tip": [
+        0.136,
+        0.078,
+        0.036
+      ],
+      "scale": 14,
+      "patch": 1.3,
+      "bump": [
+        100,
+        0.3
+      ]
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.58,
+        0.217,
+        0.183
+      ],
+      "rough": 0.7,
+      "spec": 0.2,
+      "bump": [
+        70,
+        0.2
+      ]
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.92,
+        0.88,
+        0.72
+      ],
+      "rough": 0.35,
+      "spec": 0.5
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.92,
+        0.58,
+        0.12
+      ],
+      "strength": 2.5
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.05,
+        0.04,
+        0.04
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [
+    "tufos de pelo na cauda pareciam garras: removidos",
+    "pé de trás comprido e chato: encurtado",
+    "branco chapado: base mais azulada em fur/furd"
+  ],
+  "outputs": {
+    "sheet": "public/creatures/dune-rat.png",
+    "bytes": 81130,
+    "sha256": "82fbee753888ed16035ffe41ffa580dcda4cb05542fb3249fbc11bbc89ea6a53",
+    "width": 768,
+    "height": 384,
+    "bpy": "5.3.0"
+  }
+}

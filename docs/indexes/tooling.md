@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (213)
+## Todos os arquivos deste módulo (215)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -164,6 +164,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/cave-bat.recipe.json`](../../scripts/sprites3d/recipes/cave-bat.recipe.json)
 - [`scripts/sprites3d/recipes/cliff-draconid.recipe.json`](../../scripts/sprites3d/recipes/cliff-draconid.recipe.json)
 - [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
+- [`scripts/sprites3d/recipes/dune-rat.recipe.json`](../../scripts/sprites3d/recipes/dune-rat.recipe.json)
 - [`scripts/sprites3d/recipes/elder-cave-ent.recipe.json`](../../scripts/sprites3d/recipes/elder-cave-ent.recipe.json)
 - [`scripts/sprites3d/recipes/eskimo-hunter.recipe.json`](../../scripts/sprites3d/recipes/eskimo-hunter.recipe.json)
 - [`scripts/sprites3d/recipes/eskimo-shaman.recipe.json`](../../scripts/sprites3d/recipes/eskimo-shaman.recipe.json)
@@ -211,6 +212,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/snow_berserker.py`](../../scripts/sprites3d/snow_berserker.py)
 - [`scripts/sprites3d/snow_golem.py`](../../scripts/sprites3d/snow_golem.py)
 - [`scripts/sprites3d/snow_hare.py`](../../scripts/sprites3d/snow_hare.py)
+- [`scripts/sprites3d/south/dune_rat.py`](../../scripts/sprites3d/south/dune_rat.py)
 - [`scripts/sprites3d/stamp_npcs.py`](../../scripts/sprites3d/stamp_npcs.py)
 - [`scripts/sprites3d/stamp_recipe.py`](../../scripts/sprites3d/stamp_recipe.py)
 - [`scripts/sprites3d/studio/terrania_creature_studio_v1.json`](../../scripts/sprites3d/studio/terrania_creature_studio_v1.json)
