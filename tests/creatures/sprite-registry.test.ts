@@ -297,3 +297,21 @@ test("Brotinho de Cacto: repouso, pulinho e preparo dos espinhos usam a folha ap
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(drawnImages("cactus-sprout", { vertical: 1 }).length, 0);
 });
+
+test("Escorpião das Dunas usa quatro vistas com locomoção, preparo do ferrão e fallback Canvas", () => {
+  const spec = CREATURE_SPRITES["dune-scorpion"];
+  assert.deepEqual(spec, { sheet: "/creatures/dune-scorpion.png", cell: 120, pxPerUnit: 1, footX: 60, footY: 87, shadowRadius: 25, barY: -80, layoutVersion: 2 });
+  const draw = (visual: Record<string, unknown>) => drawnImages("dune-scorpion", { hp: 150, ...visual });
+  setSpriteSheetForTests(spec.sheet, { width: 960, height: 480 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      const view = { vertical, facing };
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        assert.deepEqual(draw({ ...view, ...state })[0], [120 * col, 120 * row, 120, 120, -60, -87, 120, 120]);
+      }
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 960, height: 360 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

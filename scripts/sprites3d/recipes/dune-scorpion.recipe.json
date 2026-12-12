@@ -1,0 +1,137 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "dune-scorpion",
+  "region": "south",
+  "adr": "0268",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/dune_scorpion.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "scuttle",
+    "pose": "oito patas em apoio alternado, cauda articulada, pinças fecham no preparo"
+  },
+  "stage": {
+    "box": 10,
+    "targetZ": 2.55
+  },
+  "render": {
+    "resolution": 360,
+    "samples": 52,
+    "note": "supersample 3×; PNG RGBA sem quantização"
+  },
+  "registry": {
+    "cell": 120,
+    "pxPerUnit": 1,
+    "footX": 60,
+    "footY": 87,
+    "shadowRadius": 25,
+    "barY": -80
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 88,
+    "growth": 1.2,
+    "rule": "120 unidades por célula para reproduzir a largura de 88 px da prévia aprovada"
+  },
+  "materials": {
+    "shell": {
+      "kind": "plain",
+      "color": [
+        0.305,
+        0.132,
+        0.042
+      ],
+      "rough": 0.52,
+      "bump": [
+        48,
+        0.18
+      ],
+      "coat": 0.08
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.275,
+        0.07
+      ],
+      "rough": 0.46,
+      "bump": [
+        65,
+        0.11
+      ]
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.029,
+        0.014
+      ],
+      "rough": 0.49,
+      "bump": [
+        46,
+        0.13
+      ]
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.24,
+        0.124,
+        0.053
+      ],
+      "rough": 0.64,
+      "bump": [
+        35,
+        0.15
+      ]
+    },
+    "stripe": {
+      "kind": "plain",
+      "color": [
+        0.25,
+        0.109,
+        0.035
+      ],
+      "rough": 0.57,
+      "bump": [
+        48,
+        0.13
+      ]
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.96,
+        0.56,
+        0.076
+      ],
+      "emit": [
+        0.97,
+        0.37,
+        0.025
+      ],
+      "emit_s": 0.62,
+      "rough": 0.29
+    },
+    "tip": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.062,
+        0.018
+      ],
+      "rough": 0.35,
+      "coat": 0.16
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/dune-scorpion.png",
+    "bytes": 292371,
+    "sha256": "8c019ca2e00cc9fabc1cb2337aaccf22856b84c4d04d9c5c2e773473794edea1",
+    "width": 960,
+    "height": 480,
+    "bpy": "5.3.0"
+  }
+}

@@ -2,6 +2,7 @@
 import type { ColorRamp } from "../../shared/regionalGeometry.ts";
 import { organic, shard, headEyes, curvedLeg, carapaceDetail } from "../../shared/regionalGeometry.ts";
 import { ellipse, rgba } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { renderRegionalFrame } from "../../shared/regionalFrame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 
@@ -64,6 +65,7 @@ export const drawScorpion = (ctx:CanvasRenderingContext2D,c:ColorRamp,time=0,
 const CREATURE_PALETTE: ColorRamp = {"base":"#b88842","light":"#f2d184","dark":"#504636","accent":"#f4a345","eye":"#ffd46c"};
 export function renderDuneScorpionCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderRegionalFrame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>drawScorpion(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }
