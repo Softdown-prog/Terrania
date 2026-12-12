@@ -54,10 +54,12 @@ export const vulture = (ctx:CanvasRenderingContext2D,c:Palette,t:number):void =>
 };
 
 /** Paleta e renderizador próprios desta espécie. */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#54525c","light":"#908c91","dark":"#272933","accent":"#c69b67","eye":"#f0d68b","extra":"#cb8b92"};
 export function renderCarrionVultureCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,vulture);
 }

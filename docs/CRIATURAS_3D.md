@@ -21,7 +21,7 @@ Folha `public/creatures/<espécie>.png`, **8 colunas × 4 linhas** de células q
 | **linha 2** de lado, olhando para a **direita** (leste) | idem | idem | idem |
 | **linha 3** de lado, olhando para a **esquerda** (oeste, renderizado de verdade, com a luz do jogo) | idem | idem | idem |
 
-O jogo escolhe a linha 3 quando a criatura anda para a esquerda (`spriteCell(..., version)`, `version: 2`); no V1 ele espelharia a linha 2.
+O jogo escolhe a linha 3 quando a criatura anda para a esquerda (`spriteCell(..., version)`, `version: 2`); no V1 ele espelharia a linha 2. Em espécies com `separateIdle: true`, como o [Abutre Carniceiro](adr/0269-abutre-carniceiro-em-3d.md), a coluna 0 fica só para repouso e o movimento usa 1–5, sem mudar o tamanho da folha.
 
 - Câmera ortográfica a 28° de elevação, luz fixa (a mesma nos 32 quadros); os pés ficam sempre no mesmo ponto da célula (`footX`, `footY`).
 - Regra pura que escolhe o quadro: `src/render/sprites/spriteCell.ts`. A vista vem de `RegionalMonster.vertical` (-1 costas, 0 lado, 1 frente; `src/actors/heading.ts`); o lado, de `facing`.

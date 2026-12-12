@@ -1,0 +1,253 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "carrion-vulture",
+  "region": "south",
+  "adr": "0269",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/carrion_vulture.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "hop",
+    "pose": "galho apenas no repouso, cinco fases de voo e duas poses de preparo do rasante"
+  },
+  "stage": {
+    "box": 8.9,
+    "targetZ": 2.82
+  },
+  "render": {
+    "resolution": 420,
+    "samples": 48,
+    "note": "supersample 3×; PNG RGBA sem quantização"
+  },
+  "registry": {
+    "cell": 140,
+    "pxPerUnit": 1,
+    "footX": 70,
+    "footY": 109,
+    "shadowRadius": 23,
+    "barY": -72
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 75,
+    "growth": 1.573,
+    "rule": "mantém 15,7 unidades de jogo por unidade do Blender na prévia aprovada; célula ampliada para a envergadura"
+  },
+  "materials": {
+    "back": {
+      "kind": "feather",
+      "base": [
+        0.045,
+        0.042,
+        0.047
+      ],
+      "sheen": [
+        0.1,
+        0.102,
+        0.127
+      ],
+      "rough": 0.71,
+      "coat": 0.04
+    },
+    "mid": {
+      "kind": "feather",
+      "base": [
+        0.084,
+        0.072,
+        0.067
+      ],
+      "sheen": [
+        0.146,
+        0.128,
+        0.117
+      ],
+      "rough": 0.68,
+      "coat": 0.06
+    },
+    "cover": {
+      "kind": "feather",
+      "base": [
+        0.11,
+        0.091,
+        0.08
+      ],
+      "sheen": [
+        0.166,
+        0.152,
+        0.153
+      ],
+      "rough": 0.63,
+      "coat": 0.07
+    },
+    "light": {
+      "kind": "plain",
+      "color": [
+        0.63,
+        0.52,
+        0.4
+      ],
+      "rough": 0.87,
+      "bump": [
+        62,
+        0.17
+      ]
+    },
+    "ruff": {
+      "kind": "plain",
+      "color": [
+        0.4,
+        0.337,
+        0.288
+      ],
+      "rough": 0.9,
+      "bump": [
+        76,
+        0.21
+      ]
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.43,
+        0.145,
+        0.157
+      ],
+      "rough": 0.55,
+      "sss": 0.1,
+      "bump": [
+        56,
+        0.24
+      ]
+    },
+    "skinShade": {
+      "kind": "plain",
+      "color": [
+        0.245,
+        0.091,
+        0.114
+      ],
+      "rough": 0.68
+    },
+    "skinLight": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.218,
+        0.214
+      ],
+      "rough": 0.6,
+      "sss": 0.06
+    },
+    "beak": {
+      "kind": "plain",
+      "color": [
+        0.065,
+        0.05,
+        0.046
+      ],
+      "rough": 0.43,
+      "coat": 0.13
+    },
+    "beakBase": {
+      "kind": "plain",
+      "color": [
+        0.385,
+        0.249,
+        0.125
+      ],
+      "rough": 0.58
+    },
+    "iris": {
+      "kind": "plain",
+      "color": [
+        0.72,
+        0.389,
+        0.076
+      ],
+      "rough": 0.31
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.014,
+        0.01,
+        0.014
+      ],
+      "rough": 0.27
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        0.83,
+        0.7,
+        0.51
+      ],
+      "rough": 0.25
+    },
+    "feet": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.156,
+        0.143
+      ],
+      "rough": 0.57,
+      "bump": [
+        58,
+        0.19
+      ]
+    },
+    "claw": {
+      "kind": "plain",
+      "color": [
+        0.093,
+        0.072,
+        0.068
+      ],
+      "rough": 0.46
+    },
+    "bark": {
+      "kind": "plain",
+      "color": [
+        0.197,
+        0.108,
+        0.051
+      ],
+      "rough": 0.83,
+      "bump": [
+        28,
+        0.47
+      ]
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.38,
+        0.236,
+        0.105
+      ],
+      "rough": 0.85,
+      "bump": [
+        52,
+        0.22
+      ]
+    },
+    "mark": {
+      "kind": "plain",
+      "color": [
+        0.106,
+        0.056,
+        0.027
+      ],
+      "rough": 0.91
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/carrion-vulture.png",
+    "bytes": 207592,
+    "sha256": "4805a095f84d586f3bfa70fac96f230a05d42975eedf513669e285043edddc58",
+    "width": 1120,
+    "height": 560,
+    "bpy": "5.3.0"
+  }
+}

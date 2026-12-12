@@ -315,3 +315,26 @@ test("Escorpião das Dunas usa quatro vistas com locomoção, preparo do ferrão
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Abutre Carniceiro: o galho só aparece em repouso, não durante voo ou rasante", () => {
+  const spec = CREATURE_SPRITES["carrion-vulture"];
+  assert.deepEqual(spec, { sheet: "/creatures/carrion-vulture.png", cell: 140, pxPerUnit: 1, footX: 70, footY: 109, shadowRadius: 23, barY: -72, layoutVersion: 2, separateIdle: true });
+  const draw = (view: Record<string, unknown>) => drawnImages("carrion-vulture", { hp: 50, ...view });
+  setSpriteSheetForTests(spec.sheet, { width: 1120, height: 560 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      const rect = (state: Record<string, unknown>) => draw({ vertical, facing, ...state })[0];
+      const expected = (col: number) => [140 * col, 140 * row, 140, 140, -70, -109, 140, 140];
+      assert.deepEqual(rect({ motionPhase: Math.PI }), expected(0));
+      for (const p of [0, 1, 2, 3, 4]) {
+        assert.deepEqual(rect({ moving: 1, motionPhase: Math.PI * 2 * (p + .5) / 5 }), expected(p + 1));
+      }
+      assert.deepEqual(rect({ moving: 1, motionPhase: 2 * Math.PI }), expected(1));
+      assert.deepEqual(rect({ moving: 1, casting: .4 }), expected(6));
+      assert.deepEqual(rect({ casting: 1 }), expected(7));
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 1120, height: 420 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

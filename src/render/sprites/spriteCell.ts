@@ -25,10 +25,13 @@ export const MOVING_MIN = .05;
 export interface SpriteMotion { readonly phase: number; readonly moving: number; readonly bite: number }
 
 /** Linha pela vista, coluna pelo preparo ou fase. Oeste V2 usa sua própria linha. */
-export function spriteCell(m: SpriteMotion, vertical: number | undefined, facing: number | undefined, version: SpriteLayoutVersion = 1): SpriteCell {
+export function spriteCell(m: SpriteMotion, vertical: number | undefined, facing: number | undefined, version: SpriteLayoutVersion = 1, separateIdle = false): SpriteCell {
   const west = vertical === 0 && facing === -1;
   const row = vertical === -1 ? 1 : vertical === 0 ? (version === 2 && west ? 3 : 2) : 0;
+  // Algumas criaturas têm um objeto de repouso que não pode aparecer durante o movimento.
+  const firstMoving = separateIdle ? 1 : 0;
+  const movingFrames = WALK_FRAMES - firstMoving;
   const col = m.bite > .05 ? (m.bite >= WINDUP_FULL_AT ? WINDUP_FULL : WINDUP_MID)
-    : m.moving > MOVING_MIN ? Math.floor((((m.phase % TAU) + TAU) % TAU) / TAU * WALK_FRAMES) % WALK_FRAMES : 0;
+    : m.moving > MOVING_MIN ? firstMoving + Math.floor((((m.phase % TAU) + TAU) % TAU) / TAU * movingFrames) % movingFrames : 0;
   return { col, row, mirror: version === 1 && west };
 }

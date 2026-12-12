@@ -17,6 +17,8 @@ export interface CreatureSpriteSpec extends SpriteLayout {
   readonly sheet: string;
   /** Ausente = V1 legado. V2 exige folha 8×4 e nunca espelha o corpo. */
   readonly layoutVersion?: SpriteLayoutVersion;
+  /** Coluna 0 exclusiva de repouso; o ciclo animado usa as colunas 1 a 5. */
+  readonly separateIdle?: true;
 }
 
 export const CREATURE_SPRITES: Readonly<Partial<Record<CreatureKind, CreatureSpriteSpec>>> = {
@@ -69,6 +71,7 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<CreatureKind, CreatureSpr
   "elder-cave-ent": { sheet: "/creatures/elder-cave-ent.png", cell: 192, pxPerUnit: 2.2, footX: 96, footY: 162, shadowRadius: 26, barY: -73, layoutVersion: 2 },
   // Deserto do Sul (ADR 0264): Rato das Dunas pré-renderizado em quatro direções.
   "dune-rat": { sheet: "/creatures/dune-rat.png", cell: 96, pxPerUnit: 1.28, footX: 48, footY: 77, shadowRadius: 13, barY: -39, layoutVersion: 2 },
+  "carrion-vulture": { sheet: "/creatures/carrion-vulture.png", cell: 140, pxPerUnit: 1, footX: 70, footY: 109, shadowRadius: 23, barY: -72, layoutVersion: 2, separateIdle: true },
   "dune-scorpion": { sheet: "/creatures/dune-scorpion.png", cell: 120, pxPerUnit: 1, footX: 60, footY: 87, shadowRadius: 25, barY: -80, layoutVersion: 2 },
   "cactus-sprout": { sheet: "/creatures/cactus-sprout.png", cell: 96, pxPerUnit: 1.28, footX: 48, footY: 80, shadowRadius: 19, barY: -60, layoutVersion: 2 },
   "sand-beetle": { sheet: "/creatures/sand-beetle.png", cell: 64, pxPerUnit: 4, footX: 32, footY: 52, shadowRadius: 4.95, barY: -12.5, layoutVersion: 2 },
@@ -92,7 +95,7 @@ export const paintCreatureSheet = (ctx: CanvasRenderingContext2D, image: SpriteI
   const version = spec.layoutVersion ?? 1;
   if (image.width !== SPRITE_COLUMNS * spec.cell || image.height !== spriteRows(version) * spec.cell) return false;
   const motion = creatureMotion(actor, actor.kind, CREATURE_CATALOG[actor.kind].maxHp);
-  paintSpriteFrame(ctx, image, spec, spriteCell(motion, actor.vertical, actor.facing, version), c, actor, sx, sy, time);
+  paintSpriteFrame(ctx, image, spec, spriteCell(motion, actor.vertical, actor.facing, version, spec.separateIdle), c, actor, sx, sy, time);
   return true;
 };
 
