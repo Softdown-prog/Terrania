@@ -1,0 +1,207 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "sand-beetle",
+  "region": "south",
+  "adr": "0266",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/sand_beetle.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "scuttle",
+    "pose": "seis patas articuladas em tripés alternados, repouso na coluna 0 e preparo com mandíbulas abertas nas colunas 6 e 7"
+  },
+  "stage": {
+    "box": 4.438709677419355,
+    "targetZ": 1.5709842638589895
+  },
+  "render": {
+    "resolution": 192,
+    "samples": 48,
+    "note": "3× célula, PNG RGBA sem redução de paleta"
+  },
+  "registry": {
+    "cell": 64,
+    "pxPerUnit": 4,
+    "footX": 32,
+    "footY": 52,
+    "shadowRadius": 4.95,
+    "barY": -12.5
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 9,
+    "oldDrawingHeightUnits": 10,
+    "rule": "manter escala aprovada: 15,5 unidades projetadas com a câmera de revisão (19% acima da primeira passada)",
+    "growth": 0.3604651162790698
+  },
+  "materials": {
+    "shell": {
+      "kind": "plain",
+      "color": [
+        0.48,
+        0.218,
+        0.055
+      ],
+      "rough": 0.38,
+      "spec": 0.54,
+      "bump": [
+        97,
+        0.095
+      ],
+      "coat": 0.1
+    },
+    "shellh": {
+      "kind": "plain",
+      "color": [
+        0.86,
+        0.5,
+        0.14
+      ],
+      "rough": 0.4,
+      "spec": 0.5,
+      "bump": [
+        80,
+        0.15
+      ]
+    },
+    "pron": {
+      "kind": "plain",
+      "color": [
+        0.65,
+        0.31,
+        0.065
+      ],
+      "rough": 0.4,
+      "spec": 0.5,
+      "bump": [
+        90,
+        0.2
+      ]
+    },
+    "groove": {
+      "kind": "plain",
+      "color": [
+        0.1,
+        0.036,
+        0.013
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "head": {
+      "kind": "plain",
+      "color": [
+        0.36,
+        0.129,
+        0.032
+      ],
+      "rough": 0.45,
+      "spec": 0.4,
+      "bump": [
+        100,
+        0.2
+      ]
+    },
+    "leg": {
+      "kind": "plain",
+      "color": [
+        0.2,
+        0.073,
+        0.025
+      ],
+      "rough": 0.5,
+      "spec": 0.4,
+      "bump": [
+        90,
+        0.2
+      ]
+    },
+    "legl": {
+      "kind": "plain",
+      "color": [
+        0.44,
+        0.18,
+        0.049
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "mand": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.062,
+        0.018
+      ],
+      "rough": 0.4,
+      "spec": 0.5
+    },
+    "club": {
+      "kind": "plain",
+      "color": [
+        0.29,
+        0.104,
+        0.025
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "moss": {
+      "kind": "plain",
+      "color": [
+        0.17,
+        0.42,
+        0.06
+      ],
+      "rough": 0.9,
+      "spec": 0.1,
+      "bump": [
+        60,
+        0.4
+      ]
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.023,
+        0.014,
+        0.011
+      ],
+      "strength": 2.2
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.043,
+        0.019,
+        0.011
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        0.84,
+        0.63,
+        0.38
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/sand-beetle.png",
+    "bytes": 75334,
+    "sha256": "9bc8ceafb6192a89c7df2ecb19472cd6f50210522b7a81b72e3ec708e8dff19e",
+    "width": 512,
+    "height": 256,
+    "bpy": "5.3.0"
+  }
+}

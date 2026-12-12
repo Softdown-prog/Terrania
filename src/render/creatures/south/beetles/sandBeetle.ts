@@ -1,5 +1,9 @@
 import { monsterPose } from "../../../monsterMotion.ts";
 import { sandBeetleBuried } from "../../../../actors/CreatureCatalog.ts";
+import { CREATURE_SPRITES } from "../../shared/creatureSprites.ts";
+import { creatureMotion } from "../../shared/creatureMotion.ts";
+import { SPRITE_COLUMNS, spriteCell, spriteRows } from "../../../sprites/spriteCell.ts";
+import { loadSpriteSheet } from "../../../sprites/spriteSheet.ts";
 import { clamp01, ellipse, mix, pill, rgba, softShadow } from "../../../draw.ts";
 
 export interface SandBeetleVisual {
@@ -8,6 +12,9 @@ export interface SandBeetleVisual {
   readonly id?: string;
   readonly motionPhase?: number;
   readonly moving?: number;
+  readonly facing?: number;
+  readonly vertical?: number;
+  readonly casting?: number;
 }
 
 /**
@@ -20,14 +27,49 @@ export function renderSandBeetle(
   sx: number, sy: number, time = 0,
 ): void {
   const buried = sandBeetleBuried(actor.hp);
+  const spec = CREATURE_SPRITES["sand-beetle"];
+  const version = spec?.layoutVersion ?? 1;
+  const atlas = !buried && spec ? loadSpriteSheet(spec.sheet) : null;
+  const useAtlas = !!(spec && atlas && atlas.width === SPRITE_COLUMNS * spec.cell && atlas.height === spriteRows(version) * spec.cell);
+  const visual = { ...actor, kind: "sand-beetle" as const };
   ctx.save();
   ctx.translate(sx, sy);
-  softShadow(ctx, 0, .2, 4.15, .8, .28);
-  const pose=monsterPose({kind:"sand-beetle",...actor},time);
+  softShadow(ctx, 0, .2, useAtlas && spec ? spec.shadowRadius : 4.15, useAtlas ? .95 : .8, .28);
+  const pose=monsterPose(visual,time);
   ctx.translate(pose.sway*.25,pose.lift*.12+(buried?.65:0));
   ctx.rotate(pose.tilt*.5);
   ctx.scale(pose.stretchX,pose.stretchY);
 
+  if (useAtlas && spec && atlas) {
+    const motion = creatureMotion(visual, visual.kind, 40);
+    const { col, row } = spriteCell(motion, actor.vertical, actor.facing, version);
+    const size = spec.cell / spec.pxPerUnit;
+    ctx.drawImage(atlas as CanvasImageSource, col * spec.cell, row * spec.cell, spec.cell, spec.cell,
+      -spec.footX / spec.pxPerUnit, -spec.footY / spec.pxPerUnit, size, size);
+  } else {
+    paintProceduralBody(ctx, buried);
+  }
+  if ((actor.hurtTime ?? 0) > 0)
+    ellipse(ctx, 0, -5.35, 3.5, 3.6, rgba("#fff3ca", clamp01((actor.hurtTime ?? 0) / .22) * .22));
+  ctx.restore();
+
+  // Interface separada da dimensão 9 × 10 da criatura.
+  if (actor.hp < 40 && actor.hp > 0) {
+    ctx.save();
+    ctx.translate(sx, sy);
+    const fraction = clamp01(actor.hp / 40);
+    const barY = spec?.barY ?? -12.5;
+    ctx.fillStyle = rgba("#241c1b", .9);
+    pill(ctx, -4.5, barY, 9, 1.65);
+    ctx.fill();
+    ctx.fillStyle = mix("#d65b45", "#b9df7b", fraction);
+    pill(ctx, -4, barY + .3, 8 * fraction, 1.05);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function paintProceduralBody(ctx: CanvasRenderingContext2D, buried: boolean): void {
   // Seis patas articuladas: permanecem sob as placas de quitina.
   for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {
     const y = -6.2 + i * 1.8;
@@ -120,22 +162,5 @@ export function renderSandBeetle(
     ellipse(ctx, -.1, -1.9, 3.9, 1.15, "#d8b477");
     for (let i = 0; i < 4; i++)
       ellipse(ctx, -2.65 + i * 1.7, -1.55 + (i % 2) * .28, .21, .12, "#f5dfac");
-  }
-  if ((actor.hurtTime ?? 0) > 0)
-    ellipse(ctx, 0, -5.35, 3.5, 3.6, rgba("#fff3ca", clamp01((actor.hurtTime ?? 0) / .22) * .22));
-  ctx.restore();
-
-  // Interface separada da dimensão 9 × 10 da criatura.
-  if (actor.hp < 40 && actor.hp > 0) {
-    ctx.save();
-    ctx.translate(sx, sy);
-    const fraction = clamp01(actor.hp / 40);
-    ctx.fillStyle = rgba("#241c1b", .9);
-    pill(ctx, -4.5, -12.5, 9, 1.65);
-    ctx.fill();
-    ctx.fillStyle = mix("#d65b45", "#b9df7b", fraction);
-    pill(ctx, -4, -12.2, 8 * fraction, 1.05);
-    ctx.fill();
-    ctx.restore();
   }
 }

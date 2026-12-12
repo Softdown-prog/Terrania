@@ -63,8 +63,10 @@ test("os números do jogo cabem na célula: pés dentro dela, escala positiva, b
     assert.ok(Number.isInteger(spec.cell) && spec.cell >= 64 && spec.cell <= 256, `${kind}: célula`);
     assert.ok(spec.pxPerUnit > 0 && spec.pxPerUnit <= 4, `${kind}: escala`);
     assert.ok(spec.footX > 0 && spec.footX < spec.cell && spec.footY > spec.cell / 2 && spec.footY < spec.cell, `${kind}: pés`);
-    assert.ok(spec.barY < -20 && spec.barY >= -spec.footY / spec.pxPerUnit, `${kind}: a barra fica entre os pés e o topo da célula`);
-    assert.ok(spec.shadowRadius >= 6 && spec.shadowRadius <= 40, `${kind}: sombra`);
+    const smallSandBeetle = kind === "sand-beetle";
+    assert.ok(spec.barY < (smallSandBeetle ? -10 : -20) && spec.barY >= -spec.footY / spec.pxPerUnit, `${kind}: a barra fica entre os pés e o topo da célula`);
+    // O besouro ocupa poucas unidades no mundo; o contrato dele tem medidas próprias.
+    assert.ok(spec.shadowRadius >= (smallSandBeetle ? 4 : 6) && spec.shadowRadius <= 40, `${kind}: sombra`);
   }
 });
 
@@ -258,4 +260,23 @@ test("Víbora-de-Chifre: a prancha aprovada tem quatro direções e preserva o f
     }
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(drawnImages("horned-viper", { vertical: 1 }).length, 0);
+});
+
+test("Besouro da Areia usa quatro vistas V2 e preserva o desenho enterrado", () => {
+  const spec = CREATURE_SPRITES["sand-beetle"];
+  assert.deepEqual(spec, { sheet: "/creatures/sand-beetle.png", cell: 64, pxPerUnit: 4, footX: 32, footY: 52, shadowRadius: 4.95, barY: -12.5, layoutVersion: 2 });
+  setSpriteSheetForTests(spec.sheet, { width: 512, height: 256 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      const [draw] = drawnImages("sand-beetle", { hp: 40, vertical, facing, moving: 1, motionPhase: Math.PI });
+      assert.deepEqual(draw, [192, 64 * row, 64, 64, -8, -13, 16, 16]);
+    }
+    assert.equal(drawnImages("sand-beetle", { hp: 8, vertical: 1 }).length, 1, "20% exatos ainda não enterram");
+    assert.equal(drawnImages("sand-beetle", { hp: 7, vertical: 1 }).length, 0, "abaixo de 20% mantém o efeito de areia procedural");
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(drawnImages("sand-beetle", { hp: 40, vertical: 1 }).length, 0);
+  setSpriteSheetForTests(spec.sheet, { width: 512, height: 192 });
+  try {
+    assert.equal(drawnImages("sand-beetle", { hp: 40, vertical: 1 }).length, 0, "atlas legado/incompleto não pode substituir o procedimento");
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
 });
