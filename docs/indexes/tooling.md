@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (215)
+## Todos os arquivos deste módulo (217)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -174,6 +174,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/giant-rat.recipe.json`](../../scripts/sprites3d/recipes/giant-rat.recipe.json)
 - [`scripts/sprites3d/recipes/glacial-wolf.recipe.json`](../../scripts/sprites3d/recipes/glacial-wolf.recipe.json)
 - [`scripts/sprites3d/recipes/gray-wolf.recipe.json`](../../scripts/sprites3d/recipes/gray-wolf.recipe.json)
+- [`scripts/sprites3d/recipes/horned-viper.recipe.json`](../../scripts/sprites3d/recipes/horned-viper.recipe.json)
 - [`scripts/sprites3d/recipes/ice-dragon.recipe.json`](../../scripts/sprites3d/recipes/ice-dragon.recipe.json)
 - [`scripts/sprites3d/recipes/ice-elemental.recipe.json`](../../scripts/sprites3d/recipes/ice-elemental.recipe.json)
 - [`scripts/sprites3d/recipes/ice-giant.recipe.json`](../../scripts/sprites3d/recipes/ice-giant.recipe.json)
@@ -213,6 +214,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/snow_golem.py`](../../scripts/sprites3d/snow_golem.py)
 - [`scripts/sprites3d/snow_hare.py`](../../scripts/sprites3d/snow_hare.py)
 - [`scripts/sprites3d/south/dune_rat.py`](../../scripts/sprites3d/south/dune_rat.py)
+- [`scripts/sprites3d/south/horned_viper.py`](../../scripts/sprites3d/south/horned_viper.py)
 - [`scripts/sprites3d/stamp_npcs.py`](../../scripts/sprites3d/stamp_npcs.py)
 - [`scripts/sprites3d/stamp_recipe.py`](../../scripts/sprites3d/stamp_recipe.py)
 - [`scripts/sprites3d/studio/terrania_creature_studio_v1.json`](../../scripts/sprites3d/studio/terrania_creature_studio_v1.json)

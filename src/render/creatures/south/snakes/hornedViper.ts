@@ -1,6 +1,7 @@
 /** Silhueta procedural da espécie, separada das fichas de domínio. */
 import type { Palette } from "../../shared/southGeometry.ts";
 import { body, tip, eye, freckles, OUTLINE } from "../../shared/southGeometry.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { ellipse } from "../../../draw.ts";
 
 export const viper = (ctx:CanvasRenderingContext2D,c:Palette,t:number):void => {
@@ -27,5 +28,6 @@ import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#ac915c","light":"#d8c498","dark":"#635d4b","accent":"#c68e54","eye":"#efcc6c","extra":"#8a8f4a"};
 export function renderHornedViperCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,viper);
 }

@@ -1,0 +1,162 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "horned-viper",
+  "region": "south",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/horned_viper.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "slither",
+    "pose": "Onda em S e cabeça mais alta em repouso; par de chifres em marfim escuro."
+  },
+  "stage": {
+    "box": 4.5,
+    "targetZ": 0.93
+  },
+  "render": {
+    "resolution": 336,
+    "samples": 64,
+    "note": "resolução = 3 x célula (supersample 3, depois LANCZOS)"
+  },
+  "registry": {
+    "cell": 112,
+    "pxPerUnit": 1.55,
+    "footX": 56,
+    "footY": 76,
+    "shadowRadius": 16,
+    "barY": -48
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 62,
+    "growth": 1.606,
+    "rule": "Candidato; comparar com o painter original no piso das dunas."
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.246,
+        0.132,
+        0.062
+      ],
+      "rough": 0.4,
+      "spec": 0.5,
+      "bump": [
+        160,
+        0.3
+      ]
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.69,
+        0.49,
+        0.249
+      ],
+      "rough": 0.5,
+      "spec": 0.3,
+      "bump": [
+        100,
+        0.2
+      ]
+    },
+    "diamond": {
+      "kind": "plain",
+      "color": [
+        0.103,
+        0.075,
+        0.048
+      ],
+      "rough": 0.45,
+      "spec": 0.4
+    },
+    "tongue": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.08,
+        0.18
+      ],
+      "rough": 0.5,
+      "spec": 0.3
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.92,
+        0.9,
+        0.75
+      ],
+      "rough": 0.3,
+      "spec": 0.5
+    },
+    "mouth": {
+      "kind": "plain",
+      "color": [
+        0.5,
+        0.1,
+        0.12
+      ],
+      "rough": 0.6,
+      "spec": 0.2
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        0.83,
+        0.52,
+        0.103
+      ],
+      "strength": 0.85
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "rough": 0.4,
+      "spec": 0.2
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "rough": 0.1,
+      "emit": [
+        1,
+        1,
+        1
+      ],
+      "emit_s": 3
+    },
+    "horn": {
+      "kind": "plain",
+      "color": [
+        0.55,
+        0.38,
+        0.21
+      ],
+      "rough": 0.6,
+      "spec": 0.2,
+      "bump": [
+        60,
+        0.2
+      ]
+    }
+  },
+  "lessons": [],
+  "outputs": {
+    "sheet": "public/creatures/horned-viper.png",
+    "bytes": 130327,
+    "sha256": "9c5fdd7549efa6db7dfe527ebd7b0412bdc95e375fdda33e41391a751f2cf0d8",
+    "width": 896,
+    "height": 448,
+    "bpy": "5.3.0"
+  }
+}

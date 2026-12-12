@@ -247,3 +247,15 @@ test("Rato das Dunas usa a segunda prancha RGBA com quatro linhas independentes 
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(drawnImages("dune-rat", { vertical: 1 }).length, 0, "Painter original continua como fallback");
 });
+
+test("Víbora-de-Chifre: a prancha aprovada tem quatro direções e preserva o fallback", () => {
+  const spec = CREATURE_SPRITES["horned-viper"];
+  assert.deepEqual(spec, { sheet: "/creatures/horned-viper.png", cell: 112, pxPerUnit: 1.55, footX: 56, footY: 76, shadowRadius: 16, barY: -48, layoutVersion: 2 });
+  setSpriteSheetForTests(spec.sheet, { width: 896, height: 448 });
+  try {
+    for (const [vertical, facing, row] of [[1, -1, 0], [-1, -1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      assert.deepEqual(drawnImages("horned-viper", { vertical, facing, moving: 1, motionPhase: Math.PI })[0]!.slice(0, 4), [336, 112 * row, 112, 112]);
+    }
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(drawnImages("horned-viper", { vertical: 1 }).length, 0);
+});

@@ -69,6 +69,7 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<CreatureKind, CreatureSpr
   "elder-cave-ent": { sheet: "/creatures/elder-cave-ent.png", cell: 192, pxPerUnit: 2.2, footX: 96, footY: 162, shadowRadius: 26, barY: -73, layoutVersion: 2 },
   // Deserto do Sul (ADR 0264): Rato das Dunas pré-renderizado em quatro direções.
   "dune-rat": { sheet: "/creatures/dune-rat.png", cell: 96, pxPerUnit: 1.28, footX: 48, footY: 77, shadowRadius: 13, barY: -39, layoutVersion: 2 },
+  "horned-viper": { sheet: "/creatures/horned-viper.png", cell: 112, pxPerUnit: 1.55, footX: 56, footY: 76, shadowRadius: 16, barY: -48, layoutVersion: 2 },
   // Pântano do Sul (ADR 0253): sapo batedor venenoso (pulos, língua), hidra de lodo (três pescoços) e ent apodrecido.
   "poison-scout-toad": { sheet: "/creatures/poison-scout-toad.png", cell: 128, pxPerUnit: 1.7, footX: 64, footY: 83, shadowRadius: 20, barY: -32, layoutVersion: 2 },
   "mire-hydra": { sheet: "/creatures/mire-hydra.png", cell: 192, pxPerUnit: 1.67, footX: 96, footY: 126, shadowRadius: 32, barY: -60, layoutVersion: 2 },
