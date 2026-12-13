@@ -1,0 +1,226 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "solar-scarab",
+  "region": "south",
+  "adr": "0274",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/solar_scarab.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "scuttle",
+    "pose": "seis pernas articuladas, marcha em tripés alternados, brilho do disco nas poses de preparo"
+  },
+  "stage": {
+    "box": 6.15,
+    "targetZ": 0.94
+  },
+  "render": {
+    "resolution": 360,
+    "samples": 48,
+    "note": "PNG RGBA, supersample 3×"
+  },
+  "registry": {
+    "cell": 120,
+    "pxPerUnit": 1.348314606741573,
+    "footX": 60,
+    "footY": 76,
+    "shadowRadius": 23,
+    "barY": -49
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 66,
+    "growth": 1.4471544715447155,
+    "rule": "célula equivalente a 89 unidades, mesma escala da prévia aprovada"
+  },
+  "materials": {
+    "shade": {
+      "kind": "plain",
+      "color": [
+        0.095,
+        0.047,
+        0.048
+      ],
+      "rough": 0.61,
+      "metal": 0.23,
+      "bump": [
+        47,
+        0.19
+      ]
+    },
+    "legmat": {
+      "kind": "plain",
+      "color": [
+        0.224,
+        0.094,
+        0.033
+      ],
+      "rough": 0.46,
+      "metal": 0.44,
+      "bump": [
+        63,
+        0.18
+      ]
+    },
+    "legD": {
+      "kind": "plain",
+      "color": [
+        0.086,
+        0.043,
+        0.036
+      ],
+      "rough": 0.64,
+      "metal": 0.15
+    },
+    "brim": {
+      "kind": "plain",
+      "color": [
+        0.59,
+        0.261,
+        0.062
+      ],
+      "rough": 0.41,
+      "metal": 0.57,
+      "bump": [
+        75,
+        0.16
+      ]
+    },
+    "band": {
+      "kind": "plain",
+      "color": [
+        0.85,
+        0.48,
+        0.115
+      ],
+      "rough": 0.44,
+      "metal": 0.51,
+      "bump": [
+        85,
+        0.14
+      ]
+    },
+    "gold": {
+      "kind": "plain",
+      "color": [
+        0.66,
+        0.31,
+        0.061
+      ],
+      "rough": 0.39,
+      "metal": 0.6,
+      "bump": [
+        63,
+        0.16
+      ],
+      "coat": 0.09
+    },
+    "light": {
+      "kind": "plain",
+      "color": [
+        0.86,
+        0.584,
+        0.237
+      ],
+      "rough": 0.37,
+      "metal": 0.45,
+      "coat": 0.12
+    },
+    "patina": {
+      "kind": "plain",
+      "color": [
+        0.119,
+        0.077,
+        0.063
+      ],
+      "rough": 0.6,
+      "metal": 0.23
+    },
+    "amber": {
+      "kind": "plain",
+      "color": [
+        0.91,
+        0.513,
+        0.092
+      ],
+      "rough": 0.26,
+      "emit": [
+        1.0,
+        0.51,
+        0.096
+      ],
+      "emit_s": 0.29
+    },
+    "obs": {
+      "kind": "plain",
+      "color": [
+        0.087,
+        0.041,
+        0.032
+      ],
+      "rough": 0.37
+    },
+    "pool": {
+      "kind": "plain",
+      "color": [
+        0.87,
+        0.41,
+        0.068
+      ],
+      "rough": 0.32,
+      "metal": 0.26,
+      "emit": [
+        0.82,
+        0.276,
+        0.034
+      ],
+      "emit_s": 0.23
+    },
+    "ray": {
+      "kind": "plain",
+      "color": [
+        0.92,
+        0.58,
+        0.139
+      ],
+      "rough": 0.38,
+      "metal": 0.46
+    }
+  },
+  "elytra": {
+    "left": {
+      "base": [
+        0.267,
+        0.107,
+        0.024
+      ],
+      "gleam": [
+        0.68,
+        0.348,
+        0.091
+      ],
+      "seed": 0
+    },
+    "right": {
+      "base": [
+        0.3,
+        0.126,
+        0.029
+      ],
+      "gleam": [
+        0.73,
+        0.381,
+        0.104
+      ],
+      "seed": 1
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/solar-scarab.png",
+    "bytes": 226940,
+    "sha256": "416510b674bccc82d13b64bb4137e82413955e96433c0d2eddbdd499e31c2a47",
+    "width": 960,
+    "height": 480,
+    "bpy": "5.3.0"
+  }
+}

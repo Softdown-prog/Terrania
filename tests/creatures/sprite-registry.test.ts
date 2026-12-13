@@ -412,3 +412,22 @@ test("Diabrete de Miragem: quatro direções, chamas animadas e poses de preparo
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Escaravelho Solar: quatro vistas, caminhada e preparo, com desenho Canvas de reserva", () => {
+  const spec = CREATURE_SPRITES["solar-scarab"];
+  const draw = (visual: Record<string, unknown>) => drawnImages("solar-scarab", { hp: 130, ...visual });
+  assert.equal(spec.cell / spec.pxPerUnit, 89);
+  setSpriteSheetForTests(spec.sheet, { width: 960, height: 480 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        const images = draw({ vertical, facing, ...state });
+        assert.equal(images.length, 1);
+        assert.deepEqual(images[0]!.slice(0, 4), [120 * col, 120 * row, 120, 120]);
+      }
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 960, height: 360 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

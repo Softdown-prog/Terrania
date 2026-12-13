@@ -121,3 +121,8 @@ a animação de passada pesada e o preparo do arremesso.
 
 Veja o [ADR 0273](adr/0273-diabrete-de-miragem-em-3d.md) para a receita,
 a flutuação e os dois quadros de preparo.
+
+## Escaravelho Solar (Sul)
+
+Veja o [ADR 0274](adr/0274-escaravelho-solar-em-3d.md) para a marcha em
+tripés alternados e a receita do escaravelho de carapaça dourada.
