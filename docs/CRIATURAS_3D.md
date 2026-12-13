@@ -111,3 +111,8 @@ quatro direções, a receita reproduzível e os quadros de preparo.
 
 Veja o [ADR 0271](adr/0271-goblin-saqueador-da-areia-em-3d.md) para a escala,
 a caminhada e o efeito de areia preservado.
+
+## Troll de Barro Seco (Sul)
+
+Veja o [ADR 0272](adr/0272-troll-de-barro-seco-em-3d.md) para a receita,
+a animação de passada pesada e o preparo do arremesso.

@@ -1,0 +1,263 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "clay-troll",
+  "region": "south",
+  "adr": "0272",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/clay_troll.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "lumber",
+    "pose": "repouso, cinco fases de passada pesada e dois quadros de preparo do arremesso; rachaduras aderem à malha"
+  },
+  "stage": {
+    "box": 5.95,
+    "targetZ": 1.81
+  },
+  "render": {
+    "resolution": 348,
+    "samples": 48,
+    "note": "PNG RGBA, supersample 3×"
+  },
+  "registry": {
+    "cell": 116,
+    "pxPerUnit": 1,
+    "footX": 58,
+    "footY": 89,
+    "shadowRadius": 24,
+    "barY": -82
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 78,
+    "growth": 1.949579831932773,
+    "rule": "a célula da prévia tinha 115 px; a folha final usa 116 px, com o mesmo pivô e proporções"
+  },
+  "materials": {
+    "body": {
+      "kind": "plain",
+      "color": [
+        0.51,
+        0.259,
+        0.108
+      ],
+      "crackDark": [
+        0.3,
+        0.138,
+        0.062
+      ],
+      "crackScale": 2.6
+    },
+    "plates": {
+      "kind": "plain",
+      "color": [
+        0.66,
+        0.354,
+        0.183
+      ],
+      "crackDark": [
+        0.4,
+        0.188,
+        0.081
+      ],
+      "crackScale": 2.1
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.282,
+        0.137,
+        0.067
+      ],
+      "crackDark": [
+        0.141,
+        0.061,
+        0.032
+      ],
+      "crackScale": 3.4
+    },
+    "ridge": {
+      "kind": "plain",
+      "color": [
+        0.62,
+        0.406,
+        0.252
+      ],
+      "crackDark": [
+        0.38,
+        0.228,
+        0.135
+      ],
+      "crackScale": 3.2
+    },
+    "stone": {
+      "kind": "plain",
+      "color": [
+        0.43,
+        0.391,
+        0.304
+      ],
+      "crackDark": [
+        0.225,
+        0.195,
+        0.144
+      ],
+      "crackScale": 2.1
+    },
+    "horn": {
+      "kind": "plain",
+      "color": [
+        0.39,
+        0.252,
+        0.11
+      ],
+      "rough": 0.78,
+      "bump": [
+        54,
+        0.31
+      ]
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.183,
+        0.083,
+        0.036
+      ],
+      "rough": 0.91,
+      "bump": [
+        22,
+        0.44
+      ]
+    },
+    "rust": {
+      "kind": "plain",
+      "color": [
+        0.18,
+        0.077,
+        0.04
+      ],
+      "rough": 0.91,
+      "bump": [
+        54,
+        0.3
+      ]
+    },
+    "thread": {
+      "kind": "plain",
+      "color": [
+        0.47,
+        0.32,
+        0.173
+      ],
+      "rough": 0.94,
+      "bump": [
+        90,
+        0.23
+      ]
+    },
+    "bronze": {
+      "kind": "plain",
+      "color": [
+        0.46,
+        0.268,
+        0.08
+      ],
+      "rough": 0.57,
+      "metal": 0.45,
+      "bump": [
+        49,
+        0.25
+      ]
+    },
+    "faceClay": {
+      "kind": "plain",
+      "color": [
+        0.44,
+        0.22,
+        0.096
+      ],
+      "rough": 0.87,
+      "bump": [
+        48,
+        0.22
+      ]
+    },
+    "faceEdge": {
+      "kind": "plain",
+      "color": [
+        0.57,
+        0.302,
+        0.151
+      ],
+      "rough": 0.86,
+      "bump": [
+        56,
+        0.18
+      ]
+    },
+    "crevice": {
+      "kind": "plain",
+      "color": [
+        0.061,
+        0.026,
+        0.017
+      ],
+      "rough": 0.97
+    },
+    "cavity": {
+      "kind": "plain",
+      "color": [
+        0.046,
+        0.021,
+        0.014
+      ],
+      "rough": 0.86
+    },
+    "amber": {
+      "kind": "plain",
+      "color": [
+        0.88,
+        0.39,
+        0.061
+      ],
+      "rough": 0.48,
+      "emit": [
+        0.35,
+        0.1,
+        0.017
+      ],
+      "emit_s": 0.15
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.011,
+        0.008,
+        0.005
+      ],
+      "rough": 0.48
+    },
+    "tooth": {
+      "kind": "plain",
+      "color": [
+        0.61,
+        0.48,
+        0.277
+      ],
+      "rough": 0.78,
+      "bump": [
+        81,
+        0.15
+      ]
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/clay-troll.png",
+    "bytes": 345989,
+    "sha256": "b1bfbeacebca769cbcdd2df1b94050b36a649de0c99f468c9cbe6ec05d79f3a2",
+    "width": 928,
+    "height": 464,
+    "bpy": "5.3.0"
+  }
+}

@@ -27,10 +27,12 @@ export const troll = (ctx:CanvasRenderingContext2D,c:Palette,t:number):void => {
 };
 
 /** Paleta, anatomia e detalhes visuais desta espécie. */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#ac8864","light":"#d7b88e","dark":"#6e5643","accent":"#c79972","eye":"#eac778","extra":"#857c64"};
 export function renderClayTrollCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,troll,24);
 }

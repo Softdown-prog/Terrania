@@ -379,3 +379,19 @@ test("Goblin Saqueador: a folha usa quatro vistas e não apaga a nuvem de areia"
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(drawnImages("sand-goblin", { vertical: 1 }).length, 0);
 });
+
+test("Troll de Barro Seco: passada pesada, preparo de arremesso e quatro vistas com fallback", () => {
+  const spec = CREATURE_SPRITES["clay-troll"];
+  assert.deepEqual(spec, { sheet: "/creatures/clay-troll.png", cell: 116, pxPerUnit: 1, footX: 58, footY: 89, shadowRadius: 24, barY: -82, layoutVersion: 2 });
+  setSpriteSheetForTests(spec.sheet, { width: 928, height: 464 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        assert.deepEqual(drawnImages("clay-troll", { hp: 145, vertical, facing, ...state })[0], [116 * col, 116 * row, 116, 116, -58, -89, 116, 116]);
+      }
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 928, height: 348 });
+    assert.equal(drawnImages("clay-troll", { vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(drawnImages("clay-troll", { vertical: 1 }).length, 0);
+});

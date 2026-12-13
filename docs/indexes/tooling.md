@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (229)
+## Todos os arquivos deste módulo (231)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -165,6 +165,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/carrion-sandworm.recipe.json`](../../scripts/sprites3d/recipes/carrion-sandworm.recipe.json)
 - [`scripts/sprites3d/recipes/carrion-vulture.recipe.json`](../../scripts/sprites3d/recipes/carrion-vulture.recipe.json)
 - [`scripts/sprites3d/recipes/cave-bat.recipe.json`](../../scripts/sprites3d/recipes/cave-bat.recipe.json)
+- [`scripts/sprites3d/recipes/clay-troll.recipe.json`](../../scripts/sprites3d/recipes/clay-troll.recipe.json)
 - [`scripts/sprites3d/recipes/cliff-draconid.recipe.json`](../../scripts/sprites3d/recipes/cliff-draconid.recipe.json)
 - [`scripts/sprites3d/recipes/coral-crab.recipe.json`](../../scripts/sprites3d/recipes/coral-crab.recipe.json)
 - [`scripts/sprites3d/recipes/dune-rat.recipe.json`](../../scripts/sprites3d/recipes/dune-rat.recipe.json)
@@ -222,6 +223,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/south/cactus_sprout.py`](../../scripts/sprites3d/south/cactus_sprout.py)
 - [`scripts/sprites3d/south/carrion_sandworm.py`](../../scripts/sprites3d/south/carrion_sandworm.py)
 - [`scripts/sprites3d/south/carrion_vulture.py`](../../scripts/sprites3d/south/carrion_vulture.py)
+- [`scripts/sprites3d/south/clay_troll.py`](../../scripts/sprites3d/south/clay_troll.py)
 - [`scripts/sprites3d/south/dune_rat.py`](../../scripts/sprites3d/south/dune_rat.py)
 - [`scripts/sprites3d/south/dune_scorpion.py`](../../scripts/sprites3d/south/dune_scorpion.py)
 - [`scripts/sprites3d/south/horned_viper.py`](../../scripts/sprites3d/south/horned_viper.py)

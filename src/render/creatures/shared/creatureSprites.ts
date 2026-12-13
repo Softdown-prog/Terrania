@@ -72,6 +72,7 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<CreatureKind, CreatureSpr
   // Deserto do Sul (ADR 0264): Rato das Dunas pré-renderizado em quatro direções.
   "dune-rat": { sheet: "/creatures/dune-rat.png", cell: 96, pxPerUnit: 1.28, footX: 48, footY: 77, shadowRadius: 13, barY: -39, layoutVersion: 2 },
   "carrion-vulture": { sheet: "/creatures/carrion-vulture.png", cell: 140, pxPerUnit: 1, footX: 70, footY: 109, shadowRadius: 23, barY: -72, layoutVersion: 2, separateIdle: true },
+  "clay-troll": { sheet: "/creatures/clay-troll.png", cell: 116, pxPerUnit: 1, footX: 58, footY: 89, shadowRadius: 24, barY: -82, layoutVersion: 2 },
   "sand-goblin": { sheet: "/creatures/sand-goblin.png", cell: 96, pxPerUnit: 1, footX: 48, footY: 74, shadowRadius: 16, barY: -72, layoutVersion: 2 },
   "carrion-sandworm": { sheet: "/creatures/carrion-sandworm.png", cell: 148, pxPerUnit: 1, footX: 74, footY: 111, shadowRadius: 24, barY: -95, layoutVersion: 2 },
   "dune-scorpion": { sheet: "/creatures/dune-scorpion.png", cell: 120, pxPerUnit: 1, footX: 60, footY: 87, shadowRadius: 25, barY: -80, layoutVersion: 2 },
