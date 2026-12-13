@@ -126,3 +126,8 @@ a flutuação e os dois quadros de preparo.
 
 Veja o [ADR 0274](adr/0274-escaravelho-solar-em-3d.md) para a marcha em
 tripés alternados e a receita do escaravelho de carapaça dourada.
+
+## Orc Nômade do Deserto (Sul)
+
+Veja o [ADR 0275](adr/0275-orc-nomade-do-deserto-em-3d.md) para a folha em
+quatro direções e a receita de caminhada e preparo do porrete.

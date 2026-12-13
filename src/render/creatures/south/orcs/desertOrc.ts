@@ -206,10 +206,23 @@ export const orc = (ctx:CanvasRenderingContext2D,c:Palette,t:number):void => {
 };
 
 /** Paleta, anatomia e detalhes visuais desta espécie. */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import { monsterPose } from "../../../monsterMotion.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#718063","light":"#bec09c","dark":"#36453d","accent":"#b39362","eye":"#f1c76d","extra":"#745243"};
 export function renderDesertOrcCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx,actor,CREATURE_PALETTE,sx,sy,time)) {
+    const moving=clamp01(actor.moving??0),casting=clamp01(actor.casting??0);
+    if(moving>.05||casting>.02){
+      const pose=monsterPose(actor,time);
+      ctx.save();ctx.translate(sx+pose.sway,sy+pose.lift);ctx.rotate(pose.tilt);ctx.scale(pose.stretchX,pose.stretchY);
+      dust(ctx,moving,actor.motionPhase??0);
+      warCry(ctx,casting,time);
+      ctx.restore();
+    }
+    return;
+  }
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,(surface, colors, t) => { orc(surface,colors,t); renderDesertOrcDetail(surface,{...actor,kind:"desert-orc"},t); },24);
 }

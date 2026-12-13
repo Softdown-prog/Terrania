@@ -1,0 +1,249 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "desert-orc",
+  "region": "south",
+  "adr": "0275",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/desert_orc.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "widthScale": 1.1,
+    "gait": "stride",
+    "pose": "repouso separado, passada bípede com pés apoiados, balanço do porrete preso à mão e dois preparos"
+  },
+  "stage": {
+    "box": 7.05,
+    "targetZ": 2.49
+  },
+  "render": {
+    "resolution": 432,
+    "samples": 48,
+    "note": "PNG RGBA, supersample 3×"
+  },
+  "registry": {
+    "cell": 144,
+    "pxPerUnit": 1.1428571428571428,
+    "footX": 72,
+    "footY": 117,
+    "shadowRadius": 24,
+    "barY": -96
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 74,
+    "growth": 1.7872340425531914,
+    "rule": "mesma escala da prévia aprovada, 126 unidades por célula"
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.25,
+        0.325,
+        0.176
+      ],
+      "rough": 0.72,
+      "bump": [
+        39,
+        0.16
+      ],
+      "sss": 0.1
+    },
+    "skin_l": {
+      "kind": "plain",
+      "color": [
+        0.32,
+        0.385,
+        0.208
+      ],
+      "rough": 0.66,
+      "bump": [
+        42,
+        0.07
+      ],
+      "sss": 0.08
+    },
+    "skin_d": {
+      "kind": "plain",
+      "color": [
+        0.106,
+        0.169,
+        0.084
+      ],
+      "rough": 0.73
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.207,
+        0.089,
+        0.042
+      ],
+      "rough": 0.76,
+      "bump": [
+        43,
+        0.23
+      ]
+    },
+    "leather_d": {
+      "kind": "plain",
+      "color": [
+        0.086,
+        0.035,
+        0.019
+      ],
+      "rough": 0.82,
+      "bump": [
+        45,
+        0.2
+      ]
+    },
+    "hide": {
+      "kind": "plain",
+      "color": [
+        0.43,
+        0.237,
+        0.119
+      ],
+      "rough": 0.75,
+      "bump": [
+        68,
+        0.24
+      ]
+    },
+    "bone": {
+      "kind": "plain",
+      "color": [
+        0.77,
+        0.632,
+        0.399
+      ],
+      "rough": 0.64,
+      "bump": [
+        58,
+        0.2
+      ]
+    },
+    "bone_dark": {
+      "kind": "plain",
+      "color": [
+        0.269,
+        0.183,
+        0.092
+      ],
+      "rough": 0.82
+    },
+    "bronze": {
+      "kind": "plain",
+      "color": [
+        0.53,
+        0.287,
+        0.093
+      ],
+      "rough": 0.55,
+      "metal": 0.56,
+      "bump": [
+        70,
+        0.19
+      ]
+    },
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.235,
+        0.048,
+        0.072
+      ],
+      "rough": 0.89,
+      "bump": [
+        82,
+        0.23
+      ]
+    },
+    "cloth_shade": {
+      "kind": "plain",
+      "color": [
+        0.111,
+        0.024,
+        0.038
+      ],
+      "rough": 0.94
+    },
+    "boot": {
+      "kind": "plain",
+      "color": [
+        0.105,
+        0.061,
+        0.044
+      ],
+      "rough": 0.78,
+      "bump": [
+        47,
+        0.25
+      ]
+    },
+    "sole": {
+      "kind": "plain",
+      "color": [
+        0.043,
+        0.029,
+        0.021
+      ],
+      "rough": 0.88
+    },
+    "black": {
+      "kind": "plain",
+      "color": [
+        0.02,
+        0.028,
+        0.018
+      ],
+      "rough": 0.69
+    },
+    "iris": {
+      "kind": "plain",
+      "color": [
+        0.86,
+        0.466,
+        0.076
+      ],
+      "rough": 0.35,
+      "emit": [
+        0.88,
+        0.43,
+        0.039
+      ],
+      "emit_s": 0.19
+    },
+    "scar": {
+      "kind": "plain",
+      "color": [
+        0.33,
+        0.165,
+        0.102
+      ],
+      "rough": 0.8
+    },
+    "hair": {
+      "kind": "plain",
+      "color": [
+        0.047,
+        0.036,
+        0.025
+      ],
+      "rough": 0.72,
+      "bump": [
+        70,
+        0.24
+      ]
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/desert-orc.png",
+    "bytes": 315867,
+    "sha256": "b112a57af32029b99c8529e1a38895c3de6a6c1ebbabd27ee13b74776d48791a",
+    "width": 1152,
+    "height": 576,
+    "bpy": "5.3.0"
+  }
+}
