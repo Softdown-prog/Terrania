@@ -395,3 +395,20 @@ test("Troll de Barro Seco: passada pesada, preparo de arremesso e quatro vistas 
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(drawnImages("clay-troll", { vertical: 1 }).length, 0);
 });
+
+test("Diabrete de Miragem: quatro direções, chamas animadas e poses de preparo, com fallback", () => {
+  const spec = CREATURE_SPRITES["mirage-imp"];
+  assert.deepEqual(spec, { sheet: "/creatures/mirage-imp.png", cell: 102, pxPerUnit: 1, footX: 51, footY: 80, shadowRadius: 16, barY: -76, layoutVersion: 2 });
+  const draw = (visual: Record<string, unknown>) => drawnImages("mirage-imp", { hp: 55, ...visual });
+  setSpriteSheetForTests(spec.sheet, { width: 816, height: 408 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        assert.deepEqual(draw({ vertical, facing, ...state })[0], [102 * col, 102 * row, 102, 102, -51, -80, 102, 102]);
+      }
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 816, height: 306 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

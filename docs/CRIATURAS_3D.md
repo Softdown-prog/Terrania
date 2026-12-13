@@ -116,3 +116,8 @@ a caminhada e o efeito de areia preservado.
 
 Veja o [ADR 0272](adr/0272-troll-de-barro-seco-em-3d.md) para a receita,
 a animação de passada pesada e o preparo do arremesso.
+
+## Diabrete de Miragem (Sul)
+
+Veja o [ADR 0273](adr/0273-diabrete-de-miragem-em-3d.md) para a receita,
+a flutuação e os dois quadros de preparo.

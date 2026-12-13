@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (231)
+## Todos os arquivos deste módulo (233)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -187,6 +187,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/leopard-seal.recipe.json`](../../scripts/sprites3d/recipes/leopard-seal.recipe.json)
 - [`scripts/sprites3d/recipes/living-root.recipe.json`](../../scripts/sprites3d/recipes/living-root.recipe.json)
 - [`scripts/sprites3d/recipes/magma-salamander.recipe.json`](../../scripts/sprites3d/recipes/magma-salamander.recipe.json)
+- [`scripts/sprites3d/recipes/mirage-imp.recipe.json`](../../scripts/sprites3d/recipes/mirage-imp.recipe.json)
 - [`scripts/sprites3d/recipes/mire-hydra.recipe.json`](../../scripts/sprites3d/recipes/mire-hydra.recipe.json)
 - [`scripts/sprites3d/recipes/mist-specter.recipe.json`](../../scripts/sprites3d/recipes/mist-specter.recipe.json)
 - [`scripts/sprites3d/recipes/moss-slime.recipe.json`](../../scripts/sprites3d/recipes/moss-slime.recipe.json)
@@ -227,6 +228,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/south/dune_rat.py`](../../scripts/sprites3d/south/dune_rat.py)
 - [`scripts/sprites3d/south/dune_scorpion.py`](../../scripts/sprites3d/south/dune_scorpion.py)
 - [`scripts/sprites3d/south/horned_viper.py`](../../scripts/sprites3d/south/horned_viper.py)
+- [`scripts/sprites3d/south/mirage_imp.py`](../../scripts/sprites3d/south/mirage_imp.py)
 - [`scripts/sprites3d/south/sand_beetle.py`](../../scripts/sprites3d/south/sand_beetle.py)
 - [`scripts/sprites3d/south/sand_goblin.py`](../../scripts/sprites3d/south/sand_goblin.py)
 - [`scripts/sprites3d/stamp_npcs.py`](../../scripts/sprites3d/stamp_npcs.py)

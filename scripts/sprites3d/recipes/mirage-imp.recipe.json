@@ -1,0 +1,269 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "mirage-imp",
+  "region": "south",
+  "adr": "0273",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/mirage_imp.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "float",
+    "pose": "chamas e brasas em ciclo, duas poses de preparo, sem duplicar a altura de flutuação calculada pelo jogo"
+  },
+  "stage": {
+    "box": 5.5,
+    "targetZ": 1.77
+  },
+  "render": {
+    "resolution": 306,
+    "samples": 48,
+    "note": "PNG RGBA, supersample 3×"
+  },
+  "registry": {
+    "cell": 102,
+    "pxPerUnit": 1,
+    "footX": 51,
+    "footY": 80,
+    "shadowRadius": 16,
+    "barY": -76
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 55,
+    "growth": 1.8545454545454545,
+    "rule": "mesmo tamanho e pivô da prévia (célula aproximada de 101 px)"
+  },
+  "materials": {
+    "orange": {
+      "kind": "glow",
+      "temperatureRamp": [
+        [
+          0.71,
+          0.108,
+          0.015
+        ],
+        [
+          1.0,
+          0.357,
+          0.028
+        ],
+        [
+          1.0,
+          0.69,
+          0.139
+        ]
+      ],
+      "flameStrength": 0.61
+    },
+    "burnt": {
+      "kind": "glow",
+      "temperatureRamp": [
+        [
+          0.39,
+          0.061,
+          0.013
+        ],
+        [
+          0.89,
+          0.21,
+          0.019
+        ],
+        [
+          1.0,
+          0.519,
+          0.069
+        ]
+      ],
+      "flameStrength": 0.44
+    },
+    "gold": {
+      "kind": "glow",
+      "temperatureRamp": [
+        [
+          0.98,
+          0.194,
+          0.024
+        ],
+        [
+          1.0,
+          0.594,
+          0.082
+        ],
+        [
+          1.0,
+          0.839,
+          0.294
+        ]
+      ],
+      "flameStrength": 0.72
+    },
+    "cream": {
+      "kind": "glow",
+      "temperatureRamp": [
+        [
+          1.0,
+          0.335,
+          0.044
+        ],
+        [
+          1.0,
+          0.71,
+          0.166
+        ],
+        [
+          1.0,
+          0.91,
+          0.461
+        ]
+      ],
+      "flameStrength": 0.98
+    },
+    "wisp": {
+      "kind": "glow",
+      "temperatureRamp": [
+        [
+          0.95,
+          0.46,
+          0.068
+        ],
+        [
+          0.97,
+          0.295,
+          0.025
+        ],
+        [
+          0.88,
+          0.11,
+          0.013
+        ]
+      ],
+      "flameStrength": 0.55
+    },
+    "body": {
+      "kind": "plain",
+      "color": [
+        0.67,
+        0.202,
+        0.028
+      ],
+      "rough": 0.48,
+      "sss": 0.07,
+      "bump": [
+        58,
+        0.13
+      ],
+      "emit": [
+        0.59,
+        0.157,
+        0.018
+      ],
+      "emit_s": 0.19,
+      "coat": 0.15
+    },
+    "hot": {
+      "kind": "plain",
+      "color": [
+        0.86,
+        0.363,
+        0.052
+      ],
+      "rough": 0.4,
+      "sss": 0.08,
+      "emit": [
+        0.83,
+        0.23,
+        0.017
+      ],
+      "emit_s": 0.24
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.263,
+        0.052,
+        0.012
+      ],
+      "rough": 0.62
+    },
+    "socket": {
+      "kind": "plain",
+      "color": [
+        0.177,
+        0.038,
+        0.012
+      ],
+      "rough": 0.55
+    },
+    "iris": {
+      "kind": "plain",
+      "color": [
+        0.98,
+        0.746,
+        0.273
+      ],
+      "rough": 0.4,
+      "emit": [
+        1.0,
+        0.676,
+        0.194
+      ],
+      "emit_s": 0.66
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.091,
+        0.027,
+        0.01
+      ],
+      "rough": 0.43
+    },
+    "coal": {
+      "kind": "plain",
+      "color": [
+        0.233,
+        0.04,
+        0.011
+      ],
+      "rough": 0.52
+    },
+    "spark": {
+      "kind": "plain",
+      "color": [
+        0.97,
+        0.524,
+        0.066
+      ],
+      "rough": 0.52,
+      "emit": [
+        1.0,
+        0.457,
+        0.045
+      ],
+      "emit_s": 1.0
+    },
+    "sparkWarm": {
+      "kind": "plain",
+      "color": [
+        0.94,
+        0.242,
+        0.015
+      ],
+      "rough": 0.6,
+      "emit": [
+        1.0,
+        0.231,
+        0.017
+      ],
+      "emit_s": 0.71
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/mirage-imp.png",
+    "bytes": 147361,
+    "sha256": "a13bb269de0c47f9ddb40cb0282901b955d40327510e515a5a64b9bf161af869",
+    "width": 816,
+    "height": 408,
+    "bpy": "5.3.0"
+  }
+}
