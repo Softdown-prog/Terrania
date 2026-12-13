@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (227)
+## Todos os arquivos deste módulo (229)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -196,6 +196,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/rotten-marsh-ent.recipe.json`](../../scripts/sprites3d/recipes/rotten-marsh-ent.recipe.json)
 - [`scripts/sprites3d/recipes/runic-polar-bear.recipe.json`](../../scripts/sprites3d/recipes/runic-polar-bear.recipe.json)
 - [`scripts/sprites3d/recipes/sand-beetle.recipe.json`](../../scripts/sprites3d/recipes/sand-beetle.recipe.json)
+- [`scripts/sprites3d/recipes/sand-goblin.recipe.json`](../../scripts/sprites3d/recipes/sand-goblin.recipe.json)
 - [`scripts/sprites3d/recipes/slime.recipe.json`](../../scripts/sprites3d/recipes/slime.recipe.json)
 - [`scripts/sprites3d/recipes/snow-archer.recipe.json`](../../scripts/sprites3d/recipes/snow-archer.recipe.json)
 - [`scripts/sprites3d/recipes/snow-barbarian.recipe.json`](../../scripts/sprites3d/recipes/snow-barbarian.recipe.json)
@@ -225,6 +226,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/south/dune_scorpion.py`](../../scripts/sprites3d/south/dune_scorpion.py)
 - [`scripts/sprites3d/south/horned_viper.py`](../../scripts/sprites3d/south/horned_viper.py)
 - [`scripts/sprites3d/south/sand_beetle.py`](../../scripts/sprites3d/south/sand_beetle.py)
+- [`scripts/sprites3d/south/sand_goblin.py`](../../scripts/sprites3d/south/sand_goblin.py)
 - [`scripts/sprites3d/stamp_npcs.py`](../../scripts/sprites3d/stamp_npcs.py)
 - [`scripts/sprites3d/stamp_recipe.py`](../../scripts/sprites3d/stamp_recipe.py)
 - [`scripts/sprites3d/studio/terrania_creature_studio_v1.json`](../../scripts/sprites3d/studio/terrania_creature_studio_v1.json)

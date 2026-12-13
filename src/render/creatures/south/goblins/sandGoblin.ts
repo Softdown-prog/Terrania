@@ -228,10 +228,23 @@ export const goblin = (ctx:CanvasRenderingContext2D,c:Palette,t:number):void => 
 };
 
 /** Paleta, anatomia e detalhes visuais desta espécie. */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import { monsterPose } from "../../../monsterMotion.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#79935e","light":"#c7d19b","dark":"#4c6844","accent":"#c08b52","eye":"#ffdc6f","extra":"#805e4d"};
 export function renderSandGoblinCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) {
+    // A folha só troca o corpo; a areia continua um efeito do estado existente.
+    if ((actor.casting ?? 0) > .02) {
+      const pose = monsterPose(actor, time);
+      ctx.save(); ctx.translate(sx + pose.sway, sy + pose.lift);
+      ctx.rotate(pose.tilt); ctx.scale(pose.stretchX, pose.stretchY);
+      sandCloud(ctx, actor.casting ?? 0, time);
+      ctx.restore();
+    }
+    return;
+  }
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,(surface, colors, t) => { goblin(surface,colors,t); renderSandGoblinDetail(surface,{...actor,kind:"sand-goblin"},t); });
 }

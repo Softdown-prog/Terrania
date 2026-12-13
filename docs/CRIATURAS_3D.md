@@ -106,3 +106,8 @@ herói e hashes](screenshots/west/README.md); reprodução com o servidor local:
 
 Veja o [ADR 0270](adr/0270-verme-da-areia-carniceiro-em-3d.md) para a folha em
 quatro direções, a receita reproduzível e os quadros de preparo.
+
+## Goblin Saqueador da Areia (Sul)
+
+Veja o [ADR 0271](adr/0271-goblin-saqueador-da-areia-em-3d.md) para a escala,
+a caminhada e o efeito de areia preservado.

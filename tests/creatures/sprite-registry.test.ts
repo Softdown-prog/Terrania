@@ -355,3 +355,27 @@ test("Verme da Areia Carniceiro: quatro vistas, ondulação, preparo de escavaç
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Goblin Saqueador: a folha usa quatro vistas e não apaga a nuvem de areia", () => {
+  const spec = CREATURE_SPRITES["sand-goblin"];
+  assert.deepEqual(spec, { sheet: "/creatures/sand-goblin.png", cell: 96, pxPerUnit: 1, footX: 48, footY: 74, shadowRadius: 16, barY: -72, layoutVersion: 2 });
+  setSpriteSheetForTests(spec.sheet, { width: 768, height: 384 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      const rec = new Recorder();
+      let clouds = 0;
+      const original = rec.ctx.createRadialGradient;
+      rec.ctx.createRadialGradient = (...coords) => {
+        if (coords[0] === 20 && coords[1] === -16 && coords[5] === 34) clouds++;
+        return original.apply(rec.ctx, coords);
+      };
+      const view = { kind: "sand-goblin", hp: 20, vertical, facing } as const;
+      renderRegionalCreature(rec.ctx, view, 0, 0, 1);
+      assert.equal(clouds, 0);
+      renderRegionalCreature(rec.ctx, { ...view, casting: .5 }, 0, 0, 1);
+      assert.equal(clouds, 1, "a nuvem do preparo ainda é desenhada");
+      assert.deepEqual(drawnImages("sand-goblin", { ...view, casting: .5 })[0], [576, 96 * row, 96, 96, -48, -74, 96, 96]);
+    }
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(drawnImages("sand-goblin", { vertical: 1 }).length, 0);
+});
