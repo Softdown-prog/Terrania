@@ -101,3 +101,8 @@ Validação do Oeste: 32/32 casos de navegador (desktop/Pixel 5), quatro direç�
 por espécie, caminhada e ambos os preparos naturais. [Capturas reais ao lado do
 herói e hashes](screenshots/west/README.md); reprodução com o servidor local:
 `node scripts/sprites3d/west/capture_game.mjs`.
+
+## Verme da Areia Carniceiro (Sul)
+
+Veja o [ADR 0270](adr/0270-verme-da-areia-carniceiro-em-3d.md) para a folha em
+quatro direções, a receita reproduzível e os quadros de preparo.

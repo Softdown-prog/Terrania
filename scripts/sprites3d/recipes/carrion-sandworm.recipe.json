@@ -1,0 +1,145 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "carrion-sandworm",
+  "region": "south",
+  "adr": "0270",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/carrion_sandworm.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "burrow",
+    "pose": "corpo segmentado segue uma onda da cauda à cabeça; duas poses de preparo abaixam a cabeça"
+  },
+  "stage": {
+    "box": 7.25,
+    "targetZ": 2.05
+  },
+  "render": {
+    "resolution": 444,
+    "samples": 48,
+    "note": "supersample 3×; folha RGBA sem quantização"
+  },
+  "registry": {
+    "cell": 148,
+    "pxPerUnit": 1,
+    "footX": 74,
+    "footY": 111,
+    "shadowRadius": 24,
+    "barY": -95
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 46,
+    "growth": 2.0413793103448277,
+    "rule": "20,4 unidades de jogo por unidade Blender, como na prévia aprovada"
+  },
+  "materials": {
+    "shell": {
+      "kind": "plain",
+      "color": [
+        0.39,
+        0.205,
+        0.096
+      ],
+      "rough": 0.73,
+      "bump": [
+        26,
+        0.34
+      ],
+      "coat": 0.06
+    },
+    "ridge": {
+      "kind": "plain",
+      "color": [
+        0.49,
+        0.293,
+        0.137
+      ],
+      "rough": 0.69,
+      "bump": [
+        44,
+        0.24
+      ]
+    },
+    "valley": {
+      "kind": "plain",
+      "color": [
+        0.149,
+        0.076,
+        0.042
+      ],
+      "rough": 0.82,
+      "bump": [
+        41,
+        0.31
+      ]
+    },
+    "accent": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.119,
+        0.048
+      ],
+      "rough": 0.72,
+      "bump": [
+        52,
+        0.26
+      ]
+    },
+    "fang": {
+      "kind": "plain",
+      "color": [
+        0.78,
+        0.585,
+        0.329
+      ],
+      "rough": 0.42,
+      "bump": [
+        81,
+        0.17
+      ]
+    },
+    "gum": {
+      "kind": "plain",
+      "color": [
+        0.225,
+        0.055,
+        0.045
+      ],
+      "rough": 0.58,
+      "sss": 0.05
+    },
+    "inside": {
+      "kind": "plain",
+      "color": [
+        0.01,
+        0.0028,
+        0.0046
+      ],
+      "rough": 0.92,
+      "spec": 0.03
+    },
+    "lip": {
+      "kind": "plain",
+      "color": [
+        0.4,
+        0.163,
+        0.085
+      ],
+      "rough": 0.58,
+      "bump": [
+        58,
+        0.29
+      ]
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/carrion-sandworm.png",
+    "bytes": 298893,
+    "sha256": "8c75c7a6d8baf3cc1e48092601b14db40fa107c9c760150c0b3dd3fa6d568689",
+    "width": 1184,
+    "height": 592,
+    "bpy": "5.3.0"
+  }
+}

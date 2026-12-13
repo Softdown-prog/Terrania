@@ -338,3 +338,20 @@ test("Abutre Carniceiro: o galho só aparece em repouso, não durante voo ou ras
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Verme da Areia Carniceiro: quatro vistas, ondulação, preparo de escavação e fallback Canvas", () => {
+  const spec = CREATURE_SPRITES["carrion-sandworm"];
+  assert.deepEqual(spec, { sheet: "/creatures/carrion-sandworm.png", cell: 148, pxPerUnit: 1, footX: 74, footY: 111, shadowRadius: 24, barY: -95, layoutVersion: 2 });
+  const draw = (view: Record<string, unknown>) => drawnImages("carrion-sandworm", { hp: 310, ...view });
+  setSpriteSheetForTests(spec.sheet, { width: 1184, height: 592 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        assert.deepEqual(draw({ vertical, facing, ...state })[0], [148 * col, 148 * row, 148, 148, -74, -111, 148, 148]);
+      }
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 1184, height: 444 });
+    assert.equal(draw({ vertical: 1 }).length, 0, "uma folha sem oeste mantém o Canvas");
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});
