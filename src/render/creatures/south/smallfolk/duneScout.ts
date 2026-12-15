@@ -44,10 +44,12 @@ export const scout = (ctx:CanvasRenderingContext2D,c:Palette,t:number):void => {
 };
 
 /** Paleta, anatomia e detalhes visuais desta espécie. */
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { renderWave3Frame } from "../../shared/wave3Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 const CREATURE_PALETTE: Palette = {"base":"#aa8e66","light":"#eed9ab","dark":"#605044","accent":"#d9bb80","eye":"#e5cc91","extra":"#87765d"};
 export function renderDuneScoutCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx,actor,CREATURE_PALETTE,sx,sy,time)) return;
   renderWave3Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,scout);
 }

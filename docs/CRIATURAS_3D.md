@@ -136,3 +136,8 @@ quatro direções e a receita de caminhada e preparo do porrete.
 
 Veja o [ADR 0276](adr/0276-elfo-patrulheiro-do-oasis-em-3d.md) para a folha em
 quatro direções, a escala aprovada e a passada com a lança na mão.
+
+## Pequenino Batedor das Dunas (Sul)
+
+Veja o [ADR 0277](adr/0277-batedor-das-dunas-em-3d.md) para as quatro
+vistas, a caminhada com a funda na mão e o repouso sem animação de ataque.

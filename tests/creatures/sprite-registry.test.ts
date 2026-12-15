@@ -469,3 +469,22 @@ test("Elfo Patrulheiro: repouso separado, passada e preparo nas quatro direçõe
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Batedor das Dunas: repouso separado, passada e reserva de repouso durante o ataque nas quatro direções", () => {
+  const spec = CREATURE_SPRITES["dune-scout"];
+  const draw = (visual: Record<string, unknown>) => drawnImages("dune-scout", { hp: 75, ...visual });
+  assert.equal(spec.cell / spec.pxPerUnit, 108);
+  setSpriteSheetForTests(spec.sheet, { width: 1024, height: 512 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: 0 }, 1], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        const images = draw({ vertical, facing, ...state });
+        assert.equal(images.length, 1);
+        assert.deepEqual(images[0]!.slice(0, 4), [128 * col, 128 * row, 128, 128]);
+      }
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 1024, height: 384 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

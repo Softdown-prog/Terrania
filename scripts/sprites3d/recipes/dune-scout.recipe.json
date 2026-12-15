@@ -1,0 +1,217 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "dune-scout",
+  "region": "south",
+  "adr": "0277",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/dune_scout.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stride",
+    "pose": "Repouso separado, passada curta com balanço da capa e funda solidária à mão; colunas 6 e 7 em repouso"
+  },
+  "stage": {
+    "box": 5.55,
+    "targetZ": 1.77
+  },
+  "render": {
+    "resolution": 384,
+    "samples": 48,
+    "note": "PNG RGBA, supersample 3×"
+  },
+  "registry": {
+    "cell": 128,
+    "pxPerUnit": 1.1851851851851851,
+    "footX": 64,
+    "footY": 100,
+    "shadowRadius": 12,
+    "barY": -64
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 50,
+    "growth": 1.945945945945946,
+    "rule": "108 unidades por célula conforme escala aprovada; altura do corpo comparada ao procedural"
+  },
+  "materials": {
+    "hood": {
+      "kind": "plain",
+      "color": [
+        0.51,
+        0.36,
+        0.188
+      ],
+      "rough": 0.9,
+      "bump": [
+        94,
+        0.2
+      ]
+    },
+    "seam": {
+      "kind": "plain",
+      "color": [
+        0.74,
+        0.54,
+        0.296
+      ],
+      "rough": 0.86
+    },
+    "lining": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.106,
+        0.052
+      ],
+      "rough": 0.85
+    },
+    "cape": {
+      "kind": "plain",
+      "color": [
+        0.253,
+        0.179,
+        0.101
+      ],
+      "rough": 0.92,
+      "bump": [
+        74,
+        0.28
+      ]
+    },
+    "shirt": {
+      "kind": "plain",
+      "color": [
+        0.52,
+        0.413,
+        0.239
+      ],
+      "rough": 0.87,
+      "bump": [
+        100,
+        0.16
+      ]
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.206,
+        0.096,
+        0.05
+      ],
+      "rough": 0.8,
+      "bump": [
+        47,
+        0.24
+      ]
+    },
+    "soft": {
+      "kind": "plain",
+      "color": [
+        0.38,
+        0.206,
+        0.103
+      ],
+      "rough": 0.71,
+      "bump": [
+        61,
+        0.14
+      ]
+    },
+    "sole": {
+      "kind": "plain",
+      "color": [
+        0.076,
+        0.044,
+        0.029
+      ],
+      "rough": 0.91
+    },
+    "brass": {
+      "kind": "plain",
+      "color": [
+        0.52,
+        0.297,
+        0.087
+      ],
+      "rough": 0.53,
+      "metal": 0.42
+    },
+    "teal": {
+      "kind": "plain",
+      "color": [
+        0.082,
+        0.184,
+        0.184
+      ],
+      "rough": 0.82
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.45,
+        0.247,
+        0.143
+      ],
+      "rough": 0.67,
+      "sss": 0.1
+    },
+    "light": {
+      "kind": "plain",
+      "color": [
+        0.53,
+        0.301,
+        0.175
+      ],
+      "rough": 0.67,
+      "sss": 0.07
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.083,
+        0.038,
+        0.023
+      ],
+      "rough": 0.8
+    },
+    "offwhite": {
+      "kind": "plain",
+      "color": [
+        0.66,
+        0.58,
+        0.36
+      ],
+      "rough": 0.62
+    },
+    "black": {
+      "kind": "plain",
+      "color": [
+        0.032,
+        0.021,
+        0.014
+      ],
+      "rough": 0.38
+    },
+    "stone": {
+      "kind": "plain",
+      "color": [
+        0.49,
+        0.442,
+        0.354
+      ],
+      "rough": 0.76,
+      "bump": [
+        45,
+        0.22
+      ]
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/dune-scout.png",
+    "bytes": 129071,
+    "sha256": "de67cecd3e474cd6d193f0edee1d131debec89b36d13fbeac89a0c3323187386",
+    "width": 1024,
+    "height": 512,
+    "bpy": "5.3.0"
+  }
+}
