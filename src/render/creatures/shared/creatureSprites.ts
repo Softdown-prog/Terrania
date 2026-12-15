@@ -89,6 +89,7 @@ export const CREATURE_SPRITES: Readonly<Partial<Record<CreatureKind, CreatureSpr
   "mire-hydra": { sheet: "/creatures/mire-hydra.png", cell: 192, pxPerUnit: 1.67, footX: 96, footY: 126, shadowRadius: 32, barY: -60, layoutVersion: 2 },
   "rotten-marsh-ent": { sheet: "/creatures/rotten-marsh-ent.png", cell: 192, pxPerUnit: 2.2, footX: 96, footY: 162, shadowRadius: 26, barY: -73, layoutVersion: 2 },
   // Leste: folha candidata CH Blender (ADR 0228).
+  "storm-serpent": { sheet: "/creatures/storm-serpent.png", cell: 160, pxPerUnit: 1.55, footX: 80, footY: 110, shadowRadius: 22, barY: -58, layoutVersion: 2, separateIdle: true },
   "coral-crab": { sheet: "/creatures/coral-crab.png", cell: 160, pxPerUnit: 1.5, footX: 80, footY: 106, shadowRadius: 25, barY: -45, layoutVersion: 2 },
   // Oeste completo (ADR 0244): quatro vistas reais produzidas no CH Blender.
   "basalt-golem": { sheet: "/creatures/basalt-golem.png", cell: 240, pxPerUnit: 1.5, footX: 120, footY: 168, shadowRadius: 24, barY: -75, layoutVersion: 2 },

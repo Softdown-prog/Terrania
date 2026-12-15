@@ -141,3 +141,7 @@ quatro direções, a escala aprovada e a passada com a lança na mão.
 
 Veja o [ADR 0277](adr/0277-batedor-das-dunas-em-3d.md) para as quatro
 vistas, a caminhada com a funda na mão e o repouso sem animação de ataque.
+
+## Serpente Abissal da Tempestade (Leste)
+
+A [ADR 0278](adr/0278-serpente-da-tempestade-em-3d.md) registra o repouso e a ondulação em quatro direções reais, com o desenho por código de reserva.

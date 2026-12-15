@@ -1,0 +1,138 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "storm-serpent",
+  "region": "east",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/east/storm_serpent.py",
+    "facing": "-Y",
+    "rootScale": 1.0,
+    "gait": "slither",
+    "pose": "Coluna em S, pescoço erguido, placas de ventre e crista condutora."
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.15
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 48,
+    "reviewFrames": 12,
+    "phaseSamples": [
+      0,
+      0,
+      2,
+      5,
+      7,
+      10
+    ]
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.55,
+    "footX": 80,
+    "footY": 110,
+    "shadowRadius": 22,
+    "barY": -58
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.066,
+        0.119,
+        0.36
+      ],
+      "rough": 0.38,
+      "coat": 0.26,
+      "bump": [
+        78,
+        0.25
+      ]
+    },
+    "belly": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.51,
+        0.53
+      ],
+      "rough": 0.47,
+      "coat": 0.12
+    },
+    "sapphire": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.29,
+        0.48
+      ],
+      "rough": 0.39,
+      "coat": 0.19
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.026,
+        0.036,
+        0.111
+      ],
+      "rough": 0.47
+    },
+    "purple": {
+      "kind": "plain",
+      "color": [
+        0.38,
+        0.105,
+        0.48
+      ],
+      "rough": 0.28,
+      "metal": 0.12
+    },
+    "ice": {
+      "kind": "plain",
+      "color": [
+        0.14,
+        0.62,
+        0.78
+      ],
+      "rough": 0.24,
+      "metal": 0.15
+    },
+    "fang": {
+      "kind": "plain",
+      "color": [
+        0.75,
+        0.78,
+        0.64
+      ],
+      "rough": 0.55
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.63,
+        0.075
+      ],
+      "strength": 0.45
+    }
+  },
+  "adr": "0278",
+  "scale": {
+    "oldDrawingWidthUnits": 70,
+    "growth": 1.911589008363202,
+    "rule": "Largura do perfil aproximada aos 70 px do desenho 2D; escala da prévia sobre areia da costa."
+  },
+  "lessons": [
+    "Aumentar o pescoço destacou a cabeça de frente. As quatro direções usam a mesma onda, cada qual com render independente."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/storm-serpent.png",
+    "bytes": 180499,
+    "sha256": "345cd43649f045c9269e22252ba8079af662198f93eec1e750b3a36833f4e40a",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

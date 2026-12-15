@@ -2,6 +2,7 @@
 import type { ColorRamp } from "../../shared/regionalGeometry.ts";
 import { organic, shard, headEyes, OUTLINE, GLINT } from "../../shared/regionalGeometry.ts";
 import { ellipse, rgba } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
 import { renderRegionalFrame } from "../../shared/regionalFrame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 
@@ -69,6 +70,7 @@ export const drawSerpent = (ctx:CanvasRenderingContext2D,c:ColorRamp,time:number
 const CREATURE_PALETTE: ColorRamp = {"base":"#4653ac","light":"#79d1de","dark":"#302656","accent":"#d37ad8","eye":"#fce46f"};
 export function renderStormSerpentCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) return;
   renderRegionalFrame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>drawSerpent(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }
