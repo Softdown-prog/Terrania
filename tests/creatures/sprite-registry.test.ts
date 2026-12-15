@@ -507,3 +507,27 @@ test("Serpente da Tempestade: repouso separado, passada e reserva de repouso dur
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Polvo Abissal: repouso separado, movimento dos braços e tinta de preparo nas quatro direções", () => {
+  const spec = CREATURE_SPRITES["abyssal-octopus"];
+  const draw = (visual: Record<string, unknown>) => drawnImages("abyssal-octopus", { hp: 275, ...visual });
+  assert.equal(spec.cell / spec.pxPerUnit, 160 / 1.55);
+  setSpriteSheetForTests(spec.sheet, { width: 1280, height: 640 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: 0 }, 1], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        const images = draw({ vertical, facing, ...state });
+        assert.equal(images.length, 1);
+        assert.deepEqual(images[0]!.slice(0, 4), [160 * col, 160 * row, 160, 160]);
+      }
+    }
+    const idle = new Recorder(), cast = new Recorder();
+    renderRegionalCreature(idle.ctx,{kind:"abyssal-octopus",hp:275},0,0,0);
+    renderRegionalCreature(cast.ctx,{kind:"abyssal-octopus",hp:275,casting:.5},0,0,0);
+    assert.ok(cast.metrics().gradients > idle.metrics().gradients, "a nuvem de tinta também aparece sobre o sprite");
+    assert.equal(cast.metrics().saves, cast.metrics().restores);
+    setSpriteSheetForTests(spec.sheet, { width: 1280, height: 480 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

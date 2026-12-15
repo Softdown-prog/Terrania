@@ -145,3 +145,7 @@ vistas, a caminhada com a funda na mão e o repouso sem animação de ataque.
 ## Serpente Abissal da Tempestade (Leste)
 
 A [ADR 0278](adr/0278-serpente-da-tempestade-em-3d.md) registra o repouso e a ondulação em quatro direções reais, com o desenho por código de reserva.
+
+## Polvo Abissal dos Recifes (Leste)
+
+A [ADR 0279](adr/0279-polvo-abissal-em-3d.md) registra a animação dos oito braços em quatro direções, com a nuvem de tinta aplicada no Canvas durante o preparo.

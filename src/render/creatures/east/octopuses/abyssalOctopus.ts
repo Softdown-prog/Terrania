@@ -4,7 +4,9 @@
  */
 import type { Ramp } from "../../shared/wave2Geometry.ts";
 import { mass, eye, crystal, etched, EDGE } from "../../shared/wave2Geometry.ts";
-import { ellipse, rgba, TAU } from "../../../draw.ts";
+import { clamp01, ellipse, rgba, TAU } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import { monsterPose } from "../../../monsterMotion.ts";
 import { renderWave2Frame } from "../../shared/wave2Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 
@@ -74,17 +76,21 @@ export const octopus=(ctx:CanvasRenderingContext2D,c:Ramp,time:number,
   // Sifão lateral e tinta, visíveis só quando a habilidade se prepara.
   ellipse(ctx,14,-14,4.2,3.6,c.dark,-.35);
   ellipse(ctx,14.6,-14.3,2.3,1.8,c.accent,-.35);
-  if(ink>.01){
-    const cloud=ctx.createRadialGradient(21,-15,0,21,-15,19);
-    cloud.addColorStop(0,rgba(c.dark,.57*ink));
-    cloud.addColorStop(1,rgba(c.dark,0));
-    ellipse(ctx,21,-15,19,14,cloud);
-    for(let i=0;i<13;i++){
-      const x=19+i*2.5+Math.sin(time*1.8+i)*2.2;
-      const y=-16+Math.sin(i*2.3+time)*7;
-      ellipse(ctx,x,y,1+i%4*.6,1+i%2*.4,
-        rgba(i%3?c.dark:c.accent,ink*(1-i/15)*.83));
-    }
+  paintInk(ctx,c,time,ink);
+};
+
+/** A mesma nuvem de preparo é desenhada sobre a folha 3D e no Canvas de reserva. */
+const paintInk=(ctx:CanvasRenderingContext2D,c:Ramp,time:number,ink:number):void=>{
+  if(ink<=.01)return;
+  const cloud=ctx.createRadialGradient(21,-15,0,21,-15,19);
+  cloud.addColorStop(0,rgba(c.dark,.57*ink));
+  cloud.addColorStop(1,rgba(c.dark,0));
+  ellipse(ctx,21,-15,19,14,cloud);
+  for(let i=0;i<13;i++){
+    const x=19+i*2.5+Math.sin(time*1.8+i)*2.2;
+    const y=-16+Math.sin(i*2.3+time)*7;
+    ellipse(ctx,x,y,1+i%4*.6,1+i%2*.4,
+      rgba(i%3?c.dark:c.accent,ink*(1-i/15)*.83));
   }
 };
 const CREATURE_PALETTE:Ramp={
@@ -92,6 +98,19 @@ const CREATURE_PALETTE:Ramp={
 };
 export function renderAbyssalOctopusCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) {
+    const ink = clamp01(actor.casting ?? 0);
+    if (ink > .01) {
+      const pose = monsterPose(actor,time);
+      ctx.save();
+      ctx.translate(sx + pose.sway, sy + pose.lift);
+      ctx.rotate(pose.tilt);
+      ctx.scale(pose.stretchX, pose.stretchY);
+      paintInk(ctx,CREATURE_PALETTE,time,ink);
+      ctx.restore();
+    }
+    return;
+  }
   renderWave2Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>octopus(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }

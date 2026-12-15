@@ -1,0 +1,164 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "abyssal-octopus",
+  "region": "east",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/east/abyssal_octopus.py",
+    "facing": "-Y",
+    "gait": "float",
+    "rootScale": 1,
+    "pose": "Oito braços flexíveis alternam o movimento. As colunas de preparo preservam o repouso e recebem a tinta do Canvas."
+  },
+  "stage": {
+    "box": 5.4,
+    "targetZ": 1.0
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 40,
+    "reviewFrames": 12,
+    "phaseSamples": [
+      0,
+      0,
+      2,
+      5,
+      7,
+      10
+    ]
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.55,
+    "footX": 80,
+    "footY": 106,
+    "shadowRadius": 24,
+    "barY": -63
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.24,
+        0.095,
+        0.385
+      ],
+      "rough": 0.48,
+      "coat": 0.1,
+      "bump": [
+        48,
+        0.3
+      ]
+    },
+    "violet": {
+      "kind": "plain",
+      "color": [
+        0.15,
+        0.068,
+        0.3
+      ],
+      "rough": 0.42,
+      "coat": 0.17
+    },
+    "fin": {
+      "kind": "plain",
+      "color": [
+        0.35,
+        0.125,
+        0.43
+      ],
+      "rough": 0.46,
+      "bump": [
+        80,
+        0.13
+      ]
+    },
+    "seam": {
+      "kind": "plain",
+      "color": [
+        0.075,
+        0.058,
+        0.18
+      ],
+      "rough": 0.52
+    },
+    "spot": {
+      "kind": "plain",
+      "color": [
+        0.03,
+        0.47,
+        0.43
+      ],
+      "rough": 0.41,
+      "emit": [
+        0.016,
+        0.21,
+        0.16
+      ],
+      "emit_s": 0.18
+    },
+    "mint": {
+      "kind": "plain",
+      "color": [
+        0.23,
+        0.64,
+        0.5
+      ],
+      "rough": 0.42
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.63,
+        0.11
+      ],
+      "strength": 0.48
+    },
+    "pupil": {
+      "kind": "plain",
+      "color": [
+        0.021,
+        0.013,
+        0.036
+      ],
+      "rough": 0.41
+    },
+    "glint": {
+      "kind": "plain",
+      "color": [
+        0.85,
+        0.92,
+        0.88
+      ],
+      "rough": 0.3
+    },
+    "crest": {
+      "kind": "plain",
+      "color": [
+        0.19,
+        0.36,
+        0.53
+      ],
+      "rough": 0.43,
+      "metal": 0.12
+    }
+  },
+  "adr": "0279",
+  "scale": {
+    "oldDrawingWidthUnits": 88,
+    "growth": 1.911589008363202,
+    "rule": "Escala da prancha aprovada com o Cavaleiro na areia da costa."
+  },
+  "lessons": [
+    "Ventosas com rebaixo e duas fileiras acompanham o braço; as quatro vistas preservam a assimetria dos tentáculos."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/abyssal-octopus.png",
+    "bytes": 269813,
+    "sha256": "a085d260e4ece43cbd6f3df6244ab0d4c8cbe15013a306a4e865f98e51ff6a27",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

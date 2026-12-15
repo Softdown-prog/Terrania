@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (243)
+## Todos os arquivos deste módulo (245)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -70,6 +70,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/cave_bat.py`](../../scripts/sprites3d/cave_bat.py)
 - [`scripts/sprites3d/check_sheet.py`](../../scripts/sprites3d/check_sheet.py)
 - [`scripts/sprites3d/dump-loot-looks.mts`](../../scripts/sprites3d/dump-loot-looks.mts)
+- [`scripts/sprites3d/east/abyssal_octopus.py`](../../scripts/sprites3d/east/abyssal_octopus.py)
 - [`scripts/sprites3d/east/coral_crab.py`](../../scripts/sprites3d/east/coral_crab.py)
 - [`scripts/sprites3d/east/storm_serpent.py`](../../scripts/sprites3d/east/storm_serpent.py)
 - [`scripts/sprites3d/elder_cave_ent.py`](../../scripts/sprites3d/elder_cave_ent.py)
@@ -157,6 +158,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/npcs/roster.json`](../../scripts/sprites3d/npcs/roster.json)
 - [`scripts/sprites3d/poison_scout_toad.py`](../../scripts/sprites3d/poison_scout_toad.py)
 - [`scripts/sprites3d/preview.mjs`](../../scripts/sprites3d/preview.mjs)
+- [`scripts/sprites3d/recipes/abyssal-octopus.recipe.json`](../../scripts/sprites3d/recipes/abyssal-octopus.recipe.json)
 - [`scripts/sprites3d/recipes/arctic-fox.recipe.json`](../../scripts/sprites3d/recipes/arctic-fox.recipe.json)
 - [`scripts/sprites3d/recipes/basalt-golem.recipe.json`](../../scripts/sprites3d/recipes/basalt-golem.recipe.json)
 - [`scripts/sprites3d/recipes/blizzard-crow.recipe.json`](../../scripts/sprites3d/recipes/blizzard-crow.recipe.json)
