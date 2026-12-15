@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (237)
+## Todos os arquivos deste módulo (239)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -193,6 +193,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/mist-specter.recipe.json`](../../scripts/sprites3d/recipes/mist-specter.recipe.json)
 - [`scripts/sprites3d/recipes/moss-slime.recipe.json`](../../scripts/sprites3d/recipes/moss-slime.recipe.json)
 - [`scripts/sprites3d/recipes/mountain-ghost.recipe.json`](../../scripts/sprites3d/recipes/mountain-ghost.recipe.json)
+- [`scripts/sprites3d/recipes/oasis-elf.recipe.json`](../../scripts/sprites3d/recipes/oasis-elf.recipe.json)
 - [`scripts/sprites3d/recipes/poison-scout-toad.recipe.json`](../../scripts/sprites3d/recipes/poison-scout-toad.recipe.json)
 - [`scripts/sprites3d/recipes/root-beetle.recipe.json`](../../scripts/sprites3d/recipes/root-beetle.recipe.json)
 - [`scripts/sprites3d/recipes/root-spider.recipe.json`](../../scripts/sprites3d/recipes/root-spider.recipe.json)
@@ -232,6 +233,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/south/dune_scorpion.py`](../../scripts/sprites3d/south/dune_scorpion.py)
 - [`scripts/sprites3d/south/horned_viper.py`](../../scripts/sprites3d/south/horned_viper.py)
 - [`scripts/sprites3d/south/mirage_imp.py`](../../scripts/sprites3d/south/mirage_imp.py)
+- [`scripts/sprites3d/south/oasis_elf.py`](../../scripts/sprites3d/south/oasis_elf.py)
 - [`scripts/sprites3d/south/sand_beetle.py`](../../scripts/sprites3d/south/sand_beetle.py)
 - [`scripts/sprites3d/south/sand_goblin.py`](../../scripts/sprites3d/south/sand_goblin.py)
 - [`scripts/sprites3d/south/solar_scarab.py`](../../scripts/sprites3d/south/solar_scarab.py)

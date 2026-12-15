@@ -131,3 +131,8 @@ tripés alternados e a receita do escaravelho de carapaça dourada.
 
 Veja o [ADR 0275](adr/0275-orc-nomade-do-deserto-em-3d.md) para a folha em
 quatro direções e a receita de caminhada e preparo do porrete.
+
+## Elfo Patrulheiro do Oásis (Sul)
+
+Veja o [ADR 0276](adr/0276-elfo-patrulheiro-do-oasis-em-3d.md) para a folha em
+quatro direções, a escala aprovada e a passada com a lança na mão.

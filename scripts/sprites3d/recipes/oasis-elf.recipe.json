@@ -1,0 +1,191 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "oasis-elf",
+  "region": "south",
+  "adr": "0276",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/south/oasis_elf.py",
+    "facing": "-Y",
+    "rootScale": 1,
+    "gait": "stride",
+    "pose": "Repouso, passada com pés apoiados, lança solidária à mão e dois preparos"
+  },
+  "stage": {
+    "box": 6.55,
+    "targetZ": 2.45
+  },
+  "render": {
+    "resolution": 432,
+    "samples": 48,
+    "note": "PNG RGBA, supersample 3×"
+  },
+  "registry": {
+    "cell": 144,
+    "pxPerUnit": 1.2,
+    "footX": 72,
+    "footY": 120,
+    "shadowRadius": 14,
+    "barY": -80
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 68,
+    "growth": 1.83206106870229,
+    "rule": "120 unidades por célula, preservando a altura do corpo do procedural e a prévia aprovada"
+  },
+  "materials": {
+    "linen": {
+      "kind": "plain",
+      "color": [
+        0.68,
+        0.56,
+        0.37
+      ],
+      "rough": 0.84,
+      "bump": [
+        93,
+        0.14
+      ]
+    },
+    "ivory": {
+      "kind": "plain",
+      "color": [
+        0.83,
+        0.74,
+        0.57
+      ],
+      "rough": 0.84,
+      "bump": [
+        105,
+        0.14
+      ]
+    },
+    "fold": {
+      "kind": "plain",
+      "color": [
+        0.45,
+        0.345,
+        0.211
+      ],
+      "rough": 0.91,
+      "bump": [
+        92,
+        0.14
+      ]
+    },
+    "gold": {
+      "kind": "plain",
+      "color": [
+        0.54,
+        0.327,
+        0.102
+      ],
+      "metal": 0.41,
+      "rough": 0.54
+    },
+    "indigo": {
+      "kind": "plain",
+      "color": [
+        0.068,
+        0.213,
+        0.215
+      ],
+      "rough": 0.85,
+      "bump": [
+        79,
+        0.16
+      ]
+    },
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.47,
+        0.278,
+        0.163
+      ],
+      "rough": 0.65,
+      "sss": 0.1
+    },
+    "ear": {
+      "kind": "plain",
+      "color": [
+        0.4,
+        0.203,
+        0.121
+      ],
+      "rough": 0.74
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.063,
+        0.036,
+        0.019
+      ],
+      "rough": 0.8
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.215,
+        0.11,
+        0.046
+      ],
+      "rough": 0.8,
+      "bump": [
+        52,
+        0.18
+      ]
+    },
+    "wood": {
+      "kind": "plain",
+      "color": [
+        0.3,
+        0.145,
+        0.06
+      ],
+      "rough": 0.72,
+      "bump": [
+        65,
+        0.12
+      ]
+    },
+    "iron": {
+      "kind": "plain",
+      "color": [
+        0.48,
+        0.54,
+        0.54
+      ],
+      "rough": 0.35,
+      "metal": 0.68
+    },
+    "edge": {
+      "kind": "plain",
+      "color": [
+        0.75,
+        0.79,
+        0.75
+      ],
+      "rough": 0.27,
+      "metal": 0.52
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.32,
+        0.47,
+        0.26
+      ],
+      "rough": 0.42
+    }
+  },
+  "outputs": {
+    "sheet": "public/creatures/oasis-elf.png",
+    "bytes": 194791,
+    "sha256": "8e95bd582637f1525561ec085e43641b87e00fd5e6ea78cfb1976117e0f743c4",
+    "width": 1152,
+    "height": 576,
+    "bpy": "5.3.0"
+  }
+}
