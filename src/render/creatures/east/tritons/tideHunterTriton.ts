@@ -4,7 +4,10 @@
  */
 import type { Ramp } from "../../shared/wave2Geometry.ts";
 import { mass, eye, joint, crystal, etched, EDGE } from "../../shared/wave2Geometry.ts";
-import { ellipse, rgba } from "../../../draw.ts";
+import { clamp01, ellipse, rgba } from "../../../draw.ts";
+import { renderSpriteCreature } from "../../shared/creatureSprites.ts";
+import { monsterPose } from "../../../monsterMotion.ts";
+import { spriteCell } from "../../../sprites/spriteCell.ts";
 import { renderWave2Frame } from "../../shared/wave2Frame.ts";
 import type { RegionalCreatureVisual } from "../../../regionalCreatures.ts";
 
@@ -94,21 +97,40 @@ export const triton=(ctx:CanvasRenderingContext2D,c:Ramp,time:number,
     crystal(ctx,hx,-71-raise,3,10,c.light,c.accent);
   }
   etched(ctx,c,12,0,-35,10,14);
-  if(strike>.02){
-    // Corrente eléctrica concentrada no tridente, não em qualquer objeto.
-    for(let k=0;k<9;k++){
-      const x=-29-tilt+Math.sin(time*2+k*1.6)*9;
-      const y=-81-raise-k*2;
-      ellipse(ctx,x,y,1+k%3*.35,.75,rgba(k%2?c.accent:c.light,
-        strike*(1-k/10)*.85));
-    }
-  }
+  if(strike>.02)paintTidalSparks(ctx,c,time,strike,-29-tilt,-81-raise);
 };
+
+const paintTidalSparks=(ctx:CanvasRenderingContext2D,c:Ramp,time:number,strike:number,ox:number,oy:number):void=>{
+  for(let k=0;k<9;k++){
+    const x=ox+Math.sin(time*2+k*1.6)*9;
+    const y=oy-k*2;
+    ellipse(ctx,x,y,1+k%3*.35,.75,rgba(k%2?c.accent:c.light,
+      strike*(1-k/10)*.85));
+  }
+
+};
+// Ponta na pose 0, projetada pela câmera do Blender: sul, norte, leste, oeste.
+const TRIDENT_TIPS = [[-15.1,-57.3],[15.1,-69.8],[13.3,-56.5],[-13.3,-70.7]] as const;
 const CREATURE_PALETTE:Ramp={
   base:"#349b93",dark:"#27516f",light:"#8be6c7",accent:"#82bdef",eyes:"#ffe17c",
 };
 export function renderTideHunterTritonCreature(ctx:CanvasRenderingContext2D,actor:RegionalCreatureVisual,
   sx:number,sy:number,time=0):void {
+  if (renderSpriteCreature(ctx, actor, CREATURE_PALETTE, sx, sy, time)) {
+    const strike = clamp01(actor.casting ?? 0);
+    if (strike > .05) {
+      const cast = spriteCell({ phase: 0, moving: 0, bite: strike }, actor.vertical, actor.facing, 2);
+      const [x,y] = TRIDENT_TIPS[cast.row]!;
+      const pose = monsterPose(actor,time);
+      ctx.save();
+      ctx.translate(sx + pose.sway, sy + pose.lift);
+      ctx.rotate(pose.tilt);
+      ctx.scale(pose.stretchX, pose.stretchY);
+      paintTidalSparks(ctx,CREATURE_PALETTE,time,strike,x,y);
+      ctx.restore();
+    }
+    return;
+  }
   renderWave2Frame(ctx,actor,sx,sy,time,CREATURE_PALETTE,
     (surface,colors,t)=>triton(surface,colors,t,actor.motionPhase??0,actor.moving??0,actor.casting??0));
 }

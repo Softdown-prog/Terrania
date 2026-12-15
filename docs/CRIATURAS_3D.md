@@ -149,3 +149,7 @@ A [ADR 0278](adr/0278-serpente-da-tempestade-em-3d.md) registra o repouso e a on
 ## Polvo Abissal dos Recifes (Leste)
 
 A [ADR 0279](adr/0279-polvo-abissal-em-3d.md) registra a animação dos oito braços em quatro direções, com a nuvem de tinta aplicada no Canvas durante o preparo.
+
+## Tritão Caçador das Marés (Leste)
+
+A [ADR 0280](adr/0280-tritao-cacador-das-mares-em-3d.md) registra as quatro vistas da cauda animada e o preparo elétrico ancorado no tridente.

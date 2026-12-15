@@ -531,3 +531,38 @@ test("Polvo Abissal: repouso separado, movimento dos braços e tinta de preparo 
   } finally { setSpriteSheetForTests(spec.sheet, null); }
   assert.equal(draw({ vertical: 1 }).length, 0);
 });
+
+test("Tritão Caçador: repouso separado, cauda animada e faíscas de preparo nas quatro direções", () => {
+  const spec = CREATURE_SPRITES["tide-hunter-triton"];
+  const draw = (visual: Record<string, unknown>) => drawnImages("tide-hunter-triton", { hp: 250, ...visual });
+  assert.equal(spec.cell / spec.pxPerUnit, 160 / 1.35);
+  setSpriteSheetForTests(spec.sheet, { width: 1280, height: 640 });
+  try {
+    for (const [vertical, facing, row] of [[1, 1, 0], [-1, 1, 1], [0, 1, 2], [0, -1, 3]] as const) {
+      for (const [state, col] of [[{}, 0], [{ moving: 1, motionPhase: 0 }, 1], [{ moving: 1, motionPhase: Math.PI }, 3], [{ casting: .5 }, 6], [{ casting: 1 }, 7]] as const) {
+        const images = draw({ vertical, facing, ...state });
+        assert.equal(images.length, 1);
+        assert.deepEqual(images[0]!.slice(0, 4), [160 * col, 160 * row, 160, 160]);
+      }
+    }
+    for (const [vertical, facing, tipX] of [[1, 1, -15.1], [-1, 1, 15.1], [0, 1, 13.3], [0, -1, -13.3]] as const) {
+      const idle = new Recorder(), cast = new Recorder();
+      const xs: number[] = [];
+      const ctx = new Proxy(cast.ctx, { get(target, prop: keyof CanvasRenderingContext2D) {
+        if (prop === "ellipse") return (...args: Parameters<CanvasRenderingContext2D["ellipse"]>) => {
+          xs.push(args[0]);
+          target.ellipse(...args);
+        };
+        return target[prop];
+      } });
+      renderRegionalCreature(idle.ctx,{kind:"tide-hunter-triton",hp:250,vertical,facing},0,0,0);
+      renderRegionalCreature(ctx,{kind:"tide-hunter-triton",hp:250,vertical,facing,casting:.5},0,0,0);
+      assert.ok(cast.metrics().fills >= idle.metrics().fills + 9);
+      assert.equal(xs.at(-9),tipX,"primeira faísca ancorada no tridente dessa direção");
+      assert.equal(cast.metrics().saves, cast.metrics().restores);
+    }
+    setSpriteSheetForTests(spec.sheet, { width: 1280, height: 480 });
+    assert.equal(draw({ vertical: 1 }).length, 0);
+  } finally { setSpriteSheetForTests(spec.sheet, null); }
+  assert.equal(draw({ vertical: 1 }).length, 0);
+});

@@ -178,12 +178,19 @@ test("a barra de vida do sprite sobe até a cabeça do gigante (y = barY) e a so
   assert.ok(moves.some(([, y]) => y === -66), "o desenho de reserva usa a barra de sempre");
 });
 
+test("todas as espécies regionais têm folha registrada", () => {
+  assert.deepEqual(REGIONAL_CREATURE_KINDS.filter(kind => !(kind in CREATURE_SPRITES)), []);
+});
+
 test("espécie sem folha no registro continua com o desenho dela, mesmo havendo folha carregada de outra", () => {
+  const NO_SHEET = "tide-hunter-triton";
+  const registry = CREATURE_SPRITES as Partial<Record<typeof NO_SHEET, NonNullable<typeof CREATURE_SPRITES[typeof NO_SHEET]>>>;
+  const saved = registry[NO_SHEET];
+  assert.ok(saved, "o Tritão já tem folha em produção");
+  // Toda espécie regional já tem folha. Simula a ausência sem perder a cobertura do fallback.
+  delete registry[NO_SHEET];
   setSpriteSheetForTests(SHEET_URL, fakeSheet);
   try {
-    // Uma espécie que ainda não ganhou folha (os lotes do Norte já cobrem o Norte inteiro; usa a primeira das outras regiões).
-    const NO_SHEET = REGIONAL_CREATURE_KINDS.find(k => !(k in CREATURE_SPRITES));
-    assert.ok(NO_SHEET, "alguma espécie ainda sem folha para o teste");
     assert.equal(CREATURE_SPRITES[NO_SHEET], undefined);
     const s = spy() as unknown as { r: Recorder; images: number[][] };
     renderRegionalCreature(s.r.ctx, { kind: NO_SHEET, hp: 100, id: "b", motionPhase: 0, moving: 0 }, 0, 0, 1);
@@ -194,7 +201,7 @@ test("espécie sem folha no registro continua com o desenho dela, mesmo havendo 
     assert.equal(direct.images.length, 0);
     assert.equal(renderSpriteCreature(direct.r.ctx, actor(), CREATURE_PALETTE, 0, 0, 1), true, "com registro e folha: pinta e devolve true");
     assert.equal(direct.images.length, 1);
-  } finally { setSpriteSheetForTests(SHEET_URL, null); }
+  } finally { registry[NO_SHEET] = saved; setSpriteSheetForTests(SHEET_URL, null); }
 });
 
 test("sem a folha (carregando, falha de rede, testes) o desenho por código aparece, igual ao de antes: nenhum drawImage e muitas camadas", () => {

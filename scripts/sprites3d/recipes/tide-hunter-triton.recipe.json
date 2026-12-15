@@ -1,0 +1,176 @@
+{
+  "contract": "TERRANIA_CREATURE_RECIPE_V1",
+  "assetId": "tide-hunter-triton",
+  "region": "east",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "model": {
+    "script": "scripts/sprites3d/east/tide_hunter_triton.py",
+    "facing": "-Y",
+    "gait": "swim",
+    "rootScale": 1,
+    "pose": "Cauda ondulante e tridente preso à mão; as duas colunas de preparo preservam a pose de repouso."
+  },
+  "stage": {
+    "box": 6.5,
+    "targetZ": 1.95
+  },
+  "render": {
+    "resolution": 480,
+    "samples": 48,
+    "reviewFrames": 12,
+    "phaseSamples": [
+      0,
+      0,
+      2,
+      5,
+      7,
+      10
+    ]
+  },
+  "registry": {
+    "cell": 160,
+    "pxPerUnit": 1.35,
+    "footX": 80,
+    "footY": 122,
+    "shadowRadius": 21,
+    "barY": -79
+  },
+  "materials": {
+    "skin": {
+      "kind": "plain",
+      "color": [
+        0.052,
+        0.39,
+        0.31
+      ],
+      "rough": 0.43,
+      "coat": 0.12,
+      "bump": [
+        66,
+        0.18
+      ]
+    },
+    "dark": {
+      "kind": "plain",
+      "color": [
+        0.029,
+        0.095,
+        0.15
+      ],
+      "rough": 0.49
+    },
+    "scale": {
+      "kind": "plain",
+      "color": [
+        0.075,
+        0.24,
+        0.36
+      ],
+      "rough": 0.36,
+      "metal": 0.18
+    },
+    "lapis": {
+      "kind": "plain",
+      "color": [
+        0.04,
+        0.14,
+        0.32
+      ],
+      "rough": 0.39,
+      "metal": 0.23
+    },
+    "sage": {
+      "kind": "plain",
+      "color": [
+        0.24,
+        0.58,
+        0.45
+      ],
+      "rough": 0.55
+    },
+    "shell": {
+      "kind": "plain",
+      "color": [
+        0.72,
+        0.54,
+        0.34
+      ],
+      "rough": 0.51
+    },
+    "fin": {
+      "kind": "plain",
+      "color": [
+        0.05,
+        0.35,
+        0.55
+      ],
+      "rough": 0.41,
+      "coat": 0.13
+    },
+    "finrib": {
+      "kind": "plain",
+      "color": [
+        0.27,
+        0.61,
+        0.73
+      ],
+      "rough": 0.47
+    },
+    "shaft": {
+      "kind": "plain",
+      "color": [
+        0.07,
+        0.25,
+        0.25
+      ],
+      "rough": 0.38,
+      "metal": 0.3
+    },
+    "metal": {
+      "kind": "plain",
+      "color": [
+        0.35,
+        0.68,
+        0.72
+      ],
+      "rough": 0.29,
+      "metal": 0.35
+    },
+    "crystal": {
+      "kind": "plain",
+      "color": [
+        0.11,
+        0.61,
+        0.74
+      ],
+      "rough": 0.29,
+      "metal": 0.21
+    },
+    "eye": {
+      "kind": "glow",
+      "color": [
+        1.0,
+        0.67,
+        0.15
+      ],
+      "strength": 0.42
+    }
+  },
+  "adr": "0280",
+  "scale": {
+    "oldDrawingWidthUnits": 80,
+    "growth": 1.8233618233618232,
+    "rule": "Escala da prancha aprovada com o Cavaleiro. O corpo 3D é mais estreito na frente e o perfil mostra a cauda inteira."
+  },
+  "lessons": [
+    "A mão e o tridente usam o mesmo pivô; a ponta é projetada nas quatro vistas para ancorar a corrente do preparo."
+  ],
+  "outputs": {
+    "sheet": "public/creatures/tide-hunter-triton.png",
+    "bytes": 204203,
+    "sha256": "e360d7c4ebe83bce9983bcc0f34c97bc020f65327b198bdff98f05b5d95f635c",
+    "width": 1280,
+    "height": 640,
+    "bpy": "5.3.0"
+  }
+}

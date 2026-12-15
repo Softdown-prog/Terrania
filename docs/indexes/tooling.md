@@ -17,7 +17,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (245)
+## Todos os arquivos deste módulo (247)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
@@ -73,6 +73,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/east/abyssal_octopus.py`](../../scripts/sprites3d/east/abyssal_octopus.py)
 - [`scripts/sprites3d/east/coral_crab.py`](../../scripts/sprites3d/east/coral_crab.py)
 - [`scripts/sprites3d/east/storm_serpent.py`](../../scripts/sprites3d/east/storm_serpent.py)
+- [`scripts/sprites3d/east/tide_hunter_triton.py`](../../scripts/sprites3d/east/tide_hunter_triton.py)
 - [`scripts/sprites3d/elder_cave_ent.py`](../../scripts/sprites3d/elder_cave_ent.py)
 - [`scripts/sprites3d/eskimo_hunter.py`](../../scripts/sprites3d/eskimo_hunter.py)
 - [`scripts/sprites3d/eskimo_shaman.py`](../../scripts/sprites3d/eskimo_shaman.py)
@@ -214,6 +215,7 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/recipes/solar-scarab.recipe.json`](../../scripts/sprites3d/recipes/solar-scarab.recipe.json)
 - [`scripts/sprites3d/recipes/storm-serpent.recipe.json`](../../scripts/sprites3d/recipes/storm-serpent.recipe.json)
 - [`scripts/sprites3d/recipes/summit-griffin.recipe.json`](../../scripts/sprites3d/recipes/summit-griffin.recipe.json)
+- [`scripts/sprites3d/recipes/tide-hunter-triton.recipe.json`](../../scripts/sprites3d/recipes/tide-hunter-triton.recipe.json)
 - [`scripts/sprites3d/recipes/tundra-mammoth.recipe.json`](../../scripts/sprites3d/recipes/tundra-mammoth.recipe.json)
 - [`scripts/sprites3d/recipes/vine-snake.recipe.json`](../../scripts/sprites3d/recipes/vine-snake.recipe.json)
 - [`scripts/sprites3d/recipes/walking-mushroom.recipe.json`](../../scripts/sprites3d/recipes/walking-mushroom.recipe.json)
