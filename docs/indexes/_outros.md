@@ -688,6 +688,7 @@
 - [`public/mounts/fire-lion.png`](../../public/mounts/fire-lion.png)
 - [`public/mounts/imperial-elk.png`](../../public/mounts/imperial-elk.png)
 - [`public/mounts/mountain-goat.png`](../../public/mounts/mountain-goat.png)
+- [`public/mounts/sand-basilisk.png`](../../public/mounts/sand-basilisk.png)
 - [`public/mounts/warhorse.png`](../../public/mounts/warhorse.png)
 - [`public/robots.txt`](../../public/robots.txt)
 - [`public/scenery/broadleaf-3d.png`](../../public/scenery/broadleaf-3d.png)

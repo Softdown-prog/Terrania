@@ -322,3 +322,11 @@ Atlas public/mounts/fire-lion.png, RGBA 2912 × 1792, 2000719 bytes em PNG, 2087
 A ficha, a doma, a velocidade, o ataque e a Crina Ardente não mudaram.
 O visual procedural continua como reserva quando o atlas não pode ser usado.
 O manifesto, a geometria, os soquetes e o aceite estão em scripts/sprites3d/mounts/.
+
+
+## Lagarto das Areias: caminhada pré-renderizada
+
+Atlas RGBA de 3328 × 2048 (1.272.021 bytes), renderizado na VPS: 104
+quadros, com repouso e doze fases por direção. O Cavaleiro continua
+em camada separada, calibrado pela sela. Sem alteração de ficha, doma
+ou habilidades; o desenho procedural permanece como reserva.
