@@ -115,7 +115,7 @@ test("a ligação do HUD e da tela: espaços, nomes e peças da vocação, ícon
   for (const slot of ["head", "neck", "chest", "legs", "ring", "weapon", "shield", "feet"]) assert.match(css, new RegExp(`mage-grid \\.equipment-slot\\[data-equipment-slot="${slot}"\\]`), slot);
   for (const id of ["mage-hat", "mage-robe", "mage-trousers", "mage-boots", "mage-book"]) { assert.ok(icons.includes(`'${id}'`), id + " no tipo"); assert.ok(icons.includes(`@case ('${id}')`), id + " tem o desenho"); }
   assert.match(icons, /head: 'mage-hat', chest: 'mage-robe', legs: 'mage-trousers', feet: 'mage-boots', shield: 'mage-book'/);
-  assert.match(read("server/src/db/catalog.ts"), /filter\(\(\[id\]\)=>gearHeroClass\(id as GearId\)==='knight'\)/, "o catálogo do mercado segue só com o kit do Cavaleiro");
+  assert.match(read("src/net/gameCatalog.ts"), /filter\(\(\[id\]\)=>gearHeroClass\(id as GearId\)==='knight'\)/, "o catálogo do mercado segue só com o kit do Cavaleiro");
 });
 
 test("o registro de arte conhece as peças novas do Mago", () => {
