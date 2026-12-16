@@ -1,10 +1,9 @@
 import { createServer } from 'node:http';
 import { databasePool, databaseStatus } from './db/database.ts';
 import { marketHttp } from './db/http.ts';
-import { PresenceTracker, presenceHttp } from './presence.ts';
 
-// O jogo é solo e offline. O servidor existe só para o contador de quem está jogando
-// (/presence), o catálogo de itens (/market) e a saúde do serviço (/health). Não há salas,
+// O jogo é solo e offline. O servidor mantém apenas o catálogo de itens
+// (/market) e a saúde do serviço (/health). Não há salas,
 // simulação nem WebSocket: ver docs/adr/0012-retirada-do-multiplayer.md.
 const port = Number(process.env.PORT ?? 8787);
 const originList = process.env.ALLOWED_ORIGINS?.split(',').map(o => o.trim()).filter(Boolean)
@@ -21,7 +20,6 @@ const parseRequestUrl = (raw: string | undefined): URL | null => {
 
 const database = databasePool();
 const market = marketHttp(database, originList);
-const presence = presenceHttp(new PresenceTracker(), originList);
 
 const server = createServer(async (req, res) => {
   try {
@@ -29,7 +27,6 @@ const server = createServer(async (req, res) => {
     if (!requestUrl) { res.writeHead(400); res.end(); return; }
     const pathname = requestUrl.pathname;
     if (await market(req, res, pathname)) return;
-    if (await presence(req, res, pathname)) return;
     if (pathname === '/health' && req.method === 'GET') {
       const state = await databaseStatus(database);
       const healthy = !state.enabled || state.ready;
@@ -55,4 +52,4 @@ function shutdown(): void {
 }
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
-server.listen(port, '0.0.0.0', () => console.log('Terrania servidor (presença, catálogo, saúde) na porta ' + port));
+server.listen(port, '0.0.0.0', () => console.log('Terrania servidor (catálogo e saúde) na porta ' + port));

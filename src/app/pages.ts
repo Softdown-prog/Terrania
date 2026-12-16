@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PreviewDirective } from './preview.directive.ts';
-import { OnlinePlayersComponent } from './online-players.component.ts';
 
-@Component({selector: "app-page-home", templateUrl: "./pages/home.html", imports: [RouterLink, PreviewDirective, OnlinePlayersComponent], changeDetection: ChangeDetectionStrategy.OnPush})
+@Component({selector: "app-page-home", templateUrl: "./pages/home.html", imports: [RouterLink, PreviewDirective], changeDetection: ChangeDetectionStrategy.OnPush})
 export class HomePage {
 }
 
@@ -19,7 +18,7 @@ export class GuidePage {
 export class NewsPage {
 }
 
-@Component({selector: "app-page-comunidade", templateUrl: "./pages/comunidade.html", imports: [RouterLink, PreviewDirective, OnlinePlayersComponent], changeDetection: ChangeDetectionStrategy.OnPush})
+@Component({selector: "app-page-comunidade", templateUrl: "./pages/comunidade.html", imports: [RouterLink, PreviewDirective], changeDetection: ChangeDetectionStrategy.OnPush})
 export class CommunityPage {
 }
 

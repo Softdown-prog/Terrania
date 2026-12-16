@@ -30,18 +30,6 @@
 }
 .game-tool-actions[hidden] { display: none !important; }
 .game-tool-actions button { min-height: 44px; }
-#playersDialog .connection {
-  position: static;
-  margin: 0 0 16px;
-  padding: 12px;
-  background: #162b31;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  text-shadow: none;
-}
-#playersDialog .connection b { font-size: 12px; }
-#playersDialog .connection small { font-size: 11px; }
-#playersDialog .players-dialog-presence { display: block; width: 100%; margin: 0 0 14px; }
 @media (max-width: 650px) {
   .game-tools { flex-direction: column; align-items: flex-end; }
   .game-tool-actions { width: min(286px, calc(100vw - 20px)); }

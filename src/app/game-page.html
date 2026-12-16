@@ -71,7 +71,6 @@
             <button id="dismountButton" type="button" (click)="hud.mountAction('dismount')">Desmontar</button>
           }
           <button id="inventoryButton" (click)="open(inventoryDialog)" type="button" aria-haspopup="dialog" aria-controls="inventoryDialog">Inventário / Mapa</button>
-          <button id="playersButton" (click)="open(playersDialog)" type="button" aria-haspopup="dialog" aria-controls="playersDialog">Jogadores online</button>
           @if (!hud.preferences().questPanel) {
             <button id="showQuestPanel" type="button" (click)="showQuestPanel()">Mostrar missão</button>
           }
@@ -210,16 +209,6 @@
             </article>
           }
         </div>
-      </dialog>
-      <dialog id="playersDialog" #playersDialog (close)="closed()" aria-labelledby="playersTitle">
-        <button class="dialog-x" (click)="close($event)" type="button" aria-label="Fechar jogadores online">×</button>
-        <span class="dialog-kicker">COMUNIDADE · QUEM ESTÁ JOGANDO</span>
-        <h1 id="playersTitle">Jogadores online</h1>
-        @if (playersDialogOpen()) {
-          <app-online-players class="players-dialog-presence" />
-        }
-        <p class="dialog-note">O jogo é solo e roda no seu navegador: ninguém joga junto nem vê você. O número mostra quantas pessoas estão jogando agora, informado pelo servidor, e só é atualizado enquanto esta janela estiver aberta.</p>
-        <button class="primary-button" (click)="close($event)" type="button">Voltar à aventura</button>
       </dialog>
       <dialog id="inventoryDialog" #inventoryDialog (close)="closed()" aria-labelledby="inventoryTitle" [class.has-equipment]="hud.wearsArmor() && hud.gear() !== null">
         <button class="dialog-x" (click)="close($event)" type="button" aria-label="Fechar inventário">×</button>
