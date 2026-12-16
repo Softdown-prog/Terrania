@@ -8,11 +8,12 @@ Consultas HTTP do site: contador de quem está jogando e catálogo de itens. O j
 
 ## Pontos de entrada
 
-- [`src/net/presence.ts`](../../src/net/presence.ts)
+- [`src/net/gameCatalog.ts`](../../src/net/gameCatalog.ts)
+- [`src/net/itemCatalog.ts`](../../src/net/itemCatalog.ts)
 - [`src/net/itemCatalog.ts`](../../src/net/itemCatalog.ts)
 
 ## Todos os arquivos deste módulo (3)
 
 - [`src/net/README.md`](../../src/net/README.md)
+- [`src/net/gameCatalog.ts`](../../src/net/gameCatalog.ts)
 - [`src/net/itemCatalog.ts`](../../src/net/itemCatalog.ts)
-- [`src/net/presence.ts`](../../src/net/presence.ts)

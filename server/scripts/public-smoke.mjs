@@ -10,7 +10,7 @@ import { checkPublishedFrontend } from "../../scripts/check-published-frontend.m
 const origin = process.env.SMOKE_ORIGIN ?? "https://rpg.analysepro.com";
 const api = process.env.SMOKE_API ?? "https://api-rpg.analysepro.com";
 const skipFrontend = process.env.SMOKE_SKIP_FRONTEND === "1";
-const endpoint = "wss://api-rpg.analysepro.com/ws"; // valor publicado em VITE_MULTIPLAYER_URL (nome histórico)
+
 let failures = 0;
 
 async function check(label, fn) {
@@ -28,12 +28,13 @@ async function get(url) {
   return await res.text();
 }
 if (!skipFrontend) await check("frontend Angular publicado em " + origin, async () => {
-  const result = await checkPublishedFrontend({ origin, endpoint, get });
+  const result = await checkPublishedFrontend({ origin, get });
   console.log("  homepage:", result.homepage);
   console.log("  jogo:", result.game);
   console.log("  bundles publicados:", result.bundles);
 });
-await check("health público da VPS", async () => {
+if (skipFrontend) {
+await check("health do servidor legado local", async () => {
   const health = JSON.parse(await get(api + "/health"));
   assert.equal(health.status, "ok");
   if (process.env.EXPECTED_SHA) assert.equal(health.revision, process.env.EXPECTED_SHA);
@@ -63,9 +64,10 @@ await check("o servidor não aceita mais upgrade de WebSocket", async () => {
   assert.equal(result.upgraded, false, "o servidor ainda aceita WebSocket (HTTP " + result.status + ")");
   assert.ok(result.status === 404 || result.status === 426, "resposta inesperada: HTTP " + result.status);
 });
+}
 if (failures) {
   console.error("Smoke público falhou em", failures, "verificação(ões).");
   process.exitCode = 1;
 } else {
-  console.log("Smoke público aprovado: frontend, HTTPS e ausência das rotas de presença.");
+  console.log("Smoke público aprovado: alvo verificado sem depender da antiga API em produção.");
 }

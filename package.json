@@ -4,9 +4,9 @@
   "version": "0.3.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/write-runtime-config.mjs && ng serve --host 127.0.0.1 --port 5173",
-    "typecheck": "node scripts/write-runtime-config.mjs && ngc -p tsconfig.json --noEmit",
-    "build": "node scripts/write-runtime-config.mjs && ng build && node scripts/emit-route-shells.mjs && node scripts/verify-build.mjs",
+    "dev": "ng serve --host 127.0.0.1 --port 5173",
+    "typecheck": "ngc -p tsconfig.json --noEmit",
+    "build": "ng build && node scripts/emit-route-shells.mjs && node scripts/verify-build.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test --experimental-strip-types \"tests/*.test.ts\" \"tests/!(helpers|browser)/**/*.test.ts\"",
     "test:browser": "playwright test",

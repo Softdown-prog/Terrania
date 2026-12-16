@@ -1,4 +1,4 @@
-name: Verificar Terrania front-end e multiplayer
+name: Verificar Terrania solo e servidor histórico
 on:
   push:
     # Validation-only branch. No publish/deploy workflows use this ref.
@@ -54,7 +54,7 @@ jobs:
       - name: Instalar navegador de teste
         if: steps.browser-scope.outputs.scope != 'docs' && !(github.base_ref == 'main' && (steps.browser-scope.outputs.scope == 'south-render' || steps.browser-scope.outputs.scope == 'west-render'))
         run: npx playwright install --with-deps chromium
-      - name: Validar Angular, Phaser e presença real no navegador
+      - name: Validar Angular, Phaser e catálogo solo no navegador
         if: steps.browser-scope.outputs.scope != 'docs' && !(github.base_ref == 'main' && (steps.browser-scope.outputs.scope == 'south-render' || steps.browser-scope.outputs.scope == 'west-render'))
         run: npm run test:browser
       - name: Guardar o rastro dos testes de navegador que falharam

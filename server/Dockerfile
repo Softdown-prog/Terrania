@@ -12,6 +12,7 @@ COPY src/monsters /work/src/monsters
 COPY src/npcs /work/src/npcs
 COPY src/world /work/src/world
 COPY src/engine /work/src/engine
+COPY src/net/gameCatalog.ts /work/src/net/gameCatalog.ts
 # smoke-test: o catálogo usa as regras compartilhadas, que precisam ter sido emitidas como ES Modules.
 RUN npm run build \
     && node --input-type=module -e "import('./dist/server/src/db/catalog.js').then(c=>{const items=c.gameCatalog();if(!Array.isArray(items)||items.length<10)process.exit(1)})" \

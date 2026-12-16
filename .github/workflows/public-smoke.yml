@@ -3,13 +3,12 @@ on:
   pull_request:
     paths:
       - "server/**"
-      - "src/net/presence.ts"
       - "scripts/check-published-frontend.mjs"
       - ".github/workflows/public-smoke.yml"
   workflow_dispatch:
     inputs:
       alvo:
-        description: "local = sobe o servidor deste commit; producao = testa a VPS publicada (use só depois do deploy)"
+        description: "local = sobe o servidor deste commit; producao = testa o jogo solo publicado"
         type: choice
         options: [local, producao]
         default: local
@@ -49,5 +48,5 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci --prefix server --no-audit --no-fund
-      - name: Testar Pages e verificar ausência de presença na VPS publicada
+      - name: Testar site publicado e catálogo solo
         run: node --experimental-strip-types server/scripts/public-smoke.mjs

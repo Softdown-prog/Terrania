@@ -11,7 +11,7 @@ Páginas do site, navegação, HUD e ações de interface. Não calcula regras a
 - [`src/app/routes.ts`](../../src/app/routes.ts)
 - [`src/app/game-page.component.ts`](../../src/app/game-page.component.ts)
 
-## Todos os arquivos deste módulo (44)
+## Todos os arquivos deste módulo (41)
 
 - [`src/app/README.md`](../../src/app/README.md)
 - [`src/app/catalog-page.component.ts`](../../src/app/catalog-page.component.ts)
@@ -25,7 +25,6 @@ Páginas do site, navegação, HUD e ações de interface. Não calcula regras a
 - [`src/app/loot-icon.component.ts`](../../src/app/loot-icon.component.ts)
 - [`src/app/loot-icons.ts`](../../src/app/loot-icons.ts)
 - [`src/app/mage-set-icon.ts`](../../src/app/mage-set-icon.ts)
-- [`src/app/online-players.component.ts`](../../src/app/online-players.component.ts)
 - [`src/app/pages.ts`](../../src/app/pages.ts)
 - [`src/app/pages/404.html`](../../src/app/pages/404.html)
 - [`src/app/pages/comunidade.html`](../../src/app/pages/comunidade.html)
@@ -36,8 +35,6 @@ Páginas do site, navegação, HUD e ações de interface. Não calcula regras a
 - [`src/app/pages/novidades.html`](../../src/app/pages/novidades.html)
 - [`src/app/pages/privacidade.html`](../../src/app/pages/privacidade.html)
 - [`src/app/pages/termos.html`](../../src/app/pages/termos.html)
-- [`src/app/play-presence.ts`](../../src/app/play-presence.ts)
-- [`src/app/presence.service.ts`](../../src/app/presence.service.ts)
 - [`src/app/preview.directive.ts`](../../src/app/preview.directive.ts)
 - [`src/app/routes.ts`](../../src/app/routes.ts)
 - [`src/app/site-layout.component.ts`](../../src/app/site-layout.component.ts)

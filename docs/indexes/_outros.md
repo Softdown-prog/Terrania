@@ -3,7 +3,6 @@
 > Gerado automaticamente. Inclui documentação, entradas raiz e configuração que não possuem um módulo dedicado.
 
 - [`.dockerignore`](../../.dockerignore)
-- [`.env.example`](../../.env.example)
 - [`.github/pull_request_template.md`](../../.github/pull_request_template.md)
 - [`.github/vps-known-hosts`](../../.github/vps-known-hosts)
 - [`.gitignore`](../../.gitignore)

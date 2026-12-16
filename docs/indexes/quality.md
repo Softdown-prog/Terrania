@@ -15,7 +15,7 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/browser/mounts.spec.ts`](../../tests/browser/mounts.spec.ts)
 - [`tests/mounts/mount-quests.test.ts`](../../tests/mounts/mount-quests.test.ts)
 
-## Todos os arquivos deste módulo (406)
+## Todos os arquivos deste módulo (404)
 
 - [`src/qa/QaBot.ts`](../../src/qa/QaBot.ts)
 - [`src/qa/QaCaves.ts`](../../src/qa/QaCaves.ts)
@@ -308,8 +308,6 @@ Testes unitários e navegador desktop/Android; cenários de regressão e robôs 
 - [`tests/one-item-per-file.test.ts`](../../tests/one-item-per-file.test.ts)
 - [`tests/phaser-install.test.ts`](../../tests/phaser-install.test.ts)
 - [`tests/physics.test.ts`](../../tests/physics.test.ts)
-- [`tests/play-presence.test.ts`](../../tests/play-presence.test.ts)
-- [`tests/presence.test.ts`](../../tests/presence.test.ts)
 - [`tests/published-frontend.test.ts`](../../tests/published-frontend.test.ts)
 - [`tests/qa-autonomous/navigation.test.ts`](../../tests/qa-autonomous/navigation.test.ts)
 - [`tests/qa-autonomous/runner.test.ts`](../../tests/qa-autonomous/runner.test.ts)

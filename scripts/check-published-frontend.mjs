@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 
 /** Check the published Angular entry and its actual ESM graph, including lazy
  * chunks. Templates and public runtime configuration no longer live in HTML. */
-export async function checkPublishedFrontend({ origin, endpoint, get }) {
+export async function checkPublishedFrontend({ origin, get }) {
   const site = new URL(origin);
   const pending = [];
   const seen = new Set();
   const code = [];
   const titles = [];
   let bytes = 0;
-  for (const path of ['/', '/jogar/']) {
+  for (const path of ['/', '/jogar/', '/mercado/']) {
     const page = new URL(path, site);
     const html = await get(page.href);
     assert.match(html, /<app-root\b/, `${path}: aplicação Angular ausente`);
@@ -43,6 +43,7 @@ export async function checkPublishedFrontend({ origin, endpoint, get }) {
       if (dependency.origin === site.origin) pending.push(dependency);
     }
   }
-  assert.ok(code.some(source => source.includes(endpoint)), 'variável WSS ausente dos bundles publicados');
-  return { homepage: titles[0], game: titles[1], bundles: seen.size };
+  assert.ok(code.every(source => !source.includes('api-rpg.analysepro.com')), 'referência à API antiga nos bundles publicados');
+  assert.ok(code.some(source => source.includes('Gel de slime')), 'catálogo solo ausente dos bundles publicados');
+  return { homepage: titles[0], game: titles[1], catalog: titles[2], bundles: seen.size };
 }

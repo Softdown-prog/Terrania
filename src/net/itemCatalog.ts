@@ -1,11 +1,6 @@
+import {gameCatalog} from './gameCatalog.ts';
+
 export interface CatalogItem { id:string;name:string;category:string;rarity:string;maxStack:number;tradeEnabled:boolean; }
-export function catalogEndpoint(multiplayer:string,override=''):string|null {
- try{
-  const url=new URL(override||multiplayer.replace(/^ws:/,'http:').replace(/^wss:/,'https:'));
-  if(url.username||url.password||!(url.protocol==='https:'||url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))return null;
-  url.pathname='/market/catalog';url.search='';url.hash='';return url.href;
- }catch{return null;}
-}
 export function catalogItems(value:unknown):CatalogItem[] {
  if(!value||typeof value!=='object'||!('items' in value)||!Array.isArray(value.items)||value.items.length>200)throw Error('Invalid catalogue');
  const seen=new Set<string>();
@@ -20,4 +15,11 @@ export function catalogItems(value:unknown):CatalogItem[] {
    typeof i['tradeEnabled']!=='boolean')throw Error('Invalid item');
   seen.add(i['id']);return {id:i['id'],name:i['name'],category:i['category'],rarity:i['rarity'],maxStack:i['maxStack'],tradeEnabled:i['tradeEnabled']};
  });
+}
+
+/** Read-only encyclopedia of public game definitions, bundled with this release. */
+export function soloCatalog():CatalogItem[] {
+ return catalogItems({items:gameCatalog()
+  .map(({id,name,category,rarity,maxStack})=>({id,name,category,rarity,maxStack,tradeEnabled:false}))
+  .sort((a,b)=>a.category.localeCompare(b.category)||a.id.localeCompare(b.id))});
 }

@@ -56,7 +56,7 @@ function sanitizedPaths(directory = ".") {
     if (excluded.has(entry.name)) return [];
     const path = directory === "." ? entry.name : directory + "/" + entry.name;
     // Mirror intentionally ignored build outputs even after ngc generates them.
-    if (path === "src/app/runtime-config.ts" || entry.name.endsWith(".log")) return [];
+    if (entry.name.endsWith(".log")) return [];
     if (entry.isDirectory()) return sanitizedPaths(path);
     return entry.isFile() ? [path] : [];
   });

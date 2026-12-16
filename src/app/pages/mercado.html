@@ -1,16 +1,13 @@
 <main id="conteudo" class="catalog-page">
  <p class="eyebrow">A ARMARIA DA TRAVESSIA</p><h1>Catálogo de itens</h1>
  <p>Conheça os equipamentos, alimentos e materiais da aventura solo.</p>
- <p class="notice">O mercado de itens raros está em preparação. Estes itens do catálogo não são anúncios de troca.</p>
- @if(state()==='loading'){<p role="status">Buscando os itens…</p>}
- @if(state()==='error'){<div role="alert"><p>O catálogo está indisponível no momento. Você pode continuar sua aventura solo.</p><button class="button" (click)="load()">Tentar novamente</button></div>}
- @if(state()==='ready'){<p role="status">{{items().length}} itens na coleção</p><ul class="catalog-grid">
- @for(item of items();track item.id){<li [attr.data-rarity]="item.rarity">
+ <p>{{items.length}} itens na coleção</p><ul class="catalog-grid">
+ @for(item of items;track item.id){<li [attr.data-rarity]="item.rarity">
   <span class="item-kind">{{item.rarity==='rare'?'Raro · ':''}}{{category(item.category)}}</span>
   @if(rareIcon(item.id);as icon){<app-item-icon class="catalog-icon" [name]="icon" />}
   <h2>{{item.name}}</h2><p>{{item.maxStack===1?'Equipamento individual':'Até '+item.maxStack+' por pilha'}}</p>
-  @if(item.rarity==='rare'){<p>Encontrado na Região Sul · Trocas ainda indisponíveis</p>}
+  @if(item.rarity==='rare'){<p>Encontrado na Região Sul</p>}
  </li>}
- </ul>}
+ </ul>
  <a class="button" routerLink="/jogar/">Voltar à aventura</a>
 </main>

@@ -1,10 +1,14 @@
+# Servidor histórico do Terrania
+
+O jogo e o catálogo publicados são estáticos e não usam este servidor. Seu código e testes permanecem no repositório; não há implantação deste serviço pelo CI.
+
 # Servidor Node e base de dados do Terrânia
 
 **Papel:** serviço HTTP do site: saúde, contador de quem está jogando e catálogo de itens. **Não há salas, simulação nem WebSocket** (o jogo é solo e offline; [ADR 0012](../docs/adr/0012-retirada-do-multiplayer.md)). Rotas e limites em [docs/MULTIPLAYER_VPS.md](../docs/MULTIPLAYER_VPS.md).
 
 **Ponto de entrada:** consulte [registro central](../architecture/modules.json) e o índice gerado em [docs/INDEX.md](../docs/INDEX.md). Os caminhos de código completos são listados automaticamente; não repetir listas manuais aqui.
 
-**Ao alterar:** o cliente (`src/net/presence.ts`, `src/app/play-presence.ts`) e `server/src/presence.ts` precisam concordar no formato do sinal; teste as duas pontas.
+
 
 **Verificação:** `npm test --prefix server`; typecheck/build; Docker `/health`; `server/scripts/public-smoke.mjs` no deploy.
 

@@ -205,7 +205,8 @@
         "src/net"
       ],
       "entrypoints": [
-        "src/net/presence.ts",
+        "src/net/gameCatalog.ts",
+        "src/net/itemCatalog.ts",
         "src/net/itemCatalog.ts"
       ],
       "doc": "src/net/README.md",

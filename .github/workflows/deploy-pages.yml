@@ -36,8 +36,6 @@ jobs:
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      VITE_MULTIPLAYER_URL: ${{ vars.TERRANIA_MULTIPLAYER_URL || 'wss://api-rpg.analysepro.com/ws' }}
-      VITE_MARKET_API_URL: ${{ vars.TERRANIA_MARKET_API_URL || 'https://api-rpg.analysepro.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,13 +61,13 @@ jobs:
           npm test
           npm run build
 
-      - name: Preservar endpoint multiplayer e tema no build
+      - name: Verificar tema e ausência da API antiga no build
         shell: bash
         run: |
           set -euo pipefail
           grep -q '#0b0812' dist/index.html
           grep -R -F -q '#b986ff' dist --include='*.css'
-          grep -R -F -q "$VITE_MULTIPLAYER_URL" dist --include='*.js'
+          if grep -R -F -q "api-rpg.analysepro.com" dist --include='*.js'; then exit 1; fi
 
       - name: Identificar a revisão e validar o pacote
         env:

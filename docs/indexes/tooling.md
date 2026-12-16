@@ -17,15 +17,13 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/mounts/review_riders.mjs`](../../scripts/sprites3d/mounts/review_riders.mjs)
 - [`scripts/sprites3d/mounts/stamp_recipe.py`](../../scripts/sprites3d/mounts/stamp_recipe.py)
 
-## Todos os arquivos deste módulo (265)
+## Todos os arquivos deste módulo (262)
 
 - [`.github/workflows/autoscale-lab.yml`](../../.github/workflows/autoscale-lab.yml)
 - [`.github/workflows/capacity-lab.yml`](../../.github/workflows/capacity-lab.yml)
 - [`.github/workflows/cave-art-contract.yml`](../../.github/workflows/cave-art-contract.yml)
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
-- [`.github/workflows/deploy-go-shadow.yml`](../../.github/workflows/deploy-go-shadow.yml)
 - [`.github/workflows/deploy-pages.yml`](../../.github/workflows/deploy-pages.yml)
-- [`.github/workflows/deploy-vps.yml`](../../.github/workflows/deploy-vps.yml)
 - [`.github/workflows/east-crab-sprite-validation.yml`](../../.github/workflows/east-crab-sprite-validation.yml)
 - [`.github/workflows/go-engine.yml`](../../.github/workflows/go-engine.yml)
 - [`.github/workflows/playwright-pilot-windows.yml`](../../.github/workflows/playwright-pilot-windows.yml)
@@ -283,4 +281,3 @@ Build, verificação, testes automatizados, deploys e índice; receitas 3D por r
 - [`scripts/sprites3d/wood.py`](../../scripts/sprites3d/wood.py)
 - [`scripts/verify-build.mjs`](../../scripts/verify-build.mjs)
 - [`scripts/verify-live-theme.mjs`](../../scripts/verify-live-theme.mjs)
-- [`scripts/write-runtime-config.mjs`](../../scripts/write-runtime-config.mjs)
