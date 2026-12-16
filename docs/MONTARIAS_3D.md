@@ -299,8 +299,7 @@ atlas final. Célula candidata 224 a 2 px/unidade, 672×672 no Blender. A revis�
 inclui as quatro classes, com `review_riders.mjs`: poses montadas procedurais
 atuais, oito vistas e amostra da passada. Repouso usa uma pose estática;
 chamas variam nas fases de caminhada. Novas poses 3D de herói na sela não
-estão disponíveis. O Leão continua procedural no jogo enquanto aguarda
-prévia aprovada, final íntegro e captura real desktop/Android.
+estão disponíveis. Nesta rodada histórica o Leão ainda era procedural no jogo; a integração após a prévia animada está registrada abaixo.
 
 [Prévia 002 e quatro pranchas para revisão](screenshots/mounts/fire-lion/README.md):
 run `47719609459`, fonte CH `775fdcbe`, com 33 insumos conferidos contra os
@@ -309,3 +308,17 @@ blobs fixados, doze frames RGBA, geometria e soquetes íntegros. Largura lateral
 menor que 0,000002 unidade. `review_riders.mjs` acrescenta 52 composições
 estáticas das quatro classes, além da comparação tradicional ao painter.
 Aceite do dono ainda pendente; isso não é captura de gameplay ou atlas final.
+
+
+## Leão do Fogo: final e integração
+
+A prévia animada em oito direções, com Cavaleiro, foi aprovada para integração.
+O final preserva o modelo do CH Blender e a receita revisada: 104 renders a
+672 × 672 e 64 amostras, oito direções reais, repouso e doze fases de passada
+por vista. O Cavaleiro não está no PNG: o jogo continua desenhando o herói
+separadamente com o assento calibrado e aplica o movimento vertical uma vez.
+
+Atlas public/mounts/fire-lion.png, RGBA 2912 × 1792, 2000719 bytes em PNG, 20873216 bytes decodificados.
+A ficha, a doma, a velocidade, o ataque e a Crina Ardente não mudaram.
+O visual procedural continua como reserva quando o atlas não pode ser usado.
+O manifesto, a geometria, os soquetes e o aceite estão em scripts/sprites3d/mounts/.

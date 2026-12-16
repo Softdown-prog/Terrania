@@ -1,0 +1,17 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_APPROVAL_V1",
+  "assetId": "fire-lion",
+  "proxyReviewed": true,
+  "reviewer": "Rodrigo",
+  "ownerMessage": "Ok sol vamos adicionar ao jogo",
+  "proxyRunId": 47719609459,
+  "reviewedSourceCommit": "775fdcbe09305ac3c2a77af1a54d75674c954956",
+  "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a",
+  "approvedProxySha256": "6fb3b83961e16f8d8778c10d0350fe1f6355aa1b6ec72cbaa5eafb2e84b41a2b",
+  "approvedWalkProxySha256": "826e7410d723c086ff859084308bd4f8c524c3f6dde7b053a70b07b9ec304e3d",
+  "reviewedMotion": {
+    "format": "GIF da mesma autoria: 8 direções, 12 fases; Cavaleiro composto para revisão",
+    "sha256": "e6b78b6827ed82734863381e0bb9ac8497f4312f0a6d0c708c02171ee934e3be",
+    "sourceFingerprint": "b36a73fdc5f5d0ba16d39b8e31c7c47a6b255a52a42f81bc4dcd3219e11ff72a"
+  }
+}

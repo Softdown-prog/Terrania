@@ -1,0 +1,12 @@
+{
+  "contract": "TERRANIA_MOUNT_ADMISSION_V1",
+  "assetId": "fire-lion",
+  "adr": "0245",
+  "maxPngBytes": 3000000,
+  "maxDecodedRGBABytes": 20873216,
+  "columns": 13,
+  "rows": 8,
+  "samples": 64,
+  "drawImagesPerMount": 1,
+  "reason": "Mesmo teto PNG das montarias anteriores; RGBA restrito à célula 224 e ao atlas de 104 quadros. Carregamento sob demanda."
+}
