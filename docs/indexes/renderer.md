@@ -19,7 +19,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 
-## Todos os arquivos deste módulo (498)
+## Todos os arquivos deste módulo (499)
 
 - [`public/hero-sprites/mage-v03/cast.png`](../../public/hero-sprites/mage-v03/cast.png)
 - [`public/hero-sprites/mage-v03/energy.png`](../../public/hero-sprites/mage-v03/energy.png)
@@ -169,6 +169,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/sprites/imperialElk.ts`](../../src/render/creatures/mounts/sprites/imperialElk.ts)
 - [`src/render/creatures/mounts/sprites/index.ts`](../../src/render/creatures/mounts/sprites/index.ts)
 - [`src/render/creatures/mounts/sprites/mountainGoat.ts`](../../src/render/creatures/mounts/sprites/mountainGoat.ts)
+- [`src/render/creatures/mounts/sprites/sandBasilisk.ts`](../../src/render/creatures/mounts/sprites/sandBasilisk.ts)
 - [`src/render/creatures/mounts/sprites/warhorse.ts`](../../src/render/creatures/mounts/sprites/warhorse.ts)
 - [`src/render/creatures/mounts/tidalHippocampus.ts`](../../src/render/creatures/mounts/tidalHippocampus.ts)
 - [`src/render/creatures/mounts/tidalHippocampusAxial.ts`](../../src/render/creatures/mounts/tidalHippocampusAxial.ts)

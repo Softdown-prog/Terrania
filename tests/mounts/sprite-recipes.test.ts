@@ -15,7 +15,7 @@ interface Recipe {
   registry:{cell:number;pxPerUnit:number;footX:number;footY:number;shadowRadius:number};
   render:{resolution:number;samples:number};model:{script:string};
   outputs:{sheet:string;bytes:number;sha256:string;width:number;height:number;decodedRGBABytes:number;bpy:string};
-  authoring:{sourceCommit:string;sourceRecipeSha256:string;sourceAdr:string;gameAdr:string;approval:string;sourceFiles:Record<string,string>};
+  authoring:{sourceCommit:string;sourceRecipeSha256:string;sourceAdr:string;gameAdr:string;approval:string;previewReport?:string;sourceFiles:Record<string,string>};
 }
 interface Report {
   contract:string;status:string;assetId:string;blender:string;samples:number;preflightPoses:number;renderedFrames:number;
@@ -25,7 +25,7 @@ interface Report {
   distinctWalkCells:Record<string,number>;
   frameEvidence:Record<string,{sha256:string;view:string;column:number;yawDegrees:number;phase:number;moving:number}>;
 }
-interface Approval {proxyReviewed:boolean;sourceFingerprint:string;approvedProxySha256:string;ownerMessage:string;reviewedSourceCommit:string}
+interface Approval {contract?:string;ownerMessageId?:string;previewSha256?:string;gifSha256?:string;proxyReviewed:boolean;sourceFingerprint:string;approvedProxySha256:string;ownerMessage:string;reviewedSourceCommit:string}
 
 test("montarias em atlas, receitas e PNGs formam o mesmo catálogo sem sobras",()=>{
   const ids=Object.keys(MOUNT_SPRITES).sort();
@@ -70,9 +70,23 @@ for(const [id,spec] of Object.entries(MOUNT_SPRITES)) {
     assert.equal(report.sheet.decodedRGBABytes,r.outputs.decodedRGBABytes);
     assert.equal(report.sourceFingerprint,fingerprint(report.inputs));
     assert.equal(report.executionFingerprint,fingerprint(report.executionInputs));
-    assert.equal(approval.proxyReviewed,true);assert.ok(approval.ownerMessage.trim());
+    assert.ok(approval.ownerMessage.trim());
+    if(approval.contract==="TERRANIA_MOUNT_MOTION_APPROVAL_V1") {
+      assert.match(approval.ownerMessageId??"",/^Sentinel_[a-f0-9]+$/);
+      assert.match(approval.gifSha256??"",/^[a-f0-9]{64}$/);
+      assert.ok(r.authoring.previewReport);
+      const previewText=text(r.authoring.previewReport);
+      const preview=JSON.parse(previewText) as Report;
+      assert.equal(sha(previewText),approval.previewSha256);
+      assert.equal(sha(previewText),report.executionInputs["preview-report.json"]);
+      assert.equal(preview.assetId,id);
+      assert.equal(preview.sourceFingerprint,report.sourceFingerprint);
+      assert.equal(preview.renderedFrames,48);
+    } else {
+      assert.equal(approval.proxyReviewed,true);
+      assert.equal(approval.approvedProxySha256,report.reviewedProxySha256);
+    }
     assert.equal(approval.sourceFingerprint,report.sourceFingerprint);
-    assert.equal(approval.approvedProxySha256,report.reviewedProxySha256);
     assert.equal(sha(text(r.authoring.approval)),report.approvalSha256);
     assert.equal(sha(text(`${folder}/geometry/${id}.json`)),report.geometrySha256);
     assert.equal(sha(text(`${folder}/sockets/${id}.json`)),report.riderSocketsSha256);

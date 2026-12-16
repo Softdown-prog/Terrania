@@ -1,0 +1,1254 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_GEOMETRY_V1",
+  "status": "pass",
+  "poses": {
+    "front_0.png": {
+      "boundsPx": [
+        284.4834,
+        248.5261,
+        483.5166,
+        552.8164
+      ],
+      "clearancePx": 215.1836,
+      "vertices": 57366,
+      "maximumBoneLengthError": 2.6118324836232887e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "front_1.png": {
+      "boundsPx": [
+        296.1217,
+        243.7067,
+        471.8783,
+        564.0181
+      ],
+      "clearancePx": 203.9819,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "front_2.png": {
+      "boundsPx": [
+        289.0067,
+        241.9609,
+        472.7898,
+        562.5174
+      ],
+      "clearancePx": 205.4826,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.145579040632953e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "front_3.png": {
+      "boundsPx": [
+        280.0219,
+        241.9808,
+        478.0659,
+        558.4173
+      ],
+      "clearancePx": 209.5827,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.719258970391053e-08,
+      "maximumJointCenterError": 1.2013700229374393e-07
+    },
+    "front_4.png": {
+      "boundsPx": [
+        274.9581,
+        243.7362,
+        482.735,
+        552.8164
+      ],
+      "clearancePx": 215.1836,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "front_5.png": {
+      "boundsPx": [
+        280.0219,
+        246.7534,
+        478.0659,
+        547.2156
+      ],
+      "clearancePx": 220.7844,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.744618979454998e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "front_6.png": {
+      "boundsPx": [
+        289.0067,
+        250.2446,
+        472.7898,
+        554.288
+      ],
+      "clearancePx": 213.712,
+      "vertices": 57366,
+      "maximumBoneLengthError": 4.4958190614785565e-08,
+      "maximumJointCenterError": 1.228781230931777e-07
+    },
+    "front_7.png": {
+      "boundsPx": [
+        296.1217,
+        253.2801,
+        471.8783,
+        564.0181
+      ],
+      "clearancePx": 203.9819,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "front_8.png": {
+      "boundsPx": [
+        295.2102,
+        249.0997,
+        478.9933,
+        562.5174
+      ],
+      "clearancePx": 205.4826,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.145579040632953e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "front_9.png": {
+      "boundsPx": [
+        289.9341,
+        244.7607,
+        487.9781,
+        558.4173
+      ],
+      "clearancePx": 209.5827,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.719258970391053e-08,
+      "maximumJointCenterError": 1.2013700229374393e-07
+    },
+    "front_10.png": {
+      "boundsPx": [
+        285.265,
+        241.4262,
+        493.0419,
+        552.8164
+      ],
+      "clearancePx": 215.1836,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "front_11.png": {
+      "boundsPx": [
+        289.9341,
+        239.9735,
+        487.9781,
+        547.2156
+      ],
+      "clearancePx": 220.7844,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.744618979454998e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "front_12.png": {
+      "boundsPx": [
+        295.2102,
+        240.8044,
+        478.9933,
+        554.288
+      ],
+      "clearancePx": 213.712,
+      "vertices": 57366,
+      "maximumBoneLengthError": 4.4958190614785565e-08,
+      "maximumJointCenterError": 1.228781230931777e-07
+    },
+    "back_0.png": {
+      "boundsPx": [
+        284.4834,
+        219.0848,
+        483.5166,
+        590.6657
+      ],
+      "clearancePx": 177.3343,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.81360077248172e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "back_1.png": {
+      "boundsPx": [
+        296.1217,
+        219.0848,
+        471.8783,
+        586.7417
+      ],
+      "clearancePx": 181.2583,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "back_2.png": {
+      "boundsPx": [
+        295.2102,
+        217.0925,
+        478.9933,
+        585.7841
+      ],
+      "clearancePx": 182.2159,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.753643739225822e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "back_3.png": {
+      "boundsPx": [
+        289.9341,
+        214.9183,
+        487.9781,
+        585.438
+      ],
+      "clearancePx": 182.562,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.719258970391053e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "back_4.png": {
+      "boundsPx": [
+        285.2651,
+        213.1448,
+        493.0419,
+        586.3074
+      ],
+      "clearancePx": 181.6926,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.7536435282834475e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "back_5.png": {
+      "boundsPx": [
+        289.9341,
+        212.9802,
+        487.9781,
+        588.9155
+      ],
+      "clearancePx": 179.0845,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.935845641211415e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "back_6.png": {
+      "boundsPx": [
+        295.2102,
+        215.1544,
+        478.9933,
+        592.4303
+      ],
+      "clearancePx": 175.5697,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.4704590191079205e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "back_7.png": {
+      "boundsPx": [
+        296.1217,
+        219.0848,
+        471.8783,
+        595.4734
+      ],
+      "clearancePx": 172.5266,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.903632338544185e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "back_8.png": {
+      "boundsPx": [
+        289.0067,
+        217.0925,
+        472.7898,
+        591.2869
+      ],
+      "clearancePx": 176.7131,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.145579040632953e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "back_9.png": {
+      "boundsPx": [
+        280.0219,
+        214.9183,
+        478.066,
+        586.929
+      ],
+      "clearancePx": 181.071,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.895455105850658e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "back_10.png": {
+      "boundsPx": [
+        274.9581,
+        213.1448,
+        482.735,
+        583.5847
+      ],
+      "clearancePx": 184.4153,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.548964287007465e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "back_11.png": {
+      "boundsPx": [
+        280.0219,
+        212.9802,
+        478.066,
+        582.1367
+      ],
+      "clearancePx": 185.8633,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.661172052308984e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "back_12.png": {
+      "boundsPx": [
+        289.0067,
+        215.1544,
+        472.7898,
+        582.9704
+      ],
+      "clearancePx": 185.0296,
+      "vertices": 57366,
+      "maximumBoneLengthError": 4.5193607300930694e-08,
+      "maximumJointCenterError": 1.1920928955078125e-07
+    },
+    "side_0.png": {
+      "boundsPx": [
+        20.0364,
+        272.5846,
+        637.3463,
+        539.6304
+      ],
+      "clearancePx": 20.0364,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.81360077248172e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "side_1.png": {
+      "boundsPx": [
+        19.9531,
+        272.5846,
+        637.3463,
+        539.6304
+      ],
+      "clearancePx": 19.9531,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.769978988518943e-08,
+      "maximumJointCenterError": 1.1920928955078125e-07
+    },
+    "side_2.png": {
+      "boundsPx": [
+        19.9658,
+        270.4925,
+        638.7246,
+        538.8952
+      ],
+      "clearancePx": 19.9658,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.661685658659877e-08,
+      "maximumJointCenterError": 2.0647654623614278e-07
+    },
+    "side_3.png": {
+      "boundsPx": [
+        19.9942,
+        268.3183,
+        638.7246,
+        538.3571
+      ],
+      "clearancePx": 19.9942,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.1139606159726867e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "side_4.png": {
+      "boundsPx": [
+        20.0137,
+        266.6446,
+        637.3463,
+        538.1601
+      ],
+      "clearancePx": 20.0137,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.548964287007465e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "side_5.png": {
+      "boundsPx": [
+        19.9882,
+        266.5687,
+        635.9525,
+        538.3571
+      ],
+      "clearancePx": 19.9882,
+      "vertices": 57366,
+      "maximumBoneLengthError": 9.91048565435193e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "side_6.png": {
+      "boundsPx": [
+        19.9556,
+        268.7429,
+        635.9525,
+        538.8952
+      ],
+      "clearancePx": 19.9556,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.091566278649708e-08,
+      "maximumJointCenterError": 1.7120130796843852e-07
+    },
+    "side_7.png": {
+      "boundsPx": [
+        19.9493,
+        272.5846,
+        637.3463,
+        539.6304
+      ],
+      "clearancePx": 19.9493,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.446624910618539e-08,
+      "maximumJointCenterError": 1.3657139822709083e-07
+    },
+    "side_8.png": {
+      "boundsPx": [
+        19.9695,
+        270.4925,
+        638.7246,
+        538.8953
+      ],
+      "clearancePx": 19.9695,
+      "vertices": 57366,
+      "maximumBoneLengthError": 4.059353442276148e-08,
+      "maximumJointCenterError": 1.1920928955078125e-07
+    },
+    "side_9.png": {
+      "boundsPx": [
+        20.0203,
+        268.3183,
+        638.7246,
+        538.3571
+      ],
+      "clearancePx": 20.0203,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.553392328800811e-08,
+      "maximumJointCenterError": 1.228781230931777e-07
+    },
+    "side_10.png": {
+      "boundsPx": [
+        20.0646,
+        266.6446,
+        637.3463,
+        538.1602
+      ],
+      "clearancePx": 20.0646,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.7536435282834475e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "side_11.png": {
+      "boundsPx": [
+        20.0132,
+        266.5687,
+        635.9525,
+        538.3571
+      ],
+      "clearancePx": 20.0132,
+      "vertices": 57366,
+      "maximumBoneLengthError": 9.793115518519357e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "side_12.png": {
+      "boundsPx": [
+        19.9699,
+        268.7429,
+        635.9525,
+        538.8953
+      ],
+      "clearancePx": 19.9699,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.54896450905207e-08,
+      "maximumJointCenterError": 1.228781230931777e-07
+    },
+    "west_0.png": {
+      "boundsPx": [
+        130.6537,
+        272.5846,
+        747.9636,
+        539.6304
+      ],
+      "clearancePx": 20.0364,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.81360077248172e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "west_1.png": {
+      "boundsPx": [
+        130.6537,
+        272.5846,
+        748.0469,
+        539.6304
+      ],
+      "clearancePx": 19.9531,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.446624910618539e-08,
+      "maximumJointCenterError": 1.3657139822709083e-07
+    },
+    "west_2.png": {
+      "boundsPx": [
+        129.2754,
+        270.4925,
+        748.0342,
+        538.8953
+      ],
+      "clearancePx": 19.9658,
+      "vertices": 57366,
+      "maximumBoneLengthError": 4.059353442276148e-08,
+      "maximumJointCenterError": 1.1920928955078125e-07
+    },
+    "west_3.png": {
+      "boundsPx": [
+        129.2754,
+        268.3183,
+        748.0058,
+        538.3571
+      ],
+      "clearancePx": 19.9942,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.553392328800811e-08,
+      "maximumJointCenterError": 1.228781230931777e-07
+    },
+    "west_4.png": {
+      "boundsPx": [
+        130.6537,
+        266.6446,
+        747.9863,
+        538.1602
+      ],
+      "clearancePx": 20.0137,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.7536435282834475e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "west_5.png": {
+      "boundsPx": [
+        132.0475,
+        266.5687,
+        748.0118,
+        538.3571
+      ],
+      "clearancePx": 19.9882,
+      "vertices": 57366,
+      "maximumBoneLengthError": 9.793115518519357e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "west_6.png": {
+      "boundsPx": [
+        132.0475,
+        268.7429,
+        748.0444,
+        538.8953
+      ],
+      "clearancePx": 19.9556,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.54896450905207e-08,
+      "maximumJointCenterError": 1.228781230931777e-07
+    },
+    "west_7.png": {
+      "boundsPx": [
+        130.6537,
+        272.5846,
+        748.0507,
+        539.6304
+      ],
+      "clearancePx": 19.9493,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.769978988518943e-08,
+      "maximumJointCenterError": 1.1920928955078125e-07
+    },
+    "west_8.png": {
+      "boundsPx": [
+        129.2754,
+        270.4925,
+        748.0305,
+        538.8953
+      ],
+      "clearancePx": 19.9695,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.661685658659877e-08,
+      "maximumJointCenterError": 2.0647654623614278e-07
+    },
+    "west_9.png": {
+      "boundsPx": [
+        129.2754,
+        268.3183,
+        747.9797,
+        538.3571
+      ],
+      "clearancePx": 20.0203,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.1139606159726867e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "west_10.png": {
+      "boundsPx": [
+        130.6537,
+        266.6446,
+        747.9354,
+        538.1602
+      ],
+      "clearancePx": 20.0646,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.548964287007465e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "west_11.png": {
+      "boundsPx": [
+        132.0475,
+        266.5687,
+        747.9868,
+        538.3571
+      ],
+      "clearancePx": 20.0132,
+      "vertices": 57366,
+      "maximumBoneLengthError": 9.91048565435193e-08,
+      "maximumJointCenterError": 1.7881393432617188e-07
+    },
+    "west_12.png": {
+      "boundsPx": [
+        132.0475,
+        268.7429,
+        748.0301,
+        538.8953
+      ],
+      "clearancePx": 19.9699,
+      "vertices": 57366,
+      "maximumBoneLengthError": 7.091566278649708e-08,
+      "maximumJointCenterError": 1.7120130796843852e-07
+    },
+    "frontSide_0.png": {
+      "boundsPx": [
+        113.3172,
+        283.7727,
+        575.0806,
+        563.7925
+      ],
+      "clearancePx": 113.3172,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "frontSide_1.png": {
+      "boundsPx": [
+        125.0323,
+        283.7727,
+        575.0806,
+        571.7133
+      ],
+      "clearancePx": 125.0323,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "frontSide_2.png": {
+      "boundsPx": [
+        115.8409,
+        280.8027,
+        576.0205,
+        570.1323
+      ],
+      "clearancePx": 115.8409,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontSide_3.png": {
+      "boundsPx": [
+        104.2596,
+        278.6285,
+        576.0205,
+        566.8525
+      ],
+      "clearancePx": 104.2596,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontSide_4.png": {
+      "boundsPx": [
+        95.1131,
+        277.8327,
+        575.0806,
+        562.7529
+      ],
+      "clearancePx": 95.1131,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontSide_5.png": {
+      "boundsPx": [
+        90.8637,
+        278.6285,
+        574.1301,
+        558.9317
+      ],
+      "clearancePx": 90.8637,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontSide_6.png": {
+      "boundsPx": [
+        92.6321,
+        280.8027,
+        574.1301,
+        556.4131
+      ],
+      "clearancePx": 92.6321,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "frontSide_7.png": {
+      "boundsPx": [
+        99.9445,
+        283.7727,
+        575.0806,
+        555.8717
+      ],
+      "clearancePx": 99.9445,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "frontSide_8.png": {
+      "boundsPx": [
+        110.8478,
+        280.8027,
+        576.0205,
+        549.2232
+      ],
+      "clearancePx": 110.8478,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontSide_9.png": {
+      "boundsPx": [
+        122.4003,
+        278.6285,
+        576.0205,
+        546.4786
+      ],
+      "clearancePx": 122.4003,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontSide_10.png": {
+      "boundsPx": [
+        131.5199,
+        277.8327,
+        575.0806,
+        548.3732
+      ],
+      "clearancePx": 131.5199,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontSide_11.png": {
+      "boundsPx": [
+        135.7826,
+        278.6285,
+        574.1301,
+        554.3994
+      ],
+      "clearancePx": 135.7826,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontSide_12.png": {
+      "boundsPx": [
+        133.4829,
+        280.8027,
+        574.1301,
+        562.9424
+      ],
+      "clearancePx": 133.4829,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "frontWest_0.png": {
+      "boundsPx": [
+        192.9194,
+        283.7727,
+        628.3442,
+        563.7925
+      ],
+      "clearancePx": 139.6558,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "frontWest_1.png": {
+      "boundsPx": [
+        192.9194,
+        283.7727,
+        641.7436,
+        555.8717
+      ],
+      "clearancePx": 126.2564,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "frontWest_2.png": {
+      "boundsPx": [
+        191.9795,
+        280.8027,
+        630.8496,
+        549.2232
+      ],
+      "clearancePx": 137.1504,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontWest_3.png": {
+      "boundsPx": [
+        191.9795,
+        278.6285,
+        619.289,
+        546.4786
+      ],
+      "clearancePx": 148.711,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontWest_4.png": {
+      "boundsPx": [
+        192.9194,
+        277.8327,
+        610.1472,
+        548.3732
+      ],
+      "clearancePx": 157.8528,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontWest_5.png": {
+      "boundsPx": [
+        193.8699,
+        278.6285,
+        605.8626,
+        554.3994
+      ],
+      "clearancePx": 162.1374,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontWest_6.png": {
+      "boundsPx": [
+        193.8699,
+        280.8027,
+        610.264,
+        562.9424
+      ],
+      "clearancePx": 157.736,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "frontWest_7.png": {
+      "boundsPx": [
+        192.9194,
+        283.7727,
+        618.7146,
+        571.7133
+      ],
+      "clearancePx": 149.2854,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "frontWest_8.png": {
+      "boundsPx": [
+        191.9795,
+        280.8027,
+        627.6245,
+        570.1323
+      ],
+      "clearancePx": 140.3755,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontWest_9.png": {
+      "boundsPx": [
+        191.9795,
+        278.6285,
+        637.3949,
+        566.8525
+      ],
+      "clearancePx": 130.6051,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontWest_10.png": {
+      "boundsPx": [
+        192.9194,
+        277.8327,
+        646.5367,
+        562.7529
+      ],
+      "clearancePx": 121.4633,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "frontWest_11.png": {
+      "boundsPx": [
+        193.8699,
+        278.6285,
+        650.7843,
+        558.9317
+      ],
+      "clearancePx": 117.2157,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "frontWest_12.png": {
+      "boundsPx": [
+        193.8699,
+        280.8027,
+        649.0363,
+        556.4131
+      ],
+      "clearancePx": 118.9637,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "backSide_0.png": {
+      "boundsPx": [
+        139.6558,
+        232.4194,
+        575.0806,
+        549.5282
+      ],
+      "clearancePx": 139.6558,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "backSide_1.png": {
+      "boundsPx": [
+        126.2564,
+        232.4194,
+        575.0806,
+        557.449
+      ],
+      "clearancePx": 126.2564,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "backSide_2.png": {
+      "boundsPx": [
+        137.1504,
+        229.8411,
+        576.0205,
+        549.5618
+      ],
+      "clearancePx": 137.1504,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backSide_3.png": {
+      "boundsPx": [
+        148.711,
+        227.667,
+        576.0205,
+        551.4024
+      ],
+      "clearancePx": 148.711,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backSide_4.png": {
+      "boundsPx": [
+        157.8528,
+        226.4795,
+        575.0806,
+        553.3644
+      ],
+      "clearancePx": 157.8528,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backSide_5.png": {
+      "boundsPx": [
+        162.1374,
+        226.8989,
+        574.1301,
+        555.6379
+      ],
+      "clearancePx": 162.1374,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backSide_6.png": {
+      "boundsPx": [
+        157.736,
+        229.0731,
+        574.1301,
+        558.3417
+      ],
+      "clearancePx": 157.736,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "backSide_7.png": {
+      "boundsPx": [
+        149.2854,
+        232.4194,
+        575.0806,
+        557.9608
+      ],
+      "clearancePx": 149.2854,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "backSide_8.png": {
+      "boundsPx": [
+        140.3755,
+        229.8411,
+        576.0205,
+        548.657
+      ],
+      "clearancePx": 140.3755,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backSide_9.png": {
+      "boundsPx": [
+        130.6051,
+        227.667,
+        576.0205,
+        544.6675
+      ],
+      "clearancePx": 130.6051,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backSide_10.png": {
+      "boundsPx": [
+        121.4633,
+        226.4795,
+        575.0806,
+        548.4886
+      ],
+      "clearancePx": 121.4633,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backSide_11.png": {
+      "boundsPx": [
+        117.2157,
+        226.8989,
+        574.1301,
+        552.5883
+      ],
+      "clearancePx": 117.2157,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backSide_12.png": {
+      "boundsPx": [
+        118.9637,
+        229.0731,
+        574.1301,
+        555.868
+      ],
+      "clearancePx": 118.9637,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "backWest_0.png": {
+      "boundsPx": [
+        192.9194,
+        232.4194,
+        654.6828,
+        549.4337
+      ],
+      "clearancePx": 113.3172,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.0372857107738866e-08,
+      "maximumJointCenterError": 5.960464477539063e-08
+    },
+    "backWest_1.png": {
+      "boundsPx": [
+        192.9194,
+        232.4194,
+        642.9677,
+        541.5129
+      ],
+      "clearancePx": 125.0323,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "backWest_2.png": {
+      "boundsPx": [
+        191.9795,
+        229.8411,
+        652.1591,
+        542.0543
+      ],
+      "clearancePx": 115.8409,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backWest_3.png": {
+      "boundsPx": [
+        191.9795,
+        227.667,
+        663.7404,
+        544.573
+      ],
+      "clearancePx": 104.2596,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backWest_4.png": {
+      "boundsPx": [
+        192.9194,
+        226.4795,
+        672.8869,
+        548.3941
+      ],
+      "clearancePx": 95.1131,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backWest_5.png": {
+      "boundsPx": [
+        193.8699,
+        226.8989,
+        677.1363,
+        552.4938
+      ],
+      "clearancePx": 90.8637,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backWest_6.png": {
+      "boundsPx": [
+        193.8699,
+        229.0731,
+        675.3679,
+        555.7735
+      ],
+      "clearancePx": 92.6321,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    },
+    "backWest_7.png": {
+      "boundsPx": [
+        192.9194,
+        232.4194,
+        668.0555,
+        557.3545
+      ],
+      "clearancePx": 99.9445,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.059434757699762e-07,
+      "maximumJointCenterError": 1.4901161193847656e-07
+    },
+    "backWest_8.png": {
+      "boundsPx": [
+        191.9795,
+        229.8411,
+        657.1522,
+        548.5837
+      ],
+      "clearancePx": 110.8478,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.488252524139426e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backWest_9.png": {
+      "boundsPx": [
+        191.9795,
+        227.667,
+        645.5997,
+        540.3015
+      ],
+      "clearancePx": 122.4003,
+      "vertices": 57366,
+      "maximumBoneLengthError": 1.0127072314070062e-07,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backWest_10.png": {
+      "boundsPx": [
+        192.9194,
+        226.4795,
+        636.4801,
+        538.4013
+      ],
+      "clearancePx": 131.5199,
+      "vertices": 57366,
+      "maximumBoneLengthError": 5.358873245153717e-08,
+      "maximumJointCenterError": 1.6858739404357614e-07
+    },
+    "backWest_11.png": {
+      "boundsPx": [
+        193.8699,
+        226.8989,
+        632.2174,
+        537.5124
+      ],
+      "clearancePx": 135.7826,
+      "vertices": 57366,
+      "maximumBoneLengthError": 8.394378969711624e-08,
+      "maximumJointCenterError": 1.9082797281243946e-07
+    },
+    "backWest_12.png": {
+      "boundsPx": [
+        193.8699,
+        229.0731,
+        634.5171,
+        537.8649
+      ],
+      "clearancePx": 133.4829,
+      "vertices": 57366,
+      "maximumBoneLengthError": 6.279616615589845e-08,
+      "maximumJointCenterError": 1.3328003749250113e-07
+    }
+  }
+}
