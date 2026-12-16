@@ -52,33 +52,6 @@ for (const layout of ['normal', 'paisagem'] as const) {
   });
 }
 
-test('contador para ao sair da tela e consulta novamente ao voltar', async ({ page }) => {
-  let requests = 0;
-  await page.route('**/presence', async route => {
-    requests++;
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:5173' },
-      body: JSON.stringify({ online: requests === 1 ? 7 : 2, rooms: 1,
-        updatedAt: new Date().toISOString(), scope: 'server' }),
-    });
-  });
-  await page.goto('/comunidade/');
-  await expect(page.getByTestId('online-count')).toHaveText('7');
-  await page.getByRole('link', { name: 'Privacidade', exact: true }).click();
-  await expect(page).toHaveTitle(/Privacidade/);
-  await expect(page.locator('app-online-players')).toHaveCount(0);
-  const before = requests;
-  // Wait beyond one polling period: a detached panel must own no request/timer.
-  await page.waitForTimeout(5500);
-  expect(requests).toBe(before);
-  if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
-  await page.locator('#main-nav a').filter({ hasText: 'Comunidade' }).click();
-  await expect.poll(() => requests, { timeout: 2000 }).toBe(before + 1);
-  await expect(page.getByTestId('online-count')).toHaveText('2');
-});
-
 test('a coleta de gel confirma a quantidade na tela e persiste na bolsa', async ({ page }, info) => {
   await page.addInitScript(() => {
     const key = 'terrania-origins-v1';
@@ -208,36 +181,6 @@ test('Toren vende a espada e o herói conserva qual arma equipou ao recarregar',
   await expect(page.locator('#equippedWeapon')).toHaveText('Espada de Treino de Carvalho');
   await expect(page.locator('#equip-slot-weapon-forge')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#equip-slot-weapon-forge')).toBeVisible();
-});
-
-test('voltar ao painel não fica preso numa consulta cancelada da tela anterior', async ({ page }) => {
-  let requests = 0;
-  let release: () => void = () => {};
-  const pending = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/presence', async route => {
-    const request = ++requests;
-    if (request === 1) await pending;
-    if (route.request().failure()) return;
-    await route.fulfill({ status: 200, contentType: 'application/json',
-      headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:5173' },
-      body: JSON.stringify({ online: request === 1 ? 9 : 2, rooms: 1,
-        updatedAt: new Date().toISOString(), scope: 'server' }),
-    });
-  });
-  try {
-    await page.goto('/comunidade/');
-    await expect.poll(() => requests).toBe(1);
-    await expect(page.getByTestId('online-count')).toHaveText('—');
-    await page.getByRole('link', { name: 'Privacidade', exact: true }).click();
-    await expect(page.locator('app-online-players')).toHaveCount(0);
-    if (await page.locator('.nav-toggle').isVisible()) await page.locator('.nav-toggle').click();
-    await page.locator('#main-nav a').filter({ hasText: 'Comunidade' }).click();
-    await expect(page.getByTestId('online-count')).toHaveText('2', { timeout: 2000 });
-    expect(requests).toBe(2);
-    release();
-    await page.waitForTimeout(100);
-    await expect(page.getByTestId('online-count')).toHaveText('2');
-  } finally { release(); }
 });
 
 test('o inventário solo mostra dez espaços e salva equipar e retirar o elmo', async ({ page }, info) => {

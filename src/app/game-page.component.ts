@@ -4,10 +4,6 @@ import { mountGame } from '../game/PhaserGame.ts';
 import { HudService } from './hud.service.ts';
 import { ItemIconComponent } from './item-icon.component.ts';
 import { LootIconComponent } from './loot-icon.component.ts';
-import { OnlinePlayersComponent } from './online-players.component.ts';
-import { startPlayPresence } from './play-presence.ts';
-import { heartbeatEndpoint } from '../net/presence.ts';
-import { runtimeConfig } from './runtime-config.ts';
 import { renderHero } from '../render/actors.ts';
 import { drawWorldAtlas } from '../render/terrain.ts';
 import { drawCaveAtlas } from '../render/cave.ts';
@@ -18,7 +14,7 @@ import { getRegionDifficulty } from '../world/regionDifficulty.ts';
 import { TILE_SIZE, getTile } from '../world/terrain.ts';
 
 @Component({ selector: 'app-game-page', templateUrl: './game-page.html', styleUrls: ['./styles/game-core.css', './styles/quest-panel.css', './styles/dialogs-and-controls.css', './styles/responsive.css', './styles/inventory.css', './styles/trade-quantity.css', './styles/game-overlays.css', './styles/battle-list.css', './styles/world-atlas.css', './styles/mounts.css', './styles/hero-select.css'],
-  imports: [RouterLink, OnlinePlayersComponent, ItemIconComponent, LootIconComponent], providers: [HudService], changeDetection: ChangeDetectionStrategy.OnPush })
+  imports: [RouterLink, ItemIconComponent, LootIconComponent], providers: [HudService], changeDetection: ChangeDetectionStrategy.OnPush })
 export class GamePageComponent implements AfterViewInit {
   readonly hud = inject(HudService);
   readonly notice = signal('');
@@ -27,7 +23,6 @@ export class GamePageComponent implements AfterViewInit {
   readonly battleOpen = signal(false);
   /** Optional combat hint, independent of actual target controls. */
   readonly combatHelpVisible = signal(true);
-  readonly playersDialogOpen = signal(false);
   readonly inventoryOpen = signal(false);
   readonly previewDirection = signal(0);
   readonly atlasScale = signal<AtlasScale>('world');
@@ -79,7 +74,6 @@ export class GamePageComponent implements AfterViewInit {
   private readonly classArcher = viewChild<ElementRef<HTMLCanvasElement>>('classArcher');
   private readonly classDruid = viewChild<ElementRef<HTMLCanvasElement>>('classDruid');
   private classPreviewFrame = 0;
-  private readonly playersDialog = viewChild.required<ElementRef<HTMLDialogElement>>('playersDialog');
   private readonly inventoryDialog = viewChild.required<ElementRef<HTMLDialogElement>>('inventoryDialog');
   private readonly inventoryHero = viewChild<ElementRef<HTMLCanvasElement>>('inventoryHero');
   private readonly atlasCanvas = viewChild<ElementRef<HTMLCanvasElement>>('atlasCanvas');
@@ -209,8 +203,6 @@ export class GamePageComponent implements AfterViewInit {
     // An open sidebar fits a desktop; Android stays collapsed until requested.
     this.battleOpen.set(window.matchMedia('(pointer: fine) and (min-width: 651px)').matches);
     this.destroy.onDestroy(() => { cancelAnimationFrame(this.previewFrame); cancelAnimationFrame(this.classPreviewFrame); });
-    // Só o contador de quem está jogando: anônimo, sem conta, e o jogo nunca depende da resposta.
-    this.destroy.onDestroy(startPlayPresence({ endpoint: heartbeatEndpoint(runtimeConfig.multiplayerUrl, runtimeConfig.presenceUrl) }));
     try { this.destroy.onDestroy(mountGame(this.mount().nativeElement, this.hud)); }
     catch { this.notice.set('Não foi possível iniciar o jogo neste navegador. Recarregue a página para tentar novamente.'); }
   }
@@ -226,7 +218,6 @@ export class GamePageComponent implements AfterViewInit {
   open(dialog: HTMLDialogElement): void {
     this.toolsExpanded.set(false);
     this.hud.menuOpen = true;
-    if (dialog === this.playersDialog().nativeElement) this.playersDialogOpen.set(true);
     if (dialog === this.inventoryDialog().nativeElement && !this.inventoryOpen()) {
       this.inventoryOpen.set(true);
       this.previewLastDraw = 0;
@@ -238,7 +229,6 @@ export class GamePageComponent implements AfterViewInit {
     if (event.target instanceof Element) event.target.closest('dialog')?.close();
   }
   closed(): void {
-    if (!this.playersDialog().nativeElement.open) this.playersDialogOpen.set(false);
     if (!this.inventoryDialog().nativeElement.open) {
       this.inventoryOpen.set(false);
       // Remove the atlas Canvas from the DOM when the dialog closes, not just

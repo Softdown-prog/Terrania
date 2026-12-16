@@ -91,7 +91,7 @@ jobs:
           VPS_SSH_KEY: ${{ secrets.VPS_OPERATIONS_SSH_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 operations-client/operations/client.py
-      - name: Verify public HTTPS health, presence and anonymous heartbeat
+      - name: Verify public HTTPS health and retired presence routes
         env:
           EXPECTED_SHA: ${{ github.sha }}
         run: |

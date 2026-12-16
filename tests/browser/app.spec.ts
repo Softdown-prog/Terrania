@@ -158,52 +158,24 @@ test('HUD oferece ler placa, entrar e sair conforme a interação do mundo', asy
   await expect(page.locator('#questProgress')).toContainText('Derrote 5 slimes na gruta (0/5)');
 });
 
-test('abrir o jogo envia o sinal anônimo ao servidor real e o painel nunca inventa zero nas falhas', async ({ page }) => {
-  // Servidor real (porta 18787), compartilhado com os demais testes e com ids que valem ~45 s:
-  // por isso não se afirma uma contagem exata aqui (isso é coberto em server/tests/presence.test.ts).
-  const presence = async () => (await (await page.request.get('http://127.0.0.1:18787/presence')).json()).online as number;
-  const heartbeat = page.waitForResponse(response => response.url().endsWith('/presence/heartbeat') && response.request().method() === 'POST');
-  await page.goto('/jogar/?modo=solo');
-  await expect(page.locator('canvas#game')).toBeVisible();
-  const response = await heartbeat;
-  expect(response.status()).toBe(200);
-  const body = JSON.parse(response.request().postData() ?? '{}');
-  expect(body.id).toMatch(/^[0-9a-f]{32}$/);
-  expect(Object.keys(body)).toEqual(['id']);
-  await expect.poll(presence).toBeGreaterThanOrEqual(1);
-  await page.locator('#gameMenuButton').click();
-  await page.locator('#playersButton').click();
-  await expect(page.getByTestId('online-count')).toHaveText(/^[1-9]\d*$/);
-  await page.route('**/presence', route => route.fulfill({ status: 503, body: 'unavailable' }));
-  await expect(page.getByTestId('online-count')).toHaveText('—', { timeout: 12_000 });
-  await expect(page.getByText('Contagem indisponível')).toBeVisible();
-});
-
-test('menu Angular mantém contador fora do cenário e só consulta presença na aba de jogadores', async ({ page }) => {
-  let polls = 0;
-  await page.route('**/presence', async route => {
-    polls++;
-    await route.fulfill({status: 200, contentType: 'application/json',
-      body: JSON.stringify({online: 3, rooms: 2, scope: 'server', updatedAt: new Date().toISOString()})});
+test('jogo solo e site não consultam nem enviam presença', async ({ page }) => {
+  const presenceRequests: string[] = [];
+  await page.route(/\/presence(?:\/heartbeat)?(?:\?|$)/, async route => {
+    presenceRequests.push(route.request().method());
+    await route.abort();
   });
+  for (const path of ['/', '/comunidade/']) {
+    await page.goto(path);
+    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('app-online-players')).toHaveCount(0);
+  }
   await page.goto('/jogar/?modo=solo');
   await expect(page.locator('canvas#game')).toBeVisible();
-  await expect(page.locator('#gameToolActions')).toBeHidden();
-  await expect(page.locator('.game-presence')).toHaveCount(0);
-  await expect(page.locator('app-online-players')).toHaveCount(0);
-  await page.waitForTimeout(150);
-  expect(polls).toBe(0);
   await page.locator('#gameMenuButton').click();
-  await expect(page.locator('#gameToolActions')).toBeVisible();
-  await page.locator('#playersButton').click();
-  await expect(page.locator('#gameToolActions')).toBeHidden();
-  await expect(page.locator('#playersDialog')).toBeVisible();
-  await expect(page.getByTestId('online-count')).toHaveText('3');
-  expect(polls).toBeGreaterThan(0);
-  await page.locator('#playersDialog .dialog-x').click();
-  await expect(page.locator('#playersDialog')).not.toBeVisible();
-  await expect(page.locator('app-online-players')).toHaveCount(0);
-  await expect(page.locator('#gameMenuButton')).toBeVisible();
+  await expect(page.locator('#playersButton')).toHaveCount(0);
+  await page.locator('#inventoryButton').click();
+  await expect(page.locator('#inventoryDialog')).toBeVisible();
+  expect(presenceRequests).toEqual([]);
 });
 
 
