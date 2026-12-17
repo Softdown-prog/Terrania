@@ -1,0 +1,1043 @@
+{
+  "contract": "CH_TERRANIA_MOUNT_FINAL_V1",
+  "assetId": "cavern-bear",
+  "status": "rendered",
+  "promotion": "rendered-awaiting-game-admission",
+  "views": [
+    {
+      "name": "front",
+      "yawDegrees": 0
+    },
+    {
+      "name": "back",
+      "yawDegrees": 180
+    },
+    {
+      "name": "side",
+      "yawDegrees": 90
+    },
+    {
+      "name": "west",
+      "yawDegrees": -90
+    },
+    {
+      "name": "frontSide",
+      "yawDegrees": 45
+    },
+    {
+      "name": "frontWest",
+      "yawDegrees": -45
+    },
+    {
+      "name": "backSide",
+      "yawDegrees": 135
+    },
+    {
+      "name": "backWest",
+      "yawDegrees": -135
+    }
+  ],
+  "preflightPoses": 104,
+  "renderedFrames": 104,
+  "frameEvidence": {
+    "front_0.png": {
+      "name": "front_0.png",
+      "view": "front",
+      "column": 0,
+      "yawDegrees": 0,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "36f0289c5b963b1eebcb290cd63784dff27fe22fef399b990cfee85a5e368d0d"
+    },
+    "front_1.png": {
+      "name": "front_1.png",
+      "view": "front",
+      "column": 1,
+      "yawDegrees": 0,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "999029b046c5ed2a2f00ea90ad5f73865d7c4825f99f52c16521dbe18f4ff4f3"
+    },
+    "front_2.png": {
+      "name": "front_2.png",
+      "view": "front",
+      "column": 2,
+      "yawDegrees": 0,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "a0160c42809cd5a3b8c45ebb92d0dd7739685142a572610323e3658ba85d40b5"
+    },
+    "front_3.png": {
+      "name": "front_3.png",
+      "view": "front",
+      "column": 3,
+      "yawDegrees": 0,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "896a91a6cd1437db9b0e53998202ae8e3332725e3c9e4ee5a6e75dfa58d56faf"
+    },
+    "front_4.png": {
+      "name": "front_4.png",
+      "view": "front",
+      "column": 4,
+      "yawDegrees": 0,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "31cc9d9e3903ffffbda41d9eb5c619fc5142d748f9156c129124b7fab2b5a91b"
+    },
+    "front_5.png": {
+      "name": "front_5.png",
+      "view": "front",
+      "column": 5,
+      "yawDegrees": 0,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "40d84854d238d7233ba1a87e6cb4e2bd1ae9d45c4bc48abf21ace2034a69829f"
+    },
+    "front_6.png": {
+      "name": "front_6.png",
+      "view": "front",
+      "column": 6,
+      "yawDegrees": 0,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "25490ed1bbb0d51f2f19f935533dc75f5b1fc9651cec875f7c3a501492295f7c"
+    },
+    "front_7.png": {
+      "name": "front_7.png",
+      "view": "front",
+      "column": 7,
+      "yawDegrees": 0,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "ae5e043950a628c7f012a1deac901168e19eab8a5c88b2dcf21765e0c3dcfe5b"
+    },
+    "front_8.png": {
+      "name": "front_8.png",
+      "view": "front",
+      "column": 8,
+      "yawDegrees": 0,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "dccd415c940fe9ff5598b32092927f82f91b9e26a82c06766be27a9ac0833976"
+    },
+    "front_9.png": {
+      "name": "front_9.png",
+      "view": "front",
+      "column": 9,
+      "yawDegrees": 0,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "907e943408c35507255b7848968838de177c704ee489438c742c08a55e8b1534"
+    },
+    "front_10.png": {
+      "name": "front_10.png",
+      "view": "front",
+      "column": 10,
+      "yawDegrees": 0,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "29123c2336f8991ff5ff5511bdd7e300a9dacac097b86d8f243f3d8260cd6ffe"
+    },
+    "front_11.png": {
+      "name": "front_11.png",
+      "view": "front",
+      "column": 11,
+      "yawDegrees": 0,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "d576dc6a37b18c801af353dd830187f2e57abc55bde3c45e416595d3af7d0c0d"
+    },
+    "front_12.png": {
+      "name": "front_12.png",
+      "view": "front",
+      "column": 12,
+      "yawDegrees": 0,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "f51c32c21c1b887e96a7fe1a44ad74e8e3ee6bdb587ca8c0f3653ab0bb1735e1"
+    },
+    "back_0.png": {
+      "name": "back_0.png",
+      "view": "back",
+      "column": 0,
+      "yawDegrees": 180,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "e8d99ca5103063bec332ee3f5de3ecaf9acd4ec85d3ab29262cc4561ba91ddd4"
+    },
+    "back_1.png": {
+      "name": "back_1.png",
+      "view": "back",
+      "column": 1,
+      "yawDegrees": 180,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "e457296df0d4efb0ac005507a8d2e53e4c8cf1b35628fa1001e409f28b1fb38e"
+    },
+    "back_2.png": {
+      "name": "back_2.png",
+      "view": "back",
+      "column": 2,
+      "yawDegrees": 180,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "58265eb1e429225afb439e0338f23fc8708981deafeb8d5159661bbb25cd8860"
+    },
+    "back_3.png": {
+      "name": "back_3.png",
+      "view": "back",
+      "column": 3,
+      "yawDegrees": 180,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "1827df3c2bb06df033065027ec66d01737bf0d007fefd35b615ab7236403a8b7"
+    },
+    "back_4.png": {
+      "name": "back_4.png",
+      "view": "back",
+      "column": 4,
+      "yawDegrees": 180,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "c734c39c256051ae392dd2091a844f1771f5c9707591c7e1ad9ab160e1dfa964"
+    },
+    "back_5.png": {
+      "name": "back_5.png",
+      "view": "back",
+      "column": 5,
+      "yawDegrees": 180,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "58eb628aad4bf1a1a808af04cb59540513f5f8e3ebd775bc8c05e916d5b9d99f"
+    },
+    "back_6.png": {
+      "name": "back_6.png",
+      "view": "back",
+      "column": 6,
+      "yawDegrees": 180,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "0f8a6a8c48462bcf6fc065b582ce507d7173453b3f71d712053e781862730a89"
+    },
+    "back_7.png": {
+      "name": "back_7.png",
+      "view": "back",
+      "column": 7,
+      "yawDegrees": 180,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "062cfa1c04309a5d9c79a389de4896d17a881d06ff03b2f6ffd601744e1af1aa"
+    },
+    "back_8.png": {
+      "name": "back_8.png",
+      "view": "back",
+      "column": 8,
+      "yawDegrees": 180,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "14729af20d7a7a7d4cbcf96f59f090e1ea36cc04394b1294a4099b0c14a7c9ec"
+    },
+    "back_9.png": {
+      "name": "back_9.png",
+      "view": "back",
+      "column": 9,
+      "yawDegrees": 180,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "54cd273d3259b1a769b49f15d20153d05929ede869fe4a4f37e1c1becd2849a0"
+    },
+    "back_10.png": {
+      "name": "back_10.png",
+      "view": "back",
+      "column": 10,
+      "yawDegrees": 180,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "1475dd64d95f11f312f4a78ec8cd7cd00aba11f4047e0145a66895fa27438b29"
+    },
+    "back_11.png": {
+      "name": "back_11.png",
+      "view": "back",
+      "column": 11,
+      "yawDegrees": 180,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "6210cf005098eea345b85e64ffab4bc89dc73a8f0646372902f147e2c32654ec"
+    },
+    "back_12.png": {
+      "name": "back_12.png",
+      "view": "back",
+      "column": 12,
+      "yawDegrees": 180,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "57b07d0ffa2ec4733d6bcdb83df8ed341ff9e86d096ce8352deac917d1cce7f9"
+    },
+    "side_0.png": {
+      "name": "side_0.png",
+      "view": "side",
+      "column": 0,
+      "yawDegrees": 90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "e3ea282cd686e3bc362152ab091680d453a049316fae017abd03a5ad0572b101"
+    },
+    "side_1.png": {
+      "name": "side_1.png",
+      "view": "side",
+      "column": 1,
+      "yawDegrees": 90,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "1621861a5a5e97da779ac4148388c36bb729e30939d227c19f759782a80d9e89"
+    },
+    "side_2.png": {
+      "name": "side_2.png",
+      "view": "side",
+      "column": 2,
+      "yawDegrees": 90,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "2a1e7763f4e5923cc0b6b2e4de6c1c9816f47e817ed7b382df3a4206624d0606"
+    },
+    "side_3.png": {
+      "name": "side_3.png",
+      "view": "side",
+      "column": 3,
+      "yawDegrees": 90,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "0daea4f17a5d70e39b8490c0fd916f3d5c757de3e782087c5beeaba60f399e6d"
+    },
+    "side_4.png": {
+      "name": "side_4.png",
+      "view": "side",
+      "column": 4,
+      "yawDegrees": 90,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "c6fad452252e91adf97d2bcb4bf0c9b01e8267c004959bac37a6d82881ebd97b"
+    },
+    "side_5.png": {
+      "name": "side_5.png",
+      "view": "side",
+      "column": 5,
+      "yawDegrees": 90,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "905dc89ebdb8cfbc997ff8a59745801f6950f009ebd4e4b064db86f520a11a1a"
+    },
+    "side_6.png": {
+      "name": "side_6.png",
+      "view": "side",
+      "column": 6,
+      "yawDegrees": 90,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "4c62450264a9e3af40fa7e98fd6e465e92867660a254670ecb9fcb790d8ffefb"
+    },
+    "side_7.png": {
+      "name": "side_7.png",
+      "view": "side",
+      "column": 7,
+      "yawDegrees": 90,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "930494077d8647e46b1b438ff469186ae7fab406586d0df35ee0a0bc3271a13c"
+    },
+    "side_8.png": {
+      "name": "side_8.png",
+      "view": "side",
+      "column": 8,
+      "yawDegrees": 90,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "35d35e33edacf4cfb8b2b15b593cdae3285e6e1d1774d882964fa223a4da632c"
+    },
+    "side_9.png": {
+      "name": "side_9.png",
+      "view": "side",
+      "column": 9,
+      "yawDegrees": 90,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "82c7012234b99dd799e2778e0a9e8b68026ca64ea072f68a6cfeaccd60fc6507"
+    },
+    "side_10.png": {
+      "name": "side_10.png",
+      "view": "side",
+      "column": 10,
+      "yawDegrees": 90,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "29a4db49ddc4ab928644e5a85fb56e79d822e1625131bc556c4e78ef8ca848c2"
+    },
+    "side_11.png": {
+      "name": "side_11.png",
+      "view": "side",
+      "column": 11,
+      "yawDegrees": 90,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "a9addb183bca143d341050a20bee938e943cbfc695e06d1631b6038eac2f510a"
+    },
+    "side_12.png": {
+      "name": "side_12.png",
+      "view": "side",
+      "column": 12,
+      "yawDegrees": 90,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "5dba2c5731c0857d5d7ec7dc9d13063dc097627cbc4c2bb092527d9ab13981a4"
+    },
+    "west_0.png": {
+      "name": "west_0.png",
+      "view": "west",
+      "column": 0,
+      "yawDegrees": -90,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "1c826d2db832414cd4332abb5fbd648d2f09d1f61558dd88507ed4d77b9ad357"
+    },
+    "west_1.png": {
+      "name": "west_1.png",
+      "view": "west",
+      "column": 1,
+      "yawDegrees": -90,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "ef3bb15616b6bdfbfc0e6981cab77f67b506874ee6953bdc52dbbe9ba3bc558f"
+    },
+    "west_2.png": {
+      "name": "west_2.png",
+      "view": "west",
+      "column": 2,
+      "yawDegrees": -90,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "a6a1054271e31a40bffa34a080ff48d22e6fdf3f6a932248dcfd022ddad6c5a8"
+    },
+    "west_3.png": {
+      "name": "west_3.png",
+      "view": "west",
+      "column": 3,
+      "yawDegrees": -90,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "786b44722bf37e19e4e9dd52b8cdcd1499a061c34e551be92534640dac7294b5"
+    },
+    "west_4.png": {
+      "name": "west_4.png",
+      "view": "west",
+      "column": 4,
+      "yawDegrees": -90,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "478d7aed46d0ed248e505b05f9bb1cf4aed5b7144262014f251da532355a6203"
+    },
+    "west_5.png": {
+      "name": "west_5.png",
+      "view": "west",
+      "column": 5,
+      "yawDegrees": -90,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "a32d040d679167ae0c98cdb27182179591db9142abc0446aed973161f430273f"
+    },
+    "west_6.png": {
+      "name": "west_6.png",
+      "view": "west",
+      "column": 6,
+      "yawDegrees": -90,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "17296b87e2154c0a3c16eeb16ca73f3d55785fd1337e3b2b10e380457cca4164"
+    },
+    "west_7.png": {
+      "name": "west_7.png",
+      "view": "west",
+      "column": 7,
+      "yawDegrees": -90,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "bd145431fd58cbe732cda78dab582810007f6dea5c0acd86ab28d2f236824f5d"
+    },
+    "west_8.png": {
+      "name": "west_8.png",
+      "view": "west",
+      "column": 8,
+      "yawDegrees": -90,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "eb9c4670022bbbd8cc856e8c6004733568230722956d0199078d79708ada20c6"
+    },
+    "west_9.png": {
+      "name": "west_9.png",
+      "view": "west",
+      "column": 9,
+      "yawDegrees": -90,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "0ed0bb49894e3eb82a96b597a01b01f162ad4aa783e1291cbb061537524416de"
+    },
+    "west_10.png": {
+      "name": "west_10.png",
+      "view": "west",
+      "column": 10,
+      "yawDegrees": -90,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "0417ab968cb2dfed03b6426308bf4fbaa2693fd543df8bfcf44264a244d3fca1"
+    },
+    "west_11.png": {
+      "name": "west_11.png",
+      "view": "west",
+      "column": 11,
+      "yawDegrees": -90,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "29b7e6b237e032aa39316b3f7e18767ca420950a70c2f43fc6ad91c74c298358"
+    },
+    "west_12.png": {
+      "name": "west_12.png",
+      "view": "west",
+      "column": 12,
+      "yawDegrees": -90,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "5a99d627a7976eb820040199b41238e2e9d799eb27e761745ce8946493fe91ed"
+    },
+    "frontSide_0.png": {
+      "name": "frontSide_0.png",
+      "view": "frontSide",
+      "column": 0,
+      "yawDegrees": 45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "7dcca3f415aea94346b2d5c2d31c34add4ea1e5052c8d66b7529368c8b6f28dd"
+    },
+    "frontSide_1.png": {
+      "name": "frontSide_1.png",
+      "view": "frontSide",
+      "column": 1,
+      "yawDegrees": 45,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "c769e5d3f7c9d65810456c5f0267705716858c81d7e334600b2bef8a267a896e"
+    },
+    "frontSide_2.png": {
+      "name": "frontSide_2.png",
+      "view": "frontSide",
+      "column": 2,
+      "yawDegrees": 45,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "c1e0be63448d47e7eadbe1aa931bb2772c8c8c31c7bc6b599a6ec6226d40aa30"
+    },
+    "frontSide_3.png": {
+      "name": "frontSide_3.png",
+      "view": "frontSide",
+      "column": 3,
+      "yawDegrees": 45,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "e59a5f962e6f41f49973e884b902283b89d4af852153e3f4a5b3e4c24151ec72"
+    },
+    "frontSide_4.png": {
+      "name": "frontSide_4.png",
+      "view": "frontSide",
+      "column": 4,
+      "yawDegrees": 45,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "a92f0cdc818f639064c9426eb0536c11474c6b4ebed726c16af362cf6565c728"
+    },
+    "frontSide_5.png": {
+      "name": "frontSide_5.png",
+      "view": "frontSide",
+      "column": 5,
+      "yawDegrees": 45,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "e76b6ee55914ebea9b049da0f82832f2d0aaf5682910d59c85c759368205aaf7"
+    },
+    "frontSide_6.png": {
+      "name": "frontSide_6.png",
+      "view": "frontSide",
+      "column": 6,
+      "yawDegrees": 45,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "656e0997731a9f9dca6986342903bb15d5d6007395e2d9c1c563133f5f17c390"
+    },
+    "frontSide_7.png": {
+      "name": "frontSide_7.png",
+      "view": "frontSide",
+      "column": 7,
+      "yawDegrees": 45,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "eebb585fe93f596c0340281d92ac5b51a111780fd3f6c40ca5c963265f7e2ca7"
+    },
+    "frontSide_8.png": {
+      "name": "frontSide_8.png",
+      "view": "frontSide",
+      "column": 8,
+      "yawDegrees": 45,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "5bb3ec543d7a6c6291e539435c967b256bed12adeec0c37446d6e9e51dfcef72"
+    },
+    "frontSide_9.png": {
+      "name": "frontSide_9.png",
+      "view": "frontSide",
+      "column": 9,
+      "yawDegrees": 45,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "8ead47a6f5db4bc92ea261a435d50e5f8e90ca362641d2a734e02f276ed3b1b2"
+    },
+    "frontSide_10.png": {
+      "name": "frontSide_10.png",
+      "view": "frontSide",
+      "column": 10,
+      "yawDegrees": 45,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "adc2faff8ae2a8bc5590226bd1344f634c9f64458b055552038825d56cbbb299"
+    },
+    "frontSide_11.png": {
+      "name": "frontSide_11.png",
+      "view": "frontSide",
+      "column": 11,
+      "yawDegrees": 45,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "88c6db968c44f647af8b75fd86f4256cd0574075fa1df60987b968e613735030"
+    },
+    "frontSide_12.png": {
+      "name": "frontSide_12.png",
+      "view": "frontSide",
+      "column": 12,
+      "yawDegrees": 45,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "d33845efc41964bc22ad077a2acdc994c194f7df4fef5ac308869563c324820a"
+    },
+    "frontWest_0.png": {
+      "name": "frontWest_0.png",
+      "view": "frontWest",
+      "column": 0,
+      "yawDegrees": -45,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "8b41249c0729c4cbbf0365229da6008967056d74e7e3fbc36754ca9cf2da2d6e"
+    },
+    "frontWest_1.png": {
+      "name": "frontWest_1.png",
+      "view": "frontWest",
+      "column": 1,
+      "yawDegrees": -45,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "49c371f8d12860283a7a8e08ba1858e24f1e734908abcb6867b37b38e48a7a9b"
+    },
+    "frontWest_2.png": {
+      "name": "frontWest_2.png",
+      "view": "frontWest",
+      "column": 2,
+      "yawDegrees": -45,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "d0ab357fe64938593bef6af06db6ee8de82e7dc2658432cc2ae50ec0a8bccb21"
+    },
+    "frontWest_3.png": {
+      "name": "frontWest_3.png",
+      "view": "frontWest",
+      "column": 3,
+      "yawDegrees": -45,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "0c66a219c0fcf9cf947e9ce12f6e7ee7cab19b88fba8ecbeacea15c8fca84c79"
+    },
+    "frontWest_4.png": {
+      "name": "frontWest_4.png",
+      "view": "frontWest",
+      "column": 4,
+      "yawDegrees": -45,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "6454951f77461994788416e9d761ca6030dbf278e1476d92c318264c87456a6d"
+    },
+    "frontWest_5.png": {
+      "name": "frontWest_5.png",
+      "view": "frontWest",
+      "column": 5,
+      "yawDegrees": -45,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "73fdad12f8023f8cf8c0c909fd4defe6eac93d479bea7c883d6a764a2280e17f"
+    },
+    "frontWest_6.png": {
+      "name": "frontWest_6.png",
+      "view": "frontWest",
+      "column": 6,
+      "yawDegrees": -45,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "8fada7eb2d681f25d1925eac1885584c23a05acbb7212a107fdeabd31684e8ea"
+    },
+    "frontWest_7.png": {
+      "name": "frontWest_7.png",
+      "view": "frontWest",
+      "column": 7,
+      "yawDegrees": -45,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "e63af7bacccb55e7510b9b9e76d432d8d09ae55fb30007b43afc3ac813f9626d"
+    },
+    "frontWest_8.png": {
+      "name": "frontWest_8.png",
+      "view": "frontWest",
+      "column": 8,
+      "yawDegrees": -45,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "1c98588e0c9f44ab55aa0c315749a108bf5e581ea711eebb2bfe89fc79802650"
+    },
+    "frontWest_9.png": {
+      "name": "frontWest_9.png",
+      "view": "frontWest",
+      "column": 9,
+      "yawDegrees": -45,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "4fa1cfbcf43b59166c179d9255ef39d9453abd08d35eba88e47c485293e51724"
+    },
+    "frontWest_10.png": {
+      "name": "frontWest_10.png",
+      "view": "frontWest",
+      "column": 10,
+      "yawDegrees": -45,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "a234e91030d41c48e554c4c3a1a8a75ec8ee6a04cb6c026220d4c3ce14009f70"
+    },
+    "frontWest_11.png": {
+      "name": "frontWest_11.png",
+      "view": "frontWest",
+      "column": 11,
+      "yawDegrees": -45,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "3a1b03b67118652fe99c94a047853a98820ec9b3bd0346561c4ad1326453864d"
+    },
+    "frontWest_12.png": {
+      "name": "frontWest_12.png",
+      "view": "frontWest",
+      "column": 12,
+      "yawDegrees": -45,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "aa3d4e08fbed365e0c406808a09e53414e6428e62e765575dd408c4757df8627"
+    },
+    "backSide_0.png": {
+      "name": "backSide_0.png",
+      "view": "backSide",
+      "column": 0,
+      "yawDegrees": 135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "5e150d82be64549c066d4a3dd82269b5df99e2df41f37a84da4f94b062c8307a"
+    },
+    "backSide_1.png": {
+      "name": "backSide_1.png",
+      "view": "backSide",
+      "column": 1,
+      "yawDegrees": 135,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "e73ec47c3cc9384fa9354269ae50f9a14cf93d252e4ce12b292a95a9f20102d5"
+    },
+    "backSide_2.png": {
+      "name": "backSide_2.png",
+      "view": "backSide",
+      "column": 2,
+      "yawDegrees": 135,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "374de7df48bcfa79d5c91e7d383a934cbc38f63984737326ccdd9e328310c35e"
+    },
+    "backSide_3.png": {
+      "name": "backSide_3.png",
+      "view": "backSide",
+      "column": 3,
+      "yawDegrees": 135,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "8643e2b5066132907bf8a3215f76484ac75fc1c92d30862a9ccaede00d325da3"
+    },
+    "backSide_4.png": {
+      "name": "backSide_4.png",
+      "view": "backSide",
+      "column": 4,
+      "yawDegrees": 135,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "5a53bd867cdf718d9c229ebfd99f8e8bc3d17ee92dfe5aad06a341a37fa72e6d"
+    },
+    "backSide_5.png": {
+      "name": "backSide_5.png",
+      "view": "backSide",
+      "column": 5,
+      "yawDegrees": 135,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "b4ccb7a9e3bf688d30350f5be1c7b414817777710258b03bf3359a27ab736530"
+    },
+    "backSide_6.png": {
+      "name": "backSide_6.png",
+      "view": "backSide",
+      "column": 6,
+      "yawDegrees": 135,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "b1cdb76854aa886fa126c8d225a09637cf0ec1cd73a7b074fe712413ad886529"
+    },
+    "backSide_7.png": {
+      "name": "backSide_7.png",
+      "view": "backSide",
+      "column": 7,
+      "yawDegrees": 135,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "c70b3e0549496133a59ace74ddd2bb9c7b328e797d7f5d63010069828b40b176"
+    },
+    "backSide_8.png": {
+      "name": "backSide_8.png",
+      "view": "backSide",
+      "column": 8,
+      "yawDegrees": 135,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "ff9d7e3f8ad91225545ebc40dca1c81b423d089c749c2056fd0da338fd511d0a"
+    },
+    "backSide_9.png": {
+      "name": "backSide_9.png",
+      "view": "backSide",
+      "column": 9,
+      "yawDegrees": 135,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "314d8794c5c46a6701490f4c80baa553bbad55f353cdf4de522c74452f013df0"
+    },
+    "backSide_10.png": {
+      "name": "backSide_10.png",
+      "view": "backSide",
+      "column": 10,
+      "yawDegrees": 135,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "4260e33b71957bd7e16417583f5be3d283bfacef0814ebb680cfbaaeca8378f4"
+    },
+    "backSide_11.png": {
+      "name": "backSide_11.png",
+      "view": "backSide",
+      "column": 11,
+      "yawDegrees": 135,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "adab438e4839a897f489b4684ba18801ee3f7db391f676b2916aef274fbd49f2"
+    },
+    "backSide_12.png": {
+      "name": "backSide_12.png",
+      "view": "backSide",
+      "column": 12,
+      "yawDegrees": 135,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "d1d76fda0e30c9a8f5d422f711a4916e93b65628f378ef44d8263ef21306ed6a"
+    },
+    "backWest_0.png": {
+      "name": "backWest_0.png",
+      "view": "backWest",
+      "column": 0,
+      "yawDegrees": -135,
+      "phase": 0,
+      "moving": 0,
+      "sha256": "22641307ae0814df91c31dfde7134f7ecc116fd1872f8c03b11bbdc677d53163"
+    },
+    "backWest_1.png": {
+      "name": "backWest_1.png",
+      "view": "backWest",
+      "column": 1,
+      "yawDegrees": -135,
+      "phase": 0.0,
+      "moving": 1,
+      "sha256": "6f490c99029c7c748cb4447e87e10a3e2ed881713e682c2387b4ffcd9cfdff62"
+    },
+    "backWest_2.png": {
+      "name": "backWest_2.png",
+      "view": "backWest",
+      "column": 2,
+      "yawDegrees": -135,
+      "phase": 0.5235987755982988,
+      "moving": 1,
+      "sha256": "19b7d2a3bc6ab3605ce5282265375688a883c635e0056cdb52999a01ef3259bb"
+    },
+    "backWest_3.png": {
+      "name": "backWest_3.png",
+      "view": "backWest",
+      "column": 3,
+      "yawDegrees": -135,
+      "phase": 1.0471975511965976,
+      "moving": 1,
+      "sha256": "5b14abfd7d82a883f8d4f18792697ded69b3f17b34a8d4238434ecbd4d11f0cc"
+    },
+    "backWest_4.png": {
+      "name": "backWest_4.png",
+      "view": "backWest",
+      "column": 4,
+      "yawDegrees": -135,
+      "phase": 1.5707963267948966,
+      "moving": 1,
+      "sha256": "51463f24b36f0d9063a52501c71d8afbf5d920a51ea682c2e18aa7301616f33c"
+    },
+    "backWest_5.png": {
+      "name": "backWest_5.png",
+      "view": "backWest",
+      "column": 5,
+      "yawDegrees": -135,
+      "phase": 2.0943951023931953,
+      "moving": 1,
+      "sha256": "c7a2330a960a462bc989cd53df7c6371fe290c197bb08df3e5bb785d6ca117d3"
+    },
+    "backWest_6.png": {
+      "name": "backWest_6.png",
+      "view": "backWest",
+      "column": 6,
+      "yawDegrees": -135,
+      "phase": 2.6179938779914944,
+      "moving": 1,
+      "sha256": "cd288116da694c9d35080aa8c68bc63bfe74d25348a3f22d83d38b947577aa5e"
+    },
+    "backWest_7.png": {
+      "name": "backWest_7.png",
+      "view": "backWest",
+      "column": 7,
+      "yawDegrees": -135,
+      "phase": 3.141592653589793,
+      "moving": 1,
+      "sha256": "5a6b51f1740a25d7a4f35d4a306a603d864d0eb290637be6c54d8cfd20e4039a"
+    },
+    "backWest_8.png": {
+      "name": "backWest_8.png",
+      "view": "backWest",
+      "column": 8,
+      "yawDegrees": -135,
+      "phase": 3.665191429188092,
+      "moving": 1,
+      "sha256": "f3087ed349bc2cb853c2fdf31a48869fdb5d712081bf0f5523ece766c19154c6"
+    },
+    "backWest_9.png": {
+      "name": "backWest_9.png",
+      "view": "backWest",
+      "column": 9,
+      "yawDegrees": -135,
+      "phase": 4.1887902047863905,
+      "moving": 1,
+      "sha256": "a74dfd6186ac510f0c7854a20b10180657321dac14aca7d94a30a42f115128ea"
+    },
+    "backWest_10.png": {
+      "name": "backWest_10.png",
+      "view": "backWest",
+      "column": 10,
+      "yawDegrees": -135,
+      "phase": 4.71238898038469,
+      "moving": 1,
+      "sha256": "b4d24157a582a03103840e22cec4cadb48747f8b7b22667c14c69d0de683d08c"
+    },
+    "backWest_11.png": {
+      "name": "backWest_11.png",
+      "view": "backWest",
+      "column": 11,
+      "yawDegrees": -135,
+      "phase": 5.235987755982989,
+      "moving": 1,
+      "sha256": "a3e2c1c77d532f3b3810d4e275824c74149457c3f340ef64dec261e71c45d5a6"
+    },
+    "backWest_12.png": {
+      "name": "backWest_12.png",
+      "view": "backWest",
+      "column": 12,
+      "yawDegrees": -135,
+      "phase": 5.759586531581287,
+      "moving": 1,
+      "sha256": "5a9631c274bc53aceff415c2a6599ce3d5dcbd6415ba30c49adb44a0a0226435"
+    }
+  },
+  "sourceFingerprint": "b3c90176dcfe1d2042bb837aca8ba19eabeb5edffd6b3df8dfbecc8eb44e296e",
+  "inputs": {
+    "canonical/kit.py": "cd3dd3606ceca3856439abe40db52fca66b823041cb5274cfd916bb46971562c",
+    "canonical/studio/terrania_creature_studio_v1.json": "0cb5d5a172caf3b6eae8cb658065d943032c9af33ac1a0000667b592a5fb85dc",
+    "handoff/cavern_bear.py": "25bd330ad6507029d4796eec6da54eb11dc6b74201d4a934766b1014401f20a7",
+    "handoff/cavern-bear.recipe.json": "351d1d9c2dcb024213dc0ea8b23de073fa4d501b282b55328a33ba7e86a496aa",
+    "mounts/preview.py": "67fd4a7d1ec25dd9dab41216998ddb845d034ec32fa4534ced9a23d32f763279",
+    "mounts/asset_inputs.py": "8ab22bd704ed9066af0b1435083e4cc27682e26567f298a648887236f32459ac",
+    "mounts/layout.py": "ddf44194401d338228e40c85e29429d82b4ad30dd27b689a5c13c2bc6b8aabde",
+    "mounts/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab",
+    "mounts/blender_regressions.py": "c615dc2471361081e1805f9dcd2b752514245649b002025c40e328d912a2d4f5",
+    "ch/geometry_preflight.py": "ca59987de7f31a8d277e13cbf5c6cbc63a56cd23f6cf4cca0641cde504c2b2ce",
+    "ch/geometry_contract.py": "7847cdd7ad3febb39679f7f703a0d6bea7859fe7ca3c4b52e651830da0193b03",
+    "ch/render_sheet.py": "57095b0c7c1f5844ee6d3ebfae2571a61dcb456f0beb9dbd2a0fbcaeaf59e1f8",
+    "game/layout.json": "5712fa0c95ddfa4ea1a2942dfdd5fb54c24e91cae159c619037e61e8d429a794",
+    "handoff/reference.json": "18df8d69080453af0449a736d5afbea7ceec91cb1689a2b8252f66adc3589fd7",
+    "game/source/scripts/sprites3d/mounts/layout.json": "5712fa0c95ddfa4ea1a2942dfdd5fb54c24e91cae159c619037e61e8d429a794",
+    "game/source/src/render/mounts.ts": "253089f02c98e1acb555bb36bd0c19586abc318594899dcd3c45e86fbc36fa40",
+    "game/source/src/render/hero/ride.ts": "82512e5a8fff4a40f4dff50eaf9a0a5aa022b0e7c03a7a5802121a768b4c25cc",
+    "game/source/src/render/creatures/shared/anatomy/gait.ts": "8d26440adfb5239d338e43f0074594d5bac95c7c8967f094a4def55edc39fe6f",
+    "game/source/src/render/creatures/mounts/quadrupeds.ts": "cc31c4a5b8520e1c278c2fb9f27178f8349270b6b94d05e5b5530eac2747a597",
+    "game/source/src/render/creatures/mounts/saddle.ts": "fbf541d7506fb0c430018e7b5ef128099c24a3e68598d042a1b22b0e68ca4724",
+    "game/source/src/render/creatures/mounts/cavernBear.ts": "8ff0727c1dd152be134d0a7b3df756613d17541c676469ae4a6b60012bcf78bd",
+    "game/source/src/render/creatures/mounts/cavernBearAxial.ts": "9ad2d49441b93b3aacbfe971b895b4a8d080886711756ceeea8da441dc3c35f3",
+    "game/source/src/render/creatures/mounts/cavernBearDiagonal.ts": "6d7ab5177aa79fc6f037a54ebf754e75e8f11c5a3e86420fa7f7023d9d79f3f1"
+  },
+  "executionInputs": {
+    "render_final.py": "76db89bed8e056983a56558d03ba0efed42462ba33005575c46d712ec3da3057",
+    "mount_pixels.py": "4b620c422f48bea32e4a63da767c3b70f47ef2eb2a2ce061f911fe72ede5b60a",
+    "approval.json": "abe43666927243c510f362984beee2171a8e3225bcb12ea07277ec8bc9462e86",
+    "preview-report.json": "46a0154696aa0af489e4e15b53a2db9afa25cf9b273c8b7928799b27d7cad5d2"
+  },
+  "executionFingerprint": "c89a7208a891f6f367efc060ee83a656125c3d0a48f447fd9ce2f1967727fcab",
+  "geometrySha256": "2733389136d4a75083ca851a95b371512f0734ecb9c0a799c5a183d7eca498e1",
+  "riderSocketsSha256": "524a3174a07687b5856079e20e05f9f9cd8364fca540e354caa7347264a1a7a8",
+  "approvalSha256": "abe43666927243c510f362984beee2171a8e3225bcb12ea07277ec8bc9462e86",
+  "distinctWalkCells": {
+    "front": 12,
+    "back": 12,
+    "side": 12,
+    "west": 12,
+    "frontSide": 12,
+    "frontWest": 12,
+    "backSide": 12,
+    "backWest": 12
+  },
+  "gameCommit": "6b486d46b93be577e0ec5b1577f2a9f1c307cdb1",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "blenderRegression": {
+    "appliedOriginMutantRejected": true,
+    "recoveredCenterError": 0.0
+  },
+  "samples": 64,
+  "resolution": 768,
+  "sheet": {
+    "sha256": "e1aa9096bb91d97350f7989874eb36798e82f1837a4287abfb7ceaaf032e8d4c",
+    "bytes": 1529725,
+    "width": 3328,
+    "height": 2048,
+    "decodedRGBABytes": 27262976
+  },
+  "blender": "5.3.0",
+  "seconds": 15404.958
+}

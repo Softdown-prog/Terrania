@@ -19,7 +19,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`tests/hero/hero-sprites.test.ts`](../../tests/hero/hero-sprites.test.ts)
 - [`tests/hero/archer-v3.test.ts`](../../tests/hero/archer-v3.test.ts)
 
-## Todos os arquivos deste módulo (499)
+## Todos os arquivos deste módulo (500)
 
 - [`public/hero-sprites/mage-v03/cast.png`](../../public/hero-sprites/mage-v03/cast.png)
 - [`public/hero-sprites/mage-v03/energy.png`](../../public/hero-sprites/mage-v03/energy.png)
@@ -165,6 +165,7 @@ Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com 
 - [`src/render/creatures/mounts/silverUnicorn.ts`](../../src/render/creatures/mounts/silverUnicorn.ts)
 - [`src/render/creatures/mounts/silverUnicornAxial.ts`](../../src/render/creatures/mounts/silverUnicornAxial.ts)
 - [`src/render/creatures/mounts/silverUnicornDiagonal.ts`](../../src/render/creatures/mounts/silverUnicornDiagonal.ts)
+- [`src/render/creatures/mounts/sprites/cavernBear.ts`](../../src/render/creatures/mounts/sprites/cavernBear.ts)
 - [`src/render/creatures/mounts/sprites/fireLion.ts`](../../src/render/creatures/mounts/sprites/fireLion.ts)
 - [`src/render/creatures/mounts/sprites/imperialElk.ts`](../../src/render/creatures/mounts/sprites/imperialElk.ts)
 - [`src/render/creatures/mounts/sprites/index.ts`](../../src/render/creatures/mounts/sprites/index.ts)

@@ -1,0 +1,209 @@
+{
+  "contract": "TERRANIA_MOUNT_RECIPE_V1",
+  "assetId": "cavern-bear",
+  "status": "candidate-not-reviewed",
+  "adr": "0245",
+  "studioPreset": "TERRANIA_CREATURE_STUDIO_V1",
+  "canonicalKitCommit": "fdcaca5b5f9c49c500ce16ee97c6372c9382f993",
+  "model": {
+    "script": "cavern_bear.py",
+    "files": [
+      "cavern_bear.py"
+    ],
+    "entrypoint": "build",
+    "facing": "-Y",
+    "axisScale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "stage": {
+    "box": 8.6,
+    "targetZ": 2.1
+  },
+  "render": {
+    "resolution": 768,
+    "samples": 64,
+    "proxySamples": 16
+  },
+  "registry": {
+    "cell": 256,
+    "pxPerUnit": 2,
+    "footX": 128,
+    "footY": 183,
+    "shadowRadius": 32
+  },
+  "scale": {
+    "oldDrawingWidthUnits": 96,
+    "rule": "ombros maciços, patas largas, escala comparada com o Cavaleiro real"
+  },
+  "rider": {
+    "referenceLift": 36,
+    "referenceShiftX": -2,
+    "seatModel": [
+      0,
+      0,
+      3.32
+    ]
+  },
+  "gait": {
+    "walkFrames": 12,
+    "bobWorldUnits": 1.1,
+    "hipX": 0.68,
+    "hipZ": 1.72,
+    "frontY": -1.05,
+    "rearY": 1.08,
+    "upper": 0.92,
+    "lower": 0.89,
+    "stride": 0.32,
+    "lift": 0.22
+  },
+  "materials": {
+    "fur": {
+      "kind": "plain",
+      "color": [
+        0.23,
+        0.32,
+        0.37
+      ],
+      "rough": 0.77,
+      "bump": [
+        95,
+        0.19
+      ]
+    },
+    "blue": {
+      "kind": "plain",
+      "color": [
+        0.115,
+        0.21,
+        0.3
+      ],
+      "rough": 0.77,
+      "bump": [
+        92,
+        0.14
+      ]
+    },
+    "frost": {
+      "kind": "plain",
+      "color": [
+        0.47,
+        0.62,
+        0.67
+      ],
+      "rough": 0.77,
+      "bump": [
+        110,
+        0.11
+      ]
+    },
+    "cream": {
+      "kind": "plain",
+      "color": [
+        0.76,
+        0.83,
+        0.81
+      ],
+      "rough": 0.77
+    },
+    "ice": {
+      "kind": "plain",
+      "color": [
+        0.16,
+        0.6,
+        0.79
+      ],
+      "rough": 0.3,
+      "metal": 0.1
+    },
+    "iceTip": {
+      "kind": "plain",
+      "color": [
+        0.51,
+        0.81,
+        0.89
+      ],
+      "rough": 0.42,
+      "metal": 0.04
+    },
+    "nose": {
+      "kind": "plain",
+      "color": [
+        0.033,
+        0.052,
+        0.066
+      ],
+      "rough": 0.45
+    },
+    "eye": {
+      "kind": "plain",
+      "color": [
+        0.33,
+        0.82,
+        0.95
+      ],
+      "rough": 0.41
+    },
+    "leather": {
+      "kind": "plain",
+      "color": [
+        0.12,
+        0.065,
+        0.04
+      ],
+      "rough": 0.68,
+      "bump": [
+        80,
+        0.11
+      ]
+    },
+    "cloth": {
+      "kind": "plain",
+      "color": [
+        0.065,
+        0.16,
+        0.24
+      ],
+      "rough": 0.77,
+      "bump": [
+        108,
+        0.21
+      ]
+    },
+    "iron": {
+      "kind": "plain",
+      "color": [
+        0.33,
+        0.44,
+        0.49
+      ],
+      "rough": 0.44,
+      "metal": 0.3
+    }
+  },
+  "authoring": {
+    "sourceCommit": "6b486d46b93be577e0ec5b1577f2a9f1c307cdb1",
+    "sourceFingerprint": "b3c90176dcfe1d2042bb837aca8ba19eabeb5edffd6b3df8dfbecc8eb44e296e",
+    "executionFingerprint": "c89a7208a891f6f367efc060ee83a656125c3d0a48f447fd9ce2f1967727fcab",
+    "sourceRecipeSha256": "351d1d9c2dcb024213dc0ea8b23de073fa4d501b282b55328a33ba7e86a496aa",
+    "sourceAdr": "0245",
+    "gameAdr": "0245",
+    "approval": "scripts/sprites3d/mounts/approvals/cavern-bear.preview-002.json",
+    "previewReport": "scripts/sprites3d/mounts/reviews/cavern-bear.preview-002.json",
+    "sourceFiles": {
+      "scripts/sprites3d/mounts/models/cavern-bear/cavern_bear.py": "25bd330ad6507029d4796eec6da54eb11dc6b74201d4a934766b1014401f20a7",
+      "scripts/sprites3d/mounts/kit/equine_ik.py": "4ffef87274df89dcbeae2d89b59c5065b9d2abb11364e24eb1339eebef78d7ab"
+    }
+  },
+  "outputs": {
+    "sheet": "public/mounts/cavern-bear.png",
+    "sha256": "e1aa9096bb91d97350f7989874eb36798e82f1837a4287abfb7ceaaf032e8d4c",
+    "bytes": 1529725,
+    "width": 3328,
+    "height": 2048,
+    "decodedRGBABytes": 27262976,
+    "bpy": "5.3.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "contract": "TERRANIA_MOUNT_ADMISSION_V1",
+  "assetId": "cavern-bear",
+  "adr": "0245",
+  "maxPngBytes": 3000000,
+  "maxDecodedRGBABytes": 27262976,
+  "columns": 13,
+  "rows": 8,
+  "samples": 64,
+  "drawImagesPerMount": 1,
+  "reason": "Atlas de 104 quadros, célula 256 e carregamento sob demanda."
+}

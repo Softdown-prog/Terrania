@@ -684,6 +684,7 @@
 - [`public/creatures/wild-boar.png`](../../public/creatures/wild-boar.png)
 - [`public/loot/item-icons.png`](../../public/loot/item-icons.png)
 - [`public/loot/loot-icons.png`](../../public/loot/loot-icons.png)
+- [`public/mounts/cavern-bear.png`](../../public/mounts/cavern-bear.png)
 - [`public/mounts/fire-lion.png`](../../public/mounts/fire-lion.png)
 - [`public/mounts/imperial-elk.png`](../../public/mounts/imperial-elk.png)
 - [`public/mounts/mountain-goat.png`](../../public/mounts/mountain-goat.png)

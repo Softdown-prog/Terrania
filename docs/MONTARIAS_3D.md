@@ -330,3 +330,11 @@ Atlas RGBA de 3328 × 2048 (1.272.021 bytes), renderizado na VPS: 104
 quadros, com repouso e doze fases por direção. O Cavaleiro continua
 em camada separada, calibrado pela sela. Sem alteração de ficha, doma
 ou habilidades; o desenho procedural permanece como reserva.
+
+## Urso-das-Cavernas: caminhada pré-renderizada
+
+A prancha do CH Blender preserva a armadura de gelo, a sela boreal e a passada
+da montaria. São 104 quadros em oito direções independentes, célula de 256 px,
+pivô (128, 183) e escala de 2 px por unidade. O cavaleiro continua separado.
+O atlas é carregado só quando necessário e a arte procedural permanece como
+fallback. A mudança é visual: não altera doma, combate ou Quebra-Barreiras.
