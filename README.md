@@ -105,3 +105,7 @@ Leia [o estado da migração e como continuar](docs/MIGRACAO_ANGULAR_PHASER3.md)
 ## Navegação MCP de código (experimental e local)
 
 O MCP somente leitura da branch experimental usa `scripts/mcp/server.mjs` por stdio. Consulte [instruções e limites](docs/MCP_NAVEGACAO.md) e [ADR 0002](docs/adr/0002-mcp-navegador-local.md); **não está implantado na VPS nem conectado automaticamente ao ChatGPT**.
+
+## Contato para licenciamento
+
+Para consultas sobre licenciamento de materiais de titularidade da Softdown, escreva para **softloady@gmail.com**. As licenças e permissões existentes permanecem inalteradas.
