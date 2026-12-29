@@ -19,8 +19,9 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountQuestState.ts`](../../src/engine/mounts/MountQuestState.ts)
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
+- [`src/engine/geometry/geoRouteCost.ts`](../../src/engine/geometry/geoRouteCost.ts)
 
-## Todos os arquivos deste módulo (218)
+## Todos os arquivos deste módulo (224)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -188,6 +189,12 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/companion/companionTarget.ts`](../../src/engine/companion/companionTarget.ts)
 - [`src/engine/companion/recruit.ts`](../../src/engine/companion/recruit.ts)
 - [`src/engine/gathering/fruitHarvest.ts`](../../src/engine/gathering/fruitHarvest.ts)
+- [`src/engine/geometry/geo-notebook/LICENSE.md`](../../src/engine/geometry/geo-notebook/LICENSE.md)
+- [`src/engine/geometry/geo-notebook/README.md`](../../src/engine/geometry/geo-notebook/README.md)
+- [`src/engine/geometry/geo-notebook/radicals.ts`](../../src/engine/geometry/geo-notebook/radicals.ts)
+- [`src/engine/geometry/geo-notebook/rational.ts`](../../src/engine/geometry/geo-notebook/rational.ts)
+- [`src/engine/geometry/geo-notebook/roots.ts`](../../src/engine/geometry/geo-notebook/roots.ts)
+- [`src/engine/geometry/geoRouteCost.ts`](../../src/engine/geometry/geoRouteCost.ts)
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/mounts/MountQuestState.ts`](../../src/engine/mounts/MountQuestState.ts)
 - [`src/engine/mounts/MountStable.ts`](../../src/engine/mounts/MountStable.ts)

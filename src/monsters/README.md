@@ -98,3 +98,8 @@ Os desenhos procedurais são caminhos SVG em `src/app/item-icon.component.ts`; o
 
 
 **Identidade visual individual (2026-11-10):** a ficha e o comportamento de cada monstro vivem em `src/monsters/`. Anatomia, cores e função renderizadora próprias vivem no arquivo equivalente em `src/render/creatures/`. Apenas auxiliares genéricos de Canvas ficam compartilhados e o registro central não desenha os monstros.
+
+
+## Desvio com Geo Notebook (branch experimental)
+
+Quando `noteProgress` detecta um novo empaque na perseguição de `RegionalMonster`, `geoDetourSide` faz no máximo duas sondas laterais de até 96 px. As rotas candidatas passam pelo validador de caminho do mundo, e se ambas conseguem alcançar o alvo, o núcleo Geo Notebook compara o comprimento exato dos dois segmentos, exigindo ganho estrito de 1 px. Se só um lado é viável, prefere esse lado. Empates, entradas inválidas, casos inconclusivos e ausência de rota mantêm o lado original. `moveBody` continua a única autoridade de deslocamento, e combate, ronda, saque, save e Slime comum não foram modificados. O cálculo não ocorre a cada frame.

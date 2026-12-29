@@ -342,6 +342,7 @@
 - [`docs/adr/0278-serpente-da-tempestade-em-3d.md`](../../docs/adr/0278-serpente-da-tempestade-em-3d.md)
 - [`docs/adr/0279-polvo-abissal-em-3d.md`](../../docs/adr/0279-polvo-abissal-em-3d.md)
 - [`docs/adr/0280-tritao-cacador-das-mares-em-3d.md`](../../docs/adr/0280-tritao-cacador-das-mares-em-3d.md)
+- [`docs/adr/0281-geo-notebook-desvio-de-criaturas.md`](../../docs/adr/0281-geo-notebook-desvio-de-criaturas.md)
 - [`docs/screenshots/academia-arcana-painel.png`](../../docs/screenshots/academia-arcana-painel.png)
 - [`docs/screenshots/academia-arcana-salao.png`](../../docs/screenshots/academia-arcana-salao.png)
 - [`docs/screenshots/archer-v3/android-superficie-caverna-1x.png`](../../docs/screenshots/archer-v3/android-superficie-caverna-1x.png)
