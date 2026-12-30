@@ -9,9 +9,9 @@ Este índice informa **onde procurar**. Estado active = módulo utilizado na arq
 | [Site e HUD Angular](indexes/angular-site.md) | active | 41 | Páginas do site, navegação, HUD e ações de interface. Não calcula regras autoritativas. |
 | [Orquestração Phaser](indexes/phaser-game.md) | active | 50 | Integra loop, inputs, simulação, câmera, render e rede. Evitar transferir regras do motor para este adaptador. |
 | [Renderização e adaptadores Canvas](indexes/renderer.md) | active | 500 | Desenha entidades e mundo; cada monstro possui paleta e anatomia próprias, com composição Canvas compartilhada. Oeste usa folhas 3D V2; cavalo, bode e alce usam atlas 13×8, com reserva procedural e loader central. |
-| [Regras e simulação offline](indexes/simulation.md) | active | 224 | Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Phaser ou Angular. |
+| [Regras e simulação offline](indexes/simulation.md) | active | 225 | Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Phaser ou Angular. |
 | [Entidades jogáveis](indexes/actors.md) | active | 23 | Estado e comportamento do herói e das criaturas; catálogo inicial de espécies separado das instâncias. |
-| [Bestiário por região](indexes/monsters.md) | active | 78 | Fichas individuais de criaturas classificadas por região; fonte única de atributos e loot, sem duplicar IA nem renderização. |
+| [Bestiário por região](indexes/monsters.md) | active | 77 | Fichas individuais de criaturas classificadas por região; fonte única de atributos e loot, sem duplicar IA nem renderização. |
 | [Masmorras por região](indexes/dungeons.md) | active | 13 | Masmorras de vários andares: nome de cada andar, moradores e chefe, uma masmorra por arquivo na pasta da sua região. Só dados; a planta fica em world e o povoamento em engine. |
 | [NPCs por região](indexes/npcs.md) | active | 33 | Personagens não jogáveis separados por região, com diálogo e aparência em fichas individuais. |
 | [Terreno, colisões e NPCs](indexes/world.md) | active | 73 | Mundo procedural determinístico regionalizado, biomas, dificuldade, tiles, colisão, vila e marcos. |

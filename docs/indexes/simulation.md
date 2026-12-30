@@ -20,8 +20,9 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/mounts/MountActions.ts`](../../src/engine/mounts/MountActions.ts)
 - [`src/engine/rooms/CaveRewards.ts`](../../src/engine/rooms/CaveRewards.ts)
 - [`src/engine/geometry/geoRouteCost.ts`](../../src/engine/geometry/geoRouteCost.ts)
+- [`src/engine/movement/geoDetour.ts`](../../src/engine/movement/geoDetour.ts)
 
-## Todos os arquivos deste módulo (224)
+## Todos os arquivos deste módulo (225)
 
 - [`src/engine/Limits.ts`](../../src/engine/Limits.ts)
 - [`src/engine/OfflineSimulation.ts`](../../src/engine/OfflineSimulation.ts)
@@ -202,6 +203,7 @@ Combate, progressão, inventário, equipamento, loot e navegação; sem DOM, Pha
 - [`src/engine/movement/ClassicTileWalker.ts`](../../src/engine/movement/ClassicTileWalker.ts)
 - [`src/engine/movement/Journey.ts`](../../src/engine/movement/Journey.ts)
 - [`src/engine/movement/TapNavigator.ts`](../../src/engine/movement/TapNavigator.ts)
+- [`src/engine/movement/geoDetour.ts`](../../src/engine/movement/geoDetour.ts)
 - [`src/engine/quests/center/roots/RootsQuest.ts`](../../src/engine/quests/center/roots/RootsQuest.ts)
 - [`src/engine/quests/center/roots/constants.ts`](../../src/engine/quests/center/roots/constants.ts)
 - [`src/engine/quests/center/roots/events.ts`](../../src/engine/quests/center/roots/events.ts)

@@ -1,9 +1,9 @@
-import {clearPath,type CollisionMap} from "../world/collision.ts";
-import {isGeoRouteShorter} from "../engine/geometry/geoRouteCost.ts";
+import {clearPath,type CollisionMap} from "../../world/collision.ts";
+import {isGeoRouteShorter} from "../geometry/geoRouteCost.ts";
 
 type Point=Readonly<{x:number;y:number}>;
 type Side=1|-1;
-/** Examina somente quando o motor detecta um novo empaque, não a cada frame.
+/** Examina somente o primeiro empaque de uma sequência, não a cada frame.
  * Sondas laterais limitadas; ambas usam o próprio validador de colisões.
  * Se ambas ligam ao herói, Geo Notebook compara o comprimento de duas rotas.
  * Empates, ambiguidades, ausência de saída e entradas inválidas preservam o lado antigo.

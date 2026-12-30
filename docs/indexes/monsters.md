@@ -14,9 +14,8 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/south/index.ts`](../../src/monsters/south/index.ts)
 - [`src/monsters/east/index.ts`](../../src/monsters/east/index.ts)
 - [`src/monsters/west/index.ts`](../../src/monsters/west/index.ts)
-- [`src/monsters/geoDetour.ts`](../../src/monsters/geoDetour.ts)
 
-## Todos os arquivos deste módulo (78)
+## Todos os arquivos deste módulo (77)
 
 - [`src/monsters/README.md`](../../src/monsters/README.md)
 - [`src/monsters/behavior.ts`](../../src/monsters/behavior.ts)
@@ -40,7 +39,6 @@ Fichas individuais de criaturas classificadas por região; fonte única de atrib
 - [`src/monsters/east/octopuses/abyssal-octopus.ts`](../../src/monsters/east/octopuses/abyssal-octopus.ts)
 - [`src/monsters/east/serpents/storm-serpent.ts`](../../src/monsters/east/serpents/storm-serpent.ts)
 - [`src/monsters/east/tritons/tide-hunter-triton.ts`](../../src/monsters/east/tritons/tide-hunter-triton.ts)
-- [`src/monsters/geoDetour.ts`](../../src/monsters/geoDetour.ts)
 - [`src/monsters/north/banshees/frost-banshee.ts`](../../src/monsters/north/banshees/frost-banshee.ts)
 - [`src/monsters/north/barbarians/snow-archer.ts`](../../src/monsters/north/barbarians/snow-archer.ts)
 - [`src/monsters/north/barbarians/snow-barbarian.ts`](../../src/monsters/north/barbarians/snow-barbarian.ts)
