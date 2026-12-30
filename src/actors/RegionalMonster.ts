@@ -23,7 +23,7 @@ import { caveThemeAt, type CaveTheme } from "../world/caves.ts";
 import { CHUNK_TILES, TILE_SIZE, getTile } from "../world/terrain.ts";
 import { hash2 } from "../world/random.ts";
 import { detourStep, newDetour, noteProgress, type DetourState } from "../monsters/detour.ts";
-import { geoDetourSide } from "../monsters/geoDetour.ts";
+import { geoDetourSide } from "../engine/movement/geoDetour.ts";
 import { totemClock, totemHeal } from "../monsters/north/eskimos/eskimo-shaman.ts";
 import { AXE_PUSH, snowBarbarianCharge } from "../monsters/north/barbarians/snow-barbarian.ts";
 import { SNOW_FIST_PUSH } from "../monsters/north/golems/snow-golem.ts";
@@ -171,7 +171,9 @@ export class RegionalMonster extends Slime {
       const dir=detourStep(this.detour,step,dt),px=this.x,py=this.y;
       moveBody(this,dir.x*speed*step.pace*dt,dir.y*speed*step.pace*dt,monsterWorld);
       noteProgress(this.detour,((this.x-px)*dx+(this.y-py)*dy)/d,speed*step.pace*dt,dt);
-      if(this.detour.fails>previousFails && this.detour.left>0)
+      // Geo orienta a primeira saída; as tentativas seguintes preservam o lado
+      // e a duração crescentes do desvio clássico, evitando voltar para a pedra.
+      if(previousFails===0 && this.detour.fails===1 && this.detour.left>0)
         this.detour.side=geoDetourSide(this,hero,step,this.detour.side,speed*step.pace*this.detour.left,monsterWorld);
     } else if (d >= 245 && this.hurtTime <= 0 && this.windup <= 0) {
       // Sem ver o herói, ronda em volta de casa (ADR 0175) em vez de ficar parada.

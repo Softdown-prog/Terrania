@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {geoDetourSide} from "../../src/monsters/geoDetour.ts";
+import {geoDetourSide} from "../../src/engine/movement/geoDetour.ts";
 import {isGeoRouteShorter} from "../../src/engine/geometry/geoRouteCost.ts";
 import {RegionalMonster} from "../../src/actors/RegionalMonster.ts";
 import {Player} from "../../src/actors/Player.ts";
@@ -40,4 +40,24 @@ test("RegionalMonster contorna pela única lateral livre no seu ciclo real",()=>
   let minY=0;
   for(let k=0;k<9;k++){creature.update(.05,hero,collision,0,false);assert.ok(collision.canMove(creature.x,creature.y));minY=Math.min(minY,creature.y);}
   assert.ok(minY< -1,"a criatura deve começar a contornar antes de gastar o desvio no lado bloqueado");
+});
+
+// O seletor só pode orientar o início da recuperação; reescolher o lado
+// a cada tentativa interrompia a progressão em paredes largas.
+test("Geo preserva os desvios repetidos de criaturas que não saem na primeira tentativa",()=>{
+  for(const scenario of [
+    {id:"wall:walking-mushroom",kind:"walking-mushroom",min:60,max:92,half:26,steps:240},
+    {id:"around",kind:"ice-elemental",min:20,max:40,half:60,steps:600},
+  ] as const){
+    const hero=new Player();hero.x=200;hero.y=0;
+    const creature=new RegionalMonster(scenario.id,scenario.kind,0,0);
+    const wall={canMove:(x:number,y:number)=>!(x>scenario.min&&x<scenario.max&&Math.abs(y)<scenario.half),speedAt:()=>1};
+    let passed=false;
+    for(let i=0;i<scenario.steps&&!passed;i++){
+      creature.update(.05,hero,wall,0,false);
+      assert.ok(wall.canMove(creature.x,creature.y));
+      passed=creature.x>=scenario.max||(scenario.kind==="walking-mushroom"&&Math.abs(creature.y)>=scenario.half);
+    }
+    assert.ok(passed,scenario.kind+": não contornou a parede");
+  }
 });
